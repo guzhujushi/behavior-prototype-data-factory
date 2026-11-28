@@ -1,0 +1,11 @@
+{
+  "target": "trial-requests-session",
+  "description": "Build a requests Session with default headers and perform a GET to a given URL with a timeout, returning the response text; raise on HTTP error status.",
+  "obligations": [
+    "root"
+  ],
+  "unknowns": [],
+  "permissions": [],
+  "catalog": [],
+  "base_revision": "ba541278095db23afdf52d3f0e26c39bdd3c72bc869db6fe2af09eae3569e7b5"
+}

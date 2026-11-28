@@ -1,0 +1,1 @@
+[{"action":"VERIFY","base_revision":"1d1a60f74c9b6f6d67ae01e8459bf4cd2f03da86a078739bd20fb9e3d6aea330","dependencies":["order.cancellation_policy"],"obligations":["preserve-order-state","apply-current-cancellation-policy"],"params":{},"rationale":"Check the retrieved rule against independent cases.","target":"order.cancel"}]

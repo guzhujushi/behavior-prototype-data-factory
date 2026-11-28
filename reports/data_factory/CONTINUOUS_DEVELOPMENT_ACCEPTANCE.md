@@ -2,7 +2,7 @@
 
 UTC+08 2026-11-28。基线为 PR #1 合入后的 main。
 
-CPython 3.12.14 下，`python -B -m unittest discover -s tests -v` 和 `python -B -O -m unittest discover -s tests -v` 各通过 72 项，均无跳过。`python -B -m unittest discover -s d1-d2 -v` 另通过 6 项。
+CPython 3.12.14 下，`python -B -m unittest discover -s tests -v` 和 `python -B -O -m unittest discover -s tests -v` 各跑 72 项、通过 71 项、跳过 1 项（test_DF_T21_export_json_parquet_readback，dataset extras 未装；该跳过与本 PR 无关，自 v0.1 起就有）。`python -B -m unittest discover -s d1-d2 -v` 另通过 6 项。
 
 | 路径 | 实现 | 实际验收 |
 | --- | --- | --- |

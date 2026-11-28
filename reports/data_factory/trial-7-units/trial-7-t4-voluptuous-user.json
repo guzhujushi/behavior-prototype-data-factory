@@ -1,0 +1,11 @@
+{
+  "target": "trial-voluptuous-user",
+  "description": "Validate a user registration dict with voluptuous: name must be a non-empty string, age must be an integer >= 0; return the validated dict or raise Invalid.",
+  "obligations": [
+    "root"
+  ],
+  "unknowns": [],
+  "permissions": [],
+  "catalog": [],
+  "base_revision": "7fd51db2c91c3810e5be9c0316731f2519c8e572d989b065c52c4c81ae9efe4c"
+}

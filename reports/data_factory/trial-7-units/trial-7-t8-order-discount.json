@@ -1,0 +1,11 @@
+{
+  "target": "trial-order-discount",
+  "description": "Apply a percentage discount to an order total: given a total and a discount percent (0-100), return the discounted total rounded to 2 decimals; if the result is negative, return 0.",
+  "obligations": [
+    "root"
+  ],
+  "unknowns": [],
+  "permissions": [],
+  "catalog": [],
+  "base_revision": "148a394d47c569bd05578873d5e602e876b331776ce3d3cae376c14c9fc139f5"
+}

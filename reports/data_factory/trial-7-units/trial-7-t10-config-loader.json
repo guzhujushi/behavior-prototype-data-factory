@@ -1,0 +1,11 @@
+{
+  "target": "trial-config-loader",
+  "description": "Load a JSON config file: given a path, return the parsed dict, filling in defaults for missing keys (host: localhost, port: 8000); raise FileNotFoundError if the file does not exist.",
+  "obligations": [
+    "root"
+  ],
+  "unknowns": [],
+  "permissions": [],
+  "catalog": [],
+  "base_revision": "ca1c5ae2579af5e64b807156a9c92fe408482ab74fdb5069f89a5b3b5006fddd"
+}

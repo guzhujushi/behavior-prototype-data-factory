@@ -117,6 +117,31 @@ class DevelopmentAcceptance(TestCase):
         attempts = [row["attempt"]["status"] for row in self.store.records("raw") if "attempt" in row]
         self.assertEqual(attempts, [500, 200])
 
+    def test_d2_incomplete_require_is_rejected_and_public_response_retained(self):
+        visible = D2Runner(self.store).visible()
+        incomplete = {"action": "REQUIRE", "base_revision": visible["base_revision"],
+                      "params": {"query": POLICY_FACT}, "rationale": "Policy is unknown"}
+        def response(request):
+            return httpx.Response(200, json={"model": "fixture", "choices": [{
+                "finish_reason": "stop", "message": {"content": canonical(incomplete)}}]})
+        with self.assertRaisesRegex(ClientError, "invalid structured response"):
+            self.client(response).request(ROUTE, "reasoning_action", visible, sample_id="incomplete")
+        public = [row for row in self.store.records("raw") if "content" in row]
+        self.assertEqual(parse(public[0]["content"]), incomplete)
+        self.assertEqual(stage_d2(self.store, request_hash="0" * 64)["status"], "FAIL")
+
+    def test_ticket_b_unsupported_implement_action_is_rejected(self):
+        visible = D2Runner(self.store).visible()
+        proposal = {"action": "implement", "params": {}, "base_revision": visible["base_revision"],
+                    "rationale": "The task is a single implementation"}
+        def response(request):
+            return httpx.Response(200, json={"model": "fixture", "choices": [{
+                "finish_reason": "stop", "message": {"content": canonical(proposal)}}]})
+        with self.assertRaisesRegex(ClientError, "invalid structured response"):
+            self.client(response).request(ROUTE, "reasoning_action", visible, sample_id="unsupported")
+        public = [row for row in self.store.records("raw") if "content" in row]
+        self.assertEqual(parse(public[0]["content"]), proposal)
+
     def test_d2_replays_captured_matching_require_without_admitting_http_fixture(self):
         runner = D2Runner(self.store)
         client = self.client(lambda request: self.response(request, {

@@ -1,0 +1,11 @@
+{
+  "target": "trial-click-option",
+  "description": "Add an --output option decorator to a click command that stores the output path on the command and preserves the function name and docstring.",
+  "obligations": [
+    "root"
+  ],
+  "unknowns": [],
+  "permissions": [],
+  "catalog": [],
+  "base_revision": "e36fad0666b8891585dcb2baa7cd5349605ad9d0296ef1aedf0ae0f462132d44"
+}

@@ -1,0 +1,11 @@
+{
+  "target": "trial-list-pagination",
+  "description": "Return one page from a list: given a list, a page number (1-based) and a page size, return the page items and the total count.",
+  "obligations": [
+    "root"
+  ],
+  "unknowns": [],
+  "permissions": [],
+  "catalog": [],
+  "base_revision": "71e99de826ad2ef1d7fac5354662506beebffff94b41a85c3253fdc0a46686b4"
+}
