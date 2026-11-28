@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-11-28T13:58:03.333524+00:00",
+  "school_endpoint_tls_handshake": "PASS",
+  "handshake_seconds": 0.03,
+  "method": "DNS/TCP/TLS only; no HTTP request, no credential, no model generation",
+  "interpretation": "TLS reachability does not establish completion endpoint availability or task correctness",
+  "sandbox_dns": {
+    "status": "FAIL",
+    "exception": "gaierror",
+    "errno": -3,
+    "before_http": true
+  }
+}

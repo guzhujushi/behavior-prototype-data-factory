@@ -1,0 +1,75 @@
+{
+  "unit": "T9",
+  "context": {
+    "requested": "slice",
+    "used": "full",
+    "note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "context_note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical-task-without-source.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "no top-level function has a supported dependency-safe slice"
+      }
+    },
+    "slice_records": [],
+    "slice_ids": [],
+    "targets": [],
+    "dependency_symbols": [],
+    "ranges": [],
+    "source_sha256": [],
+    "unsupported": []
+  },
+  "retrieval": {
+    "query": "Return one page from a list: given a list, a page number (1-based) and a page size, return the page items and the total count. trial-list-pagination",
+    "retriever": "bm25",
+    "limit": 5,
+    "candidate_ids": [
+      "list.int_count",
+      "list.int_sum",
+      "int.increment",
+      "int.clamp_nonnegative",
+      "str.length"
+    ],
+    "scores": {
+      "list.int_count": 6.662584170707685,
+      "list.int_sum": 4.205150210035657,
+      "int.increment": 2.3236780273166566,
+      "int.clamp_nonnegative": 2.074613689335118,
+      "str.length": 1.817655523426635
+    },
+    "matched_terms": {
+      "list.int_count": [
+        "count",
+        "item",
+        "list"
+      ],
+      "list.int_sum": [
+        "item",
+        "list"
+      ],
+      "int.increment": [
+        "one"
+      ],
+      "int.clamp_nonnegative": [
+        "a"
+      ],
+      "str.length": [
+        "count"
+      ]
+    }
+  },
+  "gate": "UNKNOWN",
+  "schema": "NOT_RUN",
+  "replay_verified": false,
+  "error": "request timeout",
+  "observation": "Teacher action unavailable; not a measured action gate.",
+  "admission": {
+    "formal_export_enabled": false,
+    "training_rows": 0
+  }
+}

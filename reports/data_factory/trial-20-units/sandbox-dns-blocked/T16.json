@@ -1,0 +1,1277 @@
+{
+  "unit": "T16",
+  "context": {
+    "requested": "slice",
+    "used": "full",
+    "note": "dependency-safe slice unavailable: module cannot be dependency sliced safely: line 71: If is not a passive module declaration; line 82: assignment value executes code at module scope; line 87: assignment value executes code at module scope; line 88: assignment value executes code at module scope; line 91: assignment value executes code at module scope; line 96: If is not a passive module declaration; line 675: assignment value executes code at module scope; line 1003: assignment value executes code at module scope; full task bundle used",
+    "context_note": "dependency-safe slice unavailable: module cannot be dependency sliced safely: line 71: If is not a passive module declaration; line 82: assignment value executes code at module scope; line 87: assignment value executes code at module scope; line 88: assignment value executes code at module scope; line 91: assignment value executes code at module scope; line 96: If is not a passive module declaration; line 675: assignment value executes code at module scope; line 1003: assignment value executes code at module scope; full task bundle used",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "requests/src/requests/utils.py",
+      "slices": [],
+      "units": [
+        {
+          "name": "proxy_bypass_registry",
+          "qualified_name": "proxy_bypass_registry",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "host: str",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 99,
+            "column": 4,
+            "end_line": 135,
+            "end_column": 20
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "proxy_bypass",
+          "qualified_name": "proxy_bypass",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "host: str",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 137,
+            "column": 4,
+            "end_line": 146,
+            "end_column": 46
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "dict_to_sequence",
+          "qualified_name": "dict_to_sequence",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "d: _t.SupportsItems[Any, Any] | Iterable[tuple[Any, Any]]",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 149,
+            "column": 0,
+            "end_line": 157,
+            "end_column": 12
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "super_len",
+          "qualified_name": "super_len",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "o: Any",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 160,
+            "column": 0,
+            "end_line": 228,
+            "end_column": 50
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "get_netrc_auth",
+          "qualified_name": "get_netrc_auth",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "url: _t.UriType, raise_errors: bool=False",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 231,
+            "column": 0,
+            "end_line": 280,
+            "end_column": 12
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "decorators, parameter modes/defaults or type params are not supported"
+          }
+        },
+        {
+          "name": "guess_filename",
+          "qualified_name": "guess_filename",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "obj: Any",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 283,
+            "column": 0,
+            "end_line": 287,
+            "end_column": 37
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "extract_zipped_paths",
+          "qualified_name": "extract_zipped_paths",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "path: str",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 290,
+            "column": 0,
+            "end_line": 325,
+            "end_column": 25
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "atomic_open",
+          "qualified_name": "atomic_open",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "filename: str",
+          "decorators": [
+            "contextlib.contextmanager"
+          ],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 328,
+            "column": 1,
+            "end_line": 338,
+            "end_column": 13
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "decorators, parameter modes/defaults or type params are not supported"
+          }
+        },
+        {
+          "name": "from_key_val_list",
+          "qualified_name": "from_key_val_list",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "value: Mapping[Any, Any] | Iterable[tuple[Any, Any]] | None",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 341,
+            "column": 0,
+            "end_line": 367,
+            "end_column": 29
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "to_key_val_list",
+          "qualified_name": "to_key_val_list",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "value: None",
+          "decorators": [
+            "overload"
+          ],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 370,
+            "column": 1,
+            "end_line": 371,
+            "end_column": 45
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "decorators, parameter modes/defaults or type params are not supported"
+          }
+        },
+        {
+          "name": "to_key_val_list",
+          "qualified_name": "to_key_val_list",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "value: _t.SupportsItems[_KT, _VT] | Iterable[tuple[_KT, _VT]]",
+          "decorators": [
+            "overload"
+          ],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 372,
+            "column": 1,
+            "end_line": 375,
+            "end_column": 31
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "decorators, parameter modes/defaults or type params are not supported"
+          }
+        },
+        {
+          "name": "to_key_val_list",
+          "qualified_name": "to_key_val_list",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "value: _t.SupportsItems[_KT, _VT] | Iterable[tuple[_KT, _VT]] | None",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 376,
+            "column": 0,
+            "end_line": 404,
+            "end_column": 22
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "parse_list_header",
+          "qualified_name": "parse_list_header",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "value: str",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 408,
+            "column": 0,
+            "end_line": 436,
+            "end_column": 17
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "parse_dict_header",
+          "qualified_name": "parse_dict_header",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "value: str",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 440,
+            "column": 0,
+            "end_line": 471,
+            "end_column": 17
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "unquote_header_value",
+          "qualified_name": "unquote_header_value",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "value: str, is_filename: bool=False",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 475,
+            "column": 0,
+            "end_line": 497,
+            "end_column": 16
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "decorators, parameter modes/defaults or type params are not supported"
+          }
+        },
+        {
+          "name": "dict_from_cookiejar",
+          "qualified_name": "dict_from_cookiejar",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "cj: CookieJar",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 500,
+            "column": 0,
+            "end_line": 508,
+            "end_column": 22
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "add_dict_to_cookiejar",
+          "qualified_name": "add_dict_to_cookiejar",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "cj: CookieJar, cookie_dict: dict[str, str]",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 511,
+            "column": 0,
+            "end_line": 519,
+            "end_column": 47
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "get_encodings_from_content",
+          "qualified_name": "get_encodings_from_content",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "content: str",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 522,
+            "column": 0,
+            "end_line": 544,
+            "end_column": 5
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "_parse_content_type_header",
+          "qualified_name": "_parse_content_type_header",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "header: str",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 547,
+            "column": 0,
+            "end_line": 566,
+            "end_column": 36
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "get_encoding_from_headers",
+          "qualified_name": "get_encoding_from_headers",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "headers: CaseInsensitiveDict[str]",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 569,
+            "column": 0,
+            "end_line": 591,
+            "end_column": 22
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "stream_decode_response_unicode",
+          "qualified_name": "stream_decode_response_unicode",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "iterator: Iterable[bytes], r: Response",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 594,
+            "column": 0,
+            "end_line": 610,
+            "end_column": 16
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "iter_slices",
+          "qualified_name": "iter_slices",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "string: bytes, slice_length: int | None",
+          "decorators": [
+            "overload"
+          ],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 613,
+            "column": 1,
+            "end_line": 616,
+            "end_column": 38
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "decorators, parameter modes/defaults or type params are not supported"
+          }
+        },
+        {
+          "name": "iter_slices",
+          "qualified_name": "iter_slices",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "string: str, slice_length: int | None",
+          "decorators": [
+            "overload"
+          ],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 617,
+            "column": 1,
+            "end_line": 620,
+            "end_column": 36
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "decorators, parameter modes/defaults or type params are not supported"
+          }
+        },
+        {
+          "name": "iter_slices",
+          "qualified_name": "iter_slices",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "string: bytes | str, slice_length: int | None",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 621,
+            "column": 0,
+            "end_line": 630,
+            "end_column": 27
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "get_unicode_from_response",
+          "qualified_name": "get_unicode_from_response",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "r: Response",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 633,
+            "column": 0,
+            "end_line": 671,
+            "end_column": 24
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "unquote_unreserved",
+          "qualified_name": "unquote_unreserved",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "uri: str",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 680,
+            "column": 0,
+            "end_line": 701,
+            "end_column": 25
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "requote_uri",
+          "qualified_name": "requote_uri",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "uri: str",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 704,
+            "column": 0,
+            "end_line": 723,
+            "end_column": 52
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "address_in_network",
+          "qualified_name": "address_in_network",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "ip: str, net: str",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 726,
+            "column": 0,
+            "end_line": 738,
+            "end_column": 52
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "dotted_netmask",
+          "qualified_name": "dotted_netmask",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "mask: int",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 741,
+            "column": 0,
+            "end_line": 749,
+            "end_column": 52
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "is_ipv4_address",
+          "qualified_name": "is_ipv4_address",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "string_ip: str",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 752,
+            "column": 0,
+            "end_line": 760,
+            "end_column": 15
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "is_valid_cidr",
+          "qualified_name": "is_valid_cidr",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "string_network: str",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 763,
+            "column": 0,
+            "end_line": 784,
+            "end_column": 15
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "set_environ",
+          "qualified_name": "set_environ",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "env_name: str, value: str | None",
+          "decorators": [
+            "contextlib.contextmanager"
+          ],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 787,
+            "column": 1,
+            "end_line": 807,
+            "end_column": 48
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "decorators, parameter modes/defaults or type params are not supported"
+          }
+        },
+        {
+          "name": "should_bypass_proxies",
+          "qualified_name": "should_bypass_proxies",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "url: str, no_proxy: str | None",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 810,
+            "column": 0,
+            "end_line": 870,
+            "end_column": 16
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "should_bypass_proxies.get_proxy",
+          "qualified_name": "should_bypass_proxies.get_proxy",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "key: str",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 819,
+            "column": 4,
+            "end_line": 820,
+            "end_column": 65
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "get_environ_proxies",
+          "qualified_name": "get_environ_proxies",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "url: str, no_proxy: str | None=None",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 873,
+            "column": 0,
+            "end_line": 882,
+            "end_column": 27
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "decorators, parameter modes/defaults or type params are not supported"
+          }
+        },
+        {
+          "name": "select_proxy",
+          "qualified_name": "select_proxy",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "url: str, proxies: dict[str, str] | None",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 885,
+            "column": 0,
+            "end_line": 908,
+            "end_column": 16
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "resolve_proxies",
+          "qualified_name": "resolve_proxies",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "request: Request | PreparedRequest, proxies: dict[str, str] | None, trust_env: bool=True",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 911,
+            "column": 0,
+            "end_line": 939,
+            "end_column": 22
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "decorators, parameter modes/defaults or type params are not supported"
+          }
+        },
+        {
+          "name": "default_user_agent",
+          "qualified_name": "default_user_agent",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "name: str='python-requests'",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 942,
+            "column": 0,
+            "end_line": 948,
+            "end_column": 34
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "decorators, parameter modes/defaults or type params are not supported"
+          }
+        },
+        {
+          "name": "default_headers",
+          "qualified_name": "default_headers",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 951,
+            "column": 0,
+            "end_line": 962,
+            "end_column": 5
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "parse_header_links",
+          "qualified_name": "parse_header_links",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "value: str",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 965,
+            "column": 0,
+            "end_line": 999,
+            "end_column": 16
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "guess_json_utf",
+          "qualified_name": "guess_json_utf",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "data: bytes",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 1008,
+            "column": 0,
+            "end_line": 1037,
+            "end_column": 15
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "prepend_scheme_if_needed",
+          "qualified_name": "prepend_scheme_if_needed",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "url: str, new_scheme: str",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 1040,
+            "column": 0,
+            "end_line": 1067,
+            "end_column": 66
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "get_auth_from_url",
+          "qualified_name": "get_auth_from_url",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "url: str",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 1070,
+            "column": 0,
+            "end_line": 1084,
+            "end_column": 15
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "check_header_validity",
+          "qualified_name": "check_header_validity",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "header: tuple[str | bytes, str | bytes]",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 1087,
+            "column": 0,
+            "end_line": 1095,
+            "end_column": 43
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "_validate_header_part",
+          "qualified_name": "_validate_header_part",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "header: tuple[str | bytes, str | bytes], header_part: str | bytes, header_validator_index: int",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 1098,
+            "column": 0,
+            "end_line": 1119,
+            "end_column": 9
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "urldefragauth",
+          "qualified_name": "urldefragauth",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "url: str",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 1122,
+            "column": 0,
+            "end_line": 1136,
+            "end_column": 64
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        },
+        {
+          "name": "rewind_body",
+          "qualified_name": "rewind_body",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "prepared_request: PreparedRequest",
+          "decorators": [],
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 1139,
+            "column": 0,
+            "end_line": 1155,
+            "end_column": 82
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          }
+        }
+      ],
+      "unsupported": [
+        {
+          "name": "get_netrc_auth",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "reason": "decorators, parameter modes/defaults or type params are not supported",
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 231,
+            "column": 0,
+            "end_line": 280,
+            "end_column": 12
+          }
+        },
+        {
+          "name": "atomic_open",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "reason": "decorators, parameter modes/defaults or type params are not supported",
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 328,
+            "column": 1,
+            "end_line": 338,
+            "end_column": 13
+          }
+        },
+        {
+          "name": "to_key_val_list",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "reason": "decorators, parameter modes/defaults or type params are not supported",
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 370,
+            "column": 1,
+            "end_line": 371,
+            "end_column": 45
+          }
+        },
+        {
+          "name": "to_key_val_list",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "reason": "decorators, parameter modes/defaults or type params are not supported",
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 372,
+            "column": 1,
+            "end_line": 375,
+            "end_column": 31
+          }
+        },
+        {
+          "name": "unquote_header_value",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "reason": "decorators, parameter modes/defaults or type params are not supported",
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 475,
+            "column": 0,
+            "end_line": 497,
+            "end_column": 16
+          }
+        },
+        {
+          "name": "iter_slices",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "reason": "decorators, parameter modes/defaults or type params are not supported",
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 613,
+            "column": 1,
+            "end_line": 616,
+            "end_column": 38
+          }
+        },
+        {
+          "name": "iter_slices",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "reason": "decorators, parameter modes/defaults or type params are not supported",
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 617,
+            "column": 1,
+            "end_line": 620,
+            "end_column": 36
+          }
+        },
+        {
+          "name": "set_environ",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "reason": "decorators, parameter modes/defaults or type params are not supported",
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 787,
+            "column": 1,
+            "end_line": 807,
+            "end_column": 48
+          }
+        },
+        {
+          "name": "should_bypass_proxies.get_proxy",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 819,
+            "column": 4,
+            "end_line": 820,
+            "end_column": 65
+          }
+        },
+        {
+          "name": "get_environ_proxies",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "reason": "decorators, parameter modes/defaults or type params are not supported",
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 873,
+            "column": 0,
+            "end_line": 882,
+            "end_column": 27
+          }
+        },
+        {
+          "name": "resolve_proxies",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "reason": "decorators, parameter modes/defaults or type params are not supported",
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 911,
+            "column": 0,
+            "end_line": 939,
+            "end_column": 22
+          }
+        },
+        {
+          "name": "default_user_agent",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "reason": "decorators, parameter modes/defaults or type params are not supported",
+          "range": {
+            "file": "requests/src/requests/utils.py",
+            "line": 942,
+            "column": 0,
+            "end_line": 948,
+            "end_column": 34
+          }
+        }
+      ],
+      "fallback": {
+        "used": true,
+        "reason": "module cannot be dependency sliced safely: line 71: If is not a passive module declaration; line 82: assignment value executes code at module scope; line 87: assignment value executes code at module scope; line 88: assignment value executes code at module scope; line 91: assignment value executes code at module scope; line 96: If is not a passive module declaration; line 675: assignment value executes code at module scope; line 1003: assignment value executes code at module scope"
+      }
+    },
+    "slice_records": [],
+    "slice_ids": [],
+    "targets": [],
+    "dependency_symbols": [],
+    "ranges": [],
+    "source_sha256": [],
+    "unsupported": [
+      {
+        "name": "get_netrc_auth",
+        "kind": "function",
+        "boundary": "top-level-function",
+        "reason": "decorators, parameter modes/defaults or type params are not supported",
+        "range": {
+          "file": "requests/src/requests/utils.py",
+          "line": 231,
+          "column": 0,
+          "end_line": 280,
+          "end_column": 12
+        }
+      },
+      {
+        "name": "atomic_open",
+        "kind": "function",
+        "boundary": "top-level-function",
+        "reason": "decorators, parameter modes/defaults or type params are not supported",
+        "range": {
+          "file": "requests/src/requests/utils.py",
+          "line": 328,
+          "column": 1,
+          "end_line": 338,
+          "end_column": 13
+        }
+      },
+      {
+        "name": "to_key_val_list",
+        "kind": "function",
+        "boundary": "top-level-function",
+        "reason": "decorators, parameter modes/defaults or type params are not supported",
+        "range": {
+          "file": "requests/src/requests/utils.py",
+          "line": 370,
+          "column": 1,
+          "end_line": 371,
+          "end_column": 45
+        }
+      },
+      {
+        "name": "to_key_val_list",
+        "kind": "function",
+        "boundary": "top-level-function",
+        "reason": "decorators, parameter modes/defaults or type params are not supported",
+        "range": {
+          "file": "requests/src/requests/utils.py",
+          "line": 372,
+          "column": 1,
+          "end_line": 375,
+          "end_column": 31
+        }
+      },
+      {
+        "name": "unquote_header_value",
+        "kind": "function",
+        "boundary": "top-level-function",
+        "reason": "decorators, parameter modes/defaults or type params are not supported",
+        "range": {
+          "file": "requests/src/requests/utils.py",
+          "line": 475,
+          "column": 0,
+          "end_line": 497,
+          "end_column": 16
+        }
+      },
+      {
+        "name": "iter_slices",
+        "kind": "function",
+        "boundary": "top-level-function",
+        "reason": "decorators, parameter modes/defaults or type params are not supported",
+        "range": {
+          "file": "requests/src/requests/utils.py",
+          "line": 613,
+          "column": 1,
+          "end_line": 616,
+          "end_column": 38
+        }
+      },
+      {
+        "name": "iter_slices",
+        "kind": "function",
+        "boundary": "top-level-function",
+        "reason": "decorators, parameter modes/defaults or type params are not supported",
+        "range": {
+          "file": "requests/src/requests/utils.py",
+          "line": 617,
+          "column": 1,
+          "end_line": 620,
+          "end_column": 36
+        }
+      },
+      {
+        "name": "set_environ",
+        "kind": "function",
+        "boundary": "top-level-function",
+        "reason": "decorators, parameter modes/defaults or type params are not supported",
+        "range": {
+          "file": "requests/src/requests/utils.py",
+          "line": 787,
+          "column": 1,
+          "end_line": 807,
+          "end_column": 48
+        }
+      },
+      {
+        "name": "should_bypass_proxies.get_proxy",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "requests/src/requests/utils.py",
+          "line": 819,
+          "column": 4,
+          "end_line": 820,
+          "end_column": 65
+        }
+      },
+      {
+        "name": "get_environ_proxies",
+        "kind": "function",
+        "boundary": "top-level-function",
+        "reason": "decorators, parameter modes/defaults or type params are not supported",
+        "range": {
+          "file": "requests/src/requests/utils.py",
+          "line": 873,
+          "column": 0,
+          "end_line": 882,
+          "end_column": 27
+        }
+      },
+      {
+        "name": "resolve_proxies",
+        "kind": "function",
+        "boundary": "top-level-function",
+        "reason": "decorators, parameter modes/defaults or type params are not supported",
+        "range": {
+          "file": "requests/src/requests/utils.py",
+          "line": 911,
+          "column": 0,
+          "end_line": 939,
+          "end_column": 22
+        }
+      },
+      {
+        "name": "default_user_agent",
+        "kind": "function",
+        "boundary": "top-level-function",
+        "reason": "decorators, parameter modes/defaults or type params are not supported",
+        "range": {
+          "file": "requests/src/requests/utils.py",
+          "line": 942,
+          "column": 0,
+          "end_line": 948,
+          "end_column": 34
+        }
+      }
+    ]
+  },
+  "retrieval": {
+    "query": "Infer a usable filename from a file-like object, ignoring placeholder names. guess_filename",
+    "retriever": "bm25",
+    "limit": 5,
+    "candidate_ids": [
+      "file.read_text",
+      "int.clamp_nonnegative"
+    ],
+    "scores": {
+      "file.read_text": 3.395680236150203,
+      "int.clamp_nonnegative": 2.074613689335118
+    },
+    "matched_terms": {
+      "file.read_text": [
+        "file"
+      ],
+      "int.clamp_nonnegative": [
+        "a"
+      ]
+    }
+  },
+  "gate": "UNKNOWN",
+  "schema": "NOT_RUN",
+  "replay_verified": false,
+  "error": "request timeout",
+  "observation": "Teacher action unavailable; not a measured action gate.",
+  "admission": {
+    "formal_export_enabled": false,
+    "training_rows": 0
+  }
+}

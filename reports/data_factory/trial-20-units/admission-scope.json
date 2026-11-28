@@ -1,0 +1,32 @@
+{
+  "incomplete_groups": [
+    "5998bc1bc041ded007cb7f2d3cc279a20c02a06d014280651a5b6bca91f32daa",
+    "5b8d14892950291529955a4c6a98424906492aac335fb0bb547cf3e22939e92d",
+    "728730bca388728b6879b0c757acbdef39ccab8d9857dc471ce55d64fd1b0fe0",
+    "9e6959f70a03341f9be71709207676847c3d5e44f0aee9633590c41358a6748e",
+    "ef21548cf49c073ba938dc133395313ed0105b62af54501b842119c231772c9a"
+  ],
+  "excluded_groups": [
+    "34fa7c1bef97e1b761697e5f1c5800436779732a544e2d805a88bfd3e71347c6",
+    "5972560009bc57019427df80f1e07197f1fe2cabbb5e7feabdc99929335bf6a2",
+    "c61ccc411acd010a9d3fd9ab7011dda1d87f99dc583aa1c3b566dcfea9beb544",
+    "f2b29f8580f6678e2193f20f8493fe55982a1f7a52e68933c7f1f0141cfd346f"
+  ],
+  "pending_review_records": [
+    "m3:9ef82705aa96964b26d738a7c1cfc93a",
+    "m3:4876ebdf3887d4377eb1cb8c45b94a7f",
+    "m3:4fd75adcada203aa9c3e6fc6e4d895c5",
+    "m3:79de4eb34c1c36d40cf78686794481af",
+    "m3:718c2e98aee3bfd164b5c86a24855999",
+    "m3:8b8ca461e397e04cbd49afc40ee6dbf9",
+    "m3:211cf04b0208301cb6900d3ecbfc4380",
+    "m3:8ac6657714b9b466b91f22678802b263",
+    "m3:5ce6de904961e1af491443c981a1b93d",
+    "m3:d1b7c9b3b9cf9b33ac355499e48eb89a",
+    "m3:9d44c869e4f2eefa761bcb982c551465",
+    "m3:e34f8a12de5ef9351a24f9c8e9b778cf"
+  ],
+  "policy": "empty trusted training approval; unit reviews are audit only",
+  "formal_export_enabled": false,
+  "training_rows": 0
+}

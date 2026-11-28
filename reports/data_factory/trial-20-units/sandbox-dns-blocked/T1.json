@@ -1,0 +1,83 @@
+{
+  "unit": "T1",
+  "context": {
+    "requested": "slice",
+    "used": "full",
+    "note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "context_note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical-task-without-source.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "no top-level function has a supported dependency-safe slice"
+      }
+    },
+    "slice_records": [],
+    "slice_ids": [],
+    "targets": [],
+    "dependency_symbols": [],
+    "ranges": [],
+    "source_sha256": [],
+    "unsupported": []
+  },
+  "retrieval": {
+    "query": "Implement order_total: given a list of exact integer order line amounts, return the total; if the total is negative, return 0. trial-d1-order-total",
+    "retriever": "bm25",
+    "limit": 5,
+    "candidate_ids": [
+      "list.int_sum",
+      "int.clamp_nonnegative",
+      "list.int_count",
+      "int.absolute",
+      "int.increment"
+    ],
+    "scores": {
+      "list.int_sum": 4.776097434205557,
+      "int.clamp_nonnegative": 4.715335461709371,
+      "list.int_count": 3.3149686992726957,
+      "int.absolute": 2.408083652777698,
+      "int.increment": 0.6340712588597506
+    },
+    "matched_terms": {
+      "list.int_sum": [
+        "exact",
+        "integer",
+        "list",
+        "of"
+      ],
+      "int.clamp_nonnegative": [
+        "a",
+        "exact",
+        "integer",
+        "negative"
+      ],
+      "list.int_count": [
+        "exact",
+        "integer",
+        "list"
+      ],
+      "int.absolute": [
+        "exact",
+        "integer",
+        "of"
+      ],
+      "int.increment": [
+        "exact",
+        "integer"
+      ]
+    }
+  },
+  "gate": "UNKNOWN",
+  "schema": "NOT_RUN",
+  "replay_verified": false,
+  "error": "request timeout",
+  "observation": "Teacher action unavailable; not a measured action gate.",
+  "admission": {
+    "formal_export_enabled": false,
+    "training_rows": 0
+  }
+}

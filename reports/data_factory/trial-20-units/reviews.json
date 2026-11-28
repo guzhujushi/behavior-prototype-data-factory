@@ -1,0 +1,82 @@
+{
+  "T1": {
+    "decision": "approved",
+    "reason": "schema 与目标/版本/根义务检查通过；sum_line_amounts 与 clamp_total_nonnegative 是具体、不同且覆盖需求的两个组合步骤，未宣称完成；根义务仍 UNKNOWN，不能导出。"
+  },
+  "T2": {
+    "decision": "rejected",
+    "reason": "schema 合法且拆分具体，但教师回传 base_revision 与输入不一致（单字符改写）；M3Workspace 身份校验 FAIL，不能保留为正确动作。"
+  },
+  "T3": {
+    "decision": "approved",
+    "reason": "schema、目标/版本/根义务与分解校验通过；执行 GET 和 HTTP 错误处理是具体、不同的必要子任务，理由未宣称实现或验证完成；返回文本仍保留在根需求中，未删除。"
+  },
+  "T4": {
+    "decision": "rejected",
+    "reason": "学校 API 在 360 秒限制内未返回可验证动作（request timeout），schema/Workspace/业务均未执行；只保留不可用证据，不构成模型语义错误或正确训练候选。"
+  },
+  "T5": {
+    "decision": "rejected",
+    "reason": "学校 API 请求超时，未取得动作，schema 与动作校验均 NOT_RUN；本单元无法评估 CLOSE 修复效果，证据不足以保留为通过样本，未追加调用。"
+  },
+  "T6": {
+    "decision": "rejected",
+    "reason": "学校 API 请求超时，未取得可验证动作，schema/Workspace/业务 NOT_RUN；无法据此判断原 CLOSE 误用是否修复，审核证据不足，未重试。"
+  },
+  "T7": {
+    "decision": "rejected",
+    "reason": "学校 API request timeout，未返回可供 schema、Workspace 与内容审核的动作；门控不可测、业务 NOT_RUN，仅保留故障证据，不构成模型语义错误。"
+  },
+  "T8": {
+    "decision": "approved",
+    "reason": "schema、身份/根义务与 CLARIFY 校验通过；输入/输出数值类型及两位小数的舍入模式确为未指定且影响行为的决策，未重复索取已给定的折扣范围，也未宣称完成。"
+  },
+  "T9": {
+    "decision": "rejected",
+    "reason": "学校 API 请求超时，无动作可审；schema 与 Workspace NOT_RUN，无法评价此前 CLOSE 误用修复效果，证据不足。"
+  },
+  "T10": {
+    "decision": "approved",
+    "reason": "schema、身份/根义务和分解门控通过；读文件、解析 JSON、缺失键默认值与异常处理均为具体且不同的必要工作，保持 FileNotFoundError 根要求，未申请或执行未授权文件访问。"
+  },
+  "T11": {
+    "decision": "approved",
+    "reason": "schema 与 CLARIFY 门控通过；签名、SKU/批次输入类型和批次表示确未提供，询问有实质缺口；有效 SKU 的成员关系已由 task 给定，关于 validation rules 的措辞过宽属冗余，不将其解释为新增格式规则或完成证据。"
+  },
+  "T12": {
+    "decision": "approved",
+    "reason": "schema、身份/根义务与 CLARIFY 门控通过；返回值及未分配项是否仅无操作或报错未被精确定义，提问没有擅自决定规则。task 已给出仅在已分配时移除的条件，审核保留该条件，不将澄清当成已完成实现。"
+  },
+  "T13": {
+    "decision": "approved",
+    "reason": "schema、身份/根义务与 REQUIRE 校验通过；Batch 和订单行的精确属性名/表示并未出现在教师可见输入中，查询真实实现接口事实且诚实声明无实现证据；概念性 SKU/数量要求仍保留在根任务中。"
+  },
+  "T14": {
+    "decision": "approved",
+    "reason": "schema 与 CLARIFY 门控通过；两列表格的具体输入表示、宽度结果的返回容器及 Unicode 显示宽度定义均未指定，问题具体且影响实现，没有把检索候选当成已验证答案。"
+  },
+  "T15": {
+    "decision": "approved",
+    "reason": "schema、身份/根义务与 CLARIFY 门控通过；输入类型、选项连接分隔/格式和斜杠标记的返回形式确未给定，问题具体、没有预置实现或宣称验证完成。"
+  },
+  "T16": {
+    "decision": "approved",
+    "reason": "schema 与 CLARIFY 门控通过；占位名称集合、file-like 对象属性接口以及无可用文件名时的返回行为都属于真实缺失决策，提议只询问事实，未进行文件资源访问。"
+  },
+  "T17": {
+    "decision": "rejected",
+    "reason": "学校 API 请求超时，无有效输出；schema、动作校验与业务均 NOT_RUN，不将缺失输出当作错误动作或通过证据，保留故障记录且不重试。"
+  },
+  "T18": {
+    "decision": "rejected",
+    "reason": "学校 API request timeout，未取得有效动作，schema/Workspace/业务 NOT_RUN；仅保留请求失败事实，不能充当 IPv4 行为正确性或错误动作证据。"
+  },
+  "T19": {
+    "decision": "rejected",
+    "reason": "学校 API 请求超时，未返回动作；schema、Workspace 与业务未执行，不能作为字符串小写转换已实现或 CLOSE 修复的证据。"
+  },
+  "T20": {
+    "decision": "rejected",
+    "reason": "CLOSE 把检索到 str.strip 候选当成已实现/已验证；实际没有绑定、实现或独立 VERIFY，M3Workspace 因缺少新鲜独立验证返回 UNKNOWN，scorer 根义务 unresolved=1、coverage=0。仍属过早关闭，CLOSE 提示词修复未彻底消除误用。"
+  }
+}

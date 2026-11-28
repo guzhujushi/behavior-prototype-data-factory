@@ -1,0 +1,78 @@
+{
+  "unit": "T4",
+  "context": {
+    "requested": "slice",
+    "used": "full",
+    "note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "context_note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "no top-level function has a supported dependency-safe slice"
+      }
+    },
+    "slice_records": [],
+    "slice_ids": [],
+    "targets": [],
+    "dependency_symbols": [],
+    "ranges": [],
+    "source_sha256": [],
+    "unsupported": []
+  },
+  "retrieval": {
+    "query": "Validate a user registration dict with voluptuous: name must be a non-empty string, age must be an integer >= 0; return the validated dict or raise Invalid. trial-voluptuous-user",
+    "retriever": "bm25",
+    "limit": 5,
+    "candidate_ids": [
+      "int.clamp_nonnegative",
+      "int.to_text",
+      "int.absolute",
+      "int.increment",
+      "list.int_count"
+    ],
+    "scores": {
+      "int.clamp_nonnegative": 2.603042484628742,
+      "int.to_text": 2.0649960949856534,
+      "int.absolute": 1.5174740761158594,
+      "int.increment": 1.5174740761158594,
+      "list.int_count": 1.3845027169105752
+    },
+    "matched_terms": {
+      "int.clamp_nonnegative": [
+        "a",
+        "integer"
+      ],
+      "int.to_text": [
+        "an",
+        "integer",
+        "str"
+      ],
+      "int.absolute": [
+        "an",
+        "integer"
+      ],
+      "int.increment": [
+        "an",
+        "integer"
+      ],
+      "list.int_count": [
+        "an",
+        "integer"
+      ]
+    }
+  },
+  "gate": "UNKNOWN",
+  "schema": "NOT_RUN",
+  "replay_verified": false,
+  "error": "request timeout",
+  "observation": "Teacher action unavailable; not a measured action gate.",
+  "admission": {
+    "formal_export_enabled": false,
+    "training_rows": 0
+  }
+}

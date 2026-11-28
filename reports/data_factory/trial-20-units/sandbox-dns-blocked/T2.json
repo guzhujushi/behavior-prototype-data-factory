@@ -1,0 +1,67 @@
+{
+  "unit": "T2",
+  "context": {
+    "requested": "slice",
+    "used": "full",
+    "note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "context_note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical-task-without-source.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "no top-level function has a supported dependency-safe slice"
+      }
+    },
+    "slice_records": [],
+    "slice_ids": [],
+    "targets": [],
+    "dependency_symbols": [],
+    "ranges": [],
+    "source_sha256": [],
+    "unsupported": []
+  },
+  "retrieval": {
+    "query": "Implement a decorator that registers a function as a CLI command on a group, preserving the function name and docstring. trial-click-decorator",
+    "retriever": "bm25",
+    "limit": 5,
+    "candidate_ids": [
+      "int.clamp_nonnegative",
+      "str.strip",
+      "db.lookup",
+      "file.read_text"
+    ],
+    "scores": {
+      "int.clamp_nonnegative": 2.074613689335118,
+      "str.strip": 1.4119568969756016,
+      "db.lookup": 1.2087898977153133,
+      "file.read_text": 1.1844427681082164
+    },
+    "matched_terms": {
+      "int.clamp_nonnegative": [
+        "a"
+      ],
+      "str.strip": [
+        "and"
+      ],
+      "db.lookup": [
+        "and"
+      ],
+      "file.read_text": [
+        "and"
+      ]
+    }
+  },
+  "gate": "UNKNOWN",
+  "schema": "NOT_RUN",
+  "replay_verified": false,
+  "error": "request timeout",
+  "observation": "Teacher action unavailable; not a measured action gate.",
+  "admission": {
+    "formal_export_enabled": false,
+    "training_rows": 0
+  }
+}

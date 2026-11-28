@@ -1,0 +1,78 @@
+{
+  "unit": "T5",
+  "context": {
+    "requested": "slice",
+    "used": "full",
+    "note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "context_note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical-task-without-source.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "no top-level function has a supported dependency-safe slice"
+      }
+    },
+    "slice_records": [],
+    "slice_ids": [],
+    "targets": [],
+    "dependency_symbols": [],
+    "ranges": [],
+    "source_sha256": [],
+    "unsupported": []
+  },
+  "retrieval": {
+    "query": "Allocate an order line to available batches: given a SKU, a required quantity and a list of batches with available quantities, return the batch reference that can fulfil the order or raise OutOfStock. trial-cosmic-allocate",
+    "retriever": "bm25",
+    "limit": 5,
+    "candidate_ids": [
+      "list.int_sum",
+      "list.int_count",
+      "int.clamp_nonnegative",
+      "db.lookup",
+      "int.absolute"
+    ],
+    "scores": {
+      "list.int_sum": 5.014200758749194,
+      "list.int_count": 3.5641664195632057,
+      "int.clamp_nonnegative": 3.335229434193446,
+      "db.lookup": 2.727538993231668,
+      "int.absolute": 2.6996180239045766
+    },
+    "matched_terms": {
+      "list.int_sum": [
+        "an",
+        "list",
+        "of"
+      ],
+      "list.int_count": [
+        "an",
+        "list"
+      ],
+      "int.clamp_nonnegative": [
+        "a",
+        "to"
+      ],
+      "db.lookup": [
+        "and",
+        "requir"
+      ],
+      "int.absolute": [
+        "an",
+        "of"
+      ]
+    }
+  },
+  "gate": "UNKNOWN",
+  "schema": "NOT_RUN",
+  "replay_verified": false,
+  "error": "request timeout",
+  "observation": "Teacher action unavailable; not a measured action gate.",
+  "admission": {
+    "formal_export_enabled": false,
+    "training_rows": 0
+  }
+}

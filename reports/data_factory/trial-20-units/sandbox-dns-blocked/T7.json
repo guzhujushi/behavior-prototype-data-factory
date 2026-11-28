@@ -1,0 +1,76 @@
+{
+  "unit": "T7",
+  "context": {
+    "requested": "slice",
+    "used": "full",
+    "note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "context_note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical-task-without-source.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "no top-level function has a supported dependency-safe slice"
+      }
+    },
+    "slice_records": [],
+    "slice_ids": [],
+    "targets": [],
+    "dependency_symbols": [],
+    "ranges": [],
+    "source_sha256": [],
+    "unsupported": []
+  },
+  "retrieval": {
+    "query": "Add an --output option decorator to a click command that stores the output path on the command and preserves the function name and docstring. trial-click-option",
+    "retriever": "bm25",
+    "limit": 5,
+    "candidate_ids": [
+      "int.increment",
+      "int.clamp_nonnegative",
+      "int.to_text",
+      "str.strip",
+      "db.lookup"
+    ],
+    "scores": {
+      "int.increment": 4.661240554278887,
+      "int.clamp_nonnegative": 3.335229434193446,
+      "int.to_text": 2.6944780218126594,
+      "str.strip": 1.4119568969756016,
+      "db.lookup": 1.2087898977153133
+    },
+    "matched_terms": {
+      "int.increment": [
+        "add",
+        "an",
+        "to"
+      ],
+      "int.clamp_nonnegative": [
+        "a",
+        "to"
+      ],
+      "int.to_text": [
+        "an",
+        "to"
+      ],
+      "str.strip": [
+        "and"
+      ],
+      "db.lookup": [
+        "and"
+      ]
+    }
+  },
+  "gate": "UNKNOWN",
+  "schema": "NOT_RUN",
+  "replay_verified": false,
+  "error": "request timeout",
+  "observation": "Teacher action unavailable; not a measured action gate.",
+  "admission": {
+    "formal_export_enabled": false,
+    "training_rows": 0
+  }
+}

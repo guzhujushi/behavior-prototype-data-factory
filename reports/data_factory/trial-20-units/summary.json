@@ -1,0 +1,94 @@
+{
+  "baseline": "382b981",
+  "branch": "codex/trial-20-units",
+  "input_manifest_sha256": "fd599597094317b30fc25ed30cdc6c3046eb4ccadcdb4a98bbb6ab1ff4e74cce",
+  "prompt_sha256": "e63423f65b3e7f8a900aec22eb59cb7bd134c85d12c06ff6cbab2fa3f200ff3d",
+  "schema_sha256": "fd101d87f8450b661d5b561fbe3144c71d038ec81e2b2bdc8ff3d1c85d57fc5a",
+  "gates": {
+    "PASS": 10,
+    "FAIL": 1,
+    "UNKNOWN": 9
+  },
+  "repeat_gates": {
+    "PASS": 4,
+    "FAIL": 1,
+    "UNKNOWN": 5
+  },
+  "new_gates": {
+    "PASS": 6,
+    "UNKNOWN": 4
+  },
+  "review": {
+    "approved": 10,
+    "rejected": 10
+  },
+  "repeat_review": {
+    "approved": 4,
+    "rejected": 6
+  },
+  "new_review": {
+    "approved": 6,
+    "rejected": 4
+  },
+  "close_count": 1,
+  "actions": {
+    "DECOMPOSE": 4,
+    "NOT_RUN": 8,
+    "CLARIFY": 6,
+    "REQUIRE": 1,
+    "CLOSE": 1
+  },
+  "terminal": {
+    "UNKNOWN": 11,
+    "FAIL": 1,
+    "NOT_RUN": 8
+  },
+  "runner_status": {
+    "BUDGET": 10,
+    "FAIL": 1,
+    "NOT_RUN": 8,
+    "UNKNOWN": 1
+  },
+  "context": {
+    "full": 16,
+    "slice": 4
+  },
+  "schema_pass": 12,
+  "replay_verified": 12,
+  "unavailable": 8,
+  "measured_gates": {
+    "PASS": 10,
+    "FAIL": 1,
+    "UNKNOWN": 1
+  },
+  "actual_http_attempts": 20,
+  "reserved_money": 0.0,
+  "tokens": 36670,
+  "request_seconds": 1535.4473013703246,
+  "lineage_groups": 9,
+  "lineage_index_sha256": "af9a695116f70cd8b0291b85a93a14936f7184a323f6e239a0d1cfa1f40fda15",
+  "admission_incomplete_groups": 5,
+  "admission_excluded_groups": 4,
+  "admission_evidence_count": 0,
+  "formal_export_enabled": false,
+  "training_rows": 0,
+  "comparison": {
+    "first_round_gates": {
+      "PASS": 7,
+      "FAIL": 0,
+      "UNKNOWN": 3
+    },
+    "first_round_review": {
+      "approved": 7,
+      "rejected": 3
+    },
+    "first_round_close_count": 3,
+    "prior_close_units": {
+      "T5": "NOT_RUN",
+      "T6": "NOT_RUN",
+      "T9": "NOT_RUN"
+    },
+    "prior_close_units_observed": 0
+  },
+  "verification": "20 frozen definitions and school HTTP attempts verified; all available actions, schemas, scorer outputs, event chains and admission refusals verified offline; unavailable responses kept NOT_RUN"
+}

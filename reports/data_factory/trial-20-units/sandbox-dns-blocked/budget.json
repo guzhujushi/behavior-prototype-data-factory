@@ -1,0 +1,12 @@
+{
+  "calls": 20,
+  "limit": 20,
+  "reserved_money": 0.0,
+  "teacher": "school deepseek-reasoner",
+  "timeout_seconds": 360,
+  "retries": 0,
+  "response_mode": "json with local schema in prompt",
+  "store_root": "/tmp/vscode-agent-codex-sandbox-v3MO7L/df-trial20-382b981-20261128",
+  "formal_export_enabled": false,
+  "training_rows": 0
+}

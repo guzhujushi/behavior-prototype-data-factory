@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"Please specify the input types (e.g., total as float/int and discount percent as int/float), the exact rounding rule for \"rounded to 2 decimals\" (e.g., half-up, half-even, or decimal quantize), and the expected output type (e.g., float, Decimal, or string).","reason":"missing decision recorded"}

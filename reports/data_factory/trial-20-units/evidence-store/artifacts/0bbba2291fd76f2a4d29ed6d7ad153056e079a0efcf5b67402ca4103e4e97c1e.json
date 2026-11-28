@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"Should deallocate be a no-op when the order line is not currently allocated, or should it raise an error? Also, what should the method return on success and on no-op?","reason":"missing decision recorded"}

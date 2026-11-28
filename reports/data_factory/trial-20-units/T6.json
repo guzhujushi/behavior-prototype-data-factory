@@ -1,0 +1,76 @@
+{
+  "unit": "T6",
+  "context": {
+    "requested": "slice",
+    "used": "full",
+    "note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "context_note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "no top-level function has a supported dependency-safe slice"
+      }
+    },
+    "slice_records": [],
+    "slice_ids": [],
+    "targets": [],
+    "dependency_symbols": [],
+    "ranges": [],
+    "source_sha256": [],
+    "unsupported": []
+  },
+  "retrieval": {
+    "query": "Build a requests Session with default headers and perform a GET to a given URL with a timeout, returning the response text; raise on HTTP error status. trial-requests-session",
+    "retriever": "bm25",
+    "limit": 5,
+    "candidate_ids": [
+      "int.to_text",
+      "int.clamp_nonnegative",
+      "file.read_text",
+      "int.checked_divide",
+      "int.increment"
+    ],
+    "scores": {
+      "int.to_text": 5.792895772957138,
+      "int.clamp_nonnegative": 3.335229434193446,
+      "file.read_text": 2.6726016170158866,
+      "int.checked_divide": 1.5506233478124616,
+      "int.increment": 1.4119568969756016
+    },
+    "matched_terms": {
+      "int.to_text": [
+        "error",
+        "text",
+        "to"
+      ],
+      "int.clamp_nonnegative": [
+        "a",
+        "to"
+      ],
+      "file.read_text": [
+        "and",
+        "text"
+      ],
+      "int.checked_divide": [
+        "error"
+      ],
+      "int.increment": [
+        "to"
+      ]
+    }
+  },
+  "gate": "UNKNOWN",
+  "schema": "NOT_RUN",
+  "replay_verified": false,
+  "error": "request timeout",
+  "observation": "Teacher action unavailable; not a measured action gate.",
+  "admission": {
+    "formal_export_enabled": false,
+    "training_rows": 0
+  }
+}

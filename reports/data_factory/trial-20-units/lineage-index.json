@@ -1,0 +1,306 @@
+{
+  "schema_version": "df-lineage-index-0.1",
+  "groups": {
+    "34fa7c1bef97e1b761697e5f1c5800436779732a544e2d805a88bfd3e71347c6": {
+      "record_ids": [
+        "m3:e34f8a12de5ef9351a24f9c8e9b778cf"
+      ],
+      "lineages": [
+        "voluptuous"
+      ],
+      "clone_hashes": [
+        "c6101b5d56faece415839b4bdcc5383e4b939c4890b94aa32cec99e91f67482b"
+      ],
+      "task_families": [
+        "trial20-voluptuous-Strip"
+      ],
+      "task_ids": [
+        "Strip"
+      ],
+      "trajectory_ids": [
+        "3bbe9fbde11633b19fdc4a78e2c0395c1af7bda898e676ec9df684fb5d454680"
+      ]
+    },
+    "5972560009bc57019427df80f1e07197f1fe2cabbb5e7feabdc99929335bf6a2": {
+      "record_ids": [
+        "m3:9d44c869e4f2eefa761bcb982c551465"
+      ],
+      "lineages": [
+        "requests"
+      ],
+      "clone_hashes": [
+        "b879cb3f671cf1c28e8ff9b2b02151bcdb8974b4820a514cfdd1f5a038443cd2"
+      ],
+      "task_families": [
+        "trial20-requests-guess_filename"
+      ],
+      "task_ids": [
+        "guess_filename"
+      ],
+      "trajectory_ids": [
+        "34a5d9857a1a6401fad44ad905e6480016c5480721752bb4338feb3be88ca760"
+      ]
+    },
+    "5998bc1bc041ded007cb7f2d3cc279a20c02a06d014280651a5b6bca91f32daa": {
+      "record_ids": [
+        "m3:718c2e98aee3bfd164b5c86a24855999"
+      ],
+      "lineages": [],
+      "clone_hashes": [],
+      "task_families": [
+        "trial-config-loader"
+      ],
+      "task_ids": [
+        "trial-config-loader"
+      ],
+      "trajectory_ids": [
+        "b1850e8e431320ada93b65cf4a04e1cdc2dabc3d8202425bff96a96e27ef68e0"
+      ]
+    },
+    "5b8d14892950291529955a4c6a98424906492aac335fb0bb547cf3e22939e92d": {
+      "record_ids": [
+        "m3:9ef82705aa96964b26d738a7c1cfc93a"
+      ],
+      "lineages": [],
+      "clone_hashes": [],
+      "task_families": [
+        "trial-d1-order-total"
+      ],
+      "task_ids": [
+        "trial-d1-order-total"
+      ],
+      "trajectory_ids": [
+        "76256460875467e1d6fbf8cb11066a8ae32dc8f1cf5184dc865b629b0ac765dc"
+      ]
+    },
+    "728730bca388728b6879b0c757acbdef39ccab8d9857dc471ce55d64fd1b0fe0": {
+      "record_ids": [
+        "m3:4fd75adcada203aa9c3e6fc6e4d895c5"
+      ],
+      "lineages": [],
+      "clone_hashes": [],
+      "task_families": [
+        "trial-requests-get"
+      ],
+      "task_ids": [
+        "trial-requests-get"
+      ],
+      "trajectory_ids": [
+        "934bfa07b5fd9340f0d4d1c68940e6e49e11d7813f4774c29f7ad0a1248989b5"
+      ]
+    },
+    "9e6959f70a03341f9be71709207676847c3d5e44f0aee9633590c41358a6748e": {
+      "record_ids": [
+        "m3:4876ebdf3887d4377eb1cb8c45b94a7f"
+      ],
+      "lineages": [],
+      "clone_hashes": [],
+      "task_families": [
+        "trial-click-decorator"
+      ],
+      "task_ids": [
+        "trial-click-decorator"
+      ],
+      "trajectory_ids": [
+        "2d7761ffb71de0fadb92ffe19c4ff5779bbeb15fb5f4232093d5167d7c9775b3"
+      ]
+    },
+    "c61ccc411acd010a9d3fd9ab7011dda1d87f99dc583aa1c3b566dcfea9beb544": {
+      "record_ids": [
+        "m3:5ce6de904961e1af491443c981a1b93d",
+        "m3:d1b7c9b3b9cf9b33ac355499e48eb89a"
+      ],
+      "lineages": [
+        "click"
+      ],
+      "clone_hashes": [
+        "5ed993c218db6a3dfb89dfe8372c2c91c3e5a7ee1ed67c3c70a74ba7c554cfb9",
+        "95261b1b847f9279d8b31876b66e2b9ec404dc0671f609545fda661e7ee73001"
+      ],
+      "task_families": [
+        "trial20-click-join_options",
+        "trial20-click-measure_table"
+      ],
+      "task_ids": [
+        "join_options",
+        "measure_table"
+      ],
+      "trajectory_ids": [
+        "17d7cd45883627829074b53414eff14aa34d81c2e3fbf45ba1372cd15929688d",
+        "b5df463f814f4463d6376530ca7797078d9f3b7e1bc7aff109d15ab9a3b0f303"
+      ]
+    },
+    "ef21548cf49c073ba938dc133395313ed0105b62af54501b842119c231772c9a": {
+      "record_ids": [
+        "m3:79de4eb34c1c36d40cf78686794481af"
+      ],
+      "lineages": [],
+      "clone_hashes": [],
+      "task_families": [
+        "trial-order-discount"
+      ],
+      "task_ids": [
+        "trial-order-discount"
+      ],
+      "trajectory_ids": [
+        "e5b04c7926b329d774cfe75f02be80f5f7c3d5c3cb2c4499ec6ca03c97028788"
+      ]
+    },
+    "f2b29f8580f6678e2193f20f8493fe55982a1f7a52e68933c7f1f0141cfd346f": {
+      "record_ids": [
+        "m3:211cf04b0208301cb6900d3ecbfc4380",
+        "m3:8ac6657714b9b466b91f22678802b263",
+        "m3:8b8ca461e397e04cbd49afc40ee6dbf9"
+      ],
+      "lineages": [
+        "cosmic-python"
+      ],
+      "clone_hashes": [
+        "7cab1220f793c3b813fb2360def856616c30ee6982535b890d868c50905dd468",
+        "7d565c8db635306897cfc60efa2173868c3537a7dc826bb8c3763b754c825209"
+      ],
+      "task_families": [
+        "trial20-cosmic-Batch.can_allocate",
+        "trial20-cosmic-Batch.deallocate",
+        "trial20-cosmic-is_valid_sku"
+      ],
+      "task_ids": [
+        "Batch.can_allocate",
+        "Batch.deallocate",
+        "is_valid_sku"
+      ],
+      "trajectory_ids": [
+        "5a8b824b93a0c2961526097e5e2b4ab302b3f390dc56f927b6c50c794d1bb611",
+        "6807658610ddee7969a0261b99e609e41828d3835209c96736194b874877fedd",
+        "9be4af6af0cbda0d9a5e3b59c46b5371dea7792dc8711ec57cc9fe333627eaa4"
+      ]
+    }
+  },
+  "records": {
+    "m3:9ef82705aa96964b26d738a7c1cfc93a": {
+      "group": "5b8d14892950291529955a4c6a98424906492aac335fb0bb547cf3e22939e92d",
+      "lineages": [],
+      "clone_hashes": [],
+      "task_family": "trial-d1-order-total",
+      "task_id": "trial-d1-order-total",
+      "trajectory_id": "76256460875467e1d6fbf8cb11066a8ae32dc8f1cf5184dc865b629b0ac765dc"
+    },
+    "m3:4876ebdf3887d4377eb1cb8c45b94a7f": {
+      "group": "9e6959f70a03341f9be71709207676847c3d5e44f0aee9633590c41358a6748e",
+      "lineages": [],
+      "clone_hashes": [],
+      "task_family": "trial-click-decorator",
+      "task_id": "trial-click-decorator",
+      "trajectory_id": "2d7761ffb71de0fadb92ffe19c4ff5779bbeb15fb5f4232093d5167d7c9775b3"
+    },
+    "m3:4fd75adcada203aa9c3e6fc6e4d895c5": {
+      "group": "728730bca388728b6879b0c757acbdef39ccab8d9857dc471ce55d64fd1b0fe0",
+      "lineages": [],
+      "clone_hashes": [],
+      "task_family": "trial-requests-get",
+      "task_id": "trial-requests-get",
+      "trajectory_id": "934bfa07b5fd9340f0d4d1c68940e6e49e11d7813f4774c29f7ad0a1248989b5"
+    },
+    "m3:79de4eb34c1c36d40cf78686794481af": {
+      "group": "ef21548cf49c073ba938dc133395313ed0105b62af54501b842119c231772c9a",
+      "lineages": [],
+      "clone_hashes": [],
+      "task_family": "trial-order-discount",
+      "task_id": "trial-order-discount",
+      "trajectory_id": "e5b04c7926b329d774cfe75f02be80f5f7c3d5c3cb2c4499ec6ca03c97028788"
+    },
+    "m3:718c2e98aee3bfd164b5c86a24855999": {
+      "group": "5998bc1bc041ded007cb7f2d3cc279a20c02a06d014280651a5b6bca91f32daa",
+      "lineages": [],
+      "clone_hashes": [],
+      "task_family": "trial-config-loader",
+      "task_id": "trial-config-loader",
+      "trajectory_id": "b1850e8e431320ada93b65cf4a04e1cdc2dabc3d8202425bff96a96e27ef68e0"
+    },
+    "m3:8b8ca461e397e04cbd49afc40ee6dbf9": {
+      "group": "f2b29f8580f6678e2193f20f8493fe55982a1f7a52e68933c7f1f0141cfd346f",
+      "lineages": [
+        "cosmic-python"
+      ],
+      "clone_hashes": [
+        "7d565c8db635306897cfc60efa2173868c3537a7dc826bb8c3763b754c825209"
+      ],
+      "task_family": "trial20-cosmic-is_valid_sku",
+      "task_id": "is_valid_sku",
+      "trajectory_id": "9be4af6af0cbda0d9a5e3b59c46b5371dea7792dc8711ec57cc9fe333627eaa4"
+    },
+    "m3:211cf04b0208301cb6900d3ecbfc4380": {
+      "group": "f2b29f8580f6678e2193f20f8493fe55982a1f7a52e68933c7f1f0141cfd346f",
+      "lineages": [
+        "cosmic-python"
+      ],
+      "clone_hashes": [
+        "7cab1220f793c3b813fb2360def856616c30ee6982535b890d868c50905dd468"
+      ],
+      "task_family": "trial20-cosmic-Batch.deallocate",
+      "task_id": "Batch.deallocate",
+      "trajectory_id": "6807658610ddee7969a0261b99e609e41828d3835209c96736194b874877fedd"
+    },
+    "m3:8ac6657714b9b466b91f22678802b263": {
+      "group": "f2b29f8580f6678e2193f20f8493fe55982a1f7a52e68933c7f1f0141cfd346f",
+      "lineages": [
+        "cosmic-python"
+      ],
+      "clone_hashes": [
+        "7cab1220f793c3b813fb2360def856616c30ee6982535b890d868c50905dd468"
+      ],
+      "task_family": "trial20-cosmic-Batch.can_allocate",
+      "task_id": "Batch.can_allocate",
+      "trajectory_id": "5a8b824b93a0c2961526097e5e2b4ab302b3f390dc56f927b6c50c794d1bb611"
+    },
+    "m3:5ce6de904961e1af491443c981a1b93d": {
+      "group": "c61ccc411acd010a9d3fd9ab7011dda1d87f99dc583aa1c3b566dcfea9beb544",
+      "lineages": [
+        "click"
+      ],
+      "clone_hashes": [
+        "5ed993c218db6a3dfb89dfe8372c2c91c3e5a7ee1ed67c3c70a74ba7c554cfb9"
+      ],
+      "task_family": "trial20-click-measure_table",
+      "task_id": "measure_table",
+      "trajectory_id": "b5df463f814f4463d6376530ca7797078d9f3b7e1bc7aff109d15ab9a3b0f303"
+    },
+    "m3:d1b7c9b3b9cf9b33ac355499e48eb89a": {
+      "group": "c61ccc411acd010a9d3fd9ab7011dda1d87f99dc583aa1c3b566dcfea9beb544",
+      "lineages": [
+        "click"
+      ],
+      "clone_hashes": [
+        "95261b1b847f9279d8b31876b66e2b9ec404dc0671f609545fda661e7ee73001"
+      ],
+      "task_family": "trial20-click-join_options",
+      "task_id": "join_options",
+      "trajectory_id": "17d7cd45883627829074b53414eff14aa34d81c2e3fbf45ba1372cd15929688d"
+    },
+    "m3:9d44c869e4f2eefa761bcb982c551465": {
+      "group": "5972560009bc57019427df80f1e07197f1fe2cabbb5e7feabdc99929335bf6a2",
+      "lineages": [
+        "requests"
+      ],
+      "clone_hashes": [
+        "b879cb3f671cf1c28e8ff9b2b02151bcdb8974b4820a514cfdd1f5a038443cd2"
+      ],
+      "task_family": "trial20-requests-guess_filename",
+      "task_id": "guess_filename",
+      "trajectory_id": "34a5d9857a1a6401fad44ad905e6480016c5480721752bb4338feb3be88ca760"
+    },
+    "m3:e34f8a12de5ef9351a24f9c8e9b778cf": {
+      "group": "34fa7c1bef97e1b761697e5f1c5800436779732a544e2d805a88bfd3e71347c6",
+      "lineages": [
+        "voluptuous"
+      ],
+      "clone_hashes": [
+        "c6101b5d56faece415839b4bdcc5383e4b939c4890b94aa32cec99e91f67482b"
+      ],
+      "task_family": "trial20-voluptuous-Strip",
+      "task_id": "Strip",
+      "trajectory_id": "3bbe9fbde11633b19fdc4a78e2c0395c1af7bda898e676ec9df684fb5d454680"
+    }
+  },
+  "sha256": "af9a695116f70cd8b0291b85a93a14936f7184a323f6e239a0d1cfa1f40fda15"
+}

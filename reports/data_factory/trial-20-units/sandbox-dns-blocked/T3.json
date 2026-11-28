@@ -1,0 +1,78 @@
+{
+  "unit": "T3",
+  "context": {
+    "requested": "slice",
+    "used": "full",
+    "note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "context_note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical-task-without-source.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "no top-level function has a supported dependency-safe slice"
+      }
+    },
+    "slice_records": [],
+    "slice_ids": [],
+    "targets": [],
+    "dependency_symbols": [],
+    "ranges": [],
+    "source_sha256": [],
+    "unsupported": []
+  },
+  "retrieval": {
+    "query": "Implement a helper that performs an HTTP GET request to a given URL and returns the response text, raising an error when the HTTP status is an error. trial-requests-get",
+    "retriever": "bm25",
+    "limit": 5,
+    "candidate_ids": [
+      "int.to_text",
+      "int.clamp_nonnegative",
+      "file.read_text",
+      "int.increment",
+      "int.checked_divide"
+    ],
+    "scores": {
+      "int.to_text": 6.637393566807009,
+      "int.clamp_nonnegative": 3.335229434193446,
+      "file.read_text": 2.6726016170158866,
+      "int.increment": 2.337562526962231,
+      "int.checked_divide": 1.5506233478124616
+    },
+    "matched_terms": {
+      "int.to_text": [
+        "an",
+        "error",
+        "text",
+        "to"
+      ],
+      "int.clamp_nonnegative": [
+        "a",
+        "to"
+      ],
+      "file.read_text": [
+        "and",
+        "text"
+      ],
+      "int.increment": [
+        "an",
+        "to"
+      ],
+      "int.checked_divide": [
+        "error"
+      ]
+    }
+  },
+  "gate": "UNKNOWN",
+  "schema": "NOT_RUN",
+  "replay_verified": false,
+  "error": "request timeout",
+  "observation": "Teacher action unavailable; not a measured action gate.",
+  "admission": {
+    "formal_export_enabled": false,
+    "training_rows": 0
+  }
+}

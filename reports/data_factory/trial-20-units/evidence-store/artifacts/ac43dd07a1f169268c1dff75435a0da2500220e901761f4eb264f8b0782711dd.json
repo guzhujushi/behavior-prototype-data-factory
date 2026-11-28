@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"Please provide the exact class/attribute definitions for Batch and OrderLine (e.g., attribute names for SKU and available quantity) and the precise allocation rule, since no implementation or source is present in the visible slice.","reason":"missing fact or decision recorded"}

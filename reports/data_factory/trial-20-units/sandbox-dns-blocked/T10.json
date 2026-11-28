@@ -1,0 +1,72 @@
+{
+  "unit": "T10",
+  "context": {
+    "requested": "slice",
+    "used": "full",
+    "note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "context_note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical-task-without-source.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "no top-level function has a supported dependency-safe slice"
+      }
+    },
+    "slice_records": [],
+    "slice_ids": [],
+    "targets": [],
+    "dependency_symbols": [],
+    "ranges": [],
+    "source_sha256": [],
+    "unsupported": []
+  },
+  "retrieval": {
+    "query": "Load a JSON config file: given a path, return the parsed dict, filling in defaults for missing keys (host: localhost, port: 8000); raise FileNotFoundError if the file does not exist. trial-config-loader",
+    "retriever": "bm25",
+    "limit": 5,
+    "candidate_ids": [
+      "file.read_text",
+      "list.int_count",
+      "int.clamp_nonnegative",
+      "int.to_text",
+      "int.checked_divide"
+    ],
+    "scores": {
+      "file.read_text": 3.395680236150203,
+      "list.int_count": 2.120061615998037,
+      "int.clamp_nonnegative": 2.074613689335118,
+      "int.to_text": 1.6185614092987683,
+      "int.checked_divide": 1.5506233478124616
+    },
+    "matched_terms": {
+      "file.read_text": [
+        "file"
+      ],
+      "list.int_count": [
+        "in"
+      ],
+      "int.clamp_nonnegative": [
+        "a"
+      ],
+      "int.to_text": [
+        "error"
+      ],
+      "int.checked_divide": [
+        "error"
+      ]
+    }
+  },
+  "gate": "UNKNOWN",
+  "schema": "NOT_RUN",
+  "replay_verified": false,
+  "error": "request timeout",
+  "observation": "Teacher action unavailable; not a measured action gate.",
+  "admission": {
+    "formal_export_enabled": false,
+    "training_rows": 0
+  }
+}

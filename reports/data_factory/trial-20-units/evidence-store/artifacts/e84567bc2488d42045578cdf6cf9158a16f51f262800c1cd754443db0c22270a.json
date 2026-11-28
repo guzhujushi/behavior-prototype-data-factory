@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"What counts as a placeholder name to ignore, and what attributes/methods should be used to infer the filename from the file-like object (e.g., .name, .filename, .path)? Also specify expected behavior when no usable filename is found.","reason":"missing decision recorded"}
