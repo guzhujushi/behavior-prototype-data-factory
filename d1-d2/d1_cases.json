@@ -1,0 +1,7 @@
+[
+  {"amounts": [10, 20, 30], "expected": 60},
+  {"amounts": [], "expected": 0},
+  {"amounts": [-5, 3], "expected": 0},
+  {"amounts": [5, -10, 3], "expected": 0},
+  {"amounts": [0, 0], "expected": 0}
+]

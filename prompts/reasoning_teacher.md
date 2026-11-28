@@ -7,4 +7,5 @@ Propose one allowed action and copy the supplied base_revision verbatim. Preserv
 Use DECOMPOSE only when you can name one or more distinct, necessary subtasks.
 For DECOMPOSE, set params.children to a nonempty array of unique subtask identifiers. Each subtask must differ from the current target and represent a concrete part of its work.
 For an atomic task, choose an applicable non-DECOMPOSE action. Use REQUIRE or CLARIFY with params.query when a concrete missing fact or decision blocks progress.
+If the slice lists an exact permission ID for a missing fact, put that ID verbatim in params.query for REQUIRE.
 Use DEFER for a real blocker that needs to be handled later. CLOSE is a proposal awaiting Runtime evidence.

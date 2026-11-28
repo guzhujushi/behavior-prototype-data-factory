@@ -15,6 +15,7 @@ Checks, in order:
 import json
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -29,19 +30,13 @@ from behavior_proto.inventory import translate_source  # noqa: E402
 from data_factory.adapters.validator import ValidatorAdapter  # noqa: E402
 from data_factory.common.storage import Store  # noqa: E402
 
-# Fixed input/output cases: (amounts, expected total)
-CASES = [
-    ([10, 20, 30], 60),
-    ([], 0),
-    ([-5, 3], 0),
-    ([5, -10, 3], 0),
-    ([0, 0], 0),
-]
+CASES = json.loads((HERE / "d1_cases.json").read_text(encoding="utf-8"))
 
 
 class TestReferenceBehaviour(unittest.TestCase):
     def test_fixed_cases(self):
-        for amounts, expected in CASES:
+        for case in CASES:
+            amounts, expected = case["amounts"], case["expected"]
             with self.subTest(amounts=amounts):
                 self.assertEqual(order_total(list(amounts)), expected)
 
@@ -56,11 +51,12 @@ class TestReverseValidates(unittest.TestCase):
         source = (HERE / "d1_order_total.py").read_text()
         bundle, units = translate_source(source, "d1_order_total.py")
         self.assertTrue(len(units) > 0)
-        store = Store("/tmp/df-d1-oracle")
-        adapter = ValidatorAdapter(store)
-        result = adapter.check(bundle)
-        self.assertIn("report_ref", result)
-        report = store.read(result["report_ref"])
+        with TemporaryDirectory() as directory:
+            store = Store(directory)
+            adapter = ValidatorAdapter(store)
+            result = adapter.check(bundle)
+            self.assertIn("report_ref", result)
+            report = store.read(result["report_ref"])
         self.assertIsInstance(report, dict)
 
 

@@ -56,9 +56,11 @@ class Client:
         provider = self.config["providers"][provider_id]
         spec = schema(task)
         system = prompt(task)
+        transport_kind = "http" if self.transport is None else "http_fixture"
         endpoint = provider.get("base_url") or os.environ.get(provider.get("base_url_env", ""), "")
         model = provider.get("model") or os.environ.get(provider.get("model_env", ""), "UNKNOWN")
         signature = {"task": task, "visible": visible, "prompt": system, "schema": spec,
+                     "transport": transport_kind,
                      "endpoint": endpoint, "model": model, "sample_id": sample_id,
                      "seed": seed, "generation": {"temperature": provider.get("temperature", 0),
                      "response_mode": provider.get("response_mode", "auto")}, "versions": self.config["versions"], "provider": provider_id}
@@ -101,7 +103,8 @@ class Client:
                         raise ClientError("call budget exhausted")
                     if spent + cost > self.config.get("max_paid_budget", 0):
                         raise ClientError("paid budget exhausted")
-                    db.execute("INSERT INTO ledger(endpoint,cost) VALUES(?,?)", (digest(endpoint), cost))
+                    attempt_number = db.execute(
+                        "INSERT INTO ledger(endpoint,cost) VALUES(?,?)", (digest(endpoint), cost)).lastrowid
                 body = {"model": model, "messages": [{"role": "system", "content": system},
                                                       {"role": "user", "content": canonical(visible)}],
                         "temperature": provider.get("temperature", 0), "stream": False}
@@ -116,7 +119,7 @@ class Client:
                 else:
                     body["response_format"] = {"type": "json_object"}
                 started = time.monotonic()
-                attempt_id = key + f":{len(attempts)}"
+                attempt_id = key + f":attempt:{attempt_number}"
                 try:
                     # Per-client serialization is conservative. Budget is shared across processes.
                     with self.local_lock, self.endpoint_slot(endpoint, provider.get("api_key_env", ""),
@@ -170,7 +173,9 @@ class Client:
                     raise ClientError("invalid structured response, truncated or refused") from None
                 result = {"data": data, "request_hash": key, "sample_id": sample_id,
                           "provider": provider_id, "model": raw.get("model", "UNKNOWN"),
-                          "usage": raw.get("usage"), "attempts": attempts, "replay": False}
+                          "usage": raw.get("usage"), "attempts": attempts, "replay": False,
+                          "visible_ref": self.store.artifact(visible), "prompt_sha256": digest(system),
+                          "transport": transport_kind}
                 # Persist public output only. Provider reasoning fields are intentionally omitted.
                 self.store.append("raw", key + ":result", result)
                 with self.store.connect() as db:
