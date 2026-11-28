@@ -1,4 +1,6 @@
-"""One-step Policy and Mock/replay trace producer for future M3 integration."""
+"""One-step Policy, Mock replay and the scoped real D2 pilot."""
+import sys
+
 from .adapters.workspace import MockRunner, visible_slice
 from .common.schema import digest, validate
 from .scorer import rank
@@ -45,9 +47,12 @@ def replay(task, actions, store, max_calls=4):
 
 
 def main():
+    if sys.argv[1:2] == ["d2"]:
+        from .d2_pilot import main as run_d2
+        return run_d2(sys.argv[2:])
     from .cli import run
     run("teacher")
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

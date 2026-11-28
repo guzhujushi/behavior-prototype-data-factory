@@ -54,6 +54,6 @@ python3.12 -m data_factory.dataset_export examples/data-factory-demo/records.jso
 python3.12 -m data_factory.smoke_dataset examples/data-factory-demo/datasets-debug
 ```
 
-标准字段为 sample_id、task_type、trajectory_id、step、prompt、completion、metadata_json。completion-only loss mask 在 metadata 中作为分词前约定，实际 tokenizer mask 未执行。metadata 保留 Mock 标签、版本、质量及 null 学生 logprob。相同仓库别名、fork lineage、clone hash、任务族、任务和完整轨迹做连通分组后切分。污染排除清单未核验时正式导出关闭。当前真实训练证据准入尚未接通，因此此实现正式导出为零行，并返回逐项原因。
+标准字段为 sample_id、task_type、trajectory_id、step、prompt、completion、metadata_json。completion-only loss mask 在 metadata 中作为分词前约定，实际 tokenizer mask 未执行。metadata 保留版本、质量及 null 学生 logprob。相同仓库别名、fork lineage、clone hash、任务族、任务和完整轨迹做连通分组后切分。正式导出的 D2 路径见 [D2 试运行和审核流程](examples/d2/README.md)，未准入的数据继续返回各自的过滤原因。
 
 [真实测试报告](reports/data_factory/TEST_REPORT.md) · [审查与依赖](reports/data_factory/DATA_FACTORY_AUDIT.md) · [Scorer 报告](reports/data_factory/SCORER_REPORT.md) · [阻塞项](reports/data_factory/BLOCKERS.md)

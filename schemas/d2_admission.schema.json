@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["exclusions", "reviews"],
+  "additionalProperties": false,
+  "properties": {
+    "exclusions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "reviewed", "excluded"],
+      "properties": {
+        "version": {"const": "v0.1"},
+        "reviewed": {"$ref": "#/$defs/identities"},
+        "excluded": {"$ref": "#/$defs/identities"}
+      }
+    },
+    "reviews": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[0-9a-f]{64}$"},
+      "additionalProperties": {"$ref": "#/$defs/review"}
+    }
+  },
+  "$defs": {
+    "nonempty": {"type": "string", "pattern": "\\S"},
+    "identities": {
+      "type": "object",
+      "required": ["lineages", "clones", "task_families"],
+      "additionalProperties": false,
+      "properties": {
+        "lineages": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}, "uniqueItems": true},
+        "clones": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}, "uniqueItems": true},
+        "task_families": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}, "uniqueItems": true}
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": ["reviewer", "decision", "license", "license_evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": {"$ref": "#/$defs/nonempty"},
+        "decision": {"enum": ["approved", "rejected", "pending"]},
+        "license": {"enum": ["allowed", "denied", "UNKNOWN"]},
+        "license_evidence": {"$ref": "#/$defs/nonempty"}
+      }
+    }
+  }
+}

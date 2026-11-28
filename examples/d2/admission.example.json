@@ -1,0 +1,8 @@
+{
+  "exclusions": {
+    "version": "v0.1",
+    "reviewed": {"lineages": [], "clones": [], "task_families": []},
+    "excluded": {"lineages": [], "clones": [], "task_families": []}
+  },
+  "reviews": {}
+}
