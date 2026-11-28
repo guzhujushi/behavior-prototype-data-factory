@@ -81,7 +81,7 @@ def inventory(source):
                                 "decorators": [ast.unparse(d) for d in child.decorator_list],
                                 "signature": ast.unparse(child.args) if hasattr(child, "args") else None,
                                 "boundary": "top-level-function" if not path and not isinstance(child, ast.ClassDef)
-                                else "L0-only", "selected": False})
+                                else "L0-only", "selected": False, "selection_status": "not_selected"})
                 visit(child, [*path, child.name])
             else:
                 visit(child, path)
