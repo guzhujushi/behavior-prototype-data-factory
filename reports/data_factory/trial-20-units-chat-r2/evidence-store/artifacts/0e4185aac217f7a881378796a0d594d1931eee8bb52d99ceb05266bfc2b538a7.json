@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"What HTTP client library and error type should be used (e.g., requests, urllib, httpx)? What exact error class should be raised for non-2xx status codes? What URL validation is required?","reason":"missing fact or decision recorded"}

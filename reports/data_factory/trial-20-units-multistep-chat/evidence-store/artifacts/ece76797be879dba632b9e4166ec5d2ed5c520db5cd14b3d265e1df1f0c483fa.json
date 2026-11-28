@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"What is the exact expected JSON schema for the config file? Specifically, what are the allowed keys and their types, and what defaults apply for missing keys beyond host and port?","reason":"missing decision recorded"}

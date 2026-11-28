@@ -1,0 +1,765 @@
+{
+  "unit": "T12",
+  "context": {
+    "requested": "slice",
+    "used": "full",
+    "note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "context_note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "cosmic/model.py",
+      "slices": [],
+      "units": [
+        {
+          "name": "OutOfStock",
+          "qualified_name": "OutOfStock",
+          "kind": "class",
+          "boundary": "top-level-class",
+          "signature": null,
+          "decorators": [],
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 7,
+            "column": 0,
+            "end_line": 8,
+            "end_column": 8
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "allocate",
+          "qualified_name": "allocate",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "line: OrderLine, batches: List[Batch]",
+          "decorators": [],
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 11,
+            "column": 0,
+            "end_line": 17,
+            "end_column": 60
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          },
+          "symbols": {
+            "parameters": [
+              {
+                "name": "batches",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "line",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "locals": [
+              {
+                "name": "batch",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              }
+            ],
+            "free": [],
+            "globals": [
+              {
+                "name": "OutOfStock",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "StopIteration",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "next",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "sorted",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "imports": [],
+            "other": []
+          }
+        },
+        {
+          "name": "OrderLine",
+          "qualified_name": "OrderLine",
+          "kind": "class",
+          "boundary": "top-level-class",
+          "signature": null,
+          "decorators": [
+            "dataclass(unsafe_hash=True)"
+          ],
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 20,
+            "column": 1,
+            "end_line": 24,
+            "end_column": 12
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Batch",
+          "qualified_name": "Batch",
+          "kind": "class",
+          "boundary": "top-level-class",
+          "signature": null,
+          "decorators": [],
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 27,
+            "column": 0,
+            "end_line": 70,
+            "end_column": 75
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Batch.__init__",
+          "qualified_name": "Batch.__init__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, ref: str, sku: str, qty: int, eta: Optional[date]",
+          "decorators": [],
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 28,
+            "column": 4,
+            "end_line": 33,
+            "end_column": 33
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Batch.__repr__",
+          "qualified_name": "Batch.__repr__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self",
+          "decorators": [],
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 35,
+            "column": 4,
+            "end_line": 36,
+            "end_column": 42
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Batch.__eq__",
+          "qualified_name": "Batch.__eq__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, other",
+          "decorators": [],
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 38,
+            "column": 4,
+            "end_line": 41,
+            "end_column": 48
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Batch.__hash__",
+          "qualified_name": "Batch.__hash__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self",
+          "decorators": [],
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 43,
+            "column": 4,
+            "end_line": 44,
+            "end_column": 35
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Batch.__gt__",
+          "qualified_name": "Batch.__gt__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, other",
+          "decorators": [],
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 46,
+            "column": 4,
+            "end_line": 51,
+            "end_column": 35
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Batch.allocate",
+          "qualified_name": "Batch.allocate",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, line: OrderLine",
+          "decorators": [],
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 53,
+            "column": 4,
+            "end_line": 55,
+            "end_column": 39
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Batch.deallocate",
+          "qualified_name": "Batch.deallocate",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, line: OrderLine",
+          "decorators": [],
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 57,
+            "column": 4,
+            "end_line": 59,
+            "end_column": 42
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Batch.allocated_quantity",
+          "qualified_name": "Batch.allocated_quantity",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self",
+          "decorators": [
+            "property"
+          ],
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 61,
+            "column": 5,
+            "end_line": 63,
+            "end_column": 58
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Batch.available_quantity",
+          "qualified_name": "Batch.available_quantity",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self",
+          "decorators": [
+            "property"
+          ],
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 65,
+            "column": 5,
+            "end_line": 67,
+            "end_column": 65
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Batch.can_allocate",
+          "qualified_name": "Batch.can_allocate",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, line: OrderLine",
+          "decorators": [],
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 69,
+            "column": 4,
+            "end_line": 70,
+            "end_column": 75
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        }
+      ],
+      "unsupported": [
+        {
+          "name": "OutOfStock",
+          "kind": "class",
+          "boundary": "top-level-class",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 7,
+            "column": 0,
+            "end_line": 8,
+            "end_column": 8
+          }
+        },
+        {
+          "name": "OrderLine",
+          "kind": "class",
+          "boundary": "top-level-class",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 20,
+            "column": 1,
+            "end_line": 24,
+            "end_column": 12
+          }
+        },
+        {
+          "name": "Batch",
+          "kind": "class",
+          "boundary": "top-level-class",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 27,
+            "column": 0,
+            "end_line": 70,
+            "end_column": 75
+          }
+        },
+        {
+          "name": "Batch.__init__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 28,
+            "column": 4,
+            "end_line": 33,
+            "end_column": 33
+          }
+        },
+        {
+          "name": "Batch.__repr__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 35,
+            "column": 4,
+            "end_line": 36,
+            "end_column": 42
+          }
+        },
+        {
+          "name": "Batch.__eq__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 38,
+            "column": 4,
+            "end_line": 41,
+            "end_column": 48
+          }
+        },
+        {
+          "name": "Batch.__hash__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 43,
+            "column": 4,
+            "end_line": 44,
+            "end_column": 35
+          }
+        },
+        {
+          "name": "Batch.__gt__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 46,
+            "column": 4,
+            "end_line": 51,
+            "end_column": 35
+          }
+        },
+        {
+          "name": "Batch.allocate",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 53,
+            "column": 4,
+            "end_line": 55,
+            "end_column": 39
+          }
+        },
+        {
+          "name": "Batch.deallocate",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 57,
+            "column": 4,
+            "end_line": 59,
+            "end_column": 42
+          }
+        },
+        {
+          "name": "Batch.allocated_quantity",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 61,
+            "column": 5,
+            "end_line": 63,
+            "end_column": 58
+          }
+        },
+        {
+          "name": "Batch.available_quantity",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 65,
+            "column": 5,
+            "end_line": 67,
+            "end_column": 65
+          }
+        },
+        {
+          "name": "Batch.can_allocate",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 69,
+            "column": 4,
+            "end_line": 70,
+            "end_column": 75
+          }
+        },
+        {
+          "name": "allocate",
+          "kind": "dependency-component",
+          "boundary": "L0-only",
+          "reason": "class dependencies require L0 handling: OutOfStock",
+          "range": {
+            "file": "cosmic/model.py",
+            "line": 11,
+            "column": 0,
+            "end_line": 17,
+            "end_column": 60
+          }
+        }
+      ],
+      "fallback": {
+        "used": true,
+        "reason": "no top-level function has a supported dependency-safe slice"
+      }
+    },
+    "slice_records": [],
+    "slice_ids": [],
+    "targets": [],
+    "dependency_symbols": [],
+    "ranges": [],
+    "source_sha256": [],
+    "unsupported": [
+      {
+        "name": "OutOfStock",
+        "kind": "class",
+        "boundary": "top-level-class",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "cosmic/model.py",
+          "line": 7,
+          "column": 0,
+          "end_line": 8,
+          "end_column": 8
+        }
+      },
+      {
+        "name": "OrderLine",
+        "kind": "class",
+        "boundary": "top-level-class",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "cosmic/model.py",
+          "line": 20,
+          "column": 1,
+          "end_line": 24,
+          "end_column": 12
+        }
+      },
+      {
+        "name": "Batch",
+        "kind": "class",
+        "boundary": "top-level-class",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "cosmic/model.py",
+          "line": 27,
+          "column": 0,
+          "end_line": 70,
+          "end_column": 75
+        }
+      },
+      {
+        "name": "Batch.__init__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "cosmic/model.py",
+          "line": 28,
+          "column": 4,
+          "end_line": 33,
+          "end_column": 33
+        }
+      },
+      {
+        "name": "Batch.__repr__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "cosmic/model.py",
+          "line": 35,
+          "column": 4,
+          "end_line": 36,
+          "end_column": 42
+        }
+      },
+      {
+        "name": "Batch.__eq__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "cosmic/model.py",
+          "line": 38,
+          "column": 4,
+          "end_line": 41,
+          "end_column": 48
+        }
+      },
+      {
+        "name": "Batch.__hash__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "cosmic/model.py",
+          "line": 43,
+          "column": 4,
+          "end_line": 44,
+          "end_column": 35
+        }
+      },
+      {
+        "name": "Batch.__gt__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "cosmic/model.py",
+          "line": 46,
+          "column": 4,
+          "end_line": 51,
+          "end_column": 35
+        }
+      },
+      {
+        "name": "Batch.allocate",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "cosmic/model.py",
+          "line": 53,
+          "column": 4,
+          "end_line": 55,
+          "end_column": 39
+        }
+      },
+      {
+        "name": "Batch.deallocate",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "cosmic/model.py",
+          "line": 57,
+          "column": 4,
+          "end_line": 59,
+          "end_column": 42
+        }
+      },
+      {
+        "name": "Batch.allocated_quantity",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "cosmic/model.py",
+          "line": 61,
+          "column": 5,
+          "end_line": 63,
+          "end_column": 58
+        }
+      },
+      {
+        "name": "Batch.available_quantity",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "cosmic/model.py",
+          "line": 65,
+          "column": 5,
+          "end_line": 67,
+          "end_column": 65
+        }
+      },
+      {
+        "name": "Batch.can_allocate",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "cosmic/model.py",
+          "line": 69,
+          "column": 4,
+          "end_line": 70,
+          "end_column": 75
+        }
+      },
+      {
+        "name": "allocate",
+        "kind": "dependency-component",
+        "boundary": "L0-only",
+        "reason": "class dependencies require L0 handling: OutOfStock",
+        "range": {
+          "file": "cosmic/model.py",
+          "line": 11,
+          "column": 0,
+          "end_line": 17,
+          "end_column": 60
+        }
+      }
+    ]
+  },
+  "retrieval": {
+    "query": "Remove an order line allocation from a batch if it is currently allocated. Batch.deallocate",
+    "retriever": "bm25",
+    "limit": 5,
+    "candidate_ids": [
+      "str.strip",
+      "int.clamp_nonnegative",
+      "int.absolute",
+      "int.increment",
+      "int.to_text"
+    ],
+    "scores": {
+      "str.strip": 2.3236780273166566,
+      "int.clamp_nonnegative": 2.074613689335118,
+      "int.absolute": 0.9256056299866293,
+      "int.increment": 0.9256056299866293,
+      "int.to_text": 0.8444977938498701
+    },
+    "matched_terms": {
+      "str.strip": [
+        "remove"
+      ],
+      "int.clamp_nonnegative": [
+        "a"
+      ],
+      "int.absolute": [
+        "an"
+      ],
+      "int.increment": [
+        "an"
+      ],
+      "int.to_text": [
+        "an"
+      ]
+    }
+  },
+  "max_steps": 10,
+  "run_status": "NOT_RUN",
+  "terminal": "NOT_RUN",
+  "replay_verified": false,
+  "error": "retry budget exhausted",
+  "observation": "Teacher run unavailable; not a measured gate.",
+  "admission": {
+    "formal_export_enabled": false,
+    "training_rows": 0
+  }
+}

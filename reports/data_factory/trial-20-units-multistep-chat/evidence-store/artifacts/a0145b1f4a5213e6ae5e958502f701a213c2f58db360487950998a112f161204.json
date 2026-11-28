@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"Should whitespace-only strings be rejected for the 'name' field? What exact exception type and message should be raised for invalid input (e.g., voluptuous.Invalid with a specific message)?","reason":"missing fact or decision recorded"}

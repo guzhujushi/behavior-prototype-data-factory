@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"What HTTP client library or interface should be used (e.g., urllib.request, requests, http.client)? The catalog provides no matching HTTP GET function, and no permission ID is listed for this missing fact.","reason":"missing fact or decision recorded"}

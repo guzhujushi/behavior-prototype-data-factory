@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"What is the exact input domain for join_options? Specifically, what types and shapes of inputs (e.g., list of strings, tuple, iterable) are expected, and what should be returned when the input is empty or contains non-string elements?","reason":"missing fact or decision recorded"}

@@ -1,0 +1,1 @@
+{"action":"REQUIRE","base_revision":"23ff7c23941976a01072358059b9b437f92ee5343c87b5d40d9193f3e010baf0","dependencies":[],"obligations":["root"],"params":{"query":"exact_input_domain"},"rationale":"The task lists 'exact_input_domain' as an unknown, and the catalog contracts require this fact to proceed safely.","target":"dict_from_cookiejar"}

@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"What is the exact expected behavior of the --output option decorator? Specifically, what should happen when the option is not provided, and what is the expected type/format of the output path? Also, what is the exact function signature and return type of the decorator?","reason":"missing decision recorded"}

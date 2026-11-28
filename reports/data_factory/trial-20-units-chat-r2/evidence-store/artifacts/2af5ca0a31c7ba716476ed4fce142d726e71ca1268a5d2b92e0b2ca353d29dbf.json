@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"The task requires normalizing a string to lowercase, but the catalog contains no lowercase conversion function (e.g., str.lower). Please provide the exact function ID or specification for lowercase conversion, or confirm that a suitable implementation exists.","reason":"missing fact or decision recorded"}

@@ -1,0 +1,1559 @@
+{
+  "unit": "T14",
+  "context": {
+    "requested": "slice",
+    "used": "slice",
+    "note": "dependency-safe slices selected: 1 component(s), 1 target(s)",
+    "context_note": "dependency-safe slices selected: 1 component(s), 1 target(s)",
+    "slicing": {
+      "status": "sliced",
+      "filename": "click/src/click/formatting.py",
+      "slices": [
+        {
+          "slice_id": "slice:9fc4ca7460c132bf",
+          "targets": [
+            "fn:measure_table"
+          ],
+          "ranges": [
+            {
+              "file": "click/src/click/formatting.py",
+              "line": 1,
+              "column": 0,
+              "end_line": 1,
+              "end_column": 34
+            },
+            {
+              "file": "click/src/click/formatting.py",
+              "line": 7,
+              "column": 0,
+              "end_line": 7,
+              "end_column": 29
+            },
+            {
+              "file": "click/src/click/formatting.py",
+              "line": 14,
+              "column": 0,
+              "end_line": 21,
+              "end_column": 54
+            }
+          ],
+          "symbols": {
+            "fn:measure_table": {
+              "parameters": [
+                {
+                  "name": "rows",
+                  "referenced": true,
+                  "assigned": false,
+                  "declared_global": false
+                }
+              ],
+              "locals": [
+                {
+                  "name": "col",
+                  "referenced": true,
+                  "assigned": true,
+                  "declared_global": false
+                },
+                {
+                  "name": "idx",
+                  "referenced": true,
+                  "assigned": true,
+                  "declared_global": false
+                },
+                {
+                  "name": "row",
+                  "referenced": true,
+                  "assigned": true,
+                  "declared_global": false
+                },
+                {
+                  "name": "widths",
+                  "referenced": true,
+                  "assigned": true,
+                  "declared_global": false
+                }
+              ],
+              "free": [],
+              "globals": [
+                {
+                  "name": "enumerate",
+                  "referenced": true,
+                  "assigned": false,
+                  "declared_global": false
+                },
+                {
+                  "name": "max",
+                  "referenced": true,
+                  "assigned": false,
+                  "declared_global": false
+                },
+                {
+                  "name": "sorted",
+                  "referenced": true,
+                  "assigned": false,
+                  "declared_global": false
+                },
+                {
+                  "name": "term_len",
+                  "referenced": true,
+                  "assigned": false,
+                  "declared_global": false
+                },
+                {
+                  "name": "tuple",
+                  "referenced": true,
+                  "assigned": false,
+                  "declared_global": false
+                }
+              ],
+              "imports": [],
+              "other": []
+            }
+          },
+          "dependency_symbols": [
+            "enumerate",
+            "max",
+            "sorted",
+            "term_len",
+            "tuple"
+          ],
+          "dependencies": [
+            {
+              "name": "enumerate",
+              "kind": "builtin",
+              "target": null,
+              "definition_range": null,
+              "reference_ranges": [
+                {
+                  "file": "click/src/click/formatting.py",
+                  "line": 18,
+                  "column": 24,
+                  "end_line": 18,
+                  "end_column": 33
+                }
+              ]
+            },
+            {
+              "name": "max",
+              "kind": "builtin",
+              "target": null,
+              "definition_range": null,
+              "reference_ranges": [
+                {
+                  "file": "click/src/click/formatting.py",
+                  "line": 19,
+                  "column": 26,
+                  "end_line": 19,
+                  "end_column": 29
+                }
+              ]
+            },
+            {
+              "name": "sorted",
+              "kind": "builtin",
+              "target": null,
+              "definition_range": null,
+              "reference_ranges": [
+                {
+                  "file": "click/src/click/formatting.py",
+                  "line": 21,
+                  "column": 31,
+                  "end_line": 21,
+                  "end_column": 37
+                }
+              ]
+            },
+            {
+              "name": "tuple",
+              "kind": "builtin",
+              "target": null,
+              "definition_range": null,
+              "reference_ranges": [
+                {
+                  "file": "click/src/click/formatting.py",
+                  "line": 14,
+                  "column": 38,
+                  "end_line": 14,
+                  "end_column": 43
+                },
+                {
+                  "file": "click/src/click/formatting.py",
+                  "line": 14,
+                  "column": 59,
+                  "end_line": 14,
+                  "end_column": 64
+                },
+                {
+                  "file": "click/src/click/formatting.py",
+                  "line": 21,
+                  "column": 11,
+                  "end_line": 21,
+                  "end_column": 16
+                }
+              ]
+            },
+            {
+              "name": "term_len",
+              "kind": "import",
+              "target": null,
+              "definition_range": {
+                "file": "click/src/click/formatting.py",
+                "line": 7,
+                "column": 0,
+                "end_line": 7,
+                "end_column": 29
+              },
+              "reference_ranges": [
+                {
+                  "file": "click/src/click/formatting.py",
+                  "line": 19,
+                  "column": 50,
+                  "end_line": 19,
+                  "end_column": 58
+                }
+              ],
+              "module": "_compat",
+              "imported": "term_len",
+              "level": 1
+            }
+          ],
+          "source_sha256": "5ed993c218db6a3dfb89dfe8372c2c91c3e5a7ee1ed67c3c70a74ba7c554cfb9"
+        }
+      ],
+      "units": [
+        {
+          "name": "measure_table",
+          "qualified_name": "measure_table",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "rows: cabc.Iterable[tuple[str, str]]",
+          "decorators": [],
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 14,
+            "column": 0,
+            "end_line": 21,
+            "end_column": 54
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          },
+          "symbols": {
+            "parameters": [
+              {
+                "name": "rows",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "locals": [
+              {
+                "name": "col",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "idx",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "row",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "widths",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              }
+            ],
+            "free": [],
+            "globals": [
+              {
+                "name": "enumerate",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "max",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "sorted",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "term_len",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "tuple",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "imports": [],
+            "other": []
+          }
+        },
+        {
+          "name": "iter_rows",
+          "qualified_name": "iter_rows",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "rows: cabc.Iterable[tuple[str, str]], col_count: int",
+          "decorators": [],
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 24,
+            "column": 0,
+            "end_line": 28,
+            "end_column": 50
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          },
+          "symbols": {
+            "parameters": [
+              {
+                "name": "col_count",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "rows",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "locals": [
+              {
+                "name": "row",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              }
+            ],
+            "free": [],
+            "globals": [
+              {
+                "name": "len",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "imports": [],
+            "other": []
+          }
+        },
+        {
+          "name": "wrap_text",
+          "qualified_name": "wrap_text",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "text: str, width: int=78, initial_indent: str='', subsequent_indent: str='', preserve_paragraphs: bool=False",
+          "decorators": [],
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 31,
+            "column": 0,
+            "end_line": 116,
+            "end_column": 26
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "decorators, parameter modes/defaults or type params are not supported"
+          },
+          "symbols": {
+            "parameters": [
+              {
+                "name": "initial_indent",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "preserve_paragraphs",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "subsequent_indent",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "text",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "width",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "locals": [
+              {
+                "name": "_flush_par",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "buf",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "indent",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "line",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "orig_len",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "p",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "raw",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "rv",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "wrapper",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              }
+            ],
+            "free": [],
+            "globals": [
+              {
+                "name": "term_len",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "imports": [
+              {
+                "name": "TextWrapper",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "other": []
+          }
+        },
+        {
+          "name": "wrap_text._flush_par",
+          "qualified_name": "wrap_text._flush_par",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "",
+          "decorators": [],
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 87,
+            "column": 4,
+            "end_line": 94,
+            "end_column": 18
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "HelpFormatter",
+          "qualified_name": "HelpFormatter",
+          "kind": "class",
+          "boundary": "top-level-class",
+          "signature": null,
+          "decorators": [],
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 119,
+            "column": 0,
+            "end_line": 308,
+            "end_column": 35
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "HelpFormatter.__init__",
+          "qualified_name": "HelpFormatter.__init__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, indent_increment: int=2, width: int | None=None, max_width: int | None=None",
+          "decorators": [],
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 136,
+            "column": 4,
+            "end_line": 153,
+            "end_column": 24
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "HelpFormatter.write",
+          "qualified_name": "HelpFormatter.write",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, string: str",
+          "decorators": [],
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 155,
+            "column": 4,
+            "end_line": 157,
+            "end_column": 34
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "HelpFormatter.indent",
+          "qualified_name": "HelpFormatter.indent",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self",
+          "decorators": [],
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 159,
+            "column": 4,
+            "end_line": 161,
+            "end_column": 52
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "HelpFormatter.dedent",
+          "qualified_name": "HelpFormatter.dedent",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self",
+          "decorators": [],
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 163,
+            "column": 4,
+            "end_line": 165,
+            "end_column": 52
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "HelpFormatter.write_usage",
+          "qualified_name": "HelpFormatter.write_usage",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, prog: str, args: str='', prefix: str | None=None",
+          "decorators": [],
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 167,
+            "column": 4,
+            "end_line": 211,
+            "end_column": 24
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "HelpFormatter.write_heading",
+          "qualified_name": "HelpFormatter.write_heading",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, heading: str",
+          "decorators": [],
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 213,
+            "column": 4,
+            "end_line": 215,
+            "end_column": 62
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "HelpFormatter.write_paragraph",
+          "qualified_name": "HelpFormatter.write_paragraph",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self",
+          "decorators": [],
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 217,
+            "column": 4,
+            "end_line": 220,
+            "end_column": 28
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "HelpFormatter.write_text",
+          "qualified_name": "HelpFormatter.write_text",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, text: str",
+          "decorators": [],
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 222,
+            "column": 4,
+            "end_line": 236,
+            "end_column": 24
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "HelpFormatter.write_dl",
+          "qualified_name": "HelpFormatter.write_dl",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, rows: cabc.Iterable[tuple[str, str]], col_max: int=30, col_spacing: int=2",
+          "decorators": [],
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 238,
+            "column": 4,
+            "end_line": 280,
+            "end_column": 32
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "HelpFormatter.section",
+          "qualified_name": "HelpFormatter.section",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, name: str",
+          "decorators": [
+            "contextmanager"
+          ],
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 282,
+            "column": 5,
+            "end_line": 295,
+            "end_column": 25
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "HelpFormatter.indentation",
+          "qualified_name": "HelpFormatter.indentation",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self",
+          "decorators": [
+            "contextmanager"
+          ],
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 297,
+            "column": 5,
+            "end_line": 304,
+            "end_column": 25
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "HelpFormatter.getvalue",
+          "qualified_name": "HelpFormatter.getvalue",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self",
+          "decorators": [],
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 306,
+            "column": 4,
+            "end_line": 308,
+            "end_column": 35
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "join_options",
+          "qualified_name": "join_options",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "options: cabc.Iterable[str]",
+          "decorators": [],
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 311,
+            "column": 0,
+            "end_line": 329,
+            "end_column": 59
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          },
+          "symbols": {
+            "parameters": [
+              {
+                "name": "options",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "locals": [
+              {
+                "name": "any_prefix_is_slash",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "opt",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "prefix",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "rv",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              }
+            ],
+            "free": [],
+            "globals": [
+              {
+                "name": "_split_opt",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "len",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "imports": [],
+            "other": []
+          }
+        }
+      ],
+      "unsupported": [
+        {
+          "name": "wrap_text",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "reason": "decorators, parameter modes/defaults or type params are not supported",
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 31,
+            "column": 0,
+            "end_line": 116,
+            "end_column": 26
+          }
+        },
+        {
+          "name": "wrap_text._flush_par",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 87,
+            "column": 4,
+            "end_line": 94,
+            "end_column": 18
+          }
+        },
+        {
+          "name": "HelpFormatter",
+          "kind": "class",
+          "boundary": "top-level-class",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 119,
+            "column": 0,
+            "end_line": 308,
+            "end_column": 35
+          }
+        },
+        {
+          "name": "HelpFormatter.__init__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 136,
+            "column": 4,
+            "end_line": 153,
+            "end_column": 24
+          }
+        },
+        {
+          "name": "HelpFormatter.write",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 155,
+            "column": 4,
+            "end_line": 157,
+            "end_column": 34
+          }
+        },
+        {
+          "name": "HelpFormatter.indent",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 159,
+            "column": 4,
+            "end_line": 161,
+            "end_column": 52
+          }
+        },
+        {
+          "name": "HelpFormatter.dedent",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 163,
+            "column": 4,
+            "end_line": 165,
+            "end_column": 52
+          }
+        },
+        {
+          "name": "HelpFormatter.write_usage",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 167,
+            "column": 4,
+            "end_line": 211,
+            "end_column": 24
+          }
+        },
+        {
+          "name": "HelpFormatter.write_heading",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 213,
+            "column": 4,
+            "end_line": 215,
+            "end_column": 62
+          }
+        },
+        {
+          "name": "HelpFormatter.write_paragraph",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 217,
+            "column": 4,
+            "end_line": 220,
+            "end_column": 28
+          }
+        },
+        {
+          "name": "HelpFormatter.write_text",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 222,
+            "column": 4,
+            "end_line": 236,
+            "end_column": 24
+          }
+        },
+        {
+          "name": "HelpFormatter.write_dl",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 238,
+            "column": 4,
+            "end_line": 280,
+            "end_column": 32
+          }
+        },
+        {
+          "name": "HelpFormatter.section",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 282,
+            "column": 5,
+            "end_line": 295,
+            "end_column": 25
+          }
+        },
+        {
+          "name": "HelpFormatter.indentation",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 297,
+            "column": 5,
+            "end_line": 304,
+            "end_column": 25
+          }
+        },
+        {
+          "name": "HelpFormatter.getvalue",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 306,
+            "column": 4,
+            "end_line": 308,
+            "end_column": 35
+          }
+        },
+        {
+          "name": "wrap_text",
+          "kind": "dependency-component",
+          "boundary": "L0-only",
+          "reason": "component contains unsupported functions: wrap_text",
+          "range": {
+            "file": "click/src/click/formatting.py",
+            "line": 31,
+            "column": 0,
+            "end_line": 116,
+            "end_column": 26
+          }
+        }
+      ],
+      "fallback": {
+        "used": false,
+        "reason": null
+      }
+    },
+    "slice_records": [
+      {
+        "slice_id": "slice:9fc4ca7460c132bf",
+        "targets": [
+          "fn:measure_table"
+        ],
+        "ranges": [
+          {
+            "file": "click/src/click/formatting.py",
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 34
+          },
+          {
+            "file": "click/src/click/formatting.py",
+            "line": 7,
+            "column": 0,
+            "end_line": 7,
+            "end_column": 29
+          },
+          {
+            "file": "click/src/click/formatting.py",
+            "line": 14,
+            "column": 0,
+            "end_line": 21,
+            "end_column": 54
+          }
+        ],
+        "symbols": {
+          "fn:measure_table": {
+            "parameters": [
+              {
+                "name": "rows",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "locals": [
+              {
+                "name": "col",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "idx",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "row",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "widths",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              }
+            ],
+            "free": [],
+            "globals": [
+              {
+                "name": "enumerate",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "max",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "sorted",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "term_len",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "tuple",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "imports": [],
+            "other": []
+          }
+        },
+        "dependency_symbols": [
+          "enumerate",
+          "max",
+          "sorted",
+          "term_len",
+          "tuple"
+        ],
+        "dependencies": [
+          {
+            "name": "enumerate",
+            "kind": "builtin",
+            "target": null,
+            "definition_range": null,
+            "reference_ranges": [
+              {
+                "file": "click/src/click/formatting.py",
+                "line": 18,
+                "column": 24,
+                "end_line": 18,
+                "end_column": 33
+              }
+            ]
+          },
+          {
+            "name": "max",
+            "kind": "builtin",
+            "target": null,
+            "definition_range": null,
+            "reference_ranges": [
+              {
+                "file": "click/src/click/formatting.py",
+                "line": 19,
+                "column": 26,
+                "end_line": 19,
+                "end_column": 29
+              }
+            ]
+          },
+          {
+            "name": "sorted",
+            "kind": "builtin",
+            "target": null,
+            "definition_range": null,
+            "reference_ranges": [
+              {
+                "file": "click/src/click/formatting.py",
+                "line": 21,
+                "column": 31,
+                "end_line": 21,
+                "end_column": 37
+              }
+            ]
+          },
+          {
+            "name": "tuple",
+            "kind": "builtin",
+            "target": null,
+            "definition_range": null,
+            "reference_ranges": [
+              {
+                "file": "click/src/click/formatting.py",
+                "line": 14,
+                "column": 38,
+                "end_line": 14,
+                "end_column": 43
+              },
+              {
+                "file": "click/src/click/formatting.py",
+                "line": 14,
+                "column": 59,
+                "end_line": 14,
+                "end_column": 64
+              },
+              {
+                "file": "click/src/click/formatting.py",
+                "line": 21,
+                "column": 11,
+                "end_line": 21,
+                "end_column": 16
+              }
+            ]
+          },
+          {
+            "name": "term_len",
+            "kind": "import",
+            "target": null,
+            "definition_range": {
+              "file": "click/src/click/formatting.py",
+              "line": 7,
+              "column": 0,
+              "end_line": 7,
+              "end_column": 29
+            },
+            "reference_ranges": [
+              {
+                "file": "click/src/click/formatting.py",
+                "line": 19,
+                "column": 50,
+                "end_line": 19,
+                "end_column": 58
+              }
+            ],
+            "module": "_compat",
+            "imported": "term_len",
+            "level": 1
+          }
+        ],
+        "source_sha256": "5ed993c218db6a3dfb89dfe8372c2c91c3e5a7ee1ed67c3c70a74ba7c554cfb9"
+      }
+    ],
+    "slice_ids": [
+      "slice:9fc4ca7460c132bf"
+    ],
+    "targets": [
+      "fn:measure_table"
+    ],
+    "dependency_symbols": [
+      "enumerate",
+      "max",
+      "sorted",
+      "term_len",
+      "tuple"
+    ],
+    "ranges": [
+      {
+        "file": "click/src/click/formatting.py",
+        "line": 1,
+        "column": 0,
+        "end_line": 1,
+        "end_column": 34
+      },
+      {
+        "file": "click/src/click/formatting.py",
+        "line": 7,
+        "column": 0,
+        "end_line": 7,
+        "end_column": 29
+      },
+      {
+        "file": "click/src/click/formatting.py",
+        "line": 14,
+        "column": 0,
+        "end_line": 21,
+        "end_column": 54
+      }
+    ],
+    "source_sha256": "5ed993c218db6a3dfb89dfe8372c2c91c3e5a7ee1ed67c3c70a74ba7c554cfb9",
+    "unsupported": [
+      {
+        "name": "wrap_text",
+        "kind": "function",
+        "boundary": "top-level-function",
+        "reason": "decorators, parameter modes/defaults or type params are not supported",
+        "range": {
+          "file": "click/src/click/formatting.py",
+          "line": 31,
+          "column": 0,
+          "end_line": 116,
+          "end_column": 26
+        }
+      },
+      {
+        "name": "wrap_text._flush_par",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "click/src/click/formatting.py",
+          "line": 87,
+          "column": 4,
+          "end_line": 94,
+          "end_column": 18
+        }
+      },
+      {
+        "name": "HelpFormatter",
+        "kind": "class",
+        "boundary": "top-level-class",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "click/src/click/formatting.py",
+          "line": 119,
+          "column": 0,
+          "end_line": 308,
+          "end_column": 35
+        }
+      },
+      {
+        "name": "HelpFormatter.__init__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "click/src/click/formatting.py",
+          "line": 136,
+          "column": 4,
+          "end_line": 153,
+          "end_column": 24
+        }
+      },
+      {
+        "name": "HelpFormatter.write",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "click/src/click/formatting.py",
+          "line": 155,
+          "column": 4,
+          "end_line": 157,
+          "end_column": 34
+        }
+      },
+      {
+        "name": "HelpFormatter.indent",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "click/src/click/formatting.py",
+          "line": 159,
+          "column": 4,
+          "end_line": 161,
+          "end_column": 52
+        }
+      },
+      {
+        "name": "HelpFormatter.dedent",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "click/src/click/formatting.py",
+          "line": 163,
+          "column": 4,
+          "end_line": 165,
+          "end_column": 52
+        }
+      },
+      {
+        "name": "HelpFormatter.write_usage",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "click/src/click/formatting.py",
+          "line": 167,
+          "column": 4,
+          "end_line": 211,
+          "end_column": 24
+        }
+      },
+      {
+        "name": "HelpFormatter.write_heading",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "click/src/click/formatting.py",
+          "line": 213,
+          "column": 4,
+          "end_line": 215,
+          "end_column": 62
+        }
+      },
+      {
+        "name": "HelpFormatter.write_paragraph",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "click/src/click/formatting.py",
+          "line": 217,
+          "column": 4,
+          "end_line": 220,
+          "end_column": 28
+        }
+      },
+      {
+        "name": "HelpFormatter.write_text",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "click/src/click/formatting.py",
+          "line": 222,
+          "column": 4,
+          "end_line": 236,
+          "end_column": 24
+        }
+      },
+      {
+        "name": "HelpFormatter.write_dl",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "click/src/click/formatting.py",
+          "line": 238,
+          "column": 4,
+          "end_line": 280,
+          "end_column": 32
+        }
+      },
+      {
+        "name": "HelpFormatter.section",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "click/src/click/formatting.py",
+          "line": 282,
+          "column": 5,
+          "end_line": 295,
+          "end_column": 25
+        }
+      },
+      {
+        "name": "HelpFormatter.indentation",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "click/src/click/formatting.py",
+          "line": 297,
+          "column": 5,
+          "end_line": 304,
+          "end_column": 25
+        }
+      },
+      {
+        "name": "HelpFormatter.getvalue",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "click/src/click/formatting.py",
+          "line": 306,
+          "column": 4,
+          "end_line": 308,
+          "end_column": 35
+        }
+      },
+      {
+        "name": "wrap_text",
+        "kind": "dependency-component",
+        "boundary": "L0-only",
+        "reason": "component contains unsupported functions: wrap_text",
+        "range": {
+          "file": "click/src/click/formatting.py",
+          "line": 31,
+          "column": 0,
+          "end_line": 116,
+          "end_column": 26
+        }
+      }
+    ]
+  },
+  "retrieval": {
+    "query": "Measure the display widths of columns in a two-column text table. measure_table enumerate max sorted term_len tuple fn:measure_table",
+    "retriever": "bm25",
+    "limit": 5,
+    "candidate_ids": [
+      "int.to_text",
+      "list.int_count",
+      "int.clamp_nonnegative",
+      "int.absolute",
+      "list.int_sum"
+    ],
+    "scores": {
+      "int.to_text": 2.3243541356955806,
+      "list.int_count": 2.120061615998037,
+      "int.clamp_nonnegative": 2.074613689335118,
+      "int.absolute": 1.7740123939179473,
+      "list.int_sum": 1.5506233478124616
+    },
+    "matched_terms": {
+      "int.to_text": [
+        "text"
+      ],
+      "list.int_count": [
+        "in"
+      ],
+      "int.clamp_nonnegative": [
+        "a"
+      ],
+      "int.absolute": [
+        "of"
+      ],
+      "list.int_sum": [
+        "of"
+      ]
+    }
+  },
+  "max_steps": 10,
+  "run_status": "NOT_RUN",
+  "terminal": "NOT_RUN",
+  "replay_verified": false,
+  "error": "retry budget exhausted",
+  "observation": "Teacher run unavailable; not a measured gate.",
+  "admission": {
+    "formal_export_enabled": false,
+    "training_rows": 0
+  }
+}

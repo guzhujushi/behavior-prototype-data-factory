@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"What are the exact input types and semantics for Batch.can_allocate? Specifically, what is the structure of the 'order line' and 'SKU' parameters, and how is 'available quantity' defined (e.g., reserved stock, on-hand)? Provide the method signature and any relevant domain rules.","reason":"missing fact or decision recorded"}

@@ -1,0 +1,1 @@
+{"children":["trial-order-discount:validate-inputs","trial-order-discount:compute-discount","trial-order-discount:clamp-result"],"gate":"PASS","reason":"decomposition recorded"}

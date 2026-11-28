@@ -1,0 +1,13 @@
+{
+  "calls": 116,
+  "limit": 135,
+  "reserved_money": 0.0,
+  "teacher": "school-qwen",
+  "timeout_seconds": 360,
+  "max_steps": 10,
+  "retries": 0,
+  "response_mode": "json with local schema in prompt",
+  "store_root": "/tmp/df-qwen-multi-store-r2",
+  "formal_export_enabled": false,
+  "training_rows": 0
+}

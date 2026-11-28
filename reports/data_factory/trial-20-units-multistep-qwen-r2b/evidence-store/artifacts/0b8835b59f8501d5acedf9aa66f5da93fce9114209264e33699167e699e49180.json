@@ -1,0 +1,1 @@
+{"action":"DECOMPOSE","base_revision":"3dc85df09c0ce1705ee9f43586b3365d4e85d0a7deab69778278ab3147aae00d","dependencies":[],"obligations":["root"],"params":{"children":["Strip.spec","Strip.impl","Strip.verify"]},"rationale":"The task has three distinct, necessary subtasks: defining the specification, implementing the logic, and verifying correctness.","target":"Strip"}

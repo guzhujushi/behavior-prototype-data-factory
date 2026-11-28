@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"Which HTTP client library and version must be used (e.g., requests 2.x)? Provide the exact dependency specification and the expected exception type for HTTP error statuses (e.g., requests.HTTPError).","reason":"missing fact or decision recorded"}
