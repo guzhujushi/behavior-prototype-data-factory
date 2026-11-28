@@ -60,6 +60,9 @@ def _run(command):
         print(canonical(dict(completed, replay=True)))
         return
     if args.live:
+        if command == "discover":
+            if not config.get("network_enabled") or config["routing"]["project_discovery"] != "bulk" or config["providers"]["bulk"].get("paid", False):
+                raise ValueError("discovery requires enabled free bulk route")
         config = dict(config, network_enabled=True)
         result = Client(config, store).request(ROUTES[command], TASKS[command], visible,
                                                sample_id=f"{args.resume}:{signature}:0")
@@ -70,7 +73,7 @@ def _run(command):
         from .discover_projects import discover, query
         data = parse(text)
         search = query(config["discovery"]["goal"])
-        record = discover(data, config["discovery"]["goal"])
+        record = discover(data, config["discovery"]["goal"], filters=config["discovery"])
         output = {"mode": "metadata-fixture", "query": search,
                   "save": store.save_project_candidate({"record": record})}
     elif command == "reverse":

@@ -123,6 +123,10 @@ class Store:
         validate("tools/save_project_candidate", arguments)
         row = arguments["record"]
         safe(row)
+        from ..discover_projects import exclusion
+        if exclusion(row["repo"]["url"]) or exclusion(row["repo"].get("fork") or "") or any(
+                risk.startswith("screening: excluded") for risk in row["quality"]["risks"]):
+            return {"record_id": row["record_id"], "status": "excluded"}
         identity = digest(row["repo"]["url"].rstrip("/").lower())
         status = self.append("projects", identity, row)
         self.publish_projects()
