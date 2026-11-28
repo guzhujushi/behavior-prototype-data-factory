@@ -23,7 +23,22 @@ python3.12 -m data_factory.primitive_ingest --config configs/data_factory.json -
 python3.12 -m data_factory.reasoning_teacher --config configs/data_factory.json --input tests/df_fixtures/teacher.json --root /tmp/df-local --resume teacher-1 --limit 2
 ```
 
-四个命令均支持 `--help / --config / --dry-run / --resume / --limit`，输出 JSON。dry-run 只读取配置和输入，数据目录不会创建。resume 的 job ID 与输入、配置、上下文及采样参数形成签名，已完成结果重放。失败 API 尝试消费预算且保留 raw 记录，重试仍受总调用上限限制。当前单记录输入每次处理一个项目/单元/提案，limit 约束 Mock 候选批次。Task 全量 BCS 是 full 的边界，slice 尚无法可靠裁剪时明确回退 full。
+四个命令均支持 `--help / --config / --dry-run / --resume / --limit`，输出 JSON。dry-run 只读取配置和输入，数据目录不会创建。resume 的 job ID 与输入、配置、上下文及采样参数形成签名，已完成结果重放。失败 API 尝试消费预算且保留 raw 记录，重试仍受总调用上限限制。当前单记录输入每次处理一个项目/单元/提案，limit 约束 Mock 候选批次。Task 全量 BCS 是 full 的边界；`--context slice` 先用 `ast`/`symtable` 生成函数、类方法及嵌套区域 inventory，再按依赖闭包切分，切片记录包含目标、依赖符号、定义/引用范围、文件与源码哈希。方法、嵌套函数、装饰器等未支持单元标为 L0-only/unsupported；模块级副作用、star import 或无任何受支持顶层函数组件时明确回退 full，并在 `slicing`/`context_note` 中记录原因。
+
+## Primitive 检索
+
+`data_factory.retriever` 提供纯标准库 BM25，读取现有只读 L0 catalog，按 ID、描述、标签、签名及契约字段排序候选。它用于取代 D1 式绑定中手写种子列表的候选生成步骤，返回原有 L0 字段并附带 `score`、`matched_terms` 和 `retriever`：
+
+```python
+from data_factory.retriever import retrieve
+
+candidates = retrieve(
+    "Sum exact integer order amounts and clamp a negative total to zero.",
+    limit=5,
+)
+```
+
+排序分数相同时按 Primitive ID 稳定排序；可注入 catalog 夹具且不会修改输入。`make_retriever("bm25")` 返回同一实现，`make_retriever("vector")` 为后续向量检索保留接口，当前明确抛出 `NotImplementedError`。
 
 发现入口读取固定 metadata fixture；`discover_projects.github_search` 提供官方 GitHub API 元数据适配，必须显式设置 network_enabled。搜索结果尚未获取 commit、README 或测试时保留 UNKNOWN，首轮精筛和版本固定仍由审核者补齐。所有公网仓库只进入静态输入。
 
