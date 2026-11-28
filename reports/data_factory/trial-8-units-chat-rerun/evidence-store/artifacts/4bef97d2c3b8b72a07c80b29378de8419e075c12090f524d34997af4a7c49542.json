@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"No catalog entry for lowercase conversion (e.g., str.lower) was retrieved. Provide the exact permission ID or catalog entry for the lowercase operation to implement.","reason":"missing fact or decision recorded"}

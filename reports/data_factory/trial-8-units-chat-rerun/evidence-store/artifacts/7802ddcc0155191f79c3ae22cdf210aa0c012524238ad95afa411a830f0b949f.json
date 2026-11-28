@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"What is the exact expected output format for the page items and total count (e.g., a tuple (items, total), a dict with keys, or a custom object)? Also, what should happen for invalid inputs such as page number 0, negative page size, or page beyond the last page (empty page vs error)?","reason":"missing fact or decision recorded"}

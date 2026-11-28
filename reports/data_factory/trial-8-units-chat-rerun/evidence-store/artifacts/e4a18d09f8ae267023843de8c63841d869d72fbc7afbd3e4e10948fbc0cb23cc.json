@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"Specify the exact input domain for the allocate function: the types and order of parameters (e.g., SKU as string, required quantity as int, batches as list of objects with 'reference' and 'available_quantity' fields), and the exact exception type and message for OutOfStock.","reason":"missing fact or decision recorded"}
