@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .common.schema import canonical, digest, validate
 from .common.storage import safe
+from .training_admission import lineage_key
 
 FEATURES = ("sample_id", "task_type", "trajectory_id", "step", "prompt", "completion", "metadata_json")
 VERSION_KEYS = ("profile", "validator", "catalog", "provider", "prompt", "schema", "scorer")
@@ -22,7 +23,7 @@ def groups(records):
 
     seen = {}
     for i, record in enumerate(records):
-        keys = ([("repo", key.rstrip("/").lower()) for key in record["lineage"]]
+        keys = ([("repo", lineage_key(key)) for key in record["lineage"]]
                 + [("clone", key) for key in record["clone_hashes"]]
                 + [("family", record["task_family"]), ("task", record["task_id"]),
                    ("trajectory", record["trajectory_id"])])
@@ -38,40 +39,55 @@ def groups(records):
 
 
 def export(records, destination, *, debug=False, current_versions, exclusions_verified=False,
-           excluded_lineages=(), parquet=False):
+           excluded_lineages=(), parquet=False, admission=None):
+    records = list(records)
     for record in records:
         validate("task_record", record)
     mapping = groups(records)  # Build before filtering so alternate views remain in the same split.
+    blocked_lineages = {lineage_key(name) for name in excluded_lineages}
     blocked_groups = {mapping[row["record_id"]] for row in records
-                      if set(row["lineage"]) & set(excluded_lineages)}
+                      if any(lineage_key(name) in blocked_lineages for name in row["lineage"])}
+    incomplete_groups = set()
+    if admission is not None and not debug:
+        incomplete_groups, excluded_groups = admission.scope(records, mapping)
+        blocked_groups |= excluded_groups
     unique, rejected = {}, collections.Counter()
     for row in sorted(records, key=lambda r: r["record_id"]):
         reason = None
+        evidence = None
         q = row["quality"]
+        group = mapping[row["record_id"]]
         try:
             safe(row)
         except ValueError:
             reason = "sensitive"
-        if reason is None and mapping[row["record_id"]] in blocked_groups:
+        if reason is None and group in blocked_groups:
             reason = "evaluation_lineage"
         if reason is None and row["versions"] != current_versions:
             reason = "STALE"
         if not debug and reason is None:
             if row["mode"] != "real":
                 reason = "mock_or_fixture"
-            elif not exclusions_verified:
+            elif (group in incomplete_groups if admission is not None else not exclusions_verified):
                 reason = "exclusions_unverified"
-            elif q["sensitive"] or q["license"] != "allowed" or q["contamination"] != "clean" or q["review"] != "approved":
-                reason = "quality_quarantine"
-            elif q["structural"] != "PASS" or row["terminal"] == "FAIL":
-                reason = "failed_candidate"
-            elif row["task_type"] in ("reasoning_action", "recovery", "preference", "scorer"):
-                reason = "M3_evidence_import_unavailable"
-            elif row["task_type"] == "semantic":
-                # No trusted independent evidence importer exists in v0.2.
-                reason = "independent_evidence_import_unavailable"
             else:
-                reason = "trusted_training_admission_not_connected"
+                if admission is not None and row["task_type"] == "reasoning_action":
+                    q = admission.quality(row)
+                if (q is None or q["sensitive"] or q["license"] != "allowed"
+                        or q["contamination"] != "clean" or q["review"] != "approved"):
+                    reason = "quality_quarantine"
+                elif q["structural"] != "PASS" or row["terminal"] == "FAIL":
+                    reason = "failed_candidate"
+                elif row["task_type"] in ("reasoning_action", "recovery", "preference", "scorer"):
+                    if (admission is not None and row["task_type"] == "reasoning_action"
+                            and row["terminal"] == "PASS"):
+                        evidence = admission.evidence(row)
+                    if evidence is None:
+                        reason = "M3_evidence_import_unavailable"
+                elif row["task_type"] == "semantic":
+                    reason = "independent_evidence_import_unavailable"
+                else:
+                    reason = "trusted_training_admission_not_connected"
         if reason:
             rejected[reason] += 1
             continue
@@ -79,20 +95,22 @@ def export(records, destination, *, debug=False, current_versions, exclusions_ve
         if fingerprint in unique:
             rejected["duplicate"] += 1
         else:
-            unique[fingerprint] = row
+            unique[fingerprint] = (row, q, evidence)
     directory = Path(destination)
     directory.mkdir(parents=True, exist_ok=False)  # Immutable export version.
     splits = {"train": [], "validation": [], "test": []}
     group_splits = {}
-    for row in unique.values():
+    for row, q, evidence in unique.values():
         group = mapping[row["record_id"]]
         selector = int(group[:8], 16) % 10
         split = "test" if selector == 0 else "validation" if selector == 1 else "train"
         group_splits[group] = split
-        metadata = {"group": group, "mode": row["mode"], "quality": row["quality"], "versions": row["versions"],
+        metadata = {"group": group, "mode": row["mode"], "quality": q, "versions": row["versions"],
                     "terminal": row["terminal"], "label_scope": row["label_scope"],
                     "source_refs": row["source_refs"], "loss_mask": "completion_only_at_tokenization",
                     "student_logprob": None}
+        if evidence is not None:
+            metadata["runtime_evidence"] = evidence
         splits[split].append({"sample_id": row["record_id"], "task_type": row["task_type"],
                               "trajectory_id": row["trajectory_id"], "step": row["step"],
                               "prompt": row["prompt"], "completion": row["completion"],
@@ -115,8 +133,8 @@ def export(records, destination, *, debug=False, current_versions, exclusions_ve
             pq.write_table(pa.Table.from_pylist(rows, schema=arrow_schema), target)
             files[target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
     manifest = {"schema_version": "df-0.1", "mode": "debug" if debug else "training",
-                "rows": len(unique), "projects": len({p for row in unique.values() for p in row["lineage"]}),
-                "trajectories": len({row["trajectory_id"] for row in unique.values()}),
+                "rows": len(unique), "projects": len({p for row, _, _ in unique.values() for p in row["lineage"]}),
+                "trajectories": len({row["trajectory_id"] for row, _, _ in unique.values()}),
                 "group_mapping": group_splits, "filters": dict(rejected), "files": files,
                 "versions": [digest(current_versions)], "token_count": None,
                 "token_method": "NOT_RUN: training tokenizer not selected"}
@@ -132,11 +150,20 @@ def main():
     parser.add_argument("--debug", action="store_true")
     parser.add_argument("--parquet", action="store_true")
     parser.add_argument("--versions", type=Path, required=True)
+    parser.add_argument("--store", type=Path, help="operator-controlled staging Store")
+    parser.add_argument("--admission", type=Path, help="trusted v0.1 exclusion table and row reviews")
     args = parser.parse_args()
     from .common.schema import parse
+    if (args.store is None) != (args.admission is None):
+        parser.error("--store and --admission must be supplied together")
+    admission = None
+    if args.store is not None:
+        from .common.storage import Store
+        from .training_admission import D2Admission
+        admission = D2Admission(Store(args.store), parse(args.admission.read_text()))
     rows = [parse(line) for line in args.records.read_text().splitlines()]
     print(canonical(export(rows, args.destination, debug=args.debug, parquet=args.parquet,
-                           current_versions=parse(args.versions.read_text()))))
+                           current_versions=parse(args.versions.read_text()), admission=admission)))
 
 
 if __name__ == "__main__":

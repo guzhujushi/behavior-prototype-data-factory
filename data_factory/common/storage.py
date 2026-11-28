@@ -78,7 +78,8 @@ class Store:
         return result
 
     def append(self, channel, record_id, value):
-        if channel not in {"raw", "projects", "review", "primitives", "reverse", "events", "tasks", "quarantine"}:
+        if channel not in {"raw", "projects", "review", "primitives", "reverse", "events", "tasks",
+                           "quarantine", "d2_runs"}:
             raise ValueError("unknown fixed channel")
         safe(value)
         payload = canonical(value)
@@ -96,6 +97,17 @@ class Store:
         with self.connect() as db:
             return [parse(row[0]) for row in db.execute(
                 "SELECT payload FROM records WHERE channel=? ORDER BY id", (channel,))]
+
+    def get(self, channel, record_id):
+        with self.connect() as db:
+            found = db.execute("SELECT payload, hash FROM records WHERE channel=? AND id=?",
+                               (channel, record_id)).fetchone()
+        if found is None:
+            return None
+        payload = parse(found[0])
+        if digest(payload) != found[1]:
+            raise ValueError("stored record hash mismatch")
+        return payload
 
     def publish_projects(self):
         destination = self.root / "review"
