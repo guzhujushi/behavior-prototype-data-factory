@@ -4,7 +4,7 @@
   "max_paid_budget": 0,
   "max_total_calls": 20,
   "max_retries": 2,
-  "timeout_seconds": 180,
+  "timeout_seconds": 360,
   "versions": {
     "profile": "preparation-0.1",
     "validator": "preparation-0.1",

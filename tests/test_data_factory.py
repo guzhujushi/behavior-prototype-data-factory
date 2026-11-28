@@ -71,6 +71,10 @@ def row(identifier="one", **changes):
 
 
 class FactoryTests(unittest.TestCase):
+    def test_default_timeout_seconds_is_360(self):
+        config = json.loads((ROOT / "configs/data_factory.json").read_text())
+        self.assertEqual(config["timeout_seconds"], 360)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
