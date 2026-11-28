@@ -41,6 +41,8 @@ python3.12 -m data_factory.reasoning_teacher --config configs/data_factory.json 
 
 工单 B 的三题复测使用 `python -B -m data_factory.teacher_trials` 查看旧报告。要重新调用教师，使用 `--live --root NEW_STORE --run-id RUN_ID` 和已配置的免费路由。命令最多发三次请求，使用原 Mock Workspace 门槛，缺少端点配置时返回 `BLOCKED`。报告记录响应来源、模型、请求摘要和门槛结果。详见 [连续开发验收](reports/data_factory/CONTINUOUS_DEVELOPMENT_ACCEPTANCE.md)。
 
+工单 B 默认使用 `json_schema`。教师路由配置为 `auto` 时仍按 JSON Schema、function、JSON object 的顺序尝试；最后一种会把完整 Schema 加入 system prompt，且本地结构校验不变。旧版无 Schema 的 JSON 教师缓存不会复用，需使用新的 sample ID。D2 staging 保留实际发送的回退提示词。
+
 ## Guarded merge 和原子保存
 
 `Store.save_project_candidate({"record": candidate})` 绑定 review/projects.jsonl，路径不作为工具参数。SQLite 为权威 append-only 记录，JSONL 为可重建投影。相同项目重复返回 duplicate，冲突 ID 失败。审核用 `Store.review(record_id, decision, reviewer=...)` 追加事件，调用方负责绑定认证过的审核身份；模型侧无审核工具。

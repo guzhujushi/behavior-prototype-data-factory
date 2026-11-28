@@ -1,0 +1,1 @@
+{"action":"REQUIRE","base_revision":"9b8dbc870cc317668adb643b3c54434bc21beb290da973b13ec96c04655c84e5","dependencies":[],"obligations":["preserve-order-state","apply-current-cancellation-policy"],"params":{"query":"order.cancellation_policy"},"rationale":"The cancellation policy is unknown and is required to determine whether the order may be cancelled.","target":"order.cancel"}

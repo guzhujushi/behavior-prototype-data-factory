@@ -1,0 +1,1 @@
+{"binding_check":"PASS","business_check":null,"catalog":[],"description":"Cancel an order when the order policy allows it.","obligations":["preserve-order-state","apply-current-cancellation-policy"],"permissions":["order.cancellation_policy"],"phase":"open","policy_ref":null,"rule_check":"UNKNOWN","target":"order.cancel","unknowns":["order.cancellation_policy"]}

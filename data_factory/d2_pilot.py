@@ -5,7 +5,7 @@ import re
 
 from .adapters.d2 import CASE_FAMILY, ORDER_FLOW, POLICY_FACT, D2Runner
 from .common.records import versions
-from .common.schema import ROOT, canonical, digest, prompt, validate
+from .common.schema import ROOT, canonical, digest, prompt, schema, validate
 from .common.storage import Store
 
 PLAN = (
@@ -100,6 +100,8 @@ def stage_d2(store, *, source_root=ROOT, request_hash=None):
     }
     if response is not None:
         fixture = response["transport"] == "http_fixture"
+        if response.get("json_schema_in_prompt"):
+            record["prompt"][0]["content"] += "\nRequired JSON Schema:\n" + canonical(schema("reasoning_action"))
         record["mode"] = "synthetic-fixture" if fixture else "real"
         record["label_scope"] = ("d2_http_fixture_require_with_independent_oracle" if fixture
                                  else "d2_captured_teacher_require_with_independent_oracle")

@@ -1,0 +1,1 @@
+{"base_revision":"425beaf71aa69319cffe8074293930412c797636cbc42175d7948fdd189b611f","catalog":[],"description":"Implement a decorator that registers a function as a CLI command on a group, preserving the function name and docstring.","obligations":["root"],"permissions":[],"target":"trial-click-decorator","unknowns":[]}

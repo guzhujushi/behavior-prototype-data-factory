@@ -76,7 +76,13 @@ class Client:
         with self.store.connect() as db:
             cached = db.execute("SELECT payload FROM cache WHERE key=?", (key,)).fetchone()
         if cached:
-            return dict(parse(cached[0]), replay=True)
+            cached_result = parse(cached[0])
+            legacy_json = (task == "reasoning_action" and cached_result.get("attempts", [])
+                           and cached_result["attempts"][-1].get("mode") == "json"
+                           and not cached_result.get("json_schema_in_prompt"))
+            if legacy_json:
+                raise ClientError("cached teacher response predates schema-in-prompt; use a new sample ID")
+            return dict(cached_result, replay=True)
         parsed_url = urlsplit(endpoint)
         if parsed_url.username or parsed_url.password or parsed_url.query or parsed_url.fragment:
             raise ClientError("endpoint must not contain credentials or query parameters")
@@ -118,6 +124,8 @@ class Client:
                     body["tool_choice"] = {"type": "function", "function": {"name": task}}
                 else:
                     body["response_format"] = {"type": "json_object"}
+                    if task == "reasoning_action":
+                        body["messages"][0]["content"] += "\nRequired JSON Schema:\n" + canonical(spec)
                 started = time.monotonic()
                 attempt_id = key + f":attempt:{attempt_number}"
                 try:
@@ -176,6 +184,8 @@ class Client:
                           "usage": raw.get("usage"), "attempts": attempts, "replay": False,
                           "visible_ref": self.store.artifact(visible), "prompt_sha256": digest(system),
                           "transport": transport_kind}
+                if task == "reasoning_action" and mode == "json":
+                    result["json_schema_in_prompt"] = True
                 # Persist public output only. Provider reasoning fields are intentionally omitted.
                 self.store.append("raw", key + ":result", result)
                 with self.store.connect() as db:

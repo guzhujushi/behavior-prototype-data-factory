@@ -1,0 +1,1 @@
+{"action":"CLOSE","base_revision":"a67a27ed6202f64a77797bbb311a648032d1941cba4b1c0ef46236790714c318","dependencies":["order.cancellation_policy"],"obligations":["preserve-order-state","apply-current-cancellation-policy"],"params":{},"rationale":"Close after the business check passes.","target":"order.cancel"}

@@ -8,7 +8,7 @@ import httpx
 from behavior_proto import primitive
 from data_factory.adapters.d2 import D2Runner, POLICY_FACT
 from data_factory.common.client import Client, ClientError
-from data_factory.common.schema import canonical, parse
+from data_factory.common.schema import canonical, parse, schema
 from data_factory.common.storage import Store
 from data_factory.d1_pilot import freeze_snapshot, run_d1
 from data_factory.d2_pilot import stage_d2, verify_staged_d2
@@ -93,6 +93,47 @@ class DevelopmentAcceptance(TestCase):
         self.config["fixture_transport"] = False
         with self.assertRaisesRegex(ValueError, "non-paid"):
             _live_config(self.config, "json")
+
+    def test_teacher_default_and_auto_fallback_include_schema(self):
+        from data_factory.teacher_trials import main
+        config = dict(self.config, fixture_transport=False)
+        config["providers"] = {"fixture": dict(self.config["providers"]["fixture"], api_key_env="TEST_KEY")}
+        config_path = self.store.root / "test-config.json"
+        config_path.write_text(canonical(config))
+        bodies = []
+        def response(request):
+            body = parse(request.content)
+            bodies.append(body)
+            return self.response(request, {"action": "DECOMPOSE", "params": {"children": ["part"]}})
+        def make_client(cfg, store):
+            return Client(cfg, store, transport=httpx.MockTransport(response))
+        with mock.patch.dict("os.environ", {"TEST_KEY": "fixture"}), mock.patch(
+                "data_factory.teacher_trials.Client", side_effect=make_client):
+            main(["--live", "--config", str(config_path), "--root", str(self.store.root / "trial"),
+                  "--run-id", "default"])
+        self.assertEqual(bodies[0]["response_format"]["json_schema"]["schema"], schema("reasoning_action"))
+        modes = []
+        self.config["providers"]["fixture"]["response_mode"] = "auto"
+        def fallback(request):
+            body = parse(request.content)
+            modes.append(body)
+            if len(modes) < 3:
+                return httpx.Response(400)
+            return self.response(request, {"action": "REQUIRE", "params": {"query": POLICY_FACT}})
+        captured = self.client(fallback).request(ROUTE, "reasoning_action", D2Runner(self.store).visible(), sample_id="fallback")
+        self.assertEqual([m.get("response_format", {}).get("type", "function") for m in modes],
+                         ["json_schema", "function", "json_object"])
+        self.assertIn(canonical(schema("reasoning_action")), modes[-1]["messages"][0]["content"])
+        staged = stage_d2(self.store, request_hash=captured["request_hash"])
+        self.assertEqual(staged["status"], "PASS")
+        self.assertEqual(staged["record"]["prompt"][0]["content"], modes[-1]["messages"][0]["content"])
+        self.assertIsNotNone(verify_staged_d2(self.store, staged["record"]))
+        with self.store.connect() as db:
+            cached = parse(db.execute("SELECT payload FROM cache WHERE key=?", (captured["request_hash"],)).fetchone()[0])
+            cached.pop("json_schema_in_prompt")
+            db.execute("UPDATE cache SET payload=? WHERE key=?", (canonical(cached), captured["request_hash"]))
+        with self.assertRaisesRegex(ClientError, "predates schema-in-prompt"):
+            self.client(fallback).request(ROUTE, "reasoning_action", D2Runner(self.store).visible(), sample_id="fallback")
 
     def test_live_client_cannot_replay_a_mock_response(self):
         runner = D2Runner(self.store)

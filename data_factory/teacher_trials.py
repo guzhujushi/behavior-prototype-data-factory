@@ -62,7 +62,7 @@ def main(argv=None):
     parser.add_argument("--config", type=Path, default=ROOT / "configs/data_factory.json")
     parser.add_argument("--root", type=Path, help="dedicated Store for one three-call trial run")
     parser.add_argument("--run-id", help="stable sample prefix for the run")
-    parser.add_argument("--response-mode", choices=MODES, default="json")
+    parser.add_argument("--response-mode", choices=MODES, default="json_schema")
     args = parser.parse_args(argv)
     if not args.live:
         recorded = parse((TRIALS / "df-trial-2-gates.json").read_text(encoding="utf-8"))

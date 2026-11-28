@@ -1,0 +1,1 @@
+{"base_revision":"a67a27ed6202f64a77797bbb311a648032d1941cba4b1c0ef46236790714c318","catalog":[],"description":"Cancel an order when the order policy allows it.","obligations":["preserve-order-state","apply-current-cancellation-policy"],"permissions":["order.cancellation_policy"],"target":"order.cancel","unknowns":[]}
