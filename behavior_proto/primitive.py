@@ -1,13 +1,16 @@
 """Read-only L0 catalog with explicit, constrained provider selection."""
+from copy import deepcopy
+
 from .profile import DATA, compatible, environment, load_bundle
 
 CATALOG = load_bundle(DATA / "primitives.json")
 PROVIDERS = load_bundle(DATA / "providers.json")
 
 
-def get_summary(query=""):
+def get_summary(query="", *, catalog=None):
     terms = query.casefold().split()
-    return [entry for entry in load_bundle(DATA / "primitives.json").values()
+    catalog = CATALOG if catalog is None else catalog
+    return [deepcopy(entry) for entry in catalog.values()
             if all(word in " ".join([entry["id"], entry["description"],
                                     *entry["tags"]]).casefold() for word in terms)]
 
@@ -19,10 +22,12 @@ def expand_body(ref):
     return load_bundle(DATA / "body" / f"{ref}.json")
 
 
-def link_primitives(ref, args, env=None, dependencies=()):
+def link_primitives(ref, args, env=None, dependencies=(), *, catalog=None, providers=None):
     env = environment() if env is None else env
-    semantic = CATALOG.get(ref)
-    provider = PROVIDERS.get(ref)
+    catalog = CATALOG if catalog is None else catalog
+    providers = PROVIDERS if providers is None else providers
+    semantic = catalog.get(ref)
+    provider = providers.get(ref)
     if not semantic or not provider:
         return "UNKNOWN", "no registered provider", None
     if len(args) != len(semantic["inputs"]):

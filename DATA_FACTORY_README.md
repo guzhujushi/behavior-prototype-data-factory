@@ -39,6 +39,8 @@ python3.12 -m data_factory.reasoning_teacher --config configs/data_factory.json 
 
 教师分解须列出具体、唯一且异于当前目标的子任务。原子任务请选择适用的其他动作。live 任务签名纳入当前提示词和输出 Schema，以便同一 job ID 在版本变化后重新采样。
 
+工单 B 的三题复测使用 `python -B -m data_factory.teacher_trials` 查看旧报告。要重新调用教师，使用 `--live --root NEW_STORE --run-id RUN_ID` 和已配置的免费路由。命令最多发三次请求，使用原 Mock Workspace 门槛，缺少端点配置时返回 `BLOCKED`。报告记录响应来源、模型、请求摘要和门槛结果。详见 [连续开发验收](reports/data_factory/CONTINUOUS_DEVELOPMENT_ACCEPTANCE.md)。
+
 ## Guarded merge 和原子保存
 
 `Store.save_project_candidate({"record": candidate})` 绑定 review/projects.jsonl，路径不作为工具参数。SQLite 为权威 append-only 记录，JSONL 为可重建投影。相同项目重复返回 duplicate，冲突 ID 失败。审核用 `Store.review(record_id, decision, reviewer=...)` 追加事件，调用方负责绑定认证过的审核身份；模型侧无审核工具。

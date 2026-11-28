@@ -36,3 +36,15 @@ python -B -m data_factory.dataset_export "$work/staged.jsonl" "$work/training" \
 ```
 
 六个独立用例通过、轨迹可重放、证据版本匹配并有人审及许可的 D2 样本可写入一个 split。其他输入的逐项过滤计数见 manifest。该流程使用本地可信文件和单机 Store，审核身份由操作员确认。此试运行的成功仅适用于样例业务与首条请求事实动作。
+
+## 用捕获的教师动作执行 D2
+
+有已授权的教师端点时，可以把首条脚本动作换成同一 Store 中捕获的教师 `REQUIRE`。先生成当前初始可见片，再用已配置的路由请求教师。从 JSON 输出的 `output.proposal.request_hash` 取摘要，交给 D2 执行。
+
+```bash
+python -B -m data_factory.reasoning_teacher d2 --root "$work/store" --visible-slice > "$work/visible.json"
+python -B -m data_factory.reasoning_teacher --live --root "$work/store" --input "$work/visible.json" --resume d2-teacher
+python -B -m data_factory.reasoning_teacher d2 --root "$work/store" --request-hash REQUEST_HASH
+```
+
+运行器核对当前可见片、原提示词摘要和捕获动作，并保留响应摘要供重放和审核。后续 `VERIFY` 与 `CLOSE` 仍由本地脚本驱动，业务判断由独立 Oracle 执行。HTTP fixture 的候选标为 `synthetic-fixture` 并继续拦截正式导出。

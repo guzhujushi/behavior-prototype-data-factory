@@ -1,0 +1,138 @@
+"""Independent D1 execution and recorded teacher-proposal regression tests."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase, mock
+
+import httpx
+
+from behavior_proto import primitive
+from data_factory.adapters.d2 import D2Runner, POLICY_FACT
+from data_factory.common.client import Client, ClientError
+from data_factory.common.schema import canonical, parse
+from data_factory.common.storage import Store
+from data_factory.d1_pilot import freeze_snapshot, run_d1
+from data_factory.d2_pilot import stage_d2, verify_staged_d2
+from data_factory.teacher_trials import ROUTE, _live_config, run_trials
+
+
+class DevelopmentAcceptance(TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.store = Store(Path(tmp.name) / "store")
+        self.config = {
+            "routing": {ROUTE: "fixture"},
+            "providers": {"fixture": {"base_url": "https://unused.example", "model": "fixture",
+                                      "response_mode": "json", "paid": False}},
+            "network_enabled": True, "fixture_transport": True,
+            "max_total_calls": 3, "max_retries": 0, "versions": {},
+        }
+
+    def test_d1_snapshot_executes_sum_and_rejects_wrong_semantics_and_type(self):
+        snapshot_ref = freeze_snapshot(self.store)
+        verified = run_d1(self.store, snapshot_ref=snapshot_ref)
+        self.assertEqual(verified["status"], "PASS")
+        self.assertEqual([item["candidate"] for item in verified["bindings"]],
+                         ["list.int_sum", "int.clamp_nonnegative"])
+        self.assertEqual(len(verified["cases"]), 5)
+        self.assertEqual(run_d1(self.store, snapshot_ref=snapshot_ref), verified)
+        self.assertEqual(self.store.read(verified["evidence_ref"])["status"], "PASS")
+
+        wrong = run_d1(self.store, sum_primitive="list.int_count")
+        self.assertEqual(wrong["bindings"][0]["status"], "PASS")
+        self.assertEqual(wrong["phase"], "independent_oracle")
+        self.assertEqual(wrong["status"], "FAIL")
+        self.assertEqual(wrong["cases"][0]["observed"], 3)
+        incompatible = run_d1(self.store, sum_primitive="int.increment")
+        self.assertEqual(incompatible["phase"], "binding")
+        self.assertEqual(incompatible["status"], "FAIL")
+        self.assertEqual(incompatible["cases"], [])
+
+    def test_d1_changed_seed_snapshot_is_stale(self):
+        original = freeze_snapshot(self.store)
+        replacement = dict(primitive.PROVIDERS["list.int_sum"], semantic_revision=99)
+        with mock.patch.dict(primitive.PROVIDERS, {"list.int_sum": replacement}):
+            self.assertEqual(run_d1(self.store, snapshot_ref=original)["status"], "STALE")
+            self.assertEqual(run_d1(self.store)["status"], "FAIL")
+
+    @staticmethod
+    def response(request, action):
+        visible = parse(parse(request.content)["messages"][1]["content"])
+        proposal = dict(action, target=visible["target"], base_revision=visible["base_revision"],
+                        obligations=visible["obligations"], dependencies=[], rationale="Fixture for transport and gate")
+        return httpx.Response(200, json={"model": "fixture", "usage": {"total_tokens": 20},
+                                        "choices": [{"finish_reason": "stop",
+                                                     "message": {"content": canonical(proposal)}}]})
+
+    def client(self, callback):
+        return Client(self.config, self.store, transport=httpx.MockTransport(callback))
+
+    def test_ticket_b_keeps_original_gate_and_records_fixture_as_fixture(self):
+        seen = []
+
+        def response(request):
+            seen.append(request)
+            # Preserve the known empty-decomposition failure for the order-total trial.
+            text = parse(request.content)["messages"][1]["content"]
+            params = {} if "trial-d1-order-total" in text else {"children": ["define-interface", "verify-behavior"]}
+            return self.response(request, {"action": "DECOMPOSE", "params": params})
+
+        result = run_trials(self.client(response), "fixture-attempt")
+        self.assertEqual(result["source"], "http_fixture")
+        self.assertEqual(result["gate"], "mock_workspace")
+        self.assertEqual(len(seen), 3)
+        self.assertEqual((result["pass"], result["total"]), (2, 3))
+        self.assertEqual(result["trials"][0]["reason"], "invalid decomposition")
+        rerun = run_trials(self.client(response), "fixture-attempt")
+        self.assertEqual(len(seen), 3)
+        self.assertTrue(all(trial["cache_hit"] for trial in rerun["trials"]))
+
+    def test_live_trials_refuse_a_paid_route(self):
+        provider = self.config["providers"]["fixture"]
+        provider["paid"] = True
+        self.config["fixture_transport"] = False
+        with self.assertRaisesRegex(ValueError, "non-paid"):
+            _live_config(self.config, "json")
+
+    def test_live_client_cannot_replay_a_mock_response(self):
+        runner = D2Runner(self.store)
+        visible = runner.visible()
+        self.client(lambda request: self.response(request, {
+            "action": "REQUIRE", "params": {"query": POLICY_FACT},
+        })).request(ROUTE, "reasoning_action", visible, sample_id="shared")
+        self.config["fixture_transport"] = False
+        with mock.patch.dict("os.environ", {}, clear=True):
+            with self.assertRaisesRegex(ClientError, "credential missing"):
+                Client(self.config, self.store).request(ROUTE, "reasoning_action", visible, sample_id="shared")
+
+    def test_failed_request_can_resume_without_colliding_with_attempt_log(self):
+        runner = D2Runner(self.store)
+        rejected = self.client(lambda request: httpx.Response(500))
+        with self.assertRaises(ClientError):
+            rejected.request(ROUTE, "reasoning_action", runner.visible(), sample_id="same")
+        approved = self.client(lambda request: self.response(request, {
+            "action": "REQUIRE", "params": {"query": POLICY_FACT}}))
+        result = approved.request(ROUTE, "reasoning_action", runner.visible(), sample_id="same")
+        self.assertFalse(result["replay"])
+        attempts = [row["attempt"]["status"] for row in self.store.records("raw") if "attempt" in row]
+        self.assertEqual(attempts, [500, 200])
+
+    def test_d2_replays_captured_matching_require_without_admitting_http_fixture(self):
+        runner = D2Runner(self.store)
+        client = self.client(lambda request: self.response(request, {
+            "action": "REQUIRE", "params": {"query": POLICY_FACT}}))
+        visible = runner.visible()
+        result = client.request(ROUTE, "reasoning_action", visible, sample_id="captured")
+        run = stage_d2(self.store, request_hash=result["request_hash"])
+        self.assertEqual(run["status"], "PASS")
+        self.assertEqual(run["record"]["mode"], "synthetic-fixture")
+        self.assertEqual(run["record"]["usage"]["tokens"], 20)
+        self.assertEqual(verify_staged_d2(self.store, run["record"])["request_hash"], result["request_hash"])
+
+        other = client.request(ROUTE, "reasoning_action", dict(visible, description="unrelated order"),
+                               sample_id="wrong-slice")
+        self.assertEqual(stage_d2(self.store, request_hash=other["request_hash"])["status"], "FAIL")
+        from data_factory.dataset_export import export
+        manifest = export([run["record"]], self.store.root / "blocked",
+                          current_versions=run["record"]["versions"])
+        self.assertEqual(manifest["filters"], {"mock_or_fixture": 1})
