@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"What is the exact input type for dict_from_cookiejar? The catalog provides no matching contract for a cookie jar type. Please specify the input type (e.g., http.cookiejar.CookieJar) and the expected output dictionary format (keys and value types).","reason":"missing fact or decision recorded"}

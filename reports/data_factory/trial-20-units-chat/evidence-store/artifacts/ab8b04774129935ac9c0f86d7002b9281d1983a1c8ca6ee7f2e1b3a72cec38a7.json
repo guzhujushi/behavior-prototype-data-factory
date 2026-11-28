@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"Which HTTP library and version should be used (e.g., requests 2.x)? The catalog does not include a session/GET function, and the task requires a specific library. Please provide the exact library name and version, or confirm that the standard 'requests' library is acceptable.","reason":"missing fact or decision recorded"}

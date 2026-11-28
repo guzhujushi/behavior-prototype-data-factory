@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"What is the exact input domain for is_valid_sku? Specifically, what are the valid SKU formats and the structure of the 'batches' input (e.g., list of strings, list of objects with SKU fields)?","reason":"missing fact or decision recorded"}

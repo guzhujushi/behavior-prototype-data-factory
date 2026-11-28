@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"What is the exact input domain for join_options? Specifically, what are the allowed option spellings (e.g., single-dash, double-dash, slash-prefixed) and the expected output format for the help display? Also, what should the function return or report regarding slash-prefixed options?","reason":"missing fact or decision recorded"}

@@ -1,0 +1,1 @@
+{"children":["trial-list-pagination:validate-inputs","trial-list-pagination:compute-slice","trial-list-pagination:assemble-result"],"gate":"PASS","reason":"decomposition recorded"}

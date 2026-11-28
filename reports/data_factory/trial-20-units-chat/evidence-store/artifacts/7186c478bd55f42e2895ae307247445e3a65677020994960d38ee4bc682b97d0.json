@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"Specify the exact input domain for the allocate function: the types and constraints for SKU, required quantity, and the list of batches (including batch reference and available quantity fields). Also specify the exact error type and message for OutOfStock.","reason":"missing fact or decision recorded"}
