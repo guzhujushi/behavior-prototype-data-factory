@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 configs/.env
 /tmp/
+
+# Runtime review index; the portable pending JSONL is tracked.
+/data/index.sqlite*

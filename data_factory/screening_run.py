@@ -35,7 +35,7 @@ def main():
     (destination / 'candidates.jsonl').write_text(''.join(canonical(row) + '\n' for row in records))
     results = [save_project_candidate(row) for row in records]
     (destination / 'run.json').write_text(canonical({'status': 'complete', 'candidate_count': len(records),
-                                                   'saves': results, 'network': 'GitHub public API only'}) + '\n')
+                                                   'saves': results, 'network': 'authenticated gh api only'}) + '\n')
     print(canonical(results))
 
 

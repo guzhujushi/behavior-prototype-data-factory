@@ -38,25 +38,52 @@ def parse_license(metadata, text):
     return detected
 
 
+def readme_summary(text):
+    """Extract Markdown/RST paragraphs, never interpret commands, links or directives."""
+    lines = text.splitlines()
+    paragraphs = []
+    current = []
+    fenced = False
+    for index, raw in enumerate(lines):
+        line = raw.strip()
+        if line.startswith("```"):
+            fenced = not fenced
+            line = ""
+        heading = (index + 1 < len(lines) and
+                   re.fullmatch(r"[=~^-]{3,}", lines[index + 1].strip()))
+        ignored = (fenced or heading or not line or line.startswith(("#", "..", ":", "|", "!", "[", "<"))
+                   or re.fullmatch(r"[=~^*-]{3,}", line) or raw.startswith(("    ", "\t")))
+        if ignored:
+            if current:
+                paragraphs.append(" ".join(current))
+                current = []
+        else:
+            current.append(line)
+    if current:
+        paragraphs.append(" ".join(current))
+    purpose = next((p for p in paragraphs if len(p) >= 40 and re.search(r"[A-Za-z]{3}", p)), "UNKNOWN")
+    usage = "UNKNOWN"
+    for index, line in enumerate(lines):
+        title = re.sub(r"^#+\s*", "", line.strip()).rstrip("# ").lower()
+        if title in {"usage", "quickstart", "quick start", "getting started", "example", "examples", "installation"}:
+            usage = "\n".join(lines[index:index + 24])[:3000]
+            break
+    return purpose[:2000], usage
+
+
 def parse_repository(item, commit, files, readme, license_text, *, now=None):
     if not re.fullmatch(r"[a-f0-9]{40}", commit):
         raise ValueError("exact commit required")
     now = now or datetime.now(timezone.utc)
     created = datetime.fromisoformat(item["created_at"].replace("Z", "+00:00"))
     tests = [p for p in files if re.search(r"(^|/)(tests?(/|_)|test_[^/]+\.|[^/]+_test\.)", p, re.I)]
-    lines = [line.strip() for line in readme.splitlines() if line.strip()]
-    prose = [line for line in lines if not line.startswith(("#", "!", "[", "<", "```"))]
-    usage = "UNKNOWN"
-    for index, line in enumerate(lines):
-        if re.match(r"^#+\s+(usage|quick.?start|getting started|example)", line, re.I):
-            usage = "\n".join(lines[index:index + 16])[:3000]
-            break
+    purpose, usage = readme_summary(readme)
     return {"repo": {"url": "https://github.com/" + item["full_name"], "commit": commit,
                      "license": parse_license(item.get("license"), license_text),
                      "stars": item["stargazers_count"], "age": max(0, (now-created).days),
                      "archived": item["archived"],
                      "fork": (item.get("parent") or {}).get("html_url", "UNKNOWN") if item.get("fork") else None},
-            "description": item.get("description") or "UNKNOWN", "purpose": prose[0][:2000] if prose else "UNKNOWN",
+            "description": item.get("description") or "UNKNOWN", "purpose": purpose,
             "usage": usage, "has_tests": bool(tests), "files": files,
             "evidence": [f"tests: has_tests={bool(tests)}; files={tests[:20]}",
                          f"README: sha256={digest(readme)}; untrusted text; not executed",
@@ -73,6 +100,7 @@ def github_search(goal, *, language="Python", minimum_stars=0, network_enabled=F
     All file reads use blob SHAs from the pinned tree, never README supplied paths.
     """
     import httpx
+    from .common.github import GitHubAPI, rate_limit_delay, wait_for_reset
     config = config or {"network_enabled": network_enabled, "max_total_calls": 60}
     if not config.get("network_enabled", False):
         raise ValueError("GitHub network access disabled")
@@ -81,17 +109,27 @@ def github_search(goal, *, language="Python", minimum_stars=0, network_enabled=F
     expression = query(goal, language, minimum_stars)
     budget = config.get("max_total_calls", 20)
     calls = 0
-    with httpx.Client(transport=transport, timeout=20, trust_env=False, follow_redirects=False) as client:
+    api = (httpx.Client(transport=transport, timeout=20, trust_env=False, follow_redirects=False)
+           if transport is not None else GitHubAPI())
+    with api as client:
         def get(path, params=None):
             nonlocal calls
-            if calls >= budget:
-                raise ValueError("GitHub call budget exhausted")
-            calls += 1
-            response = client.get("https://api.github.com" + path, params=params,
-                                  headers={"Accept": "application/vnd.github+json"})
-            if response.status_code != 200:
-                raise ValueError(f"GitHub request failed: HTTP {response.status_code}")
-            return response.json()
+            while True:
+                if calls >= budget:
+                    raise ValueError("GitHub call budget exhausted")
+                calls += 1
+                response = client.get("https://api.github.com" + path, params=params,
+                                      headers={"Accept": "application/vnd.github+json"})
+                delay = rate_limit_delay(response)
+                if delay is not None:
+                    # Do not sleep if the next request is forbidden by our budget.
+                    if calls >= budget:
+                        raise ValueError("GitHub call budget exhausted while rate limited")
+                    wait_for_reset(delay)
+                    continue
+                if response.status_code != 200:
+                    raise ValueError(f"GitHub request failed: HTTP {response.status_code}")
+                return response.json()
         if repositories is None:
             items = get("/search/repositories", {"q": expression, "per_page": 5})["items"]
             repositories = [item["full_name"] for item in items]
@@ -123,8 +161,10 @@ def github_search(goal, *, language="Python", minimum_stars=0, network_enabled=F
                 if blob.get("size", 0) > 200000 or blob.get("encoding") != "base64":
                     return ""
                 return base64.b64decode(blob["content"]).decode("utf-8", errors="replace")
-            row = parse_repository(item, commit, sorted(blobs), read(r"^readme(?:\.|$)"),
-                                   read(r"^(license|copying)(?:\.|$)"))
+            readme = read(r"^readme(?:\.|$)")
+            license_text = read(r"^(license|copying)(?:\.|$)")
+            row = parse_repository(item, commit, sorted(blobs), readme, license_text)
+            row["source_texts"] = {"README": readme, "LICENSE": license_text}
             row["evidence"].extend(file_evidence)
             result.append(row)
         return result

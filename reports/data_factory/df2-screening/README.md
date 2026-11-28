@@ -4,17 +4,36 @@ Branch: `codex/df2-screening-agent`, based on main `8e0bac6`.
 
 ## Acceptance status
 
-Implementation and local regression complete. **Real repository acceptance is blocked, not passed.**
-On 2026-11-28 the official anonymous GitHub API returned HTTP 403 with remaining
-quota 0; reset advertised as 11:40:45 UTC. Sandbox DNS also requires network
-approval. No GitHub CLI login is configured. No candidate output is fabricated.
-Attempted targets: mahmoud/boltons, more-itertools/more-itertools, pallets/click.
-See [run.json](./run.json). No API keys or environment configuration were read.
+Three real repositories successfully inspected using **authenticated `gh api`**.
+The earlier anonymous HTTP 403 blocker is resolved. No token was read into Python,
+printed, or persisted. No paid provider was called and no external code was run.
+
+| Repository | Pinned commit | License | has_tests | Result |
+|---|---|---|---|---|
+| mahmoud/boltons | d31d821d56c8f7756af9c30a864077f2e5855321 | UNKNOWN | true | pending, license risk blocks admission |
+| more-itertools/more-itertools | aa9977698a5e6ae15d3fdfac08a5fc5621c4e179 | MIT | true | pending |
+| pallets/click | 08b803cf32ceb2ae6a772c62d5da42757a897d44 | BSD-3-Clause | true | excluded; not saved as review candidate |
+
+All three pass schema validation and retain `review_status: pending`.
+Boltons API metadata says NOASSERTION; the license is conservatively UNKNOWN with
+an explicit risk despite retaining its LICENSE text. Nothing is approved.
+
+Outputs: [candidate records](./candidates.jsonl), [source metadata and README/LICENSE
+text](./metadata.json), [per-field audit](./audit.json), [run result](./run.json).
+The fixed review destination is [projects.jsonl](../../../data/review/projects.jsonl):
+exactly two pending records and zero reviewer events; excluded click is absent.
+`has_tests` comes from each complete pinned file inventory (114 / 39 / 179 files),
+not from repository descriptions. Presence does not establish reproducibility;
+independent execution and incomplete lineage remain explicit human-review risks.
+
+The real run exposed RST section underline parsing; the parser now skips headings,
+separators and directives and extracts full descriptive paragraphs. A regression
+covers RST, Markdown fences and untrusted text. Raw text is only evidence.
 
 ## Re-run after API quota resets
 
 Create a trusted temporary copy of the normal config with `network_enabled: true`
-and `max_total_calls: 20` (original config remains offline and unchanged), then:
+and `max_total_calls: 30` (original config remains offline and unchanged), then:
 
 ```sh
 .venv-df/bin/python -B -m data_factory.screening_run --config TRUSTED_CONFIG.json \
@@ -58,16 +77,24 @@ as a successful current run even if output from an older run exists.
   review events do not rewrite candidates. Excluded records return excluded.
 - Public API has a separate in-memory request count bounded by max_total_calls;
   no model requests or paid routes are needed. Live CLI proposals enforce enabled
-  network and free bulk routing. No retries bypass an API rate-limit response.
+  network and free bulk routing. All live GitHub API reads use `gh api` with the
+  logged-in token; httpx transports remain only for offline unit fixtures.
+  Every search sleeps 2 seconds before requesting. A quota 403/429 waits until
+  X-RateLimit-Reset (+1 second); Retry-After is supported for secondary limits.
+  Missing reset information or generic permission 403 fails safely. Retried
+  calls count against the configured request budget. No immediate retry occurs.
 
 ## Tests
 
-Normal and optimized full suites: 79 tests each, 78 passed and 1 skipped
-(dataset extras absent). Baseline 75 plus 4 new screening tests.
+Normal and optimized full suites: 84 tests each, 83 passed and 1 skipped
+(dataset extras absent). Baseline 75 plus 9 new screening/transport tests.
 D1/D2 oracle: 6 passed. Logs: [normal](./tests-normal.txt),
 [optimized](./tests-optimized.txt), [d1-d2](./tests-d1-d2.txt).
 
 New tests cover query validation, real inventory parsing, license agreement and
 UNKNOWN, pinned tree requests, network/budget guards, exclusion, fixed-save
 parameter rejection, schema rejection of approvals, and untrusted text retention
-without execution. Existing CLI/deduplication/reviewer-event tests remain passing.
+without execution. Transport tests also verify authenticated CLI arguments,
+search spacing, reset waits, quota retry budgets, ordinary permission denials,
+and redaction of authentication errors. Existing CLI/deduplication/reviewer-event
+tests remain passing.
