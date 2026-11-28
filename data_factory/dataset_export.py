@@ -1,6 +1,7 @@
 """Quality filtering and lineage grouping for stable JSONL and optional Parquet."""
 import argparse
 import collections
+import hashlib
 import json
 from pathlib import Path
 
@@ -38,12 +39,52 @@ def groups(records):
     return {record["record_id"]: identity[root(i)] for i, record in enumerate(records)}
 
 
+def lineage_index(records):
+    """Build a deterministic repo/clone/family group index over every candidate view."""
+    records = list(records)
+    record_ids = [record["record_id"] for record in records]
+    if len(set(record_ids)) != len(record_ids):
+        raise ValueError("duplicate record_id in lineage index")
+    mapping = groups(records)
+    members = collections.defaultdict(list)
+    for record in records:
+        members[mapping[record["record_id"]]].append(record)
+    group_entries = {}
+    for group, rows in sorted(members.items()):
+        group_entries[group] = {
+            "record_ids": sorted(row["record_id"] for row in rows),
+            "lineages": sorted({lineage_key(value) for row in rows for value in row["lineage"]}),
+            "clone_hashes": sorted({value for row in rows for value in row["clone_hashes"]}),
+            "task_families": sorted({row["task_family"] for row in rows}),
+            "task_ids": sorted({row["task_id"] for row in rows}),
+            "trajectory_ids": sorted({row["trajectory_id"] for row in rows}),
+        }
+    record_entries = {}
+    for record in records:
+        group = mapping[record["record_id"]]
+        record_entries[record["record_id"]] = {
+            "group": group,
+            "lineages": sorted({lineage_key(value) for value in record["lineage"]}),
+            "clone_hashes": sorted(set(record["clone_hashes"])),
+            "task_family": record["task_family"],
+            "task_id": record["task_id"],
+            "trajectory_id": record["trajectory_id"],
+        }
+    index = {"schema_version": "df-lineage-index-0.1", "groups": group_entries,
+             "records": record_entries}
+    index["sha256"] = digest(index)
+    return index
+
+
 def export(records, destination, *, debug=False, current_versions, exclusions_verified=False,
-           excluded_lineages=(), parquet=False, admission=None):
+           excluded_lineages=(), parquet=False, admission=None, lineage_index_output=None):
     records = list(records)
     for record in records:
         validate("task_record", record)
     mapping = groups(records)  # Build before filtering so alternate views remain in the same split.
+    if lineage_index_output is None:
+        lineage_index_output = bool(getattr(admission, "lineage_index_enabled", False))
+    lineage = lineage_index(records) if lineage_index_output else None
     blocked_lineages = {lineage_key(name) for name in excluded_lineages}
     blocked_groups = {mapping[row["record_id"]] for row in records
                       if any(lineage_key(name) in blocked_lineages for name in row["lineage"])}
@@ -116,10 +157,13 @@ def export(records, destination, *, debug=False, current_versions, exclusions_ve
                               "prompt": row["prompt"], "completion": row["completion"],
                               "metadata_json": canonical(metadata)})
     files = {}
+    if lineage is not None:
+        index_path = directory / "lineage_index.json"
+        index_path.write_text(canonical(lineage) + "\n", encoding="utf-8")
+        files[index_path.name] = hashlib.sha256(index_path.read_bytes()).hexdigest()
     for split, rows in splits.items():
         path = directory / (split + ".jsonl")
         path.write_text("".join(canonical(row) + "\n" for row in rows), encoding="utf-8")
-        import hashlib
         files[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
         if parquet:
             import pyarrow as pa
@@ -152,6 +196,8 @@ def main():
     parser.add_argument("--versions", type=Path, required=True)
     parser.add_argument("--store", type=Path, help="operator-controlled staging Store")
     parser.add_argument("--admission", type=Path, help="trusted v0.1 exclusion table and row reviews")
+    parser.add_argument("--admission-kind", choices=("d2", "m3"),
+                        help="explicit export lane; inferred from an m3 policy when omitted")
     args = parser.parse_args()
     from .common.schema import parse
     if (args.store is None) != (args.admission is None):
@@ -159,8 +205,9 @@ def main():
     admission = None
     if args.store is not None:
         from .common.storage import Store
-        from .training_admission import D2Admission
-        admission = D2Admission(Store(args.store), parse(args.admission.read_text()))
+        from .training_admission import make_admission
+        policy = parse(args.admission.read_text())
+        admission = make_admission(Store(args.store), policy, kind=args.admission_kind)
     rows = [parse(line) for line in args.records.read_text().splitlines()]
     print(canonical(export(rows, args.destination, debug=args.debug, parquet=args.parquet,
                            current_versions=parse(args.versions.read_text()), admission=admission)))

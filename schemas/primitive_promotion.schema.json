@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "promotion_id",
+    "candidate_id",
+    "candidate_sha256",
+    "sequence",
+    "from_state",
+    "to_state",
+    "authority",
+    "created_at",
+    "reason",
+    "evidence_refs",
+    "catalog_sha256",
+    "exclusion_sha256",
+    "previous_promotion_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "df-0.1"},
+    "promotion_id": {"$ref": "#/$defs/hash"},
+    "candidate_id": {"$ref": "#/$defs/hash"},
+    "candidate_sha256": {"$ref": "#/$defs/hash"},
+    "sequence": {"type": "integer", "minimum": 0},
+    "from_state": {"enum": ["Candidate", "Verified"]},
+    "to_state": {"enum": ["Verified", "Reusable"]},
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": {"enum": ["trusted-program", "human-reviewer"]},
+        "id": {"type": "string", "minLength": 1}
+      }
+    },
+    "created_at": {"type": "string", "minLength": 1},
+    "reason": {"type": "string", "minLength": 1},
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/hash"}
+    },
+    "catalog_sha256": {"$ref": "#/$defs/hash"},
+    "exclusion_sha256": {"$ref": "#/$defs/hash"},
+    "previous_promotion_sha256": {
+      "anyOf": [
+        {"$ref": "#/$defs/hash"},
+        {"type": "null"}
+      ]
+    }
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

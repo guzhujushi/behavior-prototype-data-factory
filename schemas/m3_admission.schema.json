@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "reviews"],
+  "properties": {
+    "version": {"const": "m3-admission-0.1"},
+    "reviews": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[0-9a-f]{64}$"},
+      "additionalProperties": {"$ref": "#/$defs/review"}
+    }
+  },
+  "$defs": {
+    "nonempty": {"type": "string", "pattern": "\\S"},
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewer",
+        "decision",
+        "license",
+        "contamination",
+        "license_evidence",
+        "contamination_evidence",
+        "reviewed_at"
+      ],
+      "properties": {
+        "reviewer": {"$ref": "#/$defs/nonempty"},
+        "decision": {"enum": ["approved", "rejected", "pending"]},
+        "license": {"enum": ["allowed", "denied", "UNKNOWN"]},
+        "contamination": {"enum": ["clean", "excluded", "UNKNOWN"]},
+        "license_evidence": {"$ref": "#/$defs/nonempty"},
+        "contamination_evidence": {"$ref": "#/$defs/nonempty"},
+        "reviewed_at": {"$ref": "#/$defs/nonempty"},
+        "note": {"type": "string"}
+      }
+    }
+  }
+}

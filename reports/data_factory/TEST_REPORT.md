@@ -48,3 +48,17 @@ python -B -m data_factory.smoke_dataset examples/data-factory-demo/datasets-debu
 ## 验收结论
 
 DF0–DF6 的准备接口及所列受限路径已实际交付。DF-T17 的真实 Runtime 条件未验收；DF-T16/18 的 Mock 不能作为真实教师业务轨迹。正式 Primitive 晋升、独立证据导入、训练准入、远程 Provider 端点兼容、真实污染排除和公共项目安全执行继续阻塞，详见 BLOCKERS.md。本报告不授予正式批量试产或训练资格。
+
+## 2026-11-28 全链路任务 3 复测
+
+任务 3 在 `codex/chain-promotion-export` 上增加 M2 可信晋升、冻结排除表检查、lineage/clone 索引和通用 M3 导出准入；D2 通道保持原行为。本次新增 16 项单元测试，并执行一次由本地夹具驱动的端到端演练。详细结果见 `PROMOTION_EXPORT_REPORT.md`。
+
+```bash
+.venv-df/bin/python -B -m unittest discover -s tests -v
+# Ran 132 tests in 74.104s
+# OK (skipped=1)
+```
+
+结果为 131 项通过、1 项因可选 Dataset 依赖缺失按原设计跳过；既有 116 项基线全部保持通过，D1/D2 相关回归 16 项全部通过（其中 D2 6 项）。本次未调用真实教师或外部 API，未消耗 API 额度，未新增依赖。
+
+正式导出默认关闭的边界不变。演练中 Mock 记录虽为 `terminal=PASS` 且带本地审核，仍以 `mock_or_fixture` 拒绝；只有在本地 real-mode-shaped fixture、可信审核、可重放轨迹和完整证据同时满足时才验证到放行路径。该 fixture 不是真实教师业务轨迹，不构成质量或泛化验收。

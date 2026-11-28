@@ -18,3 +18,7 @@ v0.1.1 为当前工作目录（v0.1 原样保留）。timeout_seconds=180。
 sha256sum behavior_proto/data/primitives.json configs/data_factory.json
 # 与上表比对，不一致 = 快照已变，须先升级版本再继续
 ```
+
+## 后续实现状态
+
+2026-11-28 任务 3 已接通可信 Primitive 晋升：模型输入只能生成 Candidate，Verified/Reusable 必须由可信程序或人工持独立测试、许可、污染与复用证据逐级触发，并记录到 `primitive_promotions`。本文件列出的种子与配置 hash 未因该实现改变。

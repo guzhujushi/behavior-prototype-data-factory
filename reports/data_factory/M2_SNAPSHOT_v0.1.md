@@ -31,3 +31,5 @@ sha256sum behavior_proto/data/primitives.json configs/data_factory.json
 * 本快照只冻“当前文件”，不冻检索器——真正的可复现检索（BM25/向量）还没建，
   D1 的绑定检查目前是候选级（描述/签名可区分），不是检索器输出。
 * 晋升入口仍未接通：新 Primitive 只能存成 Candidate，不能升 Verified。
+
+> 2026-11-28 后续实现说明：以上两条保留为 v0.1 当时边界，不再代表当前能力。BM25 检索器已合入；`primitive_ingest` 已支持仅由可信程序/人工触发的 `Candidate -> Verified -> Reusable` 晋升，并写入可回查的 `primitive_promotions` 审计历史。本快照列出的种子文件 hash 未改变。

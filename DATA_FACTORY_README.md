@@ -63,6 +63,17 @@ Runner 接受切片计划、单条切片记录或切片记录列表，并保留�
 
 `Store` 的固定 `m3_runs` 通道保存轨迹索引，每一步另有 `events` 记录和 `tasks` 中的 `reasoning_action` 记录。证据记录包含来源引用、结构/人工复核状态、Oracle/verifier 状态、resume 签名、sample ID 及动作/事件/反馈哈希。相同 resume 签名重放已记录轨迹，不重新采样教师。`verify_run()` 会重放动作并核对快照、记录、事件、状态、模式与终局；也支持传入调用方自己的 Oracle/verifier 进行独立复核。Mock/fixture 轨迹始终标记 `training_eligible=false` 且需要人工审核，不得作为正式训练数据导出。
 
+## M3 正式导出准入
+
+`training_admission.M3Admission` 把通用 Runner 的 `reasoning_action` 接到正式导出。审核策略按记录 canonical digest 绑定 reviewer、decision、license 和 contamination 证据，Schema 为 [m3_admission.schema.json](schemas/m3_admission.schema.json)。导出既要求该记录已由可信操作者批准，也要求 Runner 轨迹存在、resume 签名可重放、`verify_run()` 返回 PASS、轨迹与记录终局均为 PASS，并且所有步骤的 mode 都是 `real`。记录必须与 `m3_runs` 中同 ID 的动作逐字段一致；任一条件不满足都不产生正式样本。
+
+```bash
+python3.12 -m data_factory.dataset_export records.jsonl /tmp/m3-export \
+  --versions versions.json --store /tmp/m3-local --admission m3-policy.json --admission-kind m3
+```
+
+M3 正式导出同时写出 `lineage_index.json`，按仓库别名、lineage、clone hash、任务族、任务和轨迹建立确定性连通分组，manifest 记录文件哈希。命中冻结污染表的来源会阻断整个连通组。`training_eligible=false` 的 Mock/fixture 记录即使经过审核也以 `mock_or_fixture` 拒绝；没有显式准入时正式导出仍默认关闭。D2 继续使用原 `D2Admission`，且不写 M3 lineage 索引。
+
 发现入口读取固定 metadata fixture；`discover_projects.github_search` 提供官方 GitHub API 元数据适配，必须显式设置 network_enabled。搜索结果尚未获取 commit、README 或测试时保留 UNKNOWN，首轮精筛和版本固定仍由审核者补齐。所有公网仓库只进入静态输入。
 
 ## 多 Provider 请求
@@ -87,7 +98,7 @@ Runner 接受切片计划、单条切片记录或切片记录列表，并保留�
 
 `ValidatorAdapter.apply_patch(base, proposal, authorized_ids)` 检查前置 revision、目标白名单、源跨度及全部现有接口/契约/资源义务，构造隔离候选并真实调用 v0.2 validator，保存 staging 或 local_validated 标签。跨源语义保真需另关联独立 oracle。正式提交需可信调用方检查 gate 后使用 `Store.commit(name, expected_revision, bundle)`，CAS 原子切换 immutable artifact 指针。拒绝的候选不会覆盖基线。
 
-入库使用独立 Candidate 表，读取只读种子 snapshot；模型不能设置 Verified。M2 的正式晋升入口尚未连接。
+入库使用独立 Candidate 表，读取只读种子 snapshot；模型提交始终只能是 Candidate。`primitive_ingest.ingest()` 在保存前强制读取冻结的 `reports/data_factory/EXCLUSION_v0.1.md`，项目名或固定 commit 等结构化来源命中时只写 quarantine，不写 Primitive。只有可信程序或人工审核者能调用 `promote()`，且必须沿 `Candidate -> Verified -> Reusable` 逐级晋升；Verified 需要独立 PASS 测试、允许的许可和绑定 candidate 的当前排除表证据，Reusable 需要独立 PASS 复用证据。每次晋升写入固定 `primitive_promotions` 通道，保存 authority、时间、理由、证据引用、catalog/排除表哈希和前置晋升 ID；`primitive_status()` 可回查完整历史。
 
 ## Dataset 示例与读回
 
@@ -96,6 +107,6 @@ python3.12 -m data_factory.dataset_export examples/data-factory-demo/records.jso
 python3.12 -m data_factory.smoke_dataset examples/data-factory-demo/datasets-debug
 ```
 
-标准字段为 sample_id、task_type、trajectory_id、step、prompt、completion、metadata_json。completion-only loss mask 在 metadata 中作为分词前约定，实际 tokenizer mask 未执行。metadata 保留版本、质量及 null 学生 logprob。相同仓库别名、fork lineage、clone hash、任务族、任务和完整轨迹做连通分组后切分。正式导出的 D2 路径见 [D2 试运行和审核流程](examples/d2/README.md)，未准入的数据继续返回各自的过滤原因。
+标准字段为 sample_id、task_type、trajectory_id、step、prompt、completion、metadata_json。completion-only loss mask 在 metadata 中作为分词前约定，实际 tokenizer mask 未执行。metadata 保留版本、质量及 null 学生 logprob。相同仓库别名、fork lineage、clone hash、任务族、任务和完整轨迹做连通分组后切分；M3 导出会额外写 `lineage_index.json`，D2 输出保持不变。正式导出的 D2 路径见 [D2 试运行和审核流程](examples/d2/README.md)，未准入的数据继续返回各自的过滤原因。
 
-[真实测试报告](reports/data_factory/TEST_REPORT.md) · [审查与依赖](reports/data_factory/DATA_FACTORY_AUDIT.md) · [Scorer 报告](reports/data_factory/SCORER_REPORT.md) · [阻塞项](reports/data_factory/BLOCKERS.md)
+[真实测试报告](reports/data_factory/TEST_REPORT.md) · [晋升与导出报告](reports/data_factory/PROMOTION_EXPORT_REPORT.md) · [审查与依赖](reports/data_factory/DATA_FACTORY_AUDIT.md) · [Scorer 报告](reports/data_factory/SCORER_REPORT.md) · [阻塞项](reports/data_factory/BLOCKERS.md)
