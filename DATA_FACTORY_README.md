@@ -40,6 +40,29 @@ candidates = retrieve(
 
 排序分数相同时按 Primitive ID 稳定排序；可注入 catalog 夹具且不会修改输入。`make_retriever("bm25")` 返回同一实现，`make_retriever("vector")` 为后续向量检索保留接口，当前明确抛出 `NotImplementedError`。
 
+## M3 Runner（通用、可重放）
+
+`data_factory.runner` 提供与传输层无关的通用 M3 Runner：调用方提供任务、`base_revision` 和教师 Policy；Runner 每轮只接受一个结构化 `reasoning_action`，维护 Workspace 状态，并把决策前快照、可见 slice、候选、动作、真实反馈、后置状态、剩余预算和证据写入 Store。现有 `Policy` 的 `propose(task, *, base_revision, sample_id)` 可直接使用。
+
+```python
+from data_factory.common.storage import Store
+from data_factory.reverse_translate import analyze_slices
+from data_factory.runner import M3Runner, verify_run
+
+store = Store("/tmp/m3-local")
+plan = analyze_slices(source, "selected-source.py")
+run = M3Runner(
+    store, task, base_revision, policy, slicing=plan,
+    oracle=binding_oracle, verifier=independent_verifier,
+    resume="m3-job-1",
+).run()
+evidence = verify_run(store, run)
+```
+
+Runner 接受切片计划、单条切片记录或切片记录列表，并保留目标、依赖符号、定义/引用范围、文件和源码哈希。没有切片、切片目标不匹配或 slice 证据不完整时，显式回退 full，原因同时写入 `context_note` 和 `slicing.fallback`。Primitive 候选由 `retriever.py` 的 BM25 生成并记录 `score`、`matched_terms`、`retriever`；绑定必须由独立的 `BindingOracle` 判为 `PASS`，检索器本身不能建立绑定。缺少 Oracle 时绑定为 `UNKNOWN`；缺少独立 verifier 时 `VERIFY` 为 `UNKNOWN`，`CLOSE` 不能通过。状态改变后旧的 `VERIFY` 结果失效。
+
+`Store` 的固定 `m3_runs` 通道保存轨迹索引，每一步另有 `events` 记录和 `tasks` 中的 `reasoning_action` 记录。证据记录包含来源引用、结构/人工复核状态、Oracle/verifier 状态、resume 签名、sample ID 及动作/事件/反馈哈希。相同 resume 签名重放已记录轨迹，不重新采样教师。`verify_run()` 会重放动作并核对快照、记录、事件、状态、模式与终局；也支持传入调用方自己的 Oracle/verifier 进行独立复核。Mock/fixture 轨迹始终标记 `training_eligible=false` 且需要人工审核，不得作为正式训练数据导出。
+
 发现入口读取固定 metadata fixture；`discover_projects.github_search` 提供官方 GitHub API 元数据适配，必须显式设置 network_enabled。搜索结果尚未获取 commit、README 或测试时保留 UNKNOWN，首轮精筛和版本固定仍由审核者补齐。所有公网仓库只进入静态输入。
 
 ## 多 Provider 请求
