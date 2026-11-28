@@ -1,0 +1,12 @@
+{
+  "calls": 20,
+  "limit": 20,
+  "reserved_money": 0.0,
+  "teacher": "school deepseek-chat",
+  "timeout_seconds": 360,
+  "retries": 0,
+  "response_mode": "json with local schema in prompt",
+  "store_root": "/tmp/df-chat-r2-store",
+  "formal_export_enabled": false,
+  "training_rows": 0
+}

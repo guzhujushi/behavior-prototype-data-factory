@@ -1,0 +1,79 @@
+{
+  "unit": "T8",
+  "context": {
+    "requested": "slice",
+    "used": "full",
+    "note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "context_note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "no top-level function has a supported dependency-safe slice"
+      }
+    },
+    "slice_records": [],
+    "slice_ids": [],
+    "targets": [],
+    "dependency_symbols": [],
+    "ranges": [],
+    "source_sha256": [],
+    "unsupported": []
+  },
+  "retrieval": {
+    "query": "Apply a percentage discount to an order total: given a total and a discount percent (0-100), return the discounted total rounded to 2 decimals; if the result is negative, return 0. trial-order-discount",
+    "retriever": "bm25",
+    "limit": 5,
+    "candidate_ids": [
+      "int.clamp_nonnegative",
+      "int.to_text",
+      "int.increment",
+      "str.strip",
+      "db.lookup"
+    ],
+    "scores": {
+      "int.clamp_nonnegative": 7.484456812863682,
+      "int.to_text": 4.814539637810697,
+      "int.increment": 2.337562526962231,
+      "str.strip": 1.4119568969756016,
+      "db.lookup": 1.2087898977153133
+    },
+    "matched_terms": {
+      "int.clamp_nonnegative": [
+        "a",
+        "negative",
+        "result",
+        "to"
+      ],
+      "int.to_text": [
+        "an",
+        "decimal",
+        "to"
+      ],
+      "int.increment": [
+        "an",
+        "to"
+      ],
+      "str.strip": [
+        "and"
+      ],
+      "db.lookup": [
+        "and"
+      ]
+    }
+  },
+  "max_steps": 10,
+  "run_status": "NOT_RUN",
+  "terminal": "NOT_RUN",
+  "replay_verified": false,
+  "error": "retry budget exhausted",
+  "observation": "Teacher run unavailable; not a measured gate.",
+  "admission": {
+    "formal_export_enabled": false,
+    "training_rows": 0
+  }
+}

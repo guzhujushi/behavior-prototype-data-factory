@@ -1,0 +1,1 @@
+{"action":"DECOMPOSE","base_revision":"1d7d7b13ae47773088c87949e84cd7ff8c522da97e1cdabcbe6e49ecae5a3f54","dependencies":[],"obligations":["root"],"params":{"children":["Lower.input_validation","Lower.case_conversion"]},"rationale":"The task requires validating the input type and then performing the case conversion, which are distinct and necessary subtasks.","target":"Lower"}

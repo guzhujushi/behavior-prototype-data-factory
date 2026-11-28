@@ -1,0 +1,1212 @@
+{
+  "unit": "T19",
+  "context": {
+    "requested": "slice",
+    "used": "slice",
+    "note": "dependency-safe slices selected: 1 component(s), 1 target(s)",
+    "context_note": "dependency-safe slices selected: 1 component(s), 1 target(s)",
+    "slicing": {
+      "status": "sliced",
+      "filename": "voluptuous/voluptuous/util.py",
+      "slices": [
+        {
+          "slice_id": "slice:0a00a035891565a9",
+          "targets": [
+            "fn:Lower"
+          ],
+          "ranges": [
+            {
+              "file": "voluptuous/voluptuous/util.py",
+              "line": 16,
+              "column": 0,
+              "end_line": 23,
+              "end_column": 25
+            }
+          ],
+          "symbols": {
+            "fn:Lower": {
+              "parameters": [
+                {
+                  "name": "v",
+                  "referenced": true,
+                  "assigned": false,
+                  "declared_global": false
+                }
+              ],
+              "locals": [],
+              "free": [],
+              "globals": [
+                {
+                  "name": "str",
+                  "referenced": true,
+                  "assigned": false,
+                  "declared_global": false
+                }
+              ],
+              "imports": [],
+              "other": []
+            }
+          },
+          "dependency_symbols": [
+            "str"
+          ],
+          "dependencies": [
+            {
+              "name": "str",
+              "kind": "builtin",
+              "target": null,
+              "definition_range": null,
+              "reference_ranges": [
+                {
+                  "file": "voluptuous/voluptuous/util.py",
+                  "line": 16,
+                  "column": 13,
+                  "end_line": 16,
+                  "end_column": 16
+                },
+                {
+                  "file": "voluptuous/voluptuous/util.py",
+                  "line": 16,
+                  "column": 21,
+                  "end_line": 16,
+                  "end_column": 24
+                },
+                {
+                  "file": "voluptuous/voluptuous/util.py",
+                  "line": 23,
+                  "column": 11,
+                  "end_line": 23,
+                  "end_column": 14
+                }
+              ]
+            }
+          ],
+          "source_sha256": "cd767568de47f4453b4d3a03035c2c73dcf34f7948ffcceddcba77165374dec2"
+        }
+      ],
+      "units": [
+        {
+          "name": "Lower",
+          "qualified_name": "Lower",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "v: str",
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 16,
+            "column": 0,
+            "end_line": 23,
+            "end_column": 25
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          },
+          "symbols": {
+            "parameters": [
+              {
+                "name": "v",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "locals": [],
+            "free": [],
+            "globals": [
+              {
+                "name": "str",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "imports": [],
+            "other": []
+          }
+        },
+        {
+          "name": "Upper",
+          "qualified_name": "Upper",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "v: str",
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 26,
+            "column": 0,
+            "end_line": 33,
+            "end_column": 25
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          },
+          "symbols": {
+            "parameters": [
+              {
+                "name": "v",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "locals": [],
+            "free": [],
+            "globals": [
+              {
+                "name": "str",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "imports": [],
+            "other": []
+          }
+        },
+        {
+          "name": "Capitalize",
+          "qualified_name": "Capitalize",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "v: str",
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 36,
+            "column": 0,
+            "end_line": 43,
+            "end_column": 30
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          },
+          "symbols": {
+            "parameters": [
+              {
+                "name": "v",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "locals": [],
+            "free": [],
+            "globals": [
+              {
+                "name": "str",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "imports": [],
+            "other": []
+          }
+        },
+        {
+          "name": "Title",
+          "qualified_name": "Title",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "v: str",
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 46,
+            "column": 0,
+            "end_line": 53,
+            "end_column": 25
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          },
+          "symbols": {
+            "parameters": [
+              {
+                "name": "v",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "locals": [],
+            "free": [],
+            "globals": [
+              {
+                "name": "str",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "imports": [],
+            "other": []
+          }
+        },
+        {
+          "name": "Strip",
+          "qualified_name": "Strip",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "v: str",
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 56,
+            "column": 0,
+            "end_line": 63,
+            "end_column": 25
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          },
+          "symbols": {
+            "parameters": [
+              {
+                "name": "v",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "locals": [],
+            "free": [],
+            "globals": [
+              {
+                "name": "str",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "imports": [],
+            "other": []
+          }
+        },
+        {
+          "name": "DefaultTo",
+          "qualified_name": "DefaultTo",
+          "kind": "class",
+          "boundary": "top-level-class",
+          "signature": null,
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 66,
+            "column": 0,
+            "end_line": 87,
+            "end_column": 56
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "DefaultTo.__init__",
+          "qualified_name": "DefaultTo.__init__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, default_value, msg: typing.Optional[str]=None",
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 77,
+            "column": 4,
+            "end_line": 79,
+            "end_column": 22
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "DefaultTo.__call__",
+          "qualified_name": "DefaultTo.__call__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, v",
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 81,
+            "column": 4,
+            "end_line": 84,
+            "end_column": 16
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "DefaultTo.__repr__",
+          "qualified_name": "DefaultTo.__repr__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self",
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 86,
+            "column": 4,
+            "end_line": 87,
+            "end_column": 56
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "SetTo",
+          "qualified_name": "SetTo",
+          "kind": "class",
+          "boundary": "top-level-class",
+          "signature": null,
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 90,
+            "column": 0,
+            "end_line": 107,
+            "end_column": 44
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "SetTo.__init__",
+          "qualified_name": "SetTo.__init__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, value",
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 100,
+            "column": 4,
+            "end_line": 101,
+            "end_column": 43
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "SetTo.__call__",
+          "qualified_name": "SetTo.__call__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, v",
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 103,
+            "column": 4,
+            "end_line": 104,
+            "end_column": 27
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "SetTo.__repr__",
+          "qualified_name": "SetTo.__repr__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self",
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 106,
+            "column": 4,
+            "end_line": 107,
+            "end_column": 44
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Set",
+          "qualified_name": "Set",
+          "kind": "class",
+          "boundary": "top-level-class",
+          "signature": null,
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 110,
+            "column": 0,
+            "end_line": 135,
+            "end_column": 22
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Set.__init__",
+          "qualified_name": "Set.__init__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, msg: typing.Optional[str]=None",
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 122,
+            "column": 4,
+            "end_line": 123,
+            "end_column": 22
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Set.__call__",
+          "qualified_name": "Set.__call__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, v",
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 125,
+            "column": 4,
+            "end_line": 132,
+            "end_column": 20
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Set.__repr__",
+          "qualified_name": "Set.__repr__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self",
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 134,
+            "column": 4,
+            "end_line": 135,
+            "end_column": 22
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Literal",
+          "qualified_name": "Literal",
+          "kind": "class",
+          "boundary": "top-level-class",
+          "signature": null,
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 138,
+            "column": 0,
+            "end_line": 154,
+            "end_column": 29
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Literal.__init__",
+          "qualified_name": "Literal.__init__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, lit",
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 139,
+            "column": 4,
+            "end_line": 140,
+            "end_column": 22
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Literal.__call__",
+          "qualified_name": "Literal.__call__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self, value, msg: typing.Optional[str]=None",
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 142,
+            "column": 4,
+            "end_line": 148,
+            "end_column": 27
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Literal.__str__",
+          "qualified_name": "Literal.__str__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self",
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 150,
+            "column": 4,
+            "end_line": 151,
+            "end_column": 28
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "Literal.__repr__",
+          "qualified_name": "Literal.__repr__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "signature": "self",
+          "decorators": [],
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 153,
+            "column": 4,
+            "end_line": 154,
+            "end_column": 29
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        }
+      ],
+      "unsupported": [
+        {
+          "name": "DefaultTo",
+          "kind": "class",
+          "boundary": "top-level-class",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 66,
+            "column": 0,
+            "end_line": 87,
+            "end_column": 56
+          }
+        },
+        {
+          "name": "DefaultTo.__init__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 77,
+            "column": 4,
+            "end_line": 79,
+            "end_column": 22
+          }
+        },
+        {
+          "name": "DefaultTo.__call__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 81,
+            "column": 4,
+            "end_line": 84,
+            "end_column": 16
+          }
+        },
+        {
+          "name": "DefaultTo.__repr__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 86,
+            "column": 4,
+            "end_line": 87,
+            "end_column": 56
+          }
+        },
+        {
+          "name": "SetTo",
+          "kind": "class",
+          "boundary": "top-level-class",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 90,
+            "column": 0,
+            "end_line": 107,
+            "end_column": 44
+          }
+        },
+        {
+          "name": "SetTo.__init__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 100,
+            "column": 4,
+            "end_line": 101,
+            "end_column": 43
+          }
+        },
+        {
+          "name": "SetTo.__call__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 103,
+            "column": 4,
+            "end_line": 104,
+            "end_column": 27
+          }
+        },
+        {
+          "name": "SetTo.__repr__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 106,
+            "column": 4,
+            "end_line": 107,
+            "end_column": 44
+          }
+        },
+        {
+          "name": "Set",
+          "kind": "class",
+          "boundary": "top-level-class",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 110,
+            "column": 0,
+            "end_line": 135,
+            "end_column": 22
+          }
+        },
+        {
+          "name": "Set.__init__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 122,
+            "column": 4,
+            "end_line": 123,
+            "end_column": 22
+          }
+        },
+        {
+          "name": "Set.__call__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 125,
+            "column": 4,
+            "end_line": 132,
+            "end_column": 20
+          }
+        },
+        {
+          "name": "Set.__repr__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 134,
+            "column": 4,
+            "end_line": 135,
+            "end_column": 22
+          }
+        },
+        {
+          "name": "Literal",
+          "kind": "class",
+          "boundary": "top-level-class",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 138,
+            "column": 0,
+            "end_line": 154,
+            "end_column": 29
+          }
+        },
+        {
+          "name": "Literal.__init__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 139,
+            "column": 4,
+            "end_line": 140,
+            "end_column": 22
+          }
+        },
+        {
+          "name": "Literal.__call__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 142,
+            "column": 4,
+            "end_line": 148,
+            "end_column": 27
+          }
+        },
+        {
+          "name": "Literal.__str__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 150,
+            "column": 4,
+            "end_line": 151,
+            "end_column": 28
+          }
+        },
+        {
+          "name": "Literal.__repr__",
+          "kind": "nested-function",
+          "boundary": "L0-only",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 153,
+            "column": 4,
+            "end_line": 154,
+            "end_column": 29
+          }
+        }
+      ],
+      "fallback": {
+        "used": false,
+        "reason": null
+      }
+    },
+    "slice_records": [
+      {
+        "slice_id": "slice:0a00a035891565a9",
+        "targets": [
+          "fn:Lower"
+        ],
+        "ranges": [
+          {
+            "file": "voluptuous/voluptuous/util.py",
+            "line": 16,
+            "column": 0,
+            "end_line": 23,
+            "end_column": 25
+          }
+        ],
+        "symbols": {
+          "fn:Lower": {
+            "parameters": [
+              {
+                "name": "v",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "locals": [],
+            "free": [],
+            "globals": [
+              {
+                "name": "str",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "imports": [],
+            "other": []
+          }
+        },
+        "dependency_symbols": [
+          "str"
+        ],
+        "dependencies": [
+          {
+            "name": "str",
+            "kind": "builtin",
+            "target": null,
+            "definition_range": null,
+            "reference_ranges": [
+              {
+                "file": "voluptuous/voluptuous/util.py",
+                "line": 16,
+                "column": 13,
+                "end_line": 16,
+                "end_column": 16
+              },
+              {
+                "file": "voluptuous/voluptuous/util.py",
+                "line": 16,
+                "column": 21,
+                "end_line": 16,
+                "end_column": 24
+              },
+              {
+                "file": "voluptuous/voluptuous/util.py",
+                "line": 23,
+                "column": 11,
+                "end_line": 23,
+                "end_column": 14
+              }
+            ]
+          }
+        ],
+        "source_sha256": "cd767568de47f4453b4d3a03035c2c73dcf34f7948ffcceddcba77165374dec2"
+      }
+    ],
+    "slice_ids": [
+      "slice:0a00a035891565a9"
+    ],
+    "targets": [
+      "fn:Lower"
+    ],
+    "dependency_symbols": [
+      "str"
+    ],
+    "ranges": [
+      {
+        "file": "voluptuous/voluptuous/util.py",
+        "line": 16,
+        "column": 0,
+        "end_line": 23,
+        "end_column": 25
+      }
+    ],
+    "source_sha256": "cd767568de47f4453b4d3a03035c2c73dcf34f7948ffcceddcba77165374dec2",
+    "unsupported": [
+      {
+        "name": "DefaultTo",
+        "kind": "class",
+        "boundary": "top-level-class",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "voluptuous/voluptuous/util.py",
+          "line": 66,
+          "column": 0,
+          "end_line": 87,
+          "end_column": 56
+        }
+      },
+      {
+        "name": "DefaultTo.__init__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "voluptuous/voluptuous/util.py",
+          "line": 77,
+          "column": 4,
+          "end_line": 79,
+          "end_column": 22
+        }
+      },
+      {
+        "name": "DefaultTo.__call__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "voluptuous/voluptuous/util.py",
+          "line": 81,
+          "column": 4,
+          "end_line": 84,
+          "end_column": 16
+        }
+      },
+      {
+        "name": "DefaultTo.__repr__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "voluptuous/voluptuous/util.py",
+          "line": 86,
+          "column": 4,
+          "end_line": 87,
+          "end_column": 56
+        }
+      },
+      {
+        "name": "SetTo",
+        "kind": "class",
+        "boundary": "top-level-class",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "voluptuous/voluptuous/util.py",
+          "line": 90,
+          "column": 0,
+          "end_line": 107,
+          "end_column": 44
+        }
+      },
+      {
+        "name": "SetTo.__init__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "voluptuous/voluptuous/util.py",
+          "line": 100,
+          "column": 4,
+          "end_line": 101,
+          "end_column": 43
+        }
+      },
+      {
+        "name": "SetTo.__call__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "voluptuous/voluptuous/util.py",
+          "line": 103,
+          "column": 4,
+          "end_line": 104,
+          "end_column": 27
+        }
+      },
+      {
+        "name": "SetTo.__repr__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "voluptuous/voluptuous/util.py",
+          "line": 106,
+          "column": 4,
+          "end_line": 107,
+          "end_column": 44
+        }
+      },
+      {
+        "name": "Set",
+        "kind": "class",
+        "boundary": "top-level-class",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "voluptuous/voluptuous/util.py",
+          "line": 110,
+          "column": 0,
+          "end_line": 135,
+          "end_column": 22
+        }
+      },
+      {
+        "name": "Set.__init__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "voluptuous/voluptuous/util.py",
+          "line": 122,
+          "column": 4,
+          "end_line": 123,
+          "end_column": 22
+        }
+      },
+      {
+        "name": "Set.__call__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "voluptuous/voluptuous/util.py",
+          "line": 125,
+          "column": 4,
+          "end_line": 132,
+          "end_column": 20
+        }
+      },
+      {
+        "name": "Set.__repr__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "voluptuous/voluptuous/util.py",
+          "line": 134,
+          "column": 4,
+          "end_line": 135,
+          "end_column": 22
+        }
+      },
+      {
+        "name": "Literal",
+        "kind": "class",
+        "boundary": "top-level-class",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "voluptuous/voluptuous/util.py",
+          "line": 138,
+          "column": 0,
+          "end_line": 154,
+          "end_column": 29
+        }
+      },
+      {
+        "name": "Literal.__init__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "voluptuous/voluptuous/util.py",
+          "line": 139,
+          "column": 4,
+          "end_line": 140,
+          "end_column": 22
+        }
+      },
+      {
+        "name": "Literal.__call__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "voluptuous/voluptuous/util.py",
+          "line": 142,
+          "column": 4,
+          "end_line": 148,
+          "end_column": 27
+        }
+      },
+      {
+        "name": "Literal.__str__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "voluptuous/voluptuous/util.py",
+          "line": 150,
+          "column": 4,
+          "end_line": 151,
+          "end_column": 28
+        }
+      },
+      {
+        "name": "Literal.__repr__",
+        "kind": "nested-function",
+        "boundary": "L0-only",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "voluptuous/voluptuous/util.py",
+          "line": 153,
+          "column": 4,
+          "end_line": 154,
+          "end_column": 29
+        }
+      }
+    ]
+  },
+  "retrieval": {
+    "query": "Normalize a supplied string to lowercase. Lower str fn:Lower",
+    "retriever": "bm25",
+    "limit": 5,
+    "candidate_ids": [
+      "int.clamp_nonnegative",
+      "int.to_text",
+      "int.increment",
+      "str.upper",
+      "str.strip"
+    ],
+    "scores": {
+      "int.clamp_nonnegative": 3.335229434193446,
+      "int.to_text": 2.5304736060378676,
+      "int.increment": 1.4119568969756016,
+      "str.upper": 1.3158785463463956,
+      "str.strip": 1.302089017624737
+    },
+    "matched_terms": {
+      "int.clamp_nonnegative": [
+        "a",
+        "to"
+      ],
+      "int.to_text": [
+        "str",
+        "to"
+      ],
+      "int.increment": [
+        "to"
+      ],
+      "str.upper": [
+        "str"
+      ],
+      "str.strip": [
+        "str"
+      ]
+    }
+  },
+  "max_steps": 10,
+  "run_status": "NOT_RUN",
+  "terminal": "NOT_RUN",
+  "replay_verified": false,
+  "error": "retry budget exhausted",
+  "observation": "Teacher run unavailable; not a measured gate.",
+  "admission": {
+    "formal_export_enabled": false,
+    "training_rows": 0
+  }
+}

@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"What is the exact input format of the two-column text table? For example, is it a list of rows, each row being a tuple of two strings, or a single string with rows separated by newlines and columns by a delimiter? Please provide a concrete example.","reason":"missing decision recorded"}

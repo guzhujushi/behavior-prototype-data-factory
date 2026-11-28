@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"Provide the exact method signature and parameter types for Batch.can_allocate, including the structure of the order line and SKU parameters, and the precise definition of available quantity (e.g., reserved stock, on-hand). Also specify any domain rules for allocation eligibility.","reason":"missing fact or decision recorded"}

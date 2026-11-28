@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"What is the exact input domain for the prefix length (e.g., valid range 0-32, and behavior for out-of-range values)? Also, what is the expected output format for edge cases like prefix length 0 (e.g., '0.0.0.0') and 32 (e.g., '255.255.255.255')?","reason":"missing fact or decision recorded"}

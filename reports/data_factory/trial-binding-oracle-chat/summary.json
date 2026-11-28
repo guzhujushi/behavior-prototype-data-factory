@@ -1,0 +1,1 @@
+{"actions":{"REQUIRE":61},"calls":7,"gates":{"null":7},"oracle_results":{"FAIL":1,"NO_BINDING":30,"PASS":30},"seconds":0.0,"steps":61,"teacher":"school-deepseek-chat","terminals":{"FAIL":1,"UNKNOWN":6},"tokens":0,"units":["T1","T8","T9","T10","T14","T19","T20"]}

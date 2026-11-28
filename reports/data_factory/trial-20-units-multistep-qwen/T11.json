@@ -1,0 +1,257 @@
+{
+  "unit": "T11",
+  "context": {
+    "requested": "slice",
+    "used": "full",
+    "note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "context_note": "dependency-safe slice unavailable: no top-level function has a supported dependency-safe slice; full task bundle used",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "cosmic/services.py",
+      "slices": [],
+      "units": [
+        {
+          "name": "InvalidSku",
+          "qualified_name": "InvalidSku",
+          "kind": "class",
+          "boundary": "top-level-class",
+          "signature": null,
+          "decorators": [],
+          "range": {
+            "file": "cosmic/services.py",
+            "line": 8,
+            "column": 0,
+            "end_line": 9,
+            "end_column": 8
+          },
+          "translation": {
+            "status": "unsupported",
+            "reason": "current translator only lowers top-level functions"
+          }
+        },
+        {
+          "name": "is_valid_sku",
+          "qualified_name": "is_valid_sku",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "sku, batches",
+          "decorators": [],
+          "range": {
+            "file": "cosmic/services.py",
+            "line": 12,
+            "column": 0,
+            "end_line": 13,
+            "end_column": 42
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          },
+          "symbols": {
+            "parameters": [
+              {
+                "name": "batches",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "sku",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "locals": [
+              {
+                "name": "b",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              }
+            ],
+            "free": [],
+            "globals": [],
+            "imports": [],
+            "other": []
+          }
+        },
+        {
+          "name": "allocate",
+          "qualified_name": "allocate",
+          "kind": "function",
+          "boundary": "top-level-function",
+          "signature": "line: OrderLine, repo: AbstractRepository, session",
+          "decorators": [],
+          "range": {
+            "file": "cosmic/services.py",
+            "line": 16,
+            "column": 0,
+            "end_line": 22,
+            "end_column": 19
+          },
+          "translation": {
+            "status": "supported",
+            "reason": null
+          },
+          "symbols": {
+            "parameters": [
+              {
+                "name": "line",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "repo",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "session",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "locals": [
+              {
+                "name": "batches",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              },
+              {
+                "name": "batchref",
+                "referenced": true,
+                "assigned": true,
+                "declared_global": false
+              }
+            ],
+            "free": [],
+            "globals": [
+              {
+                "name": "InvalidSku",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "is_valid_sku",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              },
+              {
+                "name": "model",
+                "referenced": true,
+                "assigned": false,
+                "declared_global": false
+              }
+            ],
+            "imports": [],
+            "other": []
+          }
+        }
+      ],
+      "unsupported": [
+        {
+          "name": "InvalidSku",
+          "kind": "class",
+          "boundary": "top-level-class",
+          "reason": "current translator only lowers top-level functions",
+          "range": {
+            "file": "cosmic/services.py",
+            "line": 8,
+            "column": 0,
+            "end_line": 9,
+            "end_column": 8
+          }
+        },
+        {
+          "name": "allocate,is_valid_sku",
+          "kind": "dependency-component",
+          "boundary": "L0-only",
+          "reason": "class dependencies require L0 handling: InvalidSku",
+          "range": {
+            "file": "cosmic/services.py",
+            "line": 16,
+            "column": 0,
+            "end_line": 22,
+            "end_column": 19
+          }
+        }
+      ],
+      "fallback": {
+        "used": true,
+        "reason": "no top-level function has a supported dependency-safe slice"
+      }
+    },
+    "slice_records": [],
+    "slice_ids": [],
+    "targets": [],
+    "dependency_symbols": [],
+    "ranges": [],
+    "source_sha256": [],
+    "unsupported": [
+      {
+        "name": "InvalidSku",
+        "kind": "class",
+        "boundary": "top-level-class",
+        "reason": "current translator only lowers top-level functions",
+        "range": {
+          "file": "cosmic/services.py",
+          "line": 8,
+          "column": 0,
+          "end_line": 9,
+          "end_column": 8
+        }
+      },
+      {
+        "name": "allocate,is_valid_sku",
+        "kind": "dependency-component",
+        "boundary": "L0-only",
+        "reason": "class dependencies require L0 handling: InvalidSku",
+        "range": {
+          "file": "cosmic/services.py",
+          "line": 16,
+          "column": 0,
+          "end_line": 22,
+          "end_column": 19
+        }
+      }
+    ]
+  },
+  "retrieval": {
+    "query": "Check whether a SKU occurs among the supplied batches. is_valid_sku",
+    "retriever": "bm25",
+    "limit": 5,
+    "candidate_ids": [
+      "int.clamp_nonnegative",
+      "int.checked_divide"
+    ],
+    "scores": {
+      "int.clamp_nonnegative": 2.074613689335118,
+      "int.checked_divide": 2.0310734098076804
+    },
+    "matched_terms": {
+      "int.clamp_nonnegative": [
+        "a"
+      ],
+      "int.checked_divide": [
+        "check"
+      ]
+    }
+  },
+  "max_steps": 10,
+  "run_status": "NOT_RUN",
+  "terminal": "NOT_RUN",
+  "replay_verified": false,
+  "error": "retry budget exhausted",
+  "observation": "Teacher run unavailable; not a measured gate.",
+  "admission": {
+    "formal_export_enabled": false,
+    "training_rows": 0
+  }
+}

@@ -1,0 +1,1 @@
+{"action":"REQUIRE","base_revision":"6466bafb855fe30b63e5776d36d23472364ba5896a8bd9ee4300ee2bbac58f18","dependencies":[],"obligations":["root"],"params":{"query":"guess_filename.input_contract"},"rationale":"The input contract is a concrete missing fact that blocks defining the function's domain and validation logic.","target":"guess_filename"}

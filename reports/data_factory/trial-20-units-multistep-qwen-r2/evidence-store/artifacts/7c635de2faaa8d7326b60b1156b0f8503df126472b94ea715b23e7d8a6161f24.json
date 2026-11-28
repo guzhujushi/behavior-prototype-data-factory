@@ -1,0 +1,1 @@
+{"children":["Batch.can_allocate.input_validation","Batch.can_allocate.quantity_check","Batch.can_allocate.result_construction"],"gate":"PASS","reason":"decomposition recorded"}

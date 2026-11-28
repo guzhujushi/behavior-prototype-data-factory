@@ -1,0 +1,1 @@
+{"children":["trial-order-discount-validate","trial-order-discount-calculate","trial-order-discount-round"],"gate":"PASS","reason":"decomposition recorded"}

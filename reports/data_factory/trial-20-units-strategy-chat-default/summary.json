@@ -1,0 +1,1 @@
+{"actions":{"CLOSE":1,"DECOMPOSE":3,"REQUIRE":16},"calls":20,"gates":{"null":20},"seconds":0.0,"strategy":"default","teacher":"school-deepseek-chat","terminals":{"UNKNOWN":20},"tokens":0}

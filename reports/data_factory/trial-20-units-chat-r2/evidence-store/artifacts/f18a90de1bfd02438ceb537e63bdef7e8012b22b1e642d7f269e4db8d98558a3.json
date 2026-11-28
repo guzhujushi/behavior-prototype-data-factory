@@ -1,0 +1,1 @@
+{"binding":null,"gate":"PASS","query":"Which HTTP library and version should be used (e.g., requests 2.x)? The catalog does not provide a matching function for building a Session or performing a GET with timeout and raise_for_status.","reason":"missing fact or decision recorded"}

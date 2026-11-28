@@ -1,0 +1,1 @@
+{"action":"DECOMPOSE","base_revision":"a00ba8a4a57dbab207c5fe1153d80c0cabd85ee3955de8583e7db0447990407b","dependencies":[],"obligations":["root"],"params":{"children":["trial-click-decorator-impl","trial-click-decorator-tests"]},"rationale":"The task requires both implementation and test coverage, which are distinct and necessary subtasks.","target":"trial-click-decorator"}
