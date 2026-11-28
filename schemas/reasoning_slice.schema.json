@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "target": {"type": "string", "minLength": 1},
+    "description": {"type": "string", "minLength": 1},
+    "obligations": {"$ref": "#/$defs/strings"},
+    "unknowns": {"$ref": "#/$defs/strings"},
+    "permissions": {"$ref": "#/$defs/strings"},
+    "catalog": {"type": "array", "items": {"type": ["string", "object"]}},
+    "base_revision": {"type": "string", "pattern": "\\S"}
+  },
+  "required": ["target", "description", "obligations", "unknowns", "permissions", "catalog", "base_revision"],
+  "additionalProperties": false,
+  "$defs": {
+    "strings": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  }
+}

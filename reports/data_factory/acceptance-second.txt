@@ -1,0 +1,30 @@
+test_DF_T01_regression_measurement (tests.test_data_factory.FactoryTests.test_DF_T01_regression_measurement) ... ok
+test_DF_T02_client_fallback_and_failures (tests.test_data_factory.FactoryTests.test_DF_T02_client_fallback_and_failures) ... ok
+test_DF_T03_routing_budget_and_dry_run (tests.test_data_factory.FactoryTests.test_DF_T03_routing_budget_and_dry_run) ... ok
+test_DF_T04_replay_samples_resume (tests.test_data_factory.FactoryTests.test_DF_T04_replay_samples_resume) ... ok
+test_DF_T05_discovery_and_fixed_tool (tests.test_data_factory.FactoryTests.test_DF_T05_discovery_and_fixed_tool) ... ok
+test_DF_T06_high_stars_not_approval (tests.test_data_factory.FactoryTests.test_DF_T06_high_stars_not_approval) ... ok
+test_DF_T07_lineage_quarantine_groups (tests.test_data_factory.FactoryTests.test_DF_T07_lineage_quarantine_groups) ... ok
+test_DF_T08_inventory_complete_boundaries (tests.test_data_factory.FactoryTests.test_DF_T08_inventory_complete_boundaries) ... ok
+test_DF_T09_patch_guarded_real_validator (tests.test_data_factory.FactoryTests.test_DF_T09_patch_guarded_real_validator) ... ok
+test_DF_T10_unknown_not_pass (tests.test_data_factory.FactoryTests.test_DF_T10_unknown_not_pass) ... ok
+test_DF_T11_domain_provenance_permissions (tests.test_data_factory.FactoryTests.test_DF_T11_domain_provenance_permissions) ... ok
+test_DF_T12_escape_static_vs_independent (tests.test_data_factory.FactoryTests.test_DF_T12_escape_static_vs_independent) ... ok
+test_DF_T13_two_function_real_roundtrip (tests.test_data_factory.FactoryTests.test_DF_T13_two_function_real_roundtrip) ... ok
+test_DF_T14_primitive_snapshot_conflict (tests.test_data_factory.FactoryTests.test_DF_T14_primitive_snapshot_conflict) ... ok
+test_DF_T15_forged_promotion (tests.test_data_factory.FactoryTests.test_DF_T15_forged_promotion) ... ok
+test_DF_T16_mock_trace_hidden_answer (tests.test_data_factory.FactoryTests.test_DF_T16_mock_trace_hidden_answer) ... ok
+test_DF_T17_mock_contract_only (tests.test_data_factory.FactoryTests.test_DF_T17_mock_contract_only) ... ok
+test_DF_T18_branch_isolation_dedup_budget (tests.test_data_factory.FactoryTests.test_DF_T18_branch_isolation_dedup_budget) ... ok
+test_DF_T19_scorer_empty_denominator (tests.test_data_factory.FactoryTests.test_DF_T19_scorer_empty_denominator) ... ok
+test_DF_T20_comparable_preferences (tests.test_data_factory.FactoryTests.test_DF_T20_comparable_preferences) ... ok
+test_DF_T21_export_json_parquet_readback (tests.test_data_factory.FactoryTests.test_DF_T21_export_json_parquet_readback) ... Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 2 examples [00:00, 525.08 examples/s]
+ok
+test_DF_T22_atomic_resume_stale (tests.test_data_factory.FactoryTests.test_DF_T22_atomic_resume_stale) ... ok
+test_DF_T23_injection_and_excess_fields (tests.test_data_factory.FactoryTests.test_DF_T23_injection_and_excess_fields) ... ok
+test_DF_T24_report_and_dry_cli (tests.test_data_factory.FactoryTests.test_DF_T24_report_and_dry_cli) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.349s
+
+OK

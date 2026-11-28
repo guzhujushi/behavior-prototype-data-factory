@@ -1,0 +1,286 @@
+{
+  "units": [
+    {
+      "file": "examples/roundtrip.py",
+      "line": 2,
+      "column": 4,
+      "end_line": 3,
+      "end_column": 42,
+      "function": "fn:choose",
+      "node": "If",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 2,
+      "column": 7,
+      "end_line": 2,
+      "end_column": 8,
+      "function": "fn:choose",
+      "node": "Name",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 3,
+      "column": 8,
+      "end_line": 3,
+      "end_column": 42,
+      "function": "fn:choose",
+      "node": "Return",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 3,
+      "column": 15,
+      "end_line": 3,
+      "end_column": 42,
+      "function": "fn:choose",
+      "node": "BoolOp",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 3,
+      "column": 16,
+      "end_line": 3,
+      "end_column": 35,
+      "function": "fn:choose",
+      "node": "BoolOp",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 3,
+      "column": 40,
+      "end_line": 3,
+      "end_column": 42,
+      "function": "fn:choose",
+      "node": "UnaryOp",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 3,
+      "column": 16,
+      "end_line": 3,
+      "end_column": 17,
+      "function": "fn:choose",
+      "node": "Name",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 3,
+      "column": 22,
+      "end_line": 3,
+      "end_column": 35,
+      "function": "fn:choose",
+      "node": "BinOp",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 3,
+      "column": 41,
+      "end_line": 3,
+      "end_column": 42,
+      "function": "fn:choose",
+      "node": "Constant",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 3,
+      "column": 22,
+      "end_line": 3,
+      "end_column": 24,
+      "function": "fn:choose",
+      "node": "Constant",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 3,
+      "column": 28,
+      "end_line": 3,
+      "end_column": 35,
+      "function": "fn:choose",
+      "node": "Name",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 4,
+      "column": 4,
+      "end_line": 4,
+      "end_column": 30,
+      "function": "fn:choose",
+      "node": "Return",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 4,
+      "column": 11,
+      "end_line": 4,
+      "end_column": 30,
+      "function": "fn:choose",
+      "node": "BoolOp",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 4,
+      "column": 11,
+      "end_line": 4,
+      "end_column": 12,
+      "function": "fn:choose",
+      "node": "Name",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 4,
+      "column": 17,
+      "end_line": 4,
+      "end_column": 30,
+      "function": "fn:choose",
+      "node": "BinOp",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 4,
+      "column": 17,
+      "end_line": 4,
+      "end_column": 19,
+      "function": "fn:choose",
+      "node": "Constant",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 4,
+      "column": 23,
+      "end_line": 4,
+      "end_column": 30,
+      "function": "fn:choose",
+      "node": "Name",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 8,
+      "column": 4,
+      "end_line": 8,
+      "end_column": 13,
+      "function": "fn:tally",
+      "node": "Assign",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 8,
+      "column": 12,
+      "end_line": 8,
+      "end_column": 13,
+      "function": "fn:tally",
+      "node": "Constant",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 9,
+      "column": 4,
+      "end_line": 10,
+      "end_column": 28,
+      "function": "fn:tally",
+      "node": "For",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 9,
+      "column": 16,
+      "end_line": 9,
+      "end_column": 21,
+      "function": "fn:tally",
+      "node": "Name",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 10,
+      "column": 8,
+      "end_line": 10,
+      "end_column": 28,
+      "function": "fn:tally",
+      "node": "Assign",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 10,
+      "column": 16,
+      "end_line": 10,
+      "end_column": 28,
+      "function": "fn:tally",
+      "node": "BinOp",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 10,
+      "column": 16,
+      "end_line": 10,
+      "end_column": 21,
+      "function": "fn:tally",
+      "node": "Name",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 10,
+      "column": 24,
+      "end_line": 10,
+      "end_column": 28,
+      "function": "fn:tally",
+      "node": "Name",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 11,
+      "column": 4,
+      "end_line": 11,
+      "end_column": 16,
+      "function": "fn:tally",
+      "node": "Return",
+      "category": "E"
+    },
+    {
+      "file": "examples/roundtrip.py",
+      "line": 11,
+      "column": 11,
+      "end_line": 11,
+      "end_column": 16,
+      "function": "fn:tally",
+      "node": "Name",
+      "category": "E"
+    }
+  ],
+  "coverage": {
+    "counts": {
+      "E": 27,
+      "P": 0,
+      "A": 0,
+      "H": 0,
+      "U0": 0
+    },
+    "total": 27,
+    "explicit": 1.0,
+    "mapped": 1.0
+  }
+}

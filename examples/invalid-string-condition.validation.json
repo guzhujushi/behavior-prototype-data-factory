@@ -1,0 +1,167 @@
+{
+  "effective_view": {},
+  "normalized": null,
+  "provenance": {},
+  "levels": {
+    "L0": {
+      "count": 1,
+      "status": "FAIL"
+    },
+    "L1": {
+      "count": 0,
+      "status": "UNCHECKED"
+    },
+    "L2": {
+      "count": 0,
+      "status": "UNCHECKED"
+    },
+    "L3": {
+      "count": 0,
+      "status": "UNCHECKED"
+    },
+    "L4": {
+      "count": 0,
+      "status": "UNCHECKED"
+    }
+  },
+  "checks": [
+    {
+      "id": "check:a2fb9968e0df000829bc3a38:1",
+      "rule_id": "SCHEMA",
+      "status": "FAIL",
+      "level": "L0",
+      "message": "expected structured expression",
+      "function": null,
+      "node": null,
+      "span": null,
+      "stage": "commit",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "FAIL",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:a2fb9968e0df000829bc3a38:1",
+      "strength": "static_subset",
+      "next_action": "repair input"
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "check:a2fb9968e0df000829bc3a38:1",
+      "rule_id": "SCHEMA",
+      "status": "FAIL",
+      "level": "L0",
+      "message": "expected structured expression",
+      "function": null,
+      "node": null,
+      "span": null,
+      "stage": "commit",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "FAIL",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:a2fb9968e0df000829bc3a38:1",
+      "strength": "static_subset",
+      "next_action": "repair input"
+    }
+  ],
+  "obligations": [],
+  "evidence": [
+    {
+      "id": "check:a2fb9968e0df000829bc3a38:1",
+      "rule_id": "SCHEMA",
+      "status": "FAIL",
+      "level": "L0",
+      "message": "expected structured expression",
+      "function": null,
+      "node": null,
+      "span": null,
+      "stage": "commit",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "FAIL",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:a2fb9968e0df000829bc3a38:1",
+      "strength": "static_subset",
+      "next_action": "repair input"
+    }
+  ],
+  "edges": [
+    [
+      "profile",
+      "check:a2fb9968e0df000829bc3a38:1"
+    ],
+    [
+      "environment",
+      "check:a2fb9968e0df000829bc3a38:1"
+    ],
+    [
+      "primitive-catalog",
+      "check:a2fb9968e0df000829bc3a38:1"
+    ],
+    [
+      "providers",
+      "check:a2fb9968e0df000829bc3a38:1"
+    ],
+    [
+      "input-domain",
+      "check:a2fb9968e0df000829bc3a38:1"
+    ],
+    [
+      "effect-policy",
+      "check:a2fb9968e0df000829bc3a38:1"
+    ],
+    [
+      "validator",
+      "check:a2fb9968e0df000829bc3a38:1"
+    ]
+  ],
+  "versions": {
+    "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+    "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+    "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+    "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+    "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+    "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "validator": "0.2.0"
+  },
+  "environment": {
+    "implementation": "CPython",
+    "python": "3.12.14",
+    "optimize": 0
+  },
+  "gates": {
+    "workspace_commit": "FAIL",
+    "enter_behavior": "FAIL",
+    "final_acceptance": "FAIL"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task": {
+    "target": "trial-d1-order-total",
+    "description": "Implement order_total: given a list of exact integer order line amounts, return the total; if the total is negative, return 0.",
+    "obligations": [
+      "root"
+    ],
+    "unknowns": [],
+    "permissions": [],
+    "catalog": []
+  },
+  "base_revision": "6287bdad03284c08a3c76f8239e61c89eca366af227610ef10f04ca506e099fe"
+}

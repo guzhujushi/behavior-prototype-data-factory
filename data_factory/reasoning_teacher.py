@@ -1,0 +1,53 @@
+"""One-step Policy and Mock/replay trace producer for future M3 integration."""
+from .adapters.workspace import MockRunner, visible_slice
+from .common.schema import digest, validate
+from .scorer import rank
+
+
+class Policy:
+    def __init__(self, client):
+        self.client = client
+
+    def propose(self, task, *, base_revision, sample_id):
+        visible = dict(visible_slice(task), base_revision=base_revision)
+        return self.client.request("high_level_decomposition", "reasoning_action",
+                                   visible, sample_id=sample_id)
+
+
+def replay(task, actions, store, max_calls=4):
+    state = visible_slice(task)
+    runner = MockRunner(state, max_calls=max_calls)
+    before_ref = store.artifact(state)
+    rows, candidates = [], []
+    for index, action in enumerate(actions):
+        if runner.calls >= max_calls:
+            break
+        after, feedback = runner.propose(action)
+        candidate = {"id": str(index), "context": {"state": before_ref, "policy": "mock-replay",
+                     "catalog": digest(task["catalog"]), "evaluator": "mock-contract",
+                     "budget": str(max_calls), "domain": "synthetic"},
+                     "gate": feedback["gate"], "terminal": "UNKNOWN", "cost": {"tokens": None, "calls": 1}}
+        candidates.append(candidate)
+        event = {"schema_version": "df-0.1", "event_id": digest([before_ref, index, action]),
+                 "task_id": task["target"], "kind": "candidate", "mode": "mock",
+                 "before_ref": before_ref, "slice_ref": before_ref,
+                 "candidates_ref": store.artifact(actions), "action_ref": store.artifact(action),
+                 "feedback_ref": store.artifact(feedback), "after_ref": store.artifact(after),
+                 "cost": {"calls": 1, "tokens": None}, "remaining_calls": max_calls-runner.calls,
+                 "terminal": "UNKNOWN"}
+        validate("event_record", event)
+        store.append("events", event["event_id"], event)
+        rows.append(event)
+    ordered = rank(candidates)
+    return {"mode": "mock", "events": rows, "candidates": ordered,
+            "selected": ordered[0]["id"] if ordered else None, "terminal": "UNKNOWN",
+            "consumed_calls": runner.calls, "training_eligible": False}
+
+
+def main():
+    from .cli import run
+    run("teacher")
+
+
+if __name__ == "__main__":
+    main()

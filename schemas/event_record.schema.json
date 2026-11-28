@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "df-0.1"
+      ]
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "enum": [
+        "mock",
+        "real"
+      ]
+    },
+    "before_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slice_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidates_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "feedback_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "after_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cost": {
+      "type": "object",
+      "properties": {
+        "calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "calls",
+        "tokens"
+      ],
+      "additionalProperties": false
+    },
+    "remaining_calls": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "terminal": {
+      "enum": [
+        "UNKNOWN",
+        "PASS",
+        "FAIL"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "event_id",
+    "task_id",
+    "kind",
+    "mode",
+    "before_ref",
+    "slice_ref",
+    "candidates_ref",
+    "action_ref",
+    "feedback_ref",
+    "after_ref",
+    "cost",
+    "remaining_calls",
+    "terminal"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,64 @@
+usage: discover_projects.py [-h] [--config CONFIG] --input INPUT [--root ROOT]
+                            [--dry-run] [--resume RESUME] [--limit LIMIT]
+                            [--context {full,slice}] [--live]
+
+Data Factory discover preparation
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG
+  --input INPUT
+  --root ROOT
+  --dry-run
+  --resume RESUME
+  --limit LIMIT
+  --context {full,slice}
+  --live                explicitly enable configured network teacher requests
+usage: reverse_translate.py [-h] [--config CONFIG] --input INPUT [--root ROOT]
+                            [--dry-run] [--resume RESUME] [--limit LIMIT]
+                            [--context {full,slice}] [--live]
+
+Data Factory reverse preparation
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG
+  --input INPUT
+  --root ROOT
+  --dry-run
+  --resume RESUME
+  --limit LIMIT
+  --context {full,slice}
+  --live                explicitly enable configured network teacher requests
+usage: primitive_ingest.py [-h] [--config CONFIG] --input INPUT [--root ROOT]
+                           [--dry-run] [--resume RESUME] [--limit LIMIT]
+                           [--context {full,slice}] [--live]
+
+Data Factory ingest preparation
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG
+  --input INPUT
+  --root ROOT
+  --dry-run
+  --resume RESUME
+  --limit LIMIT
+  --context {full,slice}
+  --live                explicitly enable configured network teacher requests
+usage: reasoning_teacher.py [-h] [--config CONFIG] --input INPUT [--root ROOT]
+                            [--dry-run] [--resume RESUME] [--limit LIMIT]
+                            [--context {full,slice}] [--live]
+
+Data Factory teacher preparation
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG
+  --input INPUT
+  --root ROOT
+  --dry-run
+  --resume RESUME
+  --limit LIMIT
+  --context {full,slice}
+  --live                explicitly enable configured network teacher requests

@@ -1,0 +1,389 @@
+{
+  "int.clamp_nonnegative": {
+    "id": "int.clamp_nonnegative",
+    "revision": 1,
+    "description": "Clamp a negative integer to zero",
+    "inputs": [
+      {
+        "builtin": "int"
+      }
+    ],
+    "output": {
+      "builtin": "int"
+    },
+    "tags": [
+      "arithmetic",
+      "comparison"
+    ],
+    "errors": [],
+    "effects": [],
+    "contracts": {
+      "requires": [
+        "exact_input_domain"
+      ],
+      "ensures": [
+        "result_nonnegative"
+      ]
+    },
+    "obligations": [],
+    "expandable": true,
+    "provenance": {
+      "source": "locally authored prototype; CPython builtin semantics",
+      "license": "no third-party source copied"
+    }
+  },
+  "int.absolute": {
+    "id": "int.absolute",
+    "revision": 1,
+    "description": "Absolute value of an integer",
+    "inputs": [
+      {
+        "builtin": "int"
+      }
+    ],
+    "output": {
+      "builtin": "int"
+    },
+    "tags": [
+      "arithmetic"
+    ],
+    "errors": [],
+    "effects": [],
+    "contracts": {
+      "requires": [
+        "exact_input_domain"
+      ],
+      "ensures": []
+    },
+    "obligations": [],
+    "expandable": false,
+    "provenance": {
+      "source": "locally authored prototype; CPython builtin semantics",
+      "license": "no third-party source copied"
+    }
+  },
+  "int.increment": {
+    "id": "int.increment",
+    "revision": 1,
+    "description": "Add one to an integer",
+    "inputs": [
+      {
+        "builtin": "int"
+      }
+    ],
+    "output": {
+      "builtin": "int"
+    },
+    "tags": [
+      "arithmetic"
+    ],
+    "errors": [],
+    "effects": [],
+    "contracts": {
+      "requires": [
+        "exact_input_domain"
+      ],
+      "ensures": []
+    },
+    "obligations": [],
+    "expandable": false,
+    "provenance": {
+      "source": "locally authored prototype; CPython builtin semantics",
+      "license": "no third-party source copied"
+    }
+  },
+  "str.strip": {
+    "id": "str.strip",
+    "revision": 1,
+    "description": "Remove leading and trailing whitespace",
+    "inputs": [
+      {
+        "builtin": "str"
+      }
+    ],
+    "output": {
+      "builtin": "str"
+    },
+    "tags": [
+      "string"
+    ],
+    "errors": [],
+    "effects": [],
+    "contracts": {
+      "requires": [
+        "exact_input_domain"
+      ],
+      "ensures": []
+    },
+    "obligations": [],
+    "expandable": false,
+    "provenance": {
+      "source": "locally authored prototype; CPython builtin semantics",
+      "license": "no third-party source copied"
+    }
+  },
+  "str.upper": {
+    "id": "str.upper",
+    "revision": 1,
+    "description": "Unicode uppercase conversion",
+    "inputs": [
+      {
+        "builtin": "str"
+      }
+    ],
+    "output": {
+      "builtin": "str"
+    },
+    "tags": [
+      "string",
+      "conversion"
+    ],
+    "errors": [],
+    "effects": [],
+    "contracts": {
+      "requires": [
+        "exact_input_domain"
+      ],
+      "ensures": []
+    },
+    "obligations": [],
+    "expandable": false,
+    "provenance": {
+      "source": "locally authored prototype; CPython builtin semantics",
+      "license": "no third-party source copied"
+    }
+  },
+  "str.length": {
+    "id": "str.length",
+    "revision": 1,
+    "description": "Count Unicode code points",
+    "inputs": [
+      {
+        "builtin": "str"
+      }
+    ],
+    "output": {
+      "builtin": "int"
+    },
+    "tags": [
+      "string"
+    ],
+    "errors": [],
+    "effects": [],
+    "contracts": {
+      "requires": [
+        "exact_input_domain"
+      ],
+      "ensures": []
+    },
+    "obligations": [],
+    "expandable": false,
+    "provenance": {
+      "source": "locally authored prototype; CPython builtin semantics",
+      "license": "no third-party source copied"
+    }
+  },
+  "int.to_text": {
+    "id": "int.to_text",
+    "revision": 1,
+    "description": "Convert an integer to decimal text",
+    "inputs": [
+      {
+        "builtin": "int"
+      }
+    ],
+    "output": {
+      "builtin": "str"
+    },
+    "tags": [
+      "conversion"
+    ],
+    "errors": [
+      "ValueError"
+    ],
+    "effects": [],
+    "contracts": {
+      "requires": [
+        "exact_input_domain"
+      ],
+      "ensures": []
+    },
+    "obligations": [],
+    "expandable": false,
+    "provenance": {
+      "source": "locally authored prototype; CPython builtin semantics",
+      "license": "no third-party source copied"
+    }
+  },
+  "list.int_count": {
+    "id": "list.int_count",
+    "revision": 1,
+    "description": "Count items in an exact integer list",
+    "inputs": [
+      {
+        "list": {
+          "builtin": "int"
+        }
+      }
+    ],
+    "output": {
+      "builtin": "int"
+    },
+    "tags": [
+      "collection"
+    ],
+    "errors": [],
+    "effects": [],
+    "contracts": {
+      "requires": [
+        "exact_input_domain"
+      ],
+      "ensures": []
+    },
+    "obligations": [],
+    "expandable": false,
+    "provenance": {
+      "source": "locally authored prototype; CPython builtin semantics",
+      "license": "no third-party source copied"
+    }
+  },
+  "list.int_sum": {
+    "id": "list.int_sum",
+    "revision": 1,
+    "description": "Sum all items of an exact integer list",
+    "inputs": [
+      {
+        "list": {
+          "builtin": "int"
+        }
+      }
+    ],
+    "output": {
+      "builtin": "int"
+    },
+    "tags": [
+      "collection",
+      "iteration"
+    ],
+    "errors": [],
+    "effects": [],
+    "contracts": {
+      "requires": [
+        "exact_input_domain"
+      ],
+      "ensures": []
+    },
+    "obligations": [],
+    "expandable": false,
+    "provenance": {
+      "source": "locally authored prototype; CPython builtin semantics",
+      "license": "no third-party source copied"
+    }
+  },
+  "int.checked_divide": {
+    "id": "int.checked_divide",
+    "revision": 1,
+    "description": "Floor divide exact integers",
+    "inputs": [
+      {
+        "builtin": "int"
+      },
+      {
+        "builtin": "int"
+      }
+    ],
+    "output": {
+      "builtin": "int"
+    },
+    "tags": [
+      "arithmetic",
+      "exception"
+    ],
+    "errors": [
+      "ZeroDivisionError"
+    ],
+    "effects": [],
+    "contracts": {
+      "requires": [
+        "exact_input_domain"
+      ],
+      "ensures": []
+    },
+    "obligations": [],
+    "expandable": false,
+    "provenance": {
+      "source": "locally authored prototype; CPython builtin semantics",
+      "license": "no third-party source copied"
+    }
+  },
+  "db.lookup": {
+    "id": "db.lookup",
+    "revision": 1,
+    "description": "Proposed database lookup interface",
+    "inputs": [
+      {
+        "builtin": "str"
+      }
+    ],
+    "output": {
+      "builtin": "str"
+    },
+    "tags": [
+      "external",
+      "database"
+    ],
+    "errors": [],
+    "effects": [
+      "unknown_external"
+    ],
+    "contracts": {
+      "requires": [
+        "exact_input_domain"
+      ],
+      "ensures": []
+    },
+    "obligations": [
+      "provider and effect evidence required"
+    ],
+    "expandable": false,
+    "provenance": {
+      "source": "locally authored prototype; CPython builtin semantics",
+      "license": "no third-party source copied"
+    }
+  },
+  "file.read_text": {
+    "id": "file.read_text",
+    "revision": 1,
+    "description": "Proposed file read interface",
+    "inputs": [
+      {
+        "builtin": "str"
+      }
+    ],
+    "output": {
+      "builtin": "str"
+    },
+    "tags": [
+      "external",
+      "file"
+    ],
+    "errors": [],
+    "effects": [
+      "unknown_external"
+    ],
+    "contracts": {
+      "requires": [
+        "exact_input_domain"
+      ],
+      "ensures": []
+    },
+    "obligations": [
+      "provider and effect evidence required"
+    ],
+    "expandable": false,
+    "provenance": {
+      "source": "locally authored prototype; CPython builtin semantics",
+      "license": "no third-party source copied"
+    }
+  }
+}

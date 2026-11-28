@@ -1,0 +1,89 @@
+"""Thin integration with the unmodified v0.2 reference kernel."""
+import copy
+import time
+
+from behavior_proto import normalize, scope_inventory, translate_source, validate
+from behavior_proto.inventory import coverage
+
+from ..common.schema import digest
+
+
+class ValidatorAdapter:
+    def __init__(self, store, *, exact_fixture_domain=False, allowed_writes=()):
+        self.store = store
+        self.exact_fixture_domain = exact_fixture_domain
+        self.allowed_writes = tuple(allowed_writes)
+
+    def check(self, bundle):
+        start = time.perf_counter()
+        report = validate(bundle, assume_annotations=self.exact_fixture_domain, allowed_writes=self.allowed_writes)
+        return {"report_ref": self.store.artifact(report), "gates": report["gates"],
+                "versions": report["versions"], "diagnostics": [
+                    {key: row[key] for key in ("id", "rule_id", "stage", "status", "strength", "span",
+                                               "obligation_id", "evidence_id")}
+                    for row in report["diagnostics"]],
+                "seconds": time.perf_counter() - start, "domain": "trusted-fixture" if self.exact_fixture_domain else "UNKNOWN"}
+
+    def apply_patch(self, base, proposal, authorized_ids):
+        from ..common.schema import validate as validate_envelope
+        validate_envelope("reverse_patch", proposal)
+        if digest(base) != proposal["base_revision"]:
+            raise ValueError("stale patch")
+        targets = set(proposal["target_ids"])
+        if not targets or not targets <= set(authorized_ids):
+            raise ValueError("unauthorized target IDs")
+        if set(proposal["bir_patch"]) != targets or set(proposal["bcs_patch"]) != targets:
+            raise ValueError("patch must update exactly the authorized function targets")
+        spans = base.get("source_map", {})
+        for fid in sorted(targets):
+            span = spans.get(fid)
+            mapping = next((item for item in proposal["source_mapping"]
+                            if span and item["path"] == span["file"] and item["line"] == span["line"]
+                            and item["end_line"] == span["end_line"]), None)
+            if mapping is None:
+                raise ValueError("patch requires original target source span and hash")
+            source_artifact = self.store.read(mapping["sha256"])
+            original, _ = translate_source(source_artifact["source"], mapping["path"])
+            if (original["bir"].get(fid) != base["bir"].get(fid)
+                    or original["source_map"].get(fid) != span):
+                raise ValueError("source artifact does not match frozen baseline")
+        candidate = copy.deepcopy(base)
+        for fid in sorted(targets):
+            old = base["bcs"]["functions"].get(fid)
+            new = proposal["bcs_patch"][fid]
+            if old is None:
+                raise ValueError("new function requires separately reviewed interface")
+            # Existing interface, contracts, effects and resource obligations are immutable here.
+            for field in ("name", "kind", "params", "symbols", "returns", "contracts", "contract_refs", "effects", "writes"):
+                if new.get(field) != old.get(field):
+                    raise ValueError(f"protected interface or obligation changed: {field}")
+            candidate["bcs"]["functions"][fid] = copy.deepcopy(new)
+            candidate["bir"][fid] = copy.deepcopy(proposal["bir_patch"][fid])
+        result = self.check(candidate)
+        envelope = {"proposal": proposal, "candidate_ref": self.store.artifact(candidate),
+                    "validation": result,
+                    "state": "local_validated" if result["gates"]["enter_behavior"] == "PASS" else "staging"}
+        self.store.append("reverse", digest([proposal, self.exact_fixture_domain, self.allowed_writes]), envelope)
+        return candidate, result
+
+
+def inventory(source):
+    import ast
+    tree = ast.parse(source)
+    entries = []
+
+    def visit(node, path):
+        for child in ast.iter_child_nodes(node):
+            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                name = ".".join([*path, child.name])
+                entries.append({"name": name, "line": child.lineno, "end_line": child.end_lineno,
+                                "column": child.col_offset, "end_column": child.end_col_offset,
+                                "decorators": [ast.unparse(d) for d in child.decorator_list],
+                                "signature": ast.unparse(child.args) if hasattr(child, "args") else None,
+                                "boundary": "top-level-function" if not path and not isinstance(child, ast.ClassDef)
+                                else "L0-only", "selected": False})
+                visit(child, [*path, child.name])
+            else:
+                visit(child, path)
+    visit(tree, [])
+    return {"units": entries, "scopes": scope_inventory(source)}

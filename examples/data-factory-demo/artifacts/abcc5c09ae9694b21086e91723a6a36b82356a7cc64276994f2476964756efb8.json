@@ -1,0 +1,1 @@
+{"catalog":["int.increment"],"description":"cancel an order with missing state policy","obligations":["preserve-authority"],"permissions":[],"target":"task-fixture","unknowns":[]}

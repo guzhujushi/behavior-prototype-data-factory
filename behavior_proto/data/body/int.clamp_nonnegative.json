@@ -1,0 +1,38 @@
+{
+  "semantic_ref": "int.clamp_nonnegative",
+  "semantic_revision": 1,
+  "body": [
+    {
+      "id": "clamp.branch",
+      "op": "branch",
+      "cond": {
+        "expr": "lt",
+        "args": [
+          {
+            "ref": "input:0"
+          },
+          {
+            "const": 0
+          }
+        ]
+      },
+      "then": [
+        {
+          "id": "clamp.zero",
+          "op": "return",
+          "value": {
+            "const": 0
+          }
+        }
+      ],
+      "else": []
+    },
+    {
+      "id": "clamp.value",
+      "op": "return",
+      "value": {
+        "ref": "input:0"
+      }
+    }
+  ]
+}

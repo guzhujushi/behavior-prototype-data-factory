@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "behavior-prototype"
+version = "0.2.0"
+description = "Python Profile and sparse BIR/BCS validator prototype"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.optional-dependencies]
+factory = ["httpx==0.28.1", "jsonschema==4.26.0"]
+dataset = ["datasets==4.4.1", "pyarrow==22.0.0"]
+
+[tool.setuptools.package-data]
+behavior_proto = ["data/*.json", "data/body/*.json"]
+
+[tool.setuptools.packages.find]
+include = ["behavior_proto*"]

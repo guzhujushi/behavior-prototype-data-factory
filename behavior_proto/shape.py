@@ -1,0 +1,196 @@
+"""Closed wire grammar. Cross-reference and semantic checks live elsewhere."""
+from .profile import OPS, identifier, valid_type
+
+VERSION = "prototype-0.2"
+LEGACY_VERSION = "prototype-0.1"
+
+
+class ShapeError(ValueError):
+    pass
+
+
+class IdentityError(ShapeError):
+    """Identity ambiguity found while walking the wire structure."""
+
+
+def record(value, required, optional=()):
+    if not isinstance(value, dict) or not set(required) <= value.keys() <= set(required) | set(optional):
+        raise ShapeError(f"expected keys {required!r}, optional {optional!r}")
+    return value
+
+
+def sequence(value):
+    if not isinstance(value, list):
+        raise ShapeError("expected list")
+    return value
+
+
+def string(value):
+    if not isinstance(value, str) or not value:
+        raise ShapeError("expected nonempty string")
+
+
+def expression(value):
+    if not isinstance(value, dict):
+        raise ShapeError("expected structured expression")
+    if value.keys() == {"const"} and type(value["const"]) in (int, bool, str, type(None)):
+        return
+    if value.keys() in ({"ref"}, {"unsupported"}):
+        string(next(iter(value.values())))
+        return
+    record(value, ("expr", "args"), ("primitive",))
+    string(value["expr"])
+    args = sequence(value["args"])
+    op = value["expr"]
+    if op in OPS and len(args) != OPS[op][1]:
+        raise ShapeError(f"invalid arity for {op}")
+    if op == "call":
+        string(value.get("primitive"))
+    elif "primitive" in value:
+        raise ShapeError("unexpected primitive field")
+    for arg in args:
+        expression(arg)
+
+
+STATEMENTS = {
+    "assign": ("target", "value"), "return": ("value",),
+    "branch": ("cond", "then", "else"), "foreach": ("target", "iter", "body"),
+    "append": ("target", "value"), "unsupported": ("reason",),
+}
+
+
+def statements(body, used):
+    for row in sequence(body):
+        record(row, ("id", "op"), ("target", "value", "cond", "then", "else", "iter", "body", "reason"))
+        string(row["id"])
+        string(row["op"])
+        unique(row["id"], used)
+        if row["op"] not in STATEMENTS:
+            raise ShapeError(f"unknown statement {row['op']}")
+        record(row, ("id", "op", *STATEMENTS[row["op"]]))
+        for key in sorted(row.keys() & {"target", "reason"}):
+            string(row[key])
+        for key in sorted(row.keys() & {"value", "cond", "iter"}):
+            expression(row[key])
+        for key in sorted(row.keys() & {"then", "else", "body"}):
+            statements(row[key], used)
+
+
+def unique(key, used):
+    if key in used:
+        raise IdentityError(f"duplicate identity: {key}")
+    used.add(key)
+
+
+def shape(bundle):
+    record(bundle, ("version", "profile", "bcs", "bir"), ("source_map",))
+    if bundle["version"] not in (VERSION, LEGACY_VERSION) or bundle["profile"] != "python-3.12":
+        raise ShapeError("unsupported bundle version/profile")
+    bcs = record(bundle["bcs"], ("functions",),
+                 ("defaults", "classes", "traits", "modules", "types", "contracts", "resources"))
+    used = set()
+    for key in ("classes", "traits", "modules", "types", "contracts", "resources", "defaults"):
+        if not isinstance(bcs.get(key, {}), dict):
+            raise ShapeError(f"expected object: {key}")
+    for section in ("classes", "traits", "modules", "types", "contracts", "resources"):
+        for ref in bcs.get(section, {}):
+            string(ref)
+            unique(ref, used)
+    for section in ("classes", "traits"):
+        for entry in bcs.get(section, {}).values():
+            record(entry, (), ("evaluation", "description", "scope_model", "short_circuit",
+                               "pure", "thread_safe", "atomic", "idempotent", "no_alias", "extends"))
+            refs(entry.get("extends", []))
+    for entry in bcs.get("modules", {}).values():
+        record(entry, (), ("defaults", "parent"))
+        record(entry.get("defaults", {}), (), ("evaluation", "description", "scope_model",
+               "short_circuit", "pure", "thread_safe", "atomic", "idempotent", "no_alias"))
+        if "parent" in entry:
+            string(entry["parent"])
+    for wanted in bcs.get("types", {}).values():
+        if not valid_type(wanted, references=True):
+            raise ShapeError("invalid registered type")
+    for entry in bcs.get("contracts", {}).values():
+        contract_shape(entry)
+        string(entry.get("scope"))
+    for entry in bcs.get("resources", {}).values():
+        record(entry, ("kind",), ("parameter",))
+        if entry["kind"] == "parameter":
+            string(entry.get("parameter"))
+        elif entry["kind"] not in ("file", "network", "database") or "parameter" in entry:
+            raise ShapeError("invalid resource kind/ref")
+    functions = bcs["functions"]
+    if not isinstance(functions, dict) or not functions:
+        raise ShapeError("expected nonempty function index")
+    if not isinstance(bundle["bir"], dict) or bundle["bir"].keys() != functions.keys():
+        raise ShapeError("BIR/BCS function IDs must match")
+    names = set()
+    for fid, f in functions.items():
+        string(fid)
+        unique(fid, used)
+        record(f, ("name", "kind", "params", "symbols", "returns"),
+               ("properties", "classes", "traits", "module", "contracts", "contract_refs", "effects", "writes"))
+        if not identifier(f["name"]):
+            raise ShapeError("invalid function name")
+        unique(f["name"], names)
+        if f["kind"] not in ("sync", "async", "generator", "async_generator"):
+            raise ShapeError("invalid function kind")
+        if not valid_type(f["returns"], references=True):
+            raise ShapeError("invalid return type")
+        for field in ("symbols", "properties"):
+            if not isinstance(f.get(field, {}), dict):
+                raise ShapeError(f"invalid {field}")
+        local_names = set()
+        for sid, symbol in f["symbols"].items():
+            string(sid)
+            unique(sid, used)
+            record(symbol, ("name", "type"))
+            if not identifier(symbol["name"]) or not valid_type(symbol["type"], references=True):
+                raise ShapeError("invalid symbol")
+            unique(symbol["name"], local_names)
+        params = sequence(f["params"])
+        for param in params:
+            string(param)
+        if len(set(params)) != len(params) or not set(params) <= f["symbols"].keys():
+            raise IdentityError("duplicate or undefined parameter IDs")
+        for key in ("classes", "traits", "contract_refs", "effects", "writes"):
+            refs(f.get(key, []))
+        if "module" in f:
+            string(f["module"])
+        for contract in sequence(f.get("contracts", [])):
+            contract_shape(contract, inline=True)
+            unique(contract["id"], used)
+        statements(bundle["bir"][fid], used)
+    source_map = bundle.get("source_map", {})
+    if not isinstance(source_map, dict) or not source_map.keys() <= used:
+        raise ShapeError("invalid source map IDs")
+    for span in source_map.values():
+        record(span, ("file", "line", "column", "end_line", "end_column"))
+        string(span["file"])
+        if any(type(span[k]) is not int or span[k] < 0 for k in ("line", "column", "end_line", "end_column")):
+            raise ShapeError("invalid source span")
+        if span["line"] < 1 or (span["end_line"], span["end_column"]) < (span["line"], span["column"]):
+            raise ShapeError("reversed or invalid source span")
+
+
+def refs(value):
+    for ref in sequence(value):
+        string(ref)
+    if len(value) != len(set(value)):
+        raise ShapeError("duplicate entry in reference list")
+
+
+def contract_shape(contract, *, inline=False):
+    record(contract, ("id" if inline else "scope", "phase"), ("text", "predicate", "deferred"))
+    if inline:
+        string(contract["id"])
+    if contract["phase"] not in ("requires", "ensures", "invariant"):
+        raise ShapeError("invalid contract phase")
+    if len(contract.keys() & {"text", "predicate"}) != 1:
+        raise ShapeError("contract needs exactly one of predicate or text")
+    if "deferred" in contract and type(contract["deferred"]) is not bool:
+        raise ShapeError("deferred must be Boolean")
+    if "predicate" in contract:
+        expression(contract["predicate"])
+    else:
+        string(contract["text"])

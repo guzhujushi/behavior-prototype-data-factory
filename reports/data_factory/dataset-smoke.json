@@ -1,0 +1,30 @@
+{
+  "json": {
+    "rows": 1,
+    "columns": [
+      "completion",
+      "metadata_json",
+      "prompt",
+      "sample_id",
+      "step",
+      "task_type",
+      "trajectory_id"
+    ],
+    "first_sample_id": "debug:one",
+    "empty_parquet_skipped": 0
+  },
+  "parquet": {
+    "rows": 1,
+    "columns": [
+      "sample_id",
+      "task_type",
+      "trajectory_id",
+      "step",
+      "prompt",
+      "completion",
+      "metadata_json"
+    ],
+    "first_sample_id": "debug:one",
+    "empty_parquet_skipped": 2
+  }
+}

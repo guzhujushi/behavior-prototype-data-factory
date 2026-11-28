@@ -1,0 +1,4 @@
+httpx==0.28.1
+jsonschema==4.26.0
+datasets==4.4.1
+pyarrow==22.0.0

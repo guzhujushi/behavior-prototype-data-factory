@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "df-0.1"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "debug",
+        "training"
+      ]
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "projects": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "trajectories": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "group_mapping": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "train",
+          "validation",
+          "test"
+        ]
+      }
+    },
+    "filters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "versions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "token_count": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "token_method": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "mode",
+    "rows",
+    "projects",
+    "trajectories",
+    "group_mapping",
+    "filters",
+    "files",
+    "versions",
+    "token_count",
+    "token_method"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,29 @@
+{
+  "trial2-t3-requests-get": {
+    "action": "DECOMPOSE",
+    "params": {},
+    "rationale": "The task requires implementing a helper function for HTTP GET requests. Since the catalog is empty and no existing code structure is provided, I need to first i",
+    "gate": "FAIL",
+    "reason": "invalid decomposition",
+    "tokens": 396,
+    "seconds": 13.049202530877665
+  },
+  "trial2-t2-click-decorator": {
+    "action": "DECOMPOSE",
+    "params": {},
+    "rationale": "The task requires implementing a decorator that registers a function as a CLI command on a group while preserving the function name and docstring. This is a sin",
+    "gate": "FAIL",
+    "reason": "invalid decomposition",
+    "tokens": 360,
+    "seconds": 15.191733401967213
+  },
+  "trial2-t1-order-total": {
+    "action": "DECOMPOSE",
+    "params": {},
+    "rationale": "Implementing order_total requires a single function; no sub-tasks needed beyond the root implementation. The behavior is fully specified: sum exact integer amou",
+    "gate": "FAIL",
+    "reason": "invalid decomposition",
+    "tokens": 356,
+    "seconds": 9.387361619155854
+  }
+}

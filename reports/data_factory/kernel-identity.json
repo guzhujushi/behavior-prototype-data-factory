@@ -1,0 +1,77 @@
+[
+  {
+    "path": "behavior_proto/__init__.py",
+    "unchanged": true,
+    "sha256": "4babbaee38c70006d1def849e5a3f2b84e53afe0fb5d76cc694e25fd00e4b885"
+  },
+  {
+    "path": "behavior_proto/__main__.py",
+    "unchanged": true,
+    "sha256": "6d7cb7d474c81643ed6b5d578101395a85e788c5888bbf8d048cc8b1f6aa997c"
+  },
+  {
+    "path": "behavior_proto/data/body/int.clamp_nonnegative.json",
+    "unchanged": true,
+    "sha256": "bfea68bc1f4e19cf5c708ff562068cf784d8e838f36d6d7448f152001c0ff6b3"
+  },
+  {
+    "path": "behavior_proto/data/primitives.json",
+    "unchanged": true,
+    "sha256": "2c599ecb10d4d6d3e5023748c6e7a353ec9751fe414f3a7c18d4d7ef3b1f9838"
+  },
+  {
+    "path": "behavior_proto/data/providers.json",
+    "unchanged": true,
+    "sha256": "34b1feeed7a055770e66b6b96fc7f6c31b6f8f9dd5e403e36999b7960167a68a"
+  },
+  {
+    "path": "behavior_proto/data/python-3.12.json",
+    "unchanged": true,
+    "sha256": "cc6cf3bc549b61c6968c453b4cc620413b4aa8ef73baba9ea5603b32baef45f1"
+  },
+  {
+    "path": "behavior_proto/elaborate.py",
+    "unchanged": true,
+    "sha256": "5e3ed53d138f6e769b5cac4c77e1871fdf31cd9b874b74b2613fd52bddfc1ddb"
+  },
+  {
+    "path": "behavior_proto/inventory.py",
+    "unchanged": true,
+    "sha256": "190a1155a03fb238fb54ada3d7a62ca2370976e2980c42a825f79bdea15bc498"
+  },
+  {
+    "path": "behavior_proto/lowering.py",
+    "unchanged": true,
+    "sha256": "c4a72d57c4ab664f1fbf78f49a209b2f1b6abd0809d1a69e362a923a1d729476"
+  },
+  {
+    "path": "behavior_proto/primitive.py",
+    "unchanged": true,
+    "sha256": "550824f42f6765743200bc10c7138831bf05f47b7a31c394d32cf4e8b1682deb"
+  },
+  {
+    "path": "behavior_proto/profile.py",
+    "unchanged": true,
+    "sha256": "1dfd2579809450ed0c6536d21229771b4b9d79b60e6fb2743e6aef8031d110b5"
+  },
+  {
+    "path": "behavior_proto/providers.py",
+    "unchanged": true,
+    "sha256": "e6e6bbcae68a5a5668253dc670f3d2c5d650bbead3c7395bcec2c54c293588f2"
+  },
+  {
+    "path": "behavior_proto/resolve.py",
+    "unchanged": true,
+    "sha256": "fa7c8c3249250dec88fd382bc2d6e636006cd7a2ff93b4f076a18daefc4a59d7"
+  },
+  {
+    "path": "behavior_proto/shape.py",
+    "unchanged": true,
+    "sha256": "ac69b7b07f2b67d89a9526e8e35cc20a4e89752a192c757d1e8f0c86748937a5"
+  },
+  {
+    "path": "behavior_proto/validator.py",
+    "unchanged": true,
+    "sha256": "35842e74005794b7e4749f61231b8bd72c62c95c81254bb63bf6f5a554e29fd2"
+  }
+]

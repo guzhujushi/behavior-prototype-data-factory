@@ -1,0 +1,139 @@
+{
+  "version": "prototype-0.2",
+  "profile": "python-3.12",
+  "bcs": {
+    "functions": {
+      "fn:mutate": {
+        "name": "mutate",
+        "kind": "sync",
+        "symbols": {
+          "fn:mutate/sym:a": {
+            "name": "a",
+            "type": {
+              "unknown": true
+            }
+          },
+          "fn:mutate/sym:b": {
+            "name": "b",
+            "type": {
+              "unknown": true
+            }
+          }
+        },
+        "params": [],
+        "returns": {
+          "list": {
+            "builtin": "int"
+          }
+        }
+      }
+    }
+  },
+  "bir": {
+    "fn:mutate": [
+      {
+        "id": "fn:mutate/op:2:4",
+        "op": "assign",
+        "target": "fn:mutate/sym:a",
+        "value": {
+          "expr": "list",
+          "args": []
+        }
+      },
+      {
+        "id": "fn:mutate/op:3:4",
+        "op": "assign",
+        "target": "fn:mutate/sym:b",
+        "value": {
+          "ref": "fn:mutate/sym:a"
+        }
+      },
+      {
+        "id": "fn:mutate/op:4:4",
+        "op": "append",
+        "target": "fn:mutate/sym:b",
+        "value": {
+          "const": 1
+        }
+      },
+      {
+        "id": "fn:mutate/op:5:4",
+        "op": "assign",
+        "target": "fn:mutate/sym:b",
+        "value": {
+          "expr": "list",
+          "args": [
+            {
+              "const": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "fn:mutate/op:6:4",
+        "op": "return",
+        "value": {
+          "ref": "fn:mutate/sym:a"
+        }
+      }
+    ]
+  },
+  "source_map": {
+    "fn:mutate": {
+      "file": "examples/alias.py",
+      "line": 1,
+      "column": 0,
+      "end_line": 6,
+      "end_column": 12
+    },
+    "fn:mutate/op:2:4": {
+      "file": "examples/alias.py",
+      "line": 2,
+      "column": 4,
+      "end_line": 2,
+      "end_column": 10
+    },
+    "fn:mutate/op:3:4": {
+      "file": "examples/alias.py",
+      "line": 3,
+      "column": 4,
+      "end_line": 3,
+      "end_column": 9
+    },
+    "fn:mutate/op:4:4": {
+      "file": "examples/alias.py",
+      "line": 4,
+      "column": 4,
+      "end_line": 4,
+      "end_column": 15
+    },
+    "fn:mutate/op:5:4": {
+      "file": "examples/alias.py",
+      "line": 5,
+      "column": 4,
+      "end_line": 5,
+      "end_column": 11
+    },
+    "fn:mutate/op:6:4": {
+      "file": "examples/alias.py",
+      "line": 6,
+      "column": 4,
+      "end_line": 6,
+      "end_column": 12
+    },
+    "fn:mutate/sym:a": {
+      "file": "examples/alias.py",
+      "line": 2,
+      "column": 4,
+      "end_line": 2,
+      "end_column": 5
+    },
+    "fn:mutate/sym:b": {
+      "file": "examples/alias.py",
+      "line": 3,
+      "column": 4,
+      "end_line": 3,
+      "end_column": 5
+    }
+  }
+}

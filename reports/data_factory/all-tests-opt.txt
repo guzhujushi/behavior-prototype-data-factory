@@ -1,0 +1,64 @@
+test_DF_T01_regression_measurement (test_data_factory.FactoryTests.test_DF_T01_regression_measurement) ... ok
+test_DF_T02_client_fallback_and_failures (test_data_factory.FactoryTests.test_DF_T02_client_fallback_and_failures) ... ok
+test_DF_T03_routing_budget_and_dry_run (test_data_factory.FactoryTests.test_DF_T03_routing_budget_and_dry_run) ... ok
+test_DF_T04_replay_samples_resume (test_data_factory.FactoryTests.test_DF_T04_replay_samples_resume) ... ok
+test_DF_T05_discovery_and_fixed_tool (test_data_factory.FactoryTests.test_DF_T05_discovery_and_fixed_tool) ... ok
+test_DF_T06_high_stars_not_approval (test_data_factory.FactoryTests.test_DF_T06_high_stars_not_approval) ... ok
+test_DF_T07_lineage_quarantine_groups (test_data_factory.FactoryTests.test_DF_T07_lineage_quarantine_groups) ... ok
+test_DF_T08_inventory_complete_boundaries (test_data_factory.FactoryTests.test_DF_T08_inventory_complete_boundaries) ... ok
+test_DF_T09_patch_guarded_real_validator (test_data_factory.FactoryTests.test_DF_T09_patch_guarded_real_validator) ... ok
+test_DF_T10_unknown_not_pass (test_data_factory.FactoryTests.test_DF_T10_unknown_not_pass) ... ok
+test_DF_T11_domain_provenance_permissions (test_data_factory.FactoryTests.test_DF_T11_domain_provenance_permissions) ... ok
+test_DF_T12_escape_static_vs_independent (test_data_factory.FactoryTests.test_DF_T12_escape_static_vs_independent) ... ok
+test_DF_T13_two_function_real_roundtrip (test_data_factory.FactoryTests.test_DF_T13_two_function_real_roundtrip) ... ok
+test_DF_T14_primitive_snapshot_conflict (test_data_factory.FactoryTests.test_DF_T14_primitive_snapshot_conflict) ... ok
+test_DF_T15_forged_promotion (test_data_factory.FactoryTests.test_DF_T15_forged_promotion) ... ok
+test_DF_T16_mock_trace_hidden_answer (test_data_factory.FactoryTests.test_DF_T16_mock_trace_hidden_answer) ... ok
+test_DF_T17_mock_contract_only (test_data_factory.FactoryTests.test_DF_T17_mock_contract_only) ... ok
+test_DF_T18_branch_isolation_dedup_budget (test_data_factory.FactoryTests.test_DF_T18_branch_isolation_dedup_budget) ... ok
+test_DF_T19_scorer_empty_denominator (test_data_factory.FactoryTests.test_DF_T19_scorer_empty_denominator) ... ok
+test_DF_T20_comparable_preferences (test_data_factory.FactoryTests.test_DF_T20_comparable_preferences) ... ok
+test_DF_T21_export_json_parquet_readback (test_data_factory.FactoryTests.test_DF_T21_export_json_parquet_readback) ... Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 2 examples [00:00, 644.63 examples/s]
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 2 examples [00:00, 1005.95 examples/s]
+ok
+test_DF_T22_atomic_resume_stale (test_data_factory.FactoryTests.test_DF_T22_atomic_resume_stale) ... ok
+test_DF_T23_injection_and_excess_fields (test_data_factory.FactoryTests.test_DF_T23_injection_and_excess_fields) ... ok
+test_DF_T24_report_and_dry_cli (test_data_factory.FactoryTests.test_DF_T24_report_and_dry_cli) ... ok
+test_scoped_contracts_stable_obligations_evidence_and_stale (test_m1.EvidenceTests.test_scoped_contracts_stable_obligations_evidence_and_stale) ... ok
+test_integer_profile_native_domain (test_m1.NativeProfileTests.test_integer_profile_native_domain) ... ok
+test_native_function_kinds_and_assert (test_m1.NativeProfileTests.test_native_function_kinds_and_assert) ... ok
+test_native_lexical_identity_and_unknown_values (test_m1.NativeProfileTests.test_native_lexical_identity_and_unknown_values) ... ok
+test_native_mutation_rebinding_and_effect_boundary (test_m1.NativeProfileTests.test_native_mutation_rebinding_and_effect_boundary) ... ok
+test_native_reflection_descriptor_iteration_and_callable (test_m1.NativeProfileTests.test_native_reflection_descriptor_iteration_and_callable) ... ok
+test_native_truth_fallback_and_operand_order (test_m1.NativeProfileTests.test_native_truth_fallback_and_operand_order) ... ok
+test_conflict_order_independent_and_explicit_unknown (test_m1.NormalizationTests.test_conflict_order_independent_and_explicit_unknown) ... ok
+test_properties_over_bounded_default_combinations (test_m1.NormalizationTests.test_properties_over_bounded_default_combinations) ... ok
+test_ref_cycles_and_hard_dangling_ids (test_m1.NormalizationTests.test_ref_cycles_and_hard_dangling_ids) ... ok
+test_semantic_equivalence_and_provenance (test_m1.NormalizationTests.test_semantic_equivalence_and_provenance) ... ok
+test_unknown_type_cannot_hide_in_named_or_optional_alias (test_m1.NormalizationTests.test_unknown_type_cannot_hide_in_named_or_optional_alias) ... ok
+test_T01_same_names_do_not_share_identity (test_prototype.PrototypeTests.test_T01_same_names_do_not_share_identity) ... ok
+test_T02_function_scope_and_uninitialized_paths (test_prototype.PrototypeTests.test_T02_function_scope_and_uninitialized_paths) ... ok
+test_T03_closure_and_global_are_explicitly_unsupported (test_prototype.PrototypeTests.test_T03_closure_and_global_are_explicitly_unsupported) ... ok
+test_T04_defaults_precedence_and_intrinsic_conflict (test_prototype.PrototypeTests.test_T04_defaults_precedence_and_intrinsic_conflict) ... ok
+test_T05_properties_need_evidence (test_prototype.PrototypeTests.test_T05_properties_need_evidence) ... ok
+test_T06_alias_mutation_and_rebinding (test_prototype.PrototypeTests.test_T06_alias_mutation_and_rebinding) ... ok
+test_T07_parameter_alias_is_conservative (test_prototype.PrototypeTests.test_T07_parameter_alias_is_conservative) ... ok
+test_T08_T18_trusted_differential_execution (test_prototype.PrototypeTests.test_T08_T18_trusted_differential_execution) ... ok
+test_T09_dynamic_protocols_are_conservative (test_prototype.PrototypeTests.test_T09_dynamic_protocols_are_conservative) ... ok
+test_T10_function_kinds_and_assert_optimization (test_prototype.PrototypeTests.test_T10_function_kinds_and_assert_optimization) ... ok
+test_T11_malformed_input_fails (test_prototype.PrototypeTests.test_T11_malformed_input_fails) ... ok
+test_T12_nominal_and_runtime_domains (test_prototype.PrototypeTests.test_T12_nominal_and_runtime_domains) ... ok
+test_T13_contract_results (test_prototype.PrototypeTests.test_T13_contract_results) ... ok
+test_T14_L0_does_not_read_body_and_L1_reuses_interface (test_prototype.PrototypeTests.test_T14_L0_does_not_read_body_and_L1_reuses_interface) ... ok
+test_T15_provider_environment_and_dependencies (test_prototype.PrototypeTests.test_T15_provider_environment_and_dependencies) ... ok
+test_T16_partial_commit_and_gates (test_prototype.PrototypeTests.test_T16_partial_commit_and_gates) ... ok
+test_T17_old_evidence_is_stale (test_prototype.PrototypeTests.test_T17_old_evidence_is_stale) ... ok
+test_T19_inventory_and_coverage (test_prototype.PrototypeTests.test_T19_inventory_and_coverage) ... ok
+test_T20_io_and_external_calls_blocked_without_execution (test_prototype.PrototypeTests.test_T20_io_and_external_calls_blocked_without_execution) ... ok
+test_alias_join_does_not_invent_must_alias (test_prototype.PrototypeTests.test_alias_join_does_not_invent_must_alias) ... ok
+test_provider_fixtures (test_prototype.PrototypeTests.test_provider_fixtures) ... ok
+
+----------------------------------------------------------------------
+Ran 57 tests in 2.932s
+
+OK

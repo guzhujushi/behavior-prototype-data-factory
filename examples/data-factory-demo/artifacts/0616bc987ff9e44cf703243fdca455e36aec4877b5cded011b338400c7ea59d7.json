@@ -1,0 +1,1 @@
+{"action":"REQUIRE","base_revision":"abcc5c09ae9694b21086e91723a6a36b82356a7cc64276994f2476964756efb8","dependencies":[],"obligations":["preserve-authority"],"params":{"query":"Which order states allow cancellation?"},"rationale":"Cancellation policy is required","target":"task-fixture"}

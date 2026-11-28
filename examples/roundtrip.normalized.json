@@ -1,0 +1,369 @@
+{
+  "normalized": {
+    "profile": "python-3.12",
+    "functions": {
+      "fn:choose": {
+        "name": "choose",
+        "kind": "sync",
+        "params": [
+          "fn:choose/sym:n",
+          "fn:choose/sym:divisor"
+        ],
+        "symbols": {
+          "fn:choose/sym:divisor": {
+            "name": "divisor",
+            "type": {
+              "builtin": "int"
+            }
+          },
+          "fn:choose/sym:n": {
+            "name": "n",
+            "type": {
+              "builtin": "int"
+            }
+          }
+        },
+        "returns": {
+          "builtin": "int"
+        },
+        "contracts": [],
+        "writes": [],
+        "effects": [],
+        "properties": {
+          "atomic": "UNKNOWN",
+          "evaluation": "ordered",
+          "idempotent": "UNKNOWN",
+          "kind": "sync",
+          "no_alias": "UNKNOWN",
+          "pure": "UNKNOWN",
+          "scope_model": "python-function-lexical",
+          "short_circuit": "operand",
+          "thread_safe": "UNKNOWN"
+        }
+      },
+      "fn:tally": {
+        "name": "tally",
+        "kind": "sync",
+        "params": [
+          "fn:tally/sym:items"
+        ],
+        "symbols": {
+          "fn:tally/sym:item": {
+            "name": "item",
+            "type": {
+              "unknown": true
+            }
+          },
+          "fn:tally/sym:items": {
+            "name": "items",
+            "type": {
+              "list": {
+                "builtin": "int"
+              }
+            }
+          },
+          "fn:tally/sym:total": {
+            "name": "total",
+            "type": {
+              "unknown": true
+            }
+          }
+        },
+        "returns": {
+          "builtin": "int"
+        },
+        "contracts": [],
+        "writes": [],
+        "effects": [],
+        "properties": {
+          "atomic": "UNKNOWN",
+          "evaluation": "ordered",
+          "idempotent": "UNKNOWN",
+          "kind": "sync",
+          "no_alias": "UNKNOWN",
+          "pure": "UNKNOWN",
+          "scope_model": "python-function-lexical",
+          "short_circuit": "operand",
+          "thread_safe": "UNKNOWN"
+        }
+      }
+    },
+    "bir": {
+      "fn:choose": [
+        {
+          "id": "fn:choose/op:2:4",
+          "op": "branch",
+          "cond": {
+            "ref": "fn:choose/sym:n"
+          },
+          "then": [
+            {
+              "id": "fn:choose/op:3:8",
+              "op": "return",
+              "value": {
+                "expr": "or",
+                "args": [
+                  {
+                    "expr": "and",
+                    "args": [
+                      {
+                        "ref": "fn:choose/sym:n"
+                      },
+                      {
+                        "expr": "floor_div",
+                        "args": [
+                          {
+                            "const": 12
+                          },
+                          {
+                            "ref": "fn:choose/sym:divisor"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "expr": "neg",
+                    "args": [
+                      {
+                        "const": 3
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "else": []
+        },
+        {
+          "id": "fn:choose/op:4:4",
+          "op": "return",
+          "value": {
+            "expr": "and",
+            "args": [
+              {
+                "ref": "fn:choose/sym:n"
+              },
+              {
+                "expr": "floor_div",
+                "args": [
+                  {
+                    "const": 12
+                  },
+                  {
+                    "ref": "fn:choose/sym:divisor"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "fn:tally": [
+        {
+          "id": "fn:tally/op:8:4",
+          "op": "assign",
+          "target": "fn:tally/sym:total",
+          "value": {
+            "const": 0
+          }
+        },
+        {
+          "id": "fn:tally/op:9:4",
+          "op": "foreach",
+          "target": "fn:tally/sym:item",
+          "iter": {
+            "ref": "fn:tally/sym:items"
+          },
+          "body": [
+            {
+              "id": "fn:tally/op:10:8",
+              "op": "assign",
+              "target": "fn:tally/sym:total",
+              "value": {
+                "expr": "add",
+                "args": [
+                  {
+                    "ref": "fn:tally/sym:total"
+                  },
+                  {
+                    "ref": "fn:tally/sym:item"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "fn:tally/op:11:4",
+          "op": "return",
+          "value": {
+            "ref": "fn:tally/sym:total"
+          }
+        }
+      ]
+    },
+    "resources": {},
+    "environment": {
+      "implementation": "CPython",
+      "python": "3.12.14",
+      "optimize": 0
+    }
+  },
+  "provenance": {
+    "functions": {
+      "fn:choose": {
+        "atomic": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "evaluation": {
+          "kind": "profile_default",
+          "source": "profile",
+          "rule_id": "DEFAULT.PROFILE",
+          "profile_revision": 2
+        },
+        "idempotent": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "kind": {
+          "kind": "explicit",
+          "source": "bcs",
+          "rule_id": "PY.KIND",
+          "profile_revision": 2
+        },
+        "no_alias": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "pure": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "scope_model": {
+          "kind": "profile_rule",
+          "source": "profile",
+          "rule_id": "DEFAULT.INTRINSIC",
+          "profile_revision": 2
+        },
+        "short_circuit": {
+          "kind": "profile_rule",
+          "source": "profile",
+          "rule_id": "DEFAULT.INTRINSIC",
+          "profile_revision": 2
+        },
+        "thread_safe": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "type_paths": {
+          "return": {
+            "kind": "explicit",
+            "references": []
+          },
+          "fn:choose/sym:divisor": {
+            "kind": "explicit",
+            "references": []
+          },
+          "fn:choose/sym:n": {
+            "kind": "explicit",
+            "references": []
+          }
+        }
+      },
+      "fn:tally": {
+        "atomic": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "evaluation": {
+          "kind": "profile_default",
+          "source": "profile",
+          "rule_id": "DEFAULT.PROFILE",
+          "profile_revision": 2
+        },
+        "idempotent": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "kind": {
+          "kind": "explicit",
+          "source": "bcs",
+          "rule_id": "PY.KIND",
+          "profile_revision": 2
+        },
+        "no_alias": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "pure": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "scope_model": {
+          "kind": "profile_rule",
+          "source": "profile",
+          "rule_id": "DEFAULT.INTRINSIC",
+          "profile_revision": 2
+        },
+        "short_circuit": {
+          "kind": "profile_rule",
+          "source": "profile",
+          "rule_id": "DEFAULT.INTRINSIC",
+          "profile_revision": 2
+        },
+        "thread_safe": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "type_paths": {
+          "return": {
+            "kind": "explicit",
+            "references": []
+          },
+          "fn:tally/sym:item": {
+            "kind": "explicit",
+            "references": []
+          },
+          "fn:tally/sym:items": {
+            "kind": "explicit",
+            "references": []
+          },
+          "fn:tally/sym:total": {
+            "kind": "explicit",
+            "references": []
+          }
+        }
+      }
+    },
+    "environment": {
+      "kind": "observed",
+      "source": "interpreter",
+      "rule_id": "PY.ENV",
+      "profile_revision": 2
+    }
+  },
+  "diagnostics": []
+}

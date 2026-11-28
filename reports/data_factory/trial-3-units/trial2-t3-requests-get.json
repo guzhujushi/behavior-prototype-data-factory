@@ -1,0 +1,13 @@
+{
+  "task": {
+    "target": "trial-requests-get",
+    "description": "Implement a helper that performs an HTTP GET request to a given URL and returns the response text, raising an error when the HTTP status is an error.",
+    "obligations": [
+      "root"
+    ],
+    "unknowns": [],
+    "permissions": [],
+    "catalog": []
+  },
+  "base_revision": "15d0fedf6f140aa75d9bdb36011be4ef36deb3e995d538ff09d705464d4856b0"
+}

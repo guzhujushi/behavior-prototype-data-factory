@@ -1,0 +1,1735 @@
+{
+  "effective_view": {
+    "fn:choose": {
+      "properties": {
+        "atomic": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2,
+          "value": "UNKNOWN"
+        },
+        "evaluation": {
+          "kind": "profile_default",
+          "source": "profile",
+          "rule_id": "DEFAULT.PROFILE",
+          "profile_revision": 2,
+          "value": "ordered"
+        },
+        "idempotent": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2,
+          "value": "UNKNOWN"
+        },
+        "kind": {
+          "kind": "explicit",
+          "source": "bcs",
+          "rule_id": "PY.KIND",
+          "profile_revision": 2,
+          "value": "sync"
+        },
+        "no_alias": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2,
+          "value": "UNKNOWN"
+        },
+        "pure": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2,
+          "value": "UNKNOWN"
+        },
+        "scope_model": {
+          "kind": "profile_rule",
+          "source": "profile",
+          "rule_id": "DEFAULT.INTRINSIC",
+          "profile_revision": 2,
+          "value": "python-function-lexical"
+        },
+        "short_circuit": {
+          "kind": "profile_rule",
+          "source": "profile",
+          "rule_id": "DEFAULT.INTRINSIC",
+          "profile_revision": 2,
+          "value": "operand"
+        },
+        "thread_safe": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2,
+          "value": "UNKNOWN"
+        }
+      },
+      "effects": [
+        "raises:ZeroDivisionError"
+      ],
+      "read_locations": [],
+      "write_locations": [],
+      "aliases": [],
+      "primitive_bindings": {}
+    },
+    "fn:tally": {
+      "properties": {
+        "atomic": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2,
+          "value": "UNKNOWN"
+        },
+        "evaluation": {
+          "kind": "profile_default",
+          "source": "profile",
+          "rule_id": "DEFAULT.PROFILE",
+          "profile_revision": 2,
+          "value": "ordered"
+        },
+        "idempotent": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2,
+          "value": "UNKNOWN"
+        },
+        "kind": {
+          "kind": "explicit",
+          "source": "bcs",
+          "rule_id": "PY.KIND",
+          "profile_revision": 2,
+          "value": "sync"
+        },
+        "no_alias": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2,
+          "value": "UNKNOWN"
+        },
+        "pure": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2,
+          "value": "UNKNOWN"
+        },
+        "scope_model": {
+          "kind": "profile_rule",
+          "source": "profile",
+          "rule_id": "DEFAULT.INTRINSIC",
+          "profile_revision": 2,
+          "value": "python-function-lexical"
+        },
+        "short_circuit": {
+          "kind": "profile_rule",
+          "source": "profile",
+          "rule_id": "DEFAULT.INTRINSIC",
+          "profile_revision": 2,
+          "value": "operand"
+        },
+        "thread_safe": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2,
+          "value": "UNKNOWN"
+        }
+      },
+      "effects": [],
+      "read_locations": [
+        "param:fn:tally/sym:items"
+      ],
+      "write_locations": [],
+      "aliases": [],
+      "primitive_bindings": {}
+    }
+  },
+  "normalized": {
+    "profile": "python-3.12",
+    "functions": {
+      "fn:choose": {
+        "name": "choose",
+        "kind": "sync",
+        "params": [
+          "fn:choose/sym:n",
+          "fn:choose/sym:divisor"
+        ],
+        "symbols": {
+          "fn:choose/sym:divisor": {
+            "name": "divisor",
+            "type": {
+              "builtin": "int"
+            }
+          },
+          "fn:choose/sym:n": {
+            "name": "n",
+            "type": {
+              "builtin": "int"
+            }
+          }
+        },
+        "returns": {
+          "builtin": "int"
+        },
+        "contracts": [],
+        "writes": [],
+        "effects": [],
+        "properties": {
+          "atomic": "UNKNOWN",
+          "evaluation": "ordered",
+          "idempotent": "UNKNOWN",
+          "kind": "sync",
+          "no_alias": "UNKNOWN",
+          "pure": "UNKNOWN",
+          "scope_model": "python-function-lexical",
+          "short_circuit": "operand",
+          "thread_safe": "UNKNOWN"
+        }
+      },
+      "fn:tally": {
+        "name": "tally",
+        "kind": "sync",
+        "params": [
+          "fn:tally/sym:items"
+        ],
+        "symbols": {
+          "fn:tally/sym:item": {
+            "name": "item",
+            "type": {
+              "unknown": true
+            }
+          },
+          "fn:tally/sym:items": {
+            "name": "items",
+            "type": {
+              "list": {
+                "builtin": "int"
+              }
+            }
+          },
+          "fn:tally/sym:total": {
+            "name": "total",
+            "type": {
+              "unknown": true
+            }
+          }
+        },
+        "returns": {
+          "builtin": "int"
+        },
+        "contracts": [],
+        "writes": [],
+        "effects": [],
+        "properties": {
+          "atomic": "UNKNOWN",
+          "evaluation": "ordered",
+          "idempotent": "UNKNOWN",
+          "kind": "sync",
+          "no_alias": "UNKNOWN",
+          "pure": "UNKNOWN",
+          "scope_model": "python-function-lexical",
+          "short_circuit": "operand",
+          "thread_safe": "UNKNOWN"
+        }
+      }
+    },
+    "bir": {
+      "fn:choose": [
+        {
+          "id": "fn:choose/op:2:4",
+          "op": "branch",
+          "cond": {
+            "ref": "fn:choose/sym:n"
+          },
+          "then": [
+            {
+              "id": "fn:choose/op:3:8",
+              "op": "return",
+              "value": {
+                "expr": "or",
+                "args": [
+                  {
+                    "expr": "and",
+                    "args": [
+                      {
+                        "ref": "fn:choose/sym:n"
+                      },
+                      {
+                        "expr": "floor_div",
+                        "args": [
+                          {
+                            "const": 12
+                          },
+                          {
+                            "ref": "fn:choose/sym:divisor"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "expr": "neg",
+                    "args": [
+                      {
+                        "const": 3
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "else": []
+        },
+        {
+          "id": "fn:choose/op:4:4",
+          "op": "return",
+          "value": {
+            "expr": "and",
+            "args": [
+              {
+                "ref": "fn:choose/sym:n"
+              },
+              {
+                "expr": "floor_div",
+                "args": [
+                  {
+                    "const": 12
+                  },
+                  {
+                    "ref": "fn:choose/sym:divisor"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "fn:tally": [
+        {
+          "id": "fn:tally/op:8:4",
+          "op": "assign",
+          "target": "fn:tally/sym:total",
+          "value": {
+            "const": 0
+          }
+        },
+        {
+          "id": "fn:tally/op:9:4",
+          "op": "foreach",
+          "target": "fn:tally/sym:item",
+          "iter": {
+            "ref": "fn:tally/sym:items"
+          },
+          "body": [
+            {
+              "id": "fn:tally/op:10:8",
+              "op": "assign",
+              "target": "fn:tally/sym:total",
+              "value": {
+                "expr": "add",
+                "args": [
+                  {
+                    "ref": "fn:tally/sym:total"
+                  },
+                  {
+                    "ref": "fn:tally/sym:item"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "fn:tally/op:11:4",
+          "op": "return",
+          "value": {
+            "ref": "fn:tally/sym:total"
+          }
+        }
+      ]
+    },
+    "resources": {},
+    "environment": {
+      "implementation": "CPython",
+      "python": "3.12.14",
+      "optimize": 0
+    }
+  },
+  "provenance": {
+    "functions": {
+      "fn:choose": {
+        "atomic": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "evaluation": {
+          "kind": "profile_default",
+          "source": "profile",
+          "rule_id": "DEFAULT.PROFILE",
+          "profile_revision": 2
+        },
+        "idempotent": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "kind": {
+          "kind": "explicit",
+          "source": "bcs",
+          "rule_id": "PY.KIND",
+          "profile_revision": 2
+        },
+        "no_alias": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "pure": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "scope_model": {
+          "kind": "profile_rule",
+          "source": "profile",
+          "rule_id": "DEFAULT.INTRINSIC",
+          "profile_revision": 2
+        },
+        "short_circuit": {
+          "kind": "profile_rule",
+          "source": "profile",
+          "rule_id": "DEFAULT.INTRINSIC",
+          "profile_revision": 2
+        },
+        "thread_safe": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "type_paths": {
+          "return": {
+            "kind": "explicit",
+            "references": []
+          },
+          "fn:choose/sym:divisor": {
+            "kind": "explicit",
+            "references": []
+          },
+          "fn:choose/sym:n": {
+            "kind": "explicit",
+            "references": []
+          }
+        }
+      },
+      "fn:tally": {
+        "atomic": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "evaluation": {
+          "kind": "profile_default",
+          "source": "profile",
+          "rule_id": "DEFAULT.PROFILE",
+          "profile_revision": 2
+        },
+        "idempotent": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "kind": {
+          "kind": "explicit",
+          "source": "bcs",
+          "rule_id": "PY.KIND",
+          "profile_revision": 2
+        },
+        "no_alias": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "pure": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "scope_model": {
+          "kind": "profile_rule",
+          "source": "profile",
+          "rule_id": "DEFAULT.INTRINSIC",
+          "profile_revision": 2
+        },
+        "short_circuit": {
+          "kind": "profile_rule",
+          "source": "profile",
+          "rule_id": "DEFAULT.INTRINSIC",
+          "profile_revision": 2
+        },
+        "thread_safe": {
+          "kind": "unknown",
+          "source": "profile",
+          "rule_id": "DEFAULT.UNKNOWN",
+          "profile_revision": 2
+        },
+        "type_paths": {
+          "return": {
+            "kind": "explicit",
+            "references": []
+          },
+          "fn:tally/sym:item": {
+            "kind": "explicit",
+            "references": []
+          },
+          "fn:tally/sym:items": {
+            "kind": "explicit",
+            "references": []
+          },
+          "fn:tally/sym:total": {
+            "kind": "explicit",
+            "references": []
+          }
+        }
+      }
+    },
+    "environment": {
+      "kind": "observed",
+      "source": "interpreter",
+      "rule_id": "PY.ENV",
+      "profile_revision": 2
+    }
+  },
+  "levels": {
+    "L0": {
+      "count": 1,
+      "status": "PASS"
+    },
+    "L1": {
+      "count": 2,
+      "status": "PASS"
+    },
+    "L2": {
+      "count": 5,
+      "status": "PASS"
+    },
+    "L3": {
+      "count": 2,
+      "status": "PASS"
+    },
+    "L4": {
+      "count": 1,
+      "status": "UNKNOWN"
+    }
+  },
+  "checks": [
+    {
+      "id": "check:a2fb9968e0df000829bc3a38:1",
+      "rule_id": "SCHEMA",
+      "status": "PASS",
+      "level": "L0",
+      "message": "prototype wire shape and global IDs",
+      "function": null,
+      "node": null,
+      "span": null,
+      "stage": "commit",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:a2fb9968e0df000829bc3a38:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:06cceb36d9490b5aeff9b629:1",
+      "rule_id": "REF.BODY",
+      "status": "PASS",
+      "level": "L1",
+      "message": "BIR symbol IDs and declared primitive IDs resolve",
+      "function": "fn:choose",
+      "node": "fn:choose",
+      "span": {
+        "file": "examples/roundtrip.py",
+        "line": 1,
+        "column": 0,
+        "end_line": 4,
+        "end_column": 30
+      },
+      "stage": "commit",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+        "function:fn:choose": "60263e90c7fc0a9e9bdc15283ad3d927d5200ef79a40620744724603c9ce21e5"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:06cceb36d9490b5aeff9b629:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:76b5615fca7af973f0e1bf4b:1",
+      "rule_id": "TYPE.RETURN",
+      "status": "PASS",
+      "level": "L2",
+      "message": "expected {'builtin': 'int'}, observed {'builtin': 'int'}",
+      "function": "fn:choose",
+      "node": "fn:choose/op:3:8",
+      "span": {
+        "file": "examples/roundtrip.py",
+        "line": 3,
+        "column": 8,
+        "end_line": 3,
+        "end_column": 42
+      },
+      "stage": "behavior",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+        "function:fn:choose": "60263e90c7fc0a9e9bdc15283ad3d927d5200ef79a40620744724603c9ce21e5"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:76b5615fca7af973f0e1bf4b:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:98764c8be83b20a91ccf48b6:1",
+      "rule_id": "TYPE.RETURN",
+      "status": "PASS",
+      "level": "L2",
+      "message": "expected {'builtin': 'int'}, observed {'builtin': 'int'}",
+      "function": "fn:choose",
+      "node": "fn:choose/op:4:4",
+      "span": {
+        "file": "examples/roundtrip.py",
+        "line": 4,
+        "column": 4,
+        "end_line": 4,
+        "end_column": 30
+      },
+      "stage": "behavior",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+        "function:fn:choose": "60263e90c7fc0a9e9bdc15283ad3d927d5200ef79a40620744724603c9ce21e5"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:98764c8be83b20a91ccf48b6:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:4f2cef64d2990939dc814e1c:1",
+      "rule_id": "EFFECT.BOUNDARY",
+      "status": "PASS",
+      "level": "L3",
+      "message": "no unresolved shared effects in the analyzed subset",
+      "function": "fn:choose",
+      "node": "fn:choose",
+      "span": {
+        "file": "examples/roundtrip.py",
+        "line": 1,
+        "column": 0,
+        "end_line": 4,
+        "end_column": 30
+      },
+      "stage": "behavior",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+        "function:fn:choose": "60263e90c7fc0a9e9bdc15283ad3d927d5200ef79a40620744724603c9ce21e5"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:4f2cef64d2990939dc814e1c:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:9657875d9c06a34f45162ebf:1",
+      "rule_id": "FUNCTION.LOCAL",
+      "status": "PASS",
+      "level": "L2",
+      "message": "local binding, control, type, interface and effect checks",
+      "function": "fn:choose",
+      "node": "fn:choose",
+      "span": {
+        "file": "examples/roundtrip.py",
+        "line": 1,
+        "column": 0,
+        "end_line": 4,
+        "end_column": 30
+      },
+      "stage": "behavior",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+        "function:fn:choose": "60263e90c7fc0a9e9bdc15283ad3d927d5200ef79a40620744724603c9ce21e5"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:9657875d9c06a34f45162ebf:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:40f2dd19db2162d8af383697:1",
+      "rule_id": "REF.BODY",
+      "status": "PASS",
+      "level": "L1",
+      "message": "BIR symbol IDs and declared primitive IDs resolve",
+      "function": "fn:tally",
+      "node": "fn:tally",
+      "span": {
+        "file": "examples/roundtrip.py",
+        "line": 7,
+        "column": 0,
+        "end_line": 11,
+        "end_column": 16
+      },
+      "stage": "commit",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+        "function:fn:tally": "6b9a80614558d0e7d26ceb82890159198e0ae69ba621061a408b7791d7109812"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:40f2dd19db2162d8af383697:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:a3c5be39ff0104f6186bffd1:1",
+      "rule_id": "TYPE.RETURN",
+      "status": "PASS",
+      "level": "L2",
+      "message": "expected {'builtin': 'int'}, observed {'builtin': 'int'}",
+      "function": "fn:tally",
+      "node": "fn:tally/op:11:4",
+      "span": {
+        "file": "examples/roundtrip.py",
+        "line": 11,
+        "column": 4,
+        "end_line": 11,
+        "end_column": 16
+      },
+      "stage": "behavior",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+        "function:fn:tally": "6b9a80614558d0e7d26ceb82890159198e0ae69ba621061a408b7791d7109812"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:a3c5be39ff0104f6186bffd1:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:5f1304fab011705c9d3c6a30:1",
+      "rule_id": "EFFECT.BOUNDARY",
+      "status": "PASS",
+      "level": "L3",
+      "message": "no unresolved shared effects in the analyzed subset",
+      "function": "fn:tally",
+      "node": "fn:tally",
+      "span": {
+        "file": "examples/roundtrip.py",
+        "line": 7,
+        "column": 0,
+        "end_line": 11,
+        "end_column": 16
+      },
+      "stage": "behavior",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+        "function:fn:tally": "6b9a80614558d0e7d26ceb82890159198e0ae69ba621061a408b7791d7109812"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:5f1304fab011705c9d3c6a30:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:b733fee44de5588cb20b9b49:1",
+      "rule_id": "FUNCTION.LOCAL",
+      "status": "PASS",
+      "level": "L2",
+      "message": "local binding, control, type, interface and effect checks",
+      "function": "fn:tally",
+      "node": "fn:tally",
+      "span": {
+        "file": "examples/roundtrip.py",
+        "line": 7,
+        "column": 0,
+        "end_line": 11,
+        "end_column": 16
+      },
+      "stage": "behavior",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+        "function:fn:tally": "6b9a80614558d0e7d26ceb82890159198e0ae69ba621061a408b7791d7109812"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:b733fee44de5588cb20b9b49:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:0ba92e4f249eba84491576db:1",
+      "rule_id": "EVIDENCE.INDEPENDENT",
+      "status": "UNKNOWN",
+      "level": "L4",
+      "message": "external integration and acceptance evidence is not ingested",
+      "function": null,
+      "node": null,
+      "span": null,
+      "stage": "final",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "UNKNOWN",
+      "obligation_id": "obligation:check:0ba92e4f249eba84491576db:1",
+      "evidence_id": null,
+      "strength": "static_subset",
+      "next_action": "supply facts or extend supported semantics"
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "check:0ba92e4f249eba84491576db:1",
+      "rule_id": "EVIDENCE.INDEPENDENT",
+      "status": "UNKNOWN",
+      "level": "L4",
+      "message": "external integration and acceptance evidence is not ingested",
+      "function": null,
+      "node": null,
+      "span": null,
+      "stage": "final",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "UNKNOWN",
+      "obligation_id": "obligation:check:0ba92e4f249eba84491576db:1",
+      "evidence_id": null,
+      "strength": "static_subset",
+      "next_action": "supply facts or extend supported semantics"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "obligation:check:0ba92e4f249eba84491576db:1",
+      "check_id": "check:0ba92e4f249eba84491576db:1",
+      "node": null,
+      "function": null,
+      "status": "UNKNOWN",
+      "phase": "EVIDENCE.INDEPENDENT",
+      "stage": "final",
+      "necessary": true,
+      "evidence_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "check:a2fb9968e0df000829bc3a38:1",
+      "rule_id": "SCHEMA",
+      "status": "PASS",
+      "level": "L0",
+      "message": "prototype wire shape and global IDs",
+      "function": null,
+      "node": null,
+      "span": null,
+      "stage": "commit",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:a2fb9968e0df000829bc3a38:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:06cceb36d9490b5aeff9b629:1",
+      "rule_id": "REF.BODY",
+      "status": "PASS",
+      "level": "L1",
+      "message": "BIR symbol IDs and declared primitive IDs resolve",
+      "function": "fn:choose",
+      "node": "fn:choose",
+      "span": {
+        "file": "examples/roundtrip.py",
+        "line": 1,
+        "column": 0,
+        "end_line": 4,
+        "end_column": 30
+      },
+      "stage": "commit",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+        "function:fn:choose": "60263e90c7fc0a9e9bdc15283ad3d927d5200ef79a40620744724603c9ce21e5"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:06cceb36d9490b5aeff9b629:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:76b5615fca7af973f0e1bf4b:1",
+      "rule_id": "TYPE.RETURN",
+      "status": "PASS",
+      "level": "L2",
+      "message": "expected {'builtin': 'int'}, observed {'builtin': 'int'}",
+      "function": "fn:choose",
+      "node": "fn:choose/op:3:8",
+      "span": {
+        "file": "examples/roundtrip.py",
+        "line": 3,
+        "column": 8,
+        "end_line": 3,
+        "end_column": 42
+      },
+      "stage": "behavior",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+        "function:fn:choose": "60263e90c7fc0a9e9bdc15283ad3d927d5200ef79a40620744724603c9ce21e5"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:76b5615fca7af973f0e1bf4b:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:98764c8be83b20a91ccf48b6:1",
+      "rule_id": "TYPE.RETURN",
+      "status": "PASS",
+      "level": "L2",
+      "message": "expected {'builtin': 'int'}, observed {'builtin': 'int'}",
+      "function": "fn:choose",
+      "node": "fn:choose/op:4:4",
+      "span": {
+        "file": "examples/roundtrip.py",
+        "line": 4,
+        "column": 4,
+        "end_line": 4,
+        "end_column": 30
+      },
+      "stage": "behavior",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+        "function:fn:choose": "60263e90c7fc0a9e9bdc15283ad3d927d5200ef79a40620744724603c9ce21e5"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:98764c8be83b20a91ccf48b6:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:4f2cef64d2990939dc814e1c:1",
+      "rule_id": "EFFECT.BOUNDARY",
+      "status": "PASS",
+      "level": "L3",
+      "message": "no unresolved shared effects in the analyzed subset",
+      "function": "fn:choose",
+      "node": "fn:choose",
+      "span": {
+        "file": "examples/roundtrip.py",
+        "line": 1,
+        "column": 0,
+        "end_line": 4,
+        "end_column": 30
+      },
+      "stage": "behavior",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+        "function:fn:choose": "60263e90c7fc0a9e9bdc15283ad3d927d5200ef79a40620744724603c9ce21e5"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:4f2cef64d2990939dc814e1c:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:9657875d9c06a34f45162ebf:1",
+      "rule_id": "FUNCTION.LOCAL",
+      "status": "PASS",
+      "level": "L2",
+      "message": "local binding, control, type, interface and effect checks",
+      "function": "fn:choose",
+      "node": "fn:choose",
+      "span": {
+        "file": "examples/roundtrip.py",
+        "line": 1,
+        "column": 0,
+        "end_line": 4,
+        "end_column": 30
+      },
+      "stage": "behavior",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+        "function:fn:choose": "60263e90c7fc0a9e9bdc15283ad3d927d5200ef79a40620744724603c9ce21e5"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:9657875d9c06a34f45162ebf:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:40f2dd19db2162d8af383697:1",
+      "rule_id": "REF.BODY",
+      "status": "PASS",
+      "level": "L1",
+      "message": "BIR symbol IDs and declared primitive IDs resolve",
+      "function": "fn:tally",
+      "node": "fn:tally",
+      "span": {
+        "file": "examples/roundtrip.py",
+        "line": 7,
+        "column": 0,
+        "end_line": 11,
+        "end_column": 16
+      },
+      "stage": "commit",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+        "function:fn:tally": "6b9a80614558d0e7d26ceb82890159198e0ae69ba621061a408b7791d7109812"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:40f2dd19db2162d8af383697:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:a3c5be39ff0104f6186bffd1:1",
+      "rule_id": "TYPE.RETURN",
+      "status": "PASS",
+      "level": "L2",
+      "message": "expected {'builtin': 'int'}, observed {'builtin': 'int'}",
+      "function": "fn:tally",
+      "node": "fn:tally/op:11:4",
+      "span": {
+        "file": "examples/roundtrip.py",
+        "line": 11,
+        "column": 4,
+        "end_line": 11,
+        "end_column": 16
+      },
+      "stage": "behavior",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+        "function:fn:tally": "6b9a80614558d0e7d26ceb82890159198e0ae69ba621061a408b7791d7109812"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:a3c5be39ff0104f6186bffd1:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:5f1304fab011705c9d3c6a30:1",
+      "rule_id": "EFFECT.BOUNDARY",
+      "status": "PASS",
+      "level": "L3",
+      "message": "no unresolved shared effects in the analyzed subset",
+      "function": "fn:tally",
+      "node": "fn:tally",
+      "span": {
+        "file": "examples/roundtrip.py",
+        "line": 7,
+        "column": 0,
+        "end_line": 11,
+        "end_column": 16
+      },
+      "stage": "behavior",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+        "function:fn:tally": "6b9a80614558d0e7d26ceb82890159198e0ae69ba621061a408b7791d7109812"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:5f1304fab011705c9d3c6a30:1",
+      "strength": "static_subset",
+      "next_action": null
+    },
+    {
+      "id": "check:b733fee44de5588cb20b9b49:1",
+      "rule_id": "FUNCTION.LOCAL",
+      "status": "PASS",
+      "level": "L2",
+      "message": "local binding, control, type, interface and effect checks",
+      "function": "fn:tally",
+      "node": "fn:tally",
+      "span": {
+        "file": "examples/roundtrip.py",
+        "line": 7,
+        "column": 0,
+        "end_line": 11,
+        "end_column": 16
+      },
+      "stage": "behavior",
+      "necessary": true,
+      "dependencies": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+        "function:fn:tally": "6b9a80614558d0e7d26ceb82890159198e0ae69ba621061a408b7791d7109812"
+      },
+      "validator": "0.2.0",
+      "expected": "PASS for this check's scope",
+      "observed": "PASS",
+      "obligation_id": null,
+      "evidence_id": "evidence:check:b733fee44de5588cb20b9b49:1",
+      "strength": "static_subset",
+      "next_action": null
+    }
+  ],
+  "edges": [
+    [
+      "profile",
+      "check:a2fb9968e0df000829bc3a38:1"
+    ],
+    [
+      "environment",
+      "check:a2fb9968e0df000829bc3a38:1"
+    ],
+    [
+      "primitive-catalog",
+      "check:a2fb9968e0df000829bc3a38:1"
+    ],
+    [
+      "providers",
+      "check:a2fb9968e0df000829bc3a38:1"
+    ],
+    [
+      "input-domain",
+      "check:a2fb9968e0df000829bc3a38:1"
+    ],
+    [
+      "effect-policy",
+      "check:a2fb9968e0df000829bc3a38:1"
+    ],
+    [
+      "validator",
+      "check:a2fb9968e0df000829bc3a38:1"
+    ],
+    [
+      "bundle",
+      "check:a2fb9968e0df000829bc3a38:1"
+    ],
+    [
+      "profile",
+      "check:06cceb36d9490b5aeff9b629:1"
+    ],
+    [
+      "environment",
+      "check:06cceb36d9490b5aeff9b629:1"
+    ],
+    [
+      "primitive-catalog",
+      "check:06cceb36d9490b5aeff9b629:1"
+    ],
+    [
+      "providers",
+      "check:06cceb36d9490b5aeff9b629:1"
+    ],
+    [
+      "input-domain",
+      "check:06cceb36d9490b5aeff9b629:1"
+    ],
+    [
+      "effect-policy",
+      "check:06cceb36d9490b5aeff9b629:1"
+    ],
+    [
+      "validator",
+      "check:06cceb36d9490b5aeff9b629:1"
+    ],
+    [
+      "bundle",
+      "check:06cceb36d9490b5aeff9b629:1"
+    ],
+    [
+      "function:fn:choose",
+      "check:06cceb36d9490b5aeff9b629:1"
+    ],
+    [
+      "profile",
+      "check:76b5615fca7af973f0e1bf4b:1"
+    ],
+    [
+      "environment",
+      "check:76b5615fca7af973f0e1bf4b:1"
+    ],
+    [
+      "primitive-catalog",
+      "check:76b5615fca7af973f0e1bf4b:1"
+    ],
+    [
+      "providers",
+      "check:76b5615fca7af973f0e1bf4b:1"
+    ],
+    [
+      "input-domain",
+      "check:76b5615fca7af973f0e1bf4b:1"
+    ],
+    [
+      "effect-policy",
+      "check:76b5615fca7af973f0e1bf4b:1"
+    ],
+    [
+      "validator",
+      "check:76b5615fca7af973f0e1bf4b:1"
+    ],
+    [
+      "bundle",
+      "check:76b5615fca7af973f0e1bf4b:1"
+    ],
+    [
+      "function:fn:choose",
+      "check:76b5615fca7af973f0e1bf4b:1"
+    ],
+    [
+      "profile",
+      "check:98764c8be83b20a91ccf48b6:1"
+    ],
+    [
+      "environment",
+      "check:98764c8be83b20a91ccf48b6:1"
+    ],
+    [
+      "primitive-catalog",
+      "check:98764c8be83b20a91ccf48b6:1"
+    ],
+    [
+      "providers",
+      "check:98764c8be83b20a91ccf48b6:1"
+    ],
+    [
+      "input-domain",
+      "check:98764c8be83b20a91ccf48b6:1"
+    ],
+    [
+      "effect-policy",
+      "check:98764c8be83b20a91ccf48b6:1"
+    ],
+    [
+      "validator",
+      "check:98764c8be83b20a91ccf48b6:1"
+    ],
+    [
+      "bundle",
+      "check:98764c8be83b20a91ccf48b6:1"
+    ],
+    [
+      "function:fn:choose",
+      "check:98764c8be83b20a91ccf48b6:1"
+    ],
+    [
+      "profile",
+      "check:4f2cef64d2990939dc814e1c:1"
+    ],
+    [
+      "environment",
+      "check:4f2cef64d2990939dc814e1c:1"
+    ],
+    [
+      "primitive-catalog",
+      "check:4f2cef64d2990939dc814e1c:1"
+    ],
+    [
+      "providers",
+      "check:4f2cef64d2990939dc814e1c:1"
+    ],
+    [
+      "input-domain",
+      "check:4f2cef64d2990939dc814e1c:1"
+    ],
+    [
+      "effect-policy",
+      "check:4f2cef64d2990939dc814e1c:1"
+    ],
+    [
+      "validator",
+      "check:4f2cef64d2990939dc814e1c:1"
+    ],
+    [
+      "bundle",
+      "check:4f2cef64d2990939dc814e1c:1"
+    ],
+    [
+      "function:fn:choose",
+      "check:4f2cef64d2990939dc814e1c:1"
+    ],
+    [
+      "profile",
+      "check:9657875d9c06a34f45162ebf:1"
+    ],
+    [
+      "environment",
+      "check:9657875d9c06a34f45162ebf:1"
+    ],
+    [
+      "primitive-catalog",
+      "check:9657875d9c06a34f45162ebf:1"
+    ],
+    [
+      "providers",
+      "check:9657875d9c06a34f45162ebf:1"
+    ],
+    [
+      "input-domain",
+      "check:9657875d9c06a34f45162ebf:1"
+    ],
+    [
+      "effect-policy",
+      "check:9657875d9c06a34f45162ebf:1"
+    ],
+    [
+      "validator",
+      "check:9657875d9c06a34f45162ebf:1"
+    ],
+    [
+      "bundle",
+      "check:9657875d9c06a34f45162ebf:1"
+    ],
+    [
+      "function:fn:choose",
+      "check:9657875d9c06a34f45162ebf:1"
+    ],
+    [
+      "profile",
+      "check:40f2dd19db2162d8af383697:1"
+    ],
+    [
+      "environment",
+      "check:40f2dd19db2162d8af383697:1"
+    ],
+    [
+      "primitive-catalog",
+      "check:40f2dd19db2162d8af383697:1"
+    ],
+    [
+      "providers",
+      "check:40f2dd19db2162d8af383697:1"
+    ],
+    [
+      "input-domain",
+      "check:40f2dd19db2162d8af383697:1"
+    ],
+    [
+      "effect-policy",
+      "check:40f2dd19db2162d8af383697:1"
+    ],
+    [
+      "validator",
+      "check:40f2dd19db2162d8af383697:1"
+    ],
+    [
+      "bundle",
+      "check:40f2dd19db2162d8af383697:1"
+    ],
+    [
+      "function:fn:tally",
+      "check:40f2dd19db2162d8af383697:1"
+    ],
+    [
+      "profile",
+      "check:a3c5be39ff0104f6186bffd1:1"
+    ],
+    [
+      "environment",
+      "check:a3c5be39ff0104f6186bffd1:1"
+    ],
+    [
+      "primitive-catalog",
+      "check:a3c5be39ff0104f6186bffd1:1"
+    ],
+    [
+      "providers",
+      "check:a3c5be39ff0104f6186bffd1:1"
+    ],
+    [
+      "input-domain",
+      "check:a3c5be39ff0104f6186bffd1:1"
+    ],
+    [
+      "effect-policy",
+      "check:a3c5be39ff0104f6186bffd1:1"
+    ],
+    [
+      "validator",
+      "check:a3c5be39ff0104f6186bffd1:1"
+    ],
+    [
+      "bundle",
+      "check:a3c5be39ff0104f6186bffd1:1"
+    ],
+    [
+      "function:fn:tally",
+      "check:a3c5be39ff0104f6186bffd1:1"
+    ],
+    [
+      "profile",
+      "check:5f1304fab011705c9d3c6a30:1"
+    ],
+    [
+      "environment",
+      "check:5f1304fab011705c9d3c6a30:1"
+    ],
+    [
+      "primitive-catalog",
+      "check:5f1304fab011705c9d3c6a30:1"
+    ],
+    [
+      "providers",
+      "check:5f1304fab011705c9d3c6a30:1"
+    ],
+    [
+      "input-domain",
+      "check:5f1304fab011705c9d3c6a30:1"
+    ],
+    [
+      "effect-policy",
+      "check:5f1304fab011705c9d3c6a30:1"
+    ],
+    [
+      "validator",
+      "check:5f1304fab011705c9d3c6a30:1"
+    ],
+    [
+      "bundle",
+      "check:5f1304fab011705c9d3c6a30:1"
+    ],
+    [
+      "function:fn:tally",
+      "check:5f1304fab011705c9d3c6a30:1"
+    ],
+    [
+      "profile",
+      "check:b733fee44de5588cb20b9b49:1"
+    ],
+    [
+      "environment",
+      "check:b733fee44de5588cb20b9b49:1"
+    ],
+    [
+      "primitive-catalog",
+      "check:b733fee44de5588cb20b9b49:1"
+    ],
+    [
+      "providers",
+      "check:b733fee44de5588cb20b9b49:1"
+    ],
+    [
+      "input-domain",
+      "check:b733fee44de5588cb20b9b49:1"
+    ],
+    [
+      "effect-policy",
+      "check:b733fee44de5588cb20b9b49:1"
+    ],
+    [
+      "validator",
+      "check:b733fee44de5588cb20b9b49:1"
+    ],
+    [
+      "bundle",
+      "check:b733fee44de5588cb20b9b49:1"
+    ],
+    [
+      "function:fn:tally",
+      "check:b733fee44de5588cb20b9b49:1"
+    ],
+    [
+      "profile",
+      "check:0ba92e4f249eba84491576db:1"
+    ],
+    [
+      "environment",
+      "check:0ba92e4f249eba84491576db:1"
+    ],
+    [
+      "primitive-catalog",
+      "check:0ba92e4f249eba84491576db:1"
+    ],
+    [
+      "providers",
+      "check:0ba92e4f249eba84491576db:1"
+    ],
+    [
+      "input-domain",
+      "check:0ba92e4f249eba84491576db:1"
+    ],
+    [
+      "effect-policy",
+      "check:0ba92e4f249eba84491576db:1"
+    ],
+    [
+      "validator",
+      "check:0ba92e4f249eba84491576db:1"
+    ],
+    [
+      "bundle",
+      "check:0ba92e4f249eba84491576db:1"
+    ]
+  ],
+  "versions": {
+    "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+    "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+    "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+    "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+    "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+    "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "validator": "0.2.0",
+    "bundle": "915186990a5a7afca59cb6917bed07e6d0432c38f2a737a9984a6065be73b88f",
+    "function:fn:choose": "60263e90c7fc0a9e9bdc15283ad3d927d5200ef79a40620744724603c9ce21e5",
+    "function:fn:tally": "6b9a80614558d0e7d26ceb82890159198e0ae69ba621061a408b7791d7109812"
+  },
+  "environment": {
+    "implementation": "CPython",
+    "python": "3.12.14",
+    "optimize": 0
+  },
+  "gates": {
+    "workspace_commit": "PASS",
+    "enter_behavior": "PASS",
+    "final_acceptance": "UNKNOWN"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "structural": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "UNCHECKED",
+        "STALE"
+      ]
+    },
+    "semantic": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "NOT_RUN"
+      ]
+    },
+    "review": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ]
+    },
+    "license": {
+      "enum": [
+        "UNKNOWN",
+        "allowed",
+        "denied"
+      ]
+    },
+    "contamination": {
+      "enum": [
+        "UNKNOWN",
+        "clean",
+        "excluded"
+      ]
+    },
+    "sensitive": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "structural",
+    "semantic",
+    "review",
+    "license",
+    "contamination",
+    "sensitive"
+  ],
+  "additionalProperties": false
+}

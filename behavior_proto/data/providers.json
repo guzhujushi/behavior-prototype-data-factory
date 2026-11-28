@@ -1,0 +1,132 @@
+{
+  "int.clamp_nonnegative": {
+    "id": "cpython:int.clamp_nonnegative",
+    "revision": 1,
+    "semantic_revision": 1,
+    "implementation": "CPython",
+    "python": "3.12.*",
+    "dependencies": [],
+    "entry": "behavior_proto.providers:IMPLEMENTATIONS[int.clamp_nonnegative]",
+    "evidence": {
+      "kind": "fixture_tests",
+      "reference": "tests/test_prototype.py::test_provider_fixtures"
+    }
+  },
+  "int.absolute": {
+    "id": "cpython:int.absolute",
+    "revision": 1,
+    "semantic_revision": 1,
+    "implementation": "CPython",
+    "python": "3.12.*",
+    "dependencies": [],
+    "entry": "behavior_proto.providers:IMPLEMENTATIONS[int.absolute]",
+    "evidence": {
+      "kind": "fixture_tests",
+      "reference": "tests/test_prototype.py::test_provider_fixtures"
+    }
+  },
+  "int.increment": {
+    "id": "cpython:int.increment",
+    "revision": 1,
+    "semantic_revision": 1,
+    "implementation": "CPython",
+    "python": "3.12.*",
+    "dependencies": [],
+    "entry": "behavior_proto.providers:IMPLEMENTATIONS[int.increment]",
+    "evidence": {
+      "kind": "fixture_tests",
+      "reference": "tests/test_prototype.py::test_provider_fixtures"
+    }
+  },
+  "str.strip": {
+    "id": "cpython:str.strip",
+    "revision": 1,
+    "semantic_revision": 1,
+    "implementation": "CPython",
+    "python": "3.12.*",
+    "dependencies": [],
+    "entry": "behavior_proto.providers:IMPLEMENTATIONS[str.strip]",
+    "evidence": {
+      "kind": "fixture_tests",
+      "reference": "tests/test_prototype.py::test_provider_fixtures"
+    }
+  },
+  "str.upper": {
+    "id": "cpython:str.upper",
+    "revision": 1,
+    "semantic_revision": 1,
+    "implementation": "CPython",
+    "python": "3.12.*",
+    "dependencies": [],
+    "entry": "behavior_proto.providers:IMPLEMENTATIONS[str.upper]",
+    "evidence": {
+      "kind": "fixture_tests",
+      "reference": "tests/test_prototype.py::test_provider_fixtures"
+    }
+  },
+  "str.length": {
+    "id": "cpython:str.length",
+    "revision": 1,
+    "semantic_revision": 1,
+    "implementation": "CPython",
+    "python": "3.12.*",
+    "dependencies": [],
+    "entry": "behavior_proto.providers:IMPLEMENTATIONS[str.length]",
+    "evidence": {
+      "kind": "fixture_tests",
+      "reference": "tests/test_prototype.py::test_provider_fixtures"
+    }
+  },
+  "int.to_text": {
+    "id": "cpython:int.to_text",
+    "revision": 1,
+    "semantic_revision": 1,
+    "implementation": "CPython",
+    "python": "3.12.*",
+    "dependencies": [],
+    "entry": "behavior_proto.providers:IMPLEMENTATIONS[int.to_text]",
+    "evidence": {
+      "kind": "fixture_tests",
+      "reference": "tests/test_prototype.py::test_provider_fixtures"
+    }
+  },
+  "list.int_count": {
+    "id": "cpython:list.int_count",
+    "revision": 1,
+    "semantic_revision": 1,
+    "implementation": "CPython",
+    "python": "3.12.*",
+    "dependencies": [],
+    "entry": "behavior_proto.providers:IMPLEMENTATIONS[list.int_count]",
+    "evidence": {
+      "kind": "fixture_tests",
+      "reference": "tests/test_prototype.py::test_provider_fixtures"
+    }
+  },
+  "list.int_sum": {
+    "id": "cpython:list.int_sum",
+    "revision": 1,
+    "semantic_revision": 1,
+    "implementation": "CPython",
+    "python": "3.12.*",
+    "dependencies": [],
+    "entry": "behavior_proto.providers:IMPLEMENTATIONS[list.int_sum]",
+    "evidence": {
+      "kind": "fixture_tests",
+      "reference": "tests/test_prototype.py::test_provider_fixtures"
+    }
+  },
+  "int.checked_divide": {
+    "id": "cpython:int.checked_divide",
+    "revision": 1,
+    "semantic_revision": 1,
+    "implementation": "CPython",
+    "python": "3.12.*",
+    "dependencies": [],
+    "entry": "behavior_proto.providers:IMPLEMENTATIONS[int.checked_divide]",
+    "evidence": {
+      "kind": "fixture_tests",
+      "reference": "tests/test_prototype.py::test_provider_fixtures"
+    }
+  }
+}

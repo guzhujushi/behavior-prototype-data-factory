@@ -1,0 +1,280 @@
+{
+  "total": 16,
+  "gate_counts": {
+    "PASS": 5,
+    "FAIL": 10,
+    "UNKNOWN": 1
+  },
+  "metrics": {
+    "detection": [
+      10,
+      10
+    ],
+    "false_rejection": [
+      0,
+      4
+    ],
+    "escape": [
+      1,
+      5
+    ],
+    "explicit_rejection": [
+      10,
+      16
+    ],
+    "unknown": [
+      1,
+      16
+    ],
+    "independent_not_run": 11,
+    "independent_timeout_or_error": 0
+  },
+  "rows": [
+    {
+      "id": "valid-base",
+      "category": "valid",
+      "gate": "PASS",
+      "expected_rule": null,
+      "detected": null,
+      "fail_rules": [],
+      "unknown_rules": [
+        "EVIDENCE.INDEPENDENT"
+      ],
+      "independent_test": "PASS",
+      "observation": "9 differential fixture cases passed"
+    },
+    {
+      "id": "valid-explicit-default",
+      "category": "valid",
+      "gate": "PASS",
+      "expected_rule": null,
+      "detected": null,
+      "fail_rules": [],
+      "unknown_rules": [
+        "EVIDENCE.INDEPENDENT"
+      ],
+      "independent_test": "PASS",
+      "observation": "9 differential fixture cases passed"
+    },
+    {
+      "id": "valid-type-alias",
+      "category": "valid",
+      "gate": "PASS",
+      "expected_rule": null,
+      "detected": null,
+      "fail_rules": [],
+      "unknown_rules": [
+        "EVIDENCE.INDEPENDENT"
+      ],
+      "independent_test": "PASS",
+      "observation": "9 differential fixture cases passed"
+    },
+    {
+      "id": "valid-module-default",
+      "category": "valid",
+      "gate": "PASS",
+      "expected_rule": null,
+      "detected": null,
+      "fail_rules": [],
+      "unknown_rules": [
+        "EVIDENCE.INDEPENDENT"
+      ],
+      "independent_test": "PASS",
+      "observation": "9 differential fixture cases passed"
+    },
+    {
+      "id": "invalid-condition",
+      "category": "known_error",
+      "gate": "FAIL",
+      "expected_rule": "SCHEMA",
+      "detected": true,
+      "fail_rules": [
+        "SCHEMA"
+      ],
+      "unknown_rules": [],
+      "independent_test": "NOT_RUN",
+      "observation": null
+    },
+    {
+      "id": "duplicate-op-id",
+      "category": "known_error",
+      "gate": "FAIL",
+      "expected_rule": "REF.IDENTITY",
+      "detected": true,
+      "fail_rules": [
+        "REF.IDENTITY",
+        "SCHEMA"
+      ],
+      "unknown_rules": [],
+      "independent_test": "NOT_RUN",
+      "observation": null
+    },
+    {
+      "id": "dangling-local",
+      "category": "known_error",
+      "gate": "FAIL",
+      "expected_rule": "REF.SCOPE",
+      "detected": true,
+      "fail_rules": [
+        "FUNCTION.LOCAL",
+        "REF.SCOPE"
+      ],
+      "unknown_rules": [
+        "EFFECT.BOUNDARY",
+        "EVIDENCE.INDEPENDENT",
+        "PY.DYNAMIC"
+      ],
+      "independent_test": "NOT_RUN",
+      "observation": null
+    },
+    {
+      "id": "unknown-op",
+      "category": "known_error",
+      "gate": "FAIL",
+      "expected_rule": "EXPR.OP",
+      "detected": true,
+      "fail_rules": [
+        "EXPR.OP",
+        "FUNCTION.LOCAL"
+      ],
+      "unknown_rules": [
+        "EFFECT.BOUNDARY",
+        "EVIDENCE.INDEPENDENT",
+        "PY.DYNAMIC"
+      ],
+      "independent_test": "NOT_RUN",
+      "observation": null
+    },
+    {
+      "id": "bad-return-type",
+      "category": "known_error",
+      "gate": "FAIL",
+      "expected_rule": "TYPE.RETURN",
+      "detected": true,
+      "fail_rules": [
+        "FUNCTION.LOCAL",
+        "TYPE.RETURN"
+      ],
+      "unknown_rules": [
+        "EVIDENCE.INDEPENDENT"
+      ],
+      "independent_test": "NOT_RUN",
+      "observation": null
+    },
+    {
+      "id": "bad-invariant",
+      "category": "known_error",
+      "gate": "FAIL",
+      "expected_rule": "CONTRACT.INVARIANT",
+      "detected": true,
+      "fail_rules": [
+        "CONTRACT.INVARIANT",
+        "FUNCTION.LOCAL"
+      ],
+      "unknown_rules": [
+        "EVIDENCE.INDEPENDENT"
+      ],
+      "independent_test": "NOT_RUN",
+      "observation": null
+    },
+    {
+      "id": "forbidden-resource",
+      "category": "known_error",
+      "gate": "FAIL",
+      "expected_rule": "EFFECT.POLICY",
+      "detected": true,
+      "fail_rules": [
+        "EFFECT.POLICY",
+        "FUNCTION.LOCAL"
+      ],
+      "unknown_rules": [
+        "EVIDENCE.INDEPENDENT"
+      ],
+      "independent_test": "NOT_RUN",
+      "observation": null
+    },
+    {
+      "id": "intrinsic-conflict",
+      "category": "known_error",
+      "gate": "FAIL",
+      "expected_rule": "DEFAULT.INTRINSIC",
+      "detected": true,
+      "fail_rules": [
+        "DEFAULT.INTRINSIC",
+        "FUNCTION.LOCAL"
+      ],
+      "unknown_rules": [
+        "EVIDENCE.INDEPENDENT"
+      ],
+      "independent_test": "NOT_RUN",
+      "observation": null
+    },
+    {
+      "id": "missing-primitive",
+      "category": "known_error",
+      "gate": "FAIL",
+      "expected_rule": "REF.PRIMITIVE",
+      "detected": true,
+      "fail_rules": [
+        "FUNCTION.LOCAL",
+        "REF.PRIMITIVE"
+      ],
+      "unknown_rules": [
+        "EFFECT.BOUNDARY",
+        "EVIDENCE.INDEPENDENT",
+        "PRIMITIVE.LINK",
+        "TYPE.RETURN"
+      ],
+      "independent_test": "NOT_RUN",
+      "observation": null
+    },
+    {
+      "id": "wrong-fallback",
+      "category": "business_drift",
+      "gate": "PASS",
+      "expected_rule": null,
+      "detected": null,
+      "fail_rules": [],
+      "unknown_rules": [
+        "EVIDENCE.INDEPENDENT"
+      ],
+      "independent_test": "FAIL",
+      "observation": "AssertionError: ('choose', (1, 30), ('return', 'int', -3), (('return', 'int', -3), (1, 30)), (('return', 'int', -4), (1, 30)))"
+    },
+    {
+      "id": "opaque-effect",
+      "category": "unknown",
+      "gate": "UNKNOWN",
+      "expected_rule": null,
+      "detected": null,
+      "fail_rules": [],
+      "unknown_rules": [
+        "EFFECT.BOUNDARY",
+        "EVIDENCE.INDEPENDENT",
+        "FUNCTION.LOCAL",
+        "PY.DYNAMIC",
+        "TYPE.RETURN"
+      ],
+      "independent_test": "NOT_RUN",
+      "observation": null
+    },
+    {
+      "id": "undeclared-parameter-write",
+      "category": "known_error",
+      "gate": "FAIL",
+      "expected_rule": "EFFECT.UNDECLARED",
+      "detected": true,
+      "fail_rules": [
+        "EFFECT.UNDECLARED",
+        "FUNCTION.LOCAL"
+      ],
+      "unknown_rules": [
+        "EFFECT.BOUNDARY",
+        "EVIDENCE.INDEPENDENT",
+        "LOWER.MUTATION"
+      ],
+      "independent_test": "NOT_RUN",
+      "observation": null
+    }
+  ]
+}

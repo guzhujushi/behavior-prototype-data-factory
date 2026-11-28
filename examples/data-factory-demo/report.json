@@ -1,0 +1,471 @@
+{
+  "mode": "real-validator/fixture-oracle/mock-policy",
+  "network_calls": 0,
+  "query": "integer utilities language:Python stars:>=0",
+  "discovery": {
+    "record_id": "project:22bb36cf54dd18fac8341cb2c49e839363e364530f1ada0639d3ada8ee62cff7",
+    "status": "saved"
+  },
+  "reverse": {
+    "mode": "synthetic-fixture",
+    "bundle_ref": "06d77630fc439484deedc811d1113feceae6bfd07651299bc8868746773c4bea",
+    "validation": {
+      "report_ref": "57798e6120eebc861e1703ca2503698901d3e8ddc48b79a8816a4d0d23e54b67",
+      "gates": {
+        "workspace_commit": "PASS",
+        "enter_behavior": "PASS",
+        "final_acceptance": "UNKNOWN"
+      },
+      "versions": {
+        "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+        "environment": "e72394441310b025a269964f6f0d37244276ac88c28b465efd35be6d2af94328",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator": "0.2.0",
+        "bundle": "a58f064662621f6985227c5be3ac66e59968662372cdef998435c901305a95ce",
+        "function:fn:choose": "60263e90c7fc0a9e9bdc15283ad3d927d5200ef79a40620744724603c9ce21e5",
+        "function:fn:tally": "6b9a80614558d0e7d26ceb82890159198e0ae69ba621061a408b7791d7109812"
+      },
+      "diagnostics": [
+        {
+          "id": "check:0ba92e4f249eba84491576db:1",
+          "rule_id": "EVIDENCE.INDEPENDENT",
+          "stage": "final",
+          "status": "UNKNOWN",
+          "strength": "static_subset",
+          "span": null,
+          "obligation_id": "obligation:check:0ba92e4f249eba84491576db:1",
+          "evidence_id": null
+        }
+      ],
+      "seconds": 0.005564090000007127,
+      "domain": "trusted-fixture"
+    },
+    "inventory": {
+      "units": [
+        {
+          "name": "choose",
+          "line": 1,
+          "end_line": 4,
+          "column": 0,
+          "end_column": 30,
+          "decorators": [],
+          "signature": "n: int, divisor: int",
+          "boundary": "top-level-function",
+          "selected": true
+        },
+        {
+          "name": "tally",
+          "line": 7,
+          "end_line": 11,
+          "column": 0,
+          "end_column": 16,
+          "decorators": [],
+          "signature": "items: list[int]",
+          "boundary": "top-level-function",
+          "selected": true
+        }
+      ],
+      "scopes": {
+        "scope:module": {
+          "name": "top",
+          "kind": "module",
+          "line": 0,
+          "parent": null,
+          "symbols": {
+            "choose": {
+              "role": "module",
+              "target": "scope:module/sym:choose",
+              "identity_status": "PASS",
+              "value_status": "UNKNOWN",
+              "reads": false,
+              "assigns": true
+            },
+            "int": {
+              "role": "module",
+              "target": null,
+              "identity_status": "UNKNOWN",
+              "value_status": "UNKNOWN",
+              "reads": true,
+              "assigns": false
+            },
+            "list": {
+              "role": "module",
+              "target": null,
+              "identity_status": "UNKNOWN",
+              "value_status": "UNKNOWN",
+              "reads": true,
+              "assigns": false
+            },
+            "tally": {
+              "role": "module",
+              "target": "scope:module/sym:tally",
+              "identity_status": "PASS",
+              "value_status": "UNKNOWN",
+              "reads": false,
+              "assigns": true
+            }
+          }
+        },
+        "scope:module/choose:1:0": {
+          "name": "choose",
+          "kind": "function",
+          "line": 1,
+          "parent": "scope:module",
+          "symbols": {
+            "divisor": {
+              "role": "parameter",
+              "target": "scope:module/choose:1:0/sym:divisor",
+              "identity_status": "PASS",
+              "value_status": "UNKNOWN",
+              "reads": true,
+              "assigns": false
+            },
+            "n": {
+              "role": "parameter",
+              "target": "scope:module/choose:1:0/sym:n",
+              "identity_status": "PASS",
+              "value_status": "UNKNOWN",
+              "reads": true,
+              "assigns": false
+            }
+          }
+        },
+        "scope:module/tally:7:1": {
+          "name": "tally",
+          "kind": "function",
+          "line": 7,
+          "parent": "scope:module",
+          "symbols": {
+            "item": {
+              "role": "local",
+              "target": "scope:module/tally:7:1/sym:item",
+              "identity_status": "PASS",
+              "value_status": "UNKNOWN",
+              "reads": true,
+              "assigns": true
+            },
+            "items": {
+              "role": "parameter",
+              "target": "scope:module/tally:7:1/sym:items",
+              "identity_status": "PASS",
+              "value_status": "UNKNOWN",
+              "reads": true,
+              "assigns": false
+            },
+            "total": {
+              "role": "local",
+              "target": "scope:module/tally:7:1/sym:total",
+              "identity_status": "PASS",
+              "value_status": "UNKNOWN",
+              "reads": true,
+              "assigns": true
+            }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "counts": {
+        "E": 27,
+        "P": 0,
+        "A": 0,
+        "H": 0,
+        "U0": 0
+      },
+      "total": 27,
+      "explicit": 1.0,
+      "mapped": 1.0
+    },
+    "context": "full",
+    "requested_context": "slice",
+    "context_note": "dependency-safe slice unavailable; full task bundle used",
+    "semantic": "NOT_RUN",
+    "revision": "06d77630fc439484deedc811d1113feceae6bfd07651299bc8868746773c4bea"
+  },
+  "fixture_oracle": {
+    "mode": "synthetic-fixture",
+    "result": "PASS",
+    "observation": "9 differential fixture cases passed",
+    "oracle": "tests/differential_worker.py",
+    "domain": "fixed choose/tally cases",
+    "runtime_final": "UNKNOWN"
+  },
+  "wrong_fallback": {
+    "local": {
+      "workspace_commit": "PASS",
+      "enter_behavior": "PASS",
+      "final_acceptance": "UNKNOWN"
+    },
+    "oracle": {
+      "mode": "synthetic-fixture",
+      "result": "FAIL",
+      "observation": "AssertionError: ('choose', (1, 30), ('return', 'int', -3), (('return', 'int', -3), (1, 30)), (('return', 'int', -4), (1, 30)))",
+      "oracle": "tests/differential_worker.py",
+      "domain": "fixed choose/tally cases",
+      "runtime_final": "UNKNOWN"
+    }
+  },
+  "primitive": {
+    "proposal": {
+      "candidate_ref": "fixture:increment",
+      "operation": "reuse",
+      "target_ref": "int.increment",
+      "semantic_record": {
+        "id": "int.increment",
+        "revision": 1,
+        "description": "Add one to an integer",
+        "inputs": [
+          {
+            "builtin": "int"
+          }
+        ],
+        "output": {
+          "builtin": "int"
+        },
+        "tags": [
+          "arithmetic"
+        ],
+        "errors": [],
+        "effects": [],
+        "contracts": {
+          "requires": [
+            "exact_input_domain"
+          ],
+          "ensures": []
+        },
+        "obligations": [],
+        "expandable": false,
+        "provenance": {
+          "source": "locally authored prototype; CPython builtin semantics",
+          "license": "no third-party source copied"
+        }
+      },
+      "provider_proposal": null,
+      "optional_body_ref": null,
+      "source_refs": [],
+      "assumptions": [],
+      "obligations": [],
+      "unknowns": [],
+      "rationale": "same seed"
+    },
+    "snapshot": "e210b20c65b66509bdbe7e70f4cad2251a3e5872372f39f841650997bab26a02",
+    "state": "Candidate",
+    "compatibility": "PASS",
+    "reason": "catalog compatibility with fixture-tested provider",
+    "matches": [
+      "int.clamp_nonnegative",
+      "int.absolute",
+      "int.increment",
+      "str.length",
+      "int.to_text",
+      "list.int_count",
+      "list.int_sum",
+      "int.checked_divide",
+      "db.lookup",
+      "file.read_text"
+    ]
+  },
+  "trajectory": {
+    "mode": "mock",
+    "events": [
+      {
+        "schema_version": "df-0.1",
+        "event_id": "814bb47e18a9ea11896ee75d2d24c1f60a1b8f2ee8d690d47e6a88951b8bd713",
+        "task_id": "task-fixture",
+        "kind": "candidate",
+        "mode": "mock",
+        "before_ref": "abcc5c09ae9694b21086e91723a6a36b82356a7cc64276994f2476964756efb8",
+        "slice_ref": "abcc5c09ae9694b21086e91723a6a36b82356a7cc64276994f2476964756efb8",
+        "candidates_ref": "a3fadc316d71bd6170f2d8b97c4e86bf226135a8835be2a40563de651d211b52",
+        "action_ref": "db314926f3d17013d92a93540096a632e1a3af62f2cfa831e7906112475b1c8c",
+        "feedback_ref": "1b9e0420599571457b06b797ebf85a17dabe13749f2e18a855dc46b25c170fba",
+        "after_ref": "abcc5c09ae9694b21086e91723a6a36b82356a7cc64276994f2476964756efb8",
+        "cost": {
+          "calls": 1,
+          "tokens": null
+        },
+        "remaining_calls": 2,
+        "terminal": "UNKNOWN"
+      },
+      {
+        "schema_version": "df-0.1",
+        "event_id": "794f69af1999c9bbeaa1b2f83385a3748a50a537b10b699845d3bec079c614b7",
+        "task_id": "task-fixture",
+        "kind": "candidate",
+        "mode": "mock",
+        "before_ref": "abcc5c09ae9694b21086e91723a6a36b82356a7cc64276994f2476964756efb8",
+        "slice_ref": "abcc5c09ae9694b21086e91723a6a36b82356a7cc64276994f2476964756efb8",
+        "candidates_ref": "a3fadc316d71bd6170f2d8b97c4e86bf226135a8835be2a40563de651d211b52",
+        "action_ref": "0616bc987ff9e44cf703243fdca455e36aec4877b5cded011b338400c7ea59d7",
+        "feedback_ref": "e5110ab09320f674cd4037aac6f689bf6f96e7955ca6e44d1814e310627dcac2",
+        "after_ref": "abcc5c09ae9694b21086e91723a6a36b82356a7cc64276994f2476964756efb8",
+        "cost": {
+          "calls": 1,
+          "tokens": null
+        },
+        "remaining_calls": 1,
+        "terminal": "UNKNOWN"
+      },
+      {
+        "schema_version": "df-0.1",
+        "event_id": "f96cedc4a70873f52bb2d5028e47b4f4d1ac1a3863db96b33be176d97e61a896",
+        "task_id": "task-fixture",
+        "kind": "candidate",
+        "mode": "mock",
+        "before_ref": "abcc5c09ae9694b21086e91723a6a36b82356a7cc64276994f2476964756efb8",
+        "slice_ref": "abcc5c09ae9694b21086e91723a6a36b82356a7cc64276994f2476964756efb8",
+        "candidates_ref": "a3fadc316d71bd6170f2d8b97c4e86bf226135a8835be2a40563de651d211b52",
+        "action_ref": "0616bc987ff9e44cf703243fdca455e36aec4877b5cded011b338400c7ea59d7",
+        "feedback_ref": "4ceae48c9acf0b63e5b05bad3ad215aa8b852e78f1d2114cd417f9e6134eeff6",
+        "after_ref": "abcc5c09ae9694b21086e91723a6a36b82356a7cc64276994f2476964756efb8",
+        "cost": {
+          "calls": 1,
+          "tokens": null
+        },
+        "remaining_calls": 0,
+        "terminal": "UNKNOWN"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "1",
+        "context": {
+          "state": "abcc5c09ae9694b21086e91723a6a36b82356a7cc64276994f2476964756efb8",
+          "policy": "mock-replay",
+          "catalog": "52a78dd4f4b2f3b83c99186402206a03bb43b199bbe11ee10dfefb07f39b33c9",
+          "evaluator": "mock-contract",
+          "budget": "3",
+          "domain": "synthetic"
+        },
+        "gate": "PASS",
+        "terminal": "UNKNOWN",
+        "cost": {
+          "tokens": null,
+          "calls": 1
+        }
+      },
+      {
+        "id": "0",
+        "context": {
+          "state": "abcc5c09ae9694b21086e91723a6a36b82356a7cc64276994f2476964756efb8",
+          "policy": "mock-replay",
+          "catalog": "52a78dd4f4b2f3b83c99186402206a03bb43b199bbe11ee10dfefb07f39b33c9",
+          "evaluator": "mock-contract",
+          "budget": "3",
+          "domain": "synthetic"
+        },
+        "gate": "UNKNOWN",
+        "terminal": "UNKNOWN",
+        "cost": {
+          "tokens": null,
+          "calls": 1
+        }
+      },
+      {
+        "id": "2",
+        "context": {
+          "state": "abcc5c09ae9694b21086e91723a6a36b82356a7cc64276994f2476964756efb8",
+          "policy": "mock-replay",
+          "catalog": "52a78dd4f4b2f3b83c99186402206a03bb43b199bbe11ee10dfefb07f39b33c9",
+          "evaluator": "mock-contract",
+          "budget": "3",
+          "domain": "synthetic"
+        },
+        "gate": "FAIL",
+        "terminal": "UNKNOWN",
+        "cost": {
+          "tokens": null,
+          "calls": 1
+        }
+      }
+    ],
+    "selected": "1",
+    "terminal": "UNKNOWN",
+    "consumed_calls": 3,
+    "training_eligible": false
+  },
+  "features": {
+    "kind": "heuristic",
+    "scorer": "lexicographic-0.1",
+    "checks": 11,
+    "pass": 10,
+    "fail": 0,
+    "unknown": 1,
+    "unchecked": 0,
+    "stale": 0,
+    "required_count": 1,
+    "unresolved_rate": 1.0,
+    "contract_coverage": 0.0,
+    "tokens": null,
+    "calls": 0,
+    "seconds": 0,
+    "terminal": "UNKNOWN",
+    "success_probability": null
+  },
+  "dataset": {
+    "schema_version": "df-0.1",
+    "mode": "debug",
+    "rows": 1,
+    "projects": 1,
+    "trajectories": 1,
+    "group_mapping": {
+      "ffc4b470e29b5384653c45236013e16a51d5869a44dcad449914650246dda2d1": "train"
+    },
+    "filters": {},
+    "files": {
+      "train.jsonl": "86f08a34db1d8f5696923978c91c38ee4a062482a042023e08540bdb6a7118d3",
+      "train.parquet": "a800e5b8028b6c6b79cf2a3d2f92b0c7075256bb1df3b61dee26b939407d2b06",
+      "validation.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validation.parquet": "4bbcafa77665f5225ed76f5097d5dce701f941c3035444299b40f3a77b71bfa8",
+      "test.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test.parquet": "4bbcafa77665f5225ed76f5097d5dce701f941c3035444299b40f3a77b71bfa8"
+    },
+    "versions": [
+      "fe160763581b4286e31c89719d4145e3b7834cf94c80f997b29ac7b287548fe4"
+    ],
+    "token_count": null,
+    "token_method": "NOT_RUN: training tokenizer not selected"
+  },
+  "training_export": {
+    "schema_version": "df-0.1",
+    "mode": "training",
+    "rows": 0,
+    "projects": 0,
+    "trajectories": 0,
+    "group_mapping": {},
+    "filters": {
+      "mock_or_fixture": 1
+    },
+    "files": {
+      "train.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validation.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "versions": [
+      "fe160763581b4286e31c89719d4145e3b7834cf94c80f997b29ac7b287548fe4"
+    ],
+    "token_count": null,
+    "token_method": "NOT_RUN: training tokenizer not selected"
+  },
+  "timings": {
+    "validate_samples": [
+      0.0038425389999474646,
+      0.003306933999965622,
+      0.004170312000042031,
+      0.00346397100008744,
+      0.003769640000086838
+    ],
+    "p50": 0.003769640000086838,
+    "p95_nearest_rank": 0.004170312000042031,
+    "count": 5
+  },
+  "performance_unmeasured": [
+    "peak RAM",
+    "CPU utilization",
+    "live API throughput",
+    "cache hit rate"
+  ]
+}

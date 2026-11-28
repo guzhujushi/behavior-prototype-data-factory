@@ -1,0 +1,49 @@
+{
+  "network_enabled": false,
+  "paid_provider_enabled": false,
+  "max_paid_budget": 0,
+  "max_total_calls": 20,
+  "max_retries": 2,
+  "timeout_seconds": 180,
+  "versions": {
+    "profile": "preparation-0.1",
+    "validator": "preparation-0.1",
+    "catalog": "preparation-0.1",
+    "provider": "preparation-0.1",
+    "prompt": "preparation-0.1",
+    "schema": "preparation-0.1",
+    "scorer": "preparation-0.1"
+  },
+  "providers": {
+    "bulk": {
+      "base_url_env": "FREE_LLM_BASE_URL",
+      "api_key_env": "FREE_LLM_API_KEY",
+      "model_env": "FREE_LLM_MODEL",
+      "paid": false,
+      "response_mode": "auto"
+    },
+    "reasoning": {
+      "base_url_env": "UNIVERSITY_BASE_URL",
+      "api_key_env": "UNIVERSITY_API_KEY",
+      "model_env": "UNIVERSITY_MODEL",
+      "paid": false,
+      "response_mode": "auto"
+    },
+    "precision": {
+      "base_url_env": "DEEPSEEK_BASE_URL",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "model_env": "DEEPSEEK_MODEL",
+      "paid": true,
+      "response_mode": "auto"
+    }
+  },
+  "routing": {
+    "project_discovery": "bulk",
+    "simple_reverse": "bulk",
+    "primitive_normalization": "bulk",
+    "high_level_decomposition": "reasoning"
+  },
+  "discovery": {
+    "goal": "Python small backend utilities"
+  }
+}

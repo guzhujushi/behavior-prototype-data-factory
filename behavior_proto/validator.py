@@ -1,0 +1,436 @@
+"""Static checks for the prototype. Validation never executes input code."""
+import hashlib
+import itertools
+import json
+import operator
+from collections import Counter
+from copy import deepcopy
+
+from .elaborate import normalize
+from .primitive import CATALOG, PROVIDERS, link_primitives
+from .profile import OPS, PROFILE, UNKNOWN, compatible, environment
+from .resolve import Value, alias, join, resolve_symbols
+from .shape import IdentityError
+
+INT = {"builtin": "int"}
+BOOL = {"builtin": "bool"}
+NONE = {"builtin": "none"}
+SCALARS = [INT, BOOL, NONE, {"builtin": "str"}]
+PREDICATES = {name: getattr(operator, name) for name in ("lt", "le", "eq", "gt", "ge", "ne")}
+EXPRESSION_OPS = OPS.keys() | {"list", "tuple", "call"}
+VALIDATOR_REVISION = "0.2.0"
+
+
+def check_level(rule):
+    if rule == "SCHEMA":
+        return "L0"
+    if rule.startswith(("REF.", "DEFAULT.REF")) or rule == "PY.BIND":
+        return "L1"
+    if rule.startswith("EFFECT.") or rule == "PY.DYNAMIC":
+        return "L3"
+    if rule.startswith(("CONTRACT.", "EVIDENCE.")):
+        return "L4"
+    return "L2"
+
+
+def literal_type(value):
+    return {"builtin": {int: "int", bool: "bool", str: "str", type(None): "none"}[type(value)]}
+
+
+def digest(value):
+    serialized = json.dumps(value, sort_keys=True, ensure_ascii=True, allow_nan=False)
+    return hashlib.sha256(serialized.encode()).hexdigest()
+
+
+def gate_status(checks):
+    statuses = {check["status"] for check in checks}
+    if "FAIL" in statuses:
+        return "FAIL"
+    return "UNKNOWN" if statuses - {"PASS"} else "PASS"
+
+
+def gates(checks):
+    checks = tuple(checks)
+    if not checks:
+        return dict.fromkeys(("workspace_commit", "enter_behavior", "final_acceptance"), "UNCHECKED")
+    actionable = [c for c in checks if c["stage"] != "final"]
+    return {
+        "workspace_commit": "FAIL" if any(c["status"] == "FAIL" for c in checks)
+        else gate_status(c for c in actionable if c["stage"] == "commit"),
+        "enter_behavior": gate_status(actionable),
+        "final_acceptance": gate_status(checks),
+    }
+
+
+def refresh_evidence(checks, current_versions):
+    """Retain historical results while exposing stale status to the gates."""
+    result = []
+    for check in checks:
+        if any(current_versions.get(key) != version for key, version in check["dependencies"].items()):
+            result.append(dict(check, status="STALE",
+                               historical_status=check.get("historical_status", check["status"])))
+        else:
+            result.append(dict(check))
+    return result
+
+
+class FunctionCheck:
+    def __init__(self, fid, spec, report, env, assume_annotations, resources, allowed_writes):
+        self.fid, self.spec, self.report, self.env = fid, spec, report, env
+        self.symbols = spec["symbols"]
+        self.assume_annotations = assume_annotations
+        self.effects = set()
+        self.aliases = []
+        self.bindings = {}
+        self.resources = resources
+        self.allowed_writes = allowed_writes
+        self.reads = set()
+        self.writes = set()
+        self.param_locations = set()
+        self.declared = set(spec["writes"])
+
+    def resolve(self, ref, bindings, report, read=True):
+        # The reference pass owns dangling-ID diagnostics, including unreachable code.
+        if read and ref not in self.symbols:
+            return Value()
+        return resolve_symbols(ref, self.symbols, bindings, report, read=read)
+
+    def unknown_protocol(self, report, op):
+        self.effects.update(("possible_call", "possible_exception", "unknown_shared_effect"))
+        report("PY.DYNAMIC", "UNKNOWN", f"{op}: dynamic protocol may call, raise or affect shared state")
+        return Value()
+
+    def truth(self, value, report):
+        if value.type not in SCALARS and not value.type.keys() & {"list", "tuple"}:
+            self.unknown_protocol(report, "truth test")
+
+    def expression(self, expr, state, report, site, repeated):
+        if "const" in expr:
+            return Value(literal_type(expr["const"]))
+        if "ref" in expr:
+            value = self.resolve(expr["ref"], state, report)
+            self.reads.update(value.locations)
+            return value
+        if "unsupported" in expr:
+            return self.unknown_protocol(report, expr["unsupported"])
+        op = expr["expr"]
+        args = [self.expression(arg, state, report, f"{site}/{index}", repeated)
+                for index, arg in enumerate(expr["args"])]
+        types = [arg.type for arg in args]
+        if op in ("list", "tuple"):
+            item = types[0] if types and all(t == types[0] for t in types) else UNKNOWN
+            prefix = "repeat:" if repeated else "alloc:"
+            return Value({op: item}, frozenset({prefix + site}) if op == "list" else frozenset())
+        if op == "call":
+            ref = expr["primitive"]
+            status, message, provider = link_primitives(ref, types, self.env)
+            report("PRIMITIVE.LINK", status, f"{ref}: {message}")
+            if provider is None:
+                self.effects.update(("possible_call", "possible_exception", "unknown_shared_effect"))
+                return Value()
+            self.effects.update("raises:" + item for item in CATALOG[ref]["errors"])
+            self.bindings[site] = {"primitive": ref, "provider": provider["id"],
+                                   "provider_revision": provider["revision"]}
+            report("PRIMITIVE.LOWER", "UNKNOWN", "linked calls are analysis-only in this prototype")
+            return Value(CATALOG[ref]["output"])
+        if op not in OPS:
+            report("EXPR.OP", "FAIL", f"unknown operator: {op}")
+            return Value()
+        if op in ("and", "or", "not"):
+            self.truth(args[0], report)
+            if op == "not":
+                return Value(BOOL)
+            left, right = args
+            if "const" in expr["args"][0]:
+                take_right = bool(expr["args"][0]["const"]) == (op == "and")
+                return right if take_right else left
+            return join({"value": left}, {"value": right})["value"]
+        if all(t == INT for t in types):
+            if op in ("floor_div", "mod"):
+                self.effects.add("raises:ZeroDivisionError")
+            return Value(BOOL if op in PREDICATES else INT)
+        return self.unknown_protocol(report, op)
+
+    def scan_references(self, body):
+        """Check references even when flow analysis cannot reach a statement."""
+        valid = True
+
+        def inspect(rule, status, message, node):
+            nonlocal valid
+            valid = False
+            self.report(rule, status, message, node, "commit")
+
+        def refs(expr, report):
+            if "ref" in expr:
+                self.resolve(expr["ref"], {}, report, read=False)
+            if "expr" in expr and expr["expr"] not in EXPRESSION_OPS:
+                report("EXPR.OP", "FAIL", f"unknown operator: {expr['expr']}")
+            if expr.get("expr") == "call" and expr["primitive"] not in CATALOG:
+                report("REF.PRIMITIVE", "FAIL", f"undefined primitive ID: {expr['primitive']}")
+            for child in expr.get("args", []):
+                refs(child, report)
+
+        for stmt in body:
+            def report(rule, status, message):
+                inspect(rule, status, message, stmt["id"])
+            if "target" in stmt:
+                self.resolve(stmt["target"], {}, report, read=False)
+            for key in ("value", "cond", "iter"):
+                if key in stmt:
+                    refs(stmt[key], report)
+            for key in ("body", "then", "else"):
+                if key in stmt and not self.scan_references(stmt[key]):
+                    valid = False
+        return valid
+
+    def assign(self, target, value, state, report):
+        expected = self.symbols.get(target, {}).get("type", UNKNOWN)
+        # An annotation describes an interface, while bindings track values independently.
+        if "unknown" not in expected:
+            report("TYPE.ASSIGN", compatible(value.type, expected), f"binding {target}")
+        state[target] = value
+
+    def flow(self, body, state, repeated=False):
+        for stmt in body:
+            if state is None:
+                self.report("FLOW.UNREACHABLE", "UNKNOWN",
+                            "unreachable operations require separate semantic checking", stmt["id"])
+                break
+            node, op = stmt["id"], stmt["op"]
+
+            def report(rule, status, message):
+                self.report(rule, status, message, node)
+
+            def expr(key):
+                return self.expression(stmt[key], state, report, f"{node}/{key}", repeated)
+
+            if op == "assign":
+                self.assign(stmt["target"], expr("value"), state, report)
+                for left, right in itertools.combinations(sorted(state), 2):
+                    relation = alias(state[left].locations, state[right].locations)
+                    if relation != "UNKNOWN":
+                        self.aliases.append({"node": node, "symbols": [left, right], "relation": relation})
+            elif op == "return":
+                value = expr("value")
+                report("TYPE.RETURN", compatible(value.type, self.spec["returns"]),
+                       f"expected {self.spec['returns']}, observed {value.type}")
+                state = None
+            elif op == "branch":
+                self.truth(expr("cond"), report)
+                left = self.flow(stmt["then"], state.copy(), repeated)
+                right = self.flow(stmt["else"], state.copy(), repeated)
+                state = right if left is None else left if right is None else join(left, right)
+            elif op == "foreach":
+                collection = expr("iter")
+                element = collection.type.get("list", collection.type.get("tuple", UNKNOWN))
+                if element != INT:
+                    self.unknown_protocol(report, "iteration outside homogeneous exact-int sequence")
+                entry = state.copy()
+                self.assign(stmt["target"], Value(element), entry, report)
+                # Restrict loop carry to scalar values. Allocation-site alias tracking
+                # inside loops is deliberately analysis-only.
+                after = self.flow(stmt["body"], entry, repeated=True)
+                if after is not None:
+                    for ref, value in state.items():
+                        if after[ref] != value and (after[ref].type != value.type or value.type not in SCALARS):
+                            report("FLOW.CARRY", "UNKNOWN", f"unverified loop-carried binding: {ref}")
+                    state = join(state, after)
+            elif op == "append":
+                base = self.resolve(stmt["target"], state, report)
+                item = expr("value")
+                self.reads.update(base.locations)
+                if "list" in base.type:
+                    self.record_write(base.locations, report, repeated)
+                    expected = base.type["list"]
+                    verdict = compatible(item.type, expected)
+                    if verdict == "FAIL" and any(loc.startswith("param:") for loc in base.locations):
+                        report("TYPE.MUTATION", "FAIL", "write violates an exact parameter element domain")
+                    if verdict != "PASS":
+                        for sid, value in state.items():
+                            if "list" in value.type and alias(value.locations, base.locations) != "NO_ALIAS":
+                                state[sid] = Value({"list": UNKNOWN}, value.locations)
+                else:
+                    self.unknown_protocol(report, "append")
+                report("LOWER.MUTATION", "UNKNOWN", "mutation is analysis-only")
+            else:
+                if stmt["reason"] == "Assert":
+                    report("PY.ASSERT", "UNKNOWN", f"assert lowering unsupported (optimize={self.env['optimize']})")
+                self.unknown_protocol(report, stmt["reason"])
+        return state
+
+    def record_write(self, locations, report, repeated):
+        self.writes.update(locations)
+        self.effects.update("write:" + loc for loc in locations)
+        direct = {loc for loc in locations if loc.startswith("param:")}
+        if direct or not locations or repeated or any(loc.startswith("unknown:") for loc in locations):
+            self.effects.add("unknown_shared_effect")
+        candidates = direct
+        if direct or repeated or not locations or any(loc.startswith("unknown:") for loc in locations):
+            candidates = candidates | self.param_locations
+        possible = candidates - direct
+        self.writes.update(possible)
+        self.effects.update("may_write:" + loc for loc in possible)
+        owned = {"param:" + record["parameter"]: rid for rid, record in self.resources.items()
+                 if record["kind"] == "parameter"}
+        for loc in sorted(candidates):
+            rid = owned.get(loc)
+            status = "FAIL" if loc in direct else "UNKNOWN"
+            if rid not in self.declared:
+                report("EFFECT.UNDECLARED", status, f"write lacks a declared resource for {loc}")
+            elif rid not in self.allowed_writes:
+                report("EFFECT.PERMISSION", status, f"missing trusted permission to write {rid}")
+
+    def contracts(self):
+        for contract in self.spec.get("contracts", []):
+            pred = contract.get("predicate")
+            phase = contract["phase"]
+            result, message = "UNKNOWN", "requires independent review or evidence"
+            if pred and pred.keys() == {"const"} and type(pred["const"]) is bool:
+                result, message = ("PASS" if pred["const"] else "FAIL"), "constant Boolean predicate"
+            if pred and pred.get("expr") in PREDICATES and all(
+                    arg.keys() == {"const"} and type(arg["const"]) is int for arg in pred["args"]):
+                holds = PREDICATES[pred["expr"]](*(arg["const"] for arg in pred["args"]))
+                result, message = ("PASS" if holds else "FAIL"), "closed integer predicate"
+            if contract.get("deferred") and result != "FAIL":
+                result, message = "UNCHECKED", "external verification deferred"
+            if pred:
+                def inspect(item):
+                    if "ref" in item:
+                        self.resolve(item["ref"], {}, lambda r, s, m: self.report(
+                            r, s, m, contract["id"], "commit"), read=False)
+                    if item.get("expr") and item["expr"] not in EXPRESSION_OPS:
+                        self.report("CONTRACT.OP", "FAIL", f"unknown predicate operator {item['expr']}",
+                                    contract["id"], "commit")
+                    if item.get("expr") == "call" and item["primitive"] not in CATALOG:
+                        self.report("REF.PRIMITIVE", "FAIL", f"undefined primitive ID: {item['primitive']}",
+                                    contract["id"], "commit")
+                    for child in item.get("args", []):
+                        inspect(child)
+                inspect(pred)
+            self.report("CONTRACT." + phase.upper(), result, message, contract["id"],
+                        "final" if phase == "ensures" else "behavior")
+
+    def run(self, body):
+        if self.scan_references(body):
+            self.report("REF.BODY", "PASS", "BIR symbol IDs and declared primitive IDs resolve", stage="commit")
+        if self.spec["kind"] != "sync":
+            self.report("PY.KIND", "UNKNOWN", f"{self.spec['kind']} lowering unsupported")
+        state = {}
+        for ref in self.spec["params"]:
+            declared = self.symbols[ref]["type"]
+            value_type = declared if self.assume_annotations else UNKNOWN
+            loc = frozenset({"param:" + ref}) if "list" in value_type or "unknown" in value_type else frozenset()
+            state[ref] = Value(value_type, loc)
+            self.param_locations.update(loc)
+            if "unknown" in value_type or "named" in value_type:
+                self.report("TYPE.INPUT", "UNKNOWN", f"no supported exact runtime domain for {ref}")
+            elif value_type not in SCALARS and value_type != {"list": INT}:
+                self.report("TYPE.INPUT", "UNKNOWN", f"unsupported parameter domain: {value_type}")
+        for left, right in itertools.combinations(sorted(state), 2):
+            relation = alias(state[left].locations, state[right].locations)
+            if relation != "UNKNOWN":
+                self.aliases.append({"node": self.fid, "symbols": [left, right], "relation": relation})
+        fallthrough = self.flow(body, state)
+        if fallthrough is not None:
+            self.report("FLOW.FALLTHROUGH", compatible(NONE, self.spec["returns"]), "implicit return None")
+        for effect in self.spec.get("effects", []):
+            if effect.startswith(("io:", "file:", "network:", "db:")):
+                self.report("EFFECT.POLICY", "FAIL", f"external effect denied: {effect}")
+            else:
+                self.report("EFFECT.DECLARED", "UNKNOWN", f"effect declaration needs review: {effect}")
+        for ref in sorted(self.declared):
+            resource = self.resources.get(ref)
+            if resource and resource["kind"] != "parameter":
+                self.report("EFFECT.POLICY", "FAIL", f"external resource access denied: {ref}")
+        if "unknown_shared_effect" in self.effects:
+            self.report("EFFECT.BOUNDARY", "UNKNOWN", "shared-effect upper bound could not be established")
+        else:
+            self.report("EFFECT.BOUNDARY", "PASS", "no unresolved shared effects in the analyzed subset")
+        self.contracts()
+        return {"effects": sorted(self.effects | set(self.spec.get("effects", []))),
+                "read_locations": sorted(self.reads), "write_locations": sorted(self.writes),
+                "aliases": self.aliases, "primitive_bindings": self.bindings}
+
+
+def validate(bundle, *, assume_annotations=False, allowed_writes=()):
+    checks, effective, obligations, normalized = [], {}, {}, None
+    env = environment()
+    if type(assume_annotations) is not bool or isinstance(allowed_writes, (str, bytes)):
+        raise TypeError("expected a Boolean domain flag and an iterable of resource IDs")
+    allowed_writes = frozenset(allowed_writes)
+    if any(not isinstance(ref, str) or not ref for ref in allowed_writes):
+        raise TypeError("allowed resource IDs must be nonempty strings")
+    versions = {"profile": digest(PROFILE), "environment": digest(env),
+                "primitive-catalog": digest(CATALOG), "providers": digest(PROVIDERS),
+                "input-domain": digest(assume_annotations), "effect-policy": digest(sorted(allowed_writes)),
+                "validator": VALIDATOR_REVISION}
+    occurrences = Counter()
+
+    def emit(rule, status, message, fid=None, node=None, stage="behavior"):
+        deps = {key: version for key, version in versions.items()
+                if not key.startswith("function:") or key == "function:" + str(fid)}
+        location = source_map.get(node or fid)
+        fingerprint = digest([rule, fid, node or fid, stage])[:24]
+        occurrences[fingerprint] += 1
+        cid = f"check:{fingerprint}:{occurrences[fingerprint]}"
+        obligation_id = None
+        if rule.startswith("CONTRACT.") and rule != "CONTRACT.OP":
+            obligation_id = f"obligation:contract:{node}"
+        elif status in ("UNKNOWN", "STALE", "UNCHECKED"):
+            obligation_id = f"obligation:{cid}"
+        evidence_id = f"evidence:{cid}" if status in ("PASS", "FAIL") else None
+        level = check_level(rule)
+        checks.append(dict(id=cid, rule_id=rule, status=status, level=level,
+                           message=message, function=fid, node=node or fid, span=deepcopy(location),
+                           stage=stage, necessary=True, dependencies=deps, validator=VALIDATOR_REVISION,
+                           expected="PASS for this check's scope", observed=status,
+                           obligation_id=obligation_id, evidence_id=evidence_id,
+                           strength="static_subset", next_action=None if status == "PASS" else
+                           "repair input" if status == "FAIL" else "supply facts or extend supported semantics"))
+        if obligation_id:
+            obligations[obligation_id] = {"id": obligation_id, "check_id": cid, "node": node or fid,
+                                          "function": fid, "status": status, "phase": rule,
+                                          "stage": stage, "necessary": True, "evidence_id": evidence_id}
+
+    source_map = {}
+    try:
+        normalized = normalize(bundle, observed=env)
+        versions["bundle"] = digest(normalized.sparse)
+    except (ValueError, RecursionError, TypeError) as exc:
+        emit("SCHEMA", "FAIL", str(exc), stage="commit")
+        if isinstance(exc, IdentityError):
+            emit("REF.IDENTITY", "FAIL", str(exc), stage="commit")
+        normalized = None
+    else:
+        source_map = normalized.sparse.get("source_map", {})
+        view = normalized.semantic
+        emit("SCHEMA", "PASS", "prototype wire shape and global IDs", stage="commit")
+        if env["implementation"] != "CPython" or env["python"].split(".")[:2] != ["3", "12"]:
+            emit("PY.ENV", "UNKNOWN", "reference runtime is CPython 3.12")
+        for fid, fn in view["functions"].items():
+            versions["function:" + fid] = digest([fn, view["bir"][fid]])
+        for rule, status, message, fid, node in normalized.diagnostics:
+            emit(rule, status, message, fid, node, "commit" if rule.startswith("REF.") else "behavior")
+        for fid, fn in view["functions"].items():
+            def report(rule, status, message, node=None, stage="behavior"):
+                emit(rule, status, message, fid, node, stage)
+
+            checker = FunctionCheck(fid, fn, report, env, assume_annotations, view["resources"], allowed_writes)
+            analysis = checker.run(view["bir"][fid])
+            status = gate_status(c for c in checks if c["function"] in (fid, None) and c["stage"] != "final")
+            report("FUNCTION.LOCAL", status, "local binding, control, type, interface and effect checks")
+            props = {key: dict(normalized.provenance["functions"][fid][key], value=value)
+                     for key, value in fn["properties"].items()}
+            effective[fid] = {"properties": props, **analysis}
+        emit("EVIDENCE.INDEPENDENT", "UNKNOWN", "external integration and acceptance evidence is not ingested",
+             stage="final")
+    levels = {level: {"count": len(rows), "status": gate_status(rows) if rows else "UNCHECKED"}
+              for level in ("L0", "L1", "L2", "L3", "L4")
+              for rows in [[c for c in checks if c["level"] == level]]}
+    return {"effective_view": effective, "normalized": normalized.semantic if normalized else None,
+            "provenance": normalized.provenance if normalized else {}, "levels": levels,
+            "checks": checks, "diagnostics": [c for c in checks if c["status"] != "PASS"],
+            "obligations": list(obligations.values()),
+            "evidence": [c for c in checks if c["evidence_id"]],
+            "edges": [[dep, c["id"]] for c in checks for dep in c["dependencies"]],
+            "versions": versions, "environment": env, "gates": gates(checks)}

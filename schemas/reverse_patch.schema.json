@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "base_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "bir_patch": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "bcs_patch": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "source_mapping": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "commit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "repo",
+          "commit",
+          "path",
+          "sha256",
+          "line",
+          "end_line"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "primitive_candidates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "unsupported": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "base_revision",
+    "target_ids",
+    "bir_patch",
+    "bcs_patch",
+    "source_mapping",
+    "primitive_candidates",
+    "unknowns",
+    "unsupported",
+    "rationale"
+  ],
+  "additionalProperties": false
+}
