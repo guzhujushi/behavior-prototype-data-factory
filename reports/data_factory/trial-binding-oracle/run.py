@@ -119,7 +119,10 @@ def main():
     parser.add_argument('--live', action='store_true', required=True)
     parser.add_argument('--root', required=True)
     parser.add_argument('--teacher', required=True, choices=list(TEACHERS))
+    parser.add_argument('--legacy-m3', action='store_true', help='explicit historical reproduction only')
     args = parser.parse_args()
+    if not args.legacy_m3:
+        parser.error('legacy M3 binding-only path; use python -m data_factory.workspace_experiment, or explicitly select --legacy-m3')
 
     teacher_id, model, prefix = TEACHERS[args.teacher]
     out = HERE.parent / ('trial-binding-oracle-%s' % args.teacher)

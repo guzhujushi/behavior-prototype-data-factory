@@ -16,6 +16,7 @@ from .schema import canonical, digest, parse, prompt, schema, validate
 from .teacher_input import validate_live_teacher_input
 
 MODES = ("json_schema", "function", "json")
+ACTION_TASKS = {"reasoning_action", "workspace_action_v012"}
 
 
 class ClientError(RuntimeError):
@@ -52,6 +53,11 @@ class Client:
             raise ClientError("independent sample ID required")
         if task == "reasoning_action":
             validate_live_teacher_input(visible)
+        elif task == "workspace_action_v012":
+            validate("workspace_context_v012", visible)
+            from .teacher_input import _contains_evaluator_fields
+            if _contains_evaluator_fields(visible):
+                raise ClientError("evaluator fields present in live workspace input")
         provider_id = self.config["routing"][route]
         provider = self.config["providers"][provider_id]
         spec = schema(task)
@@ -77,7 +83,7 @@ class Client:
             cached = db.execute("SELECT payload FROM cache WHERE key=?", (key,)).fetchone()
         if cached:
             cached_result = parse(cached[0])
-            legacy_json = (task == "reasoning_action" and cached_result.get("attempts", [])
+            legacy_json = (task in ACTION_TASKS and cached_result.get("attempts", [])
                            and cached_result["attempts"][-1].get("mode") == "json"
                            and not cached_result.get("json_schema_in_prompt"))
             if legacy_json:
@@ -124,7 +130,7 @@ class Client:
                     body["tool_choice"] = {"type": "function", "function": {"name": task}}
                 else:
                     body["response_format"] = {"type": "json_object"}
-                    if task == "reasoning_action":
+                    if task in ACTION_TASKS:
                         body["messages"][0]["content"] += "\nRequired JSON Schema:\n" + canonical(spec)
                 started = time.monotonic()
                 attempt_id = key + f":attempt:{attempt_number}"
@@ -184,7 +190,7 @@ class Client:
                           "usage": raw.get("usage"), "attempts": attempts, "replay": False,
                           "visible_ref": self.store.artifact(visible), "prompt_sha256": digest(system),
                           "transport": transport_kind}
-                if task == "reasoning_action" and mode == "json":
+                if task in ACTION_TASKS and mode == "json":
                     result["json_schema_in_prompt"] = True
                 # Persist public output only. Provider reasoning fields are intentionally omitted.
                 self.store.append("raw", key + ":result", result)

@@ -8,6 +8,8 @@
 
 **代码基线说明**：实验运行在 `exp-v012` 分支的工作区代码上，其中包含实验开始前（2026-11-29 00:29–00:52）已存在的未提交 v0.1.2 workspace 开发改动（`client.py`、`storage.py`、`scorer.py` 的增量改动 + 新文件 `workspace_v012.py`、`runner_v012.py` 等）。核实：这三处改动均为增量/泛化（`scorer.py` 纯新增，无删除；`storage.py` 只加了两个新 channel；`client.py` 把 `reasoning_action` 的特判泛化为 `ACTION_TASKS`），不改变试验走的 `reasoning_action` / `M3Runner` / `scorer.features` 路径；且实验期间（B 01:11 起）代码未再改动，全部试验跑在同一份代码上。
 
+**本轮静态复核订正（未重跑）**：C/D/E 使用旧 M3Runner，不是新 Workspace/SearchRunner 的效果实验。旧入口现需显式 `--legacy-m3`；新入口为 `python -m data_factory.workspace_experiment`，不自动回落旧 Runner。下文旧结果保留，绑定计数和检索/选择指标已订正；新增 Runtime 修复均未测试，见 [修改报告](./RUNTIME_FIX_REPORT_v0.1.2.md)。
+
 ---
 
 ## 0. 总览
@@ -19,7 +21,7 @@
 | C 多步推理（10 步） | 完成 | 20×2 教师 | 终端 PASS 0/20（双教师）；chat 问循环，qwen 拆循环 |
 | D 绑定 Oracle（7 任务） | 完成 | 7 任务，61 调用 | 绑定裁决 30/31 正确；教师常不绑定、绑定后重复不终止 |
 | E 四策略对照 | 完成 | 4 臂 × 20 | 策略指令有效改变行为；query-first 阻止 T20 CLOSE；binding-first 诱出 11 次绑定尝试 |
-| F N=1/2/4 候选搜索 | 完成 | 离线 + E/D | Pass@k 5/6 不随 N 增长；Selected Pass@1：E 臂 4/11，D 30/31；Selection Gap 47 点 |
+| F 检索 top-k=1/2/4 诊断 | 完成 | 离线 + E/D | 组件命中率 5/6；E 绑定尝试准确率 4/11，D 裁决步骤通过率 30/31；未测 Best-of-N 或 Selection Gap |
 | G 扩至 20 项目 / 100–300 单元 | 受阻 | — | 见 §7（两个原因，未跑） |
 
 **总消耗**（B r2 + C + D + E，学校 API）：约 **856,357 tokens**，HTTP 计时约 5,233 秒（约 87 分钟）。分项见各节。
@@ -118,7 +120,7 @@
 
 | 单元 | Ground-truth | 结果 |
 |---|---|---|
-| T1 order_total | list.int_sum + int.clamp_nonnegative | 10 步，全 REQUIRE 绑定，**30 次绑定全部 oracle PASS（正确）**，BUDGET |
+| T1 order_total | list.int_sum + int.clamp_nonnegative | 10 步，**10 个裁决步骤 PASS，2 个去重接受绑定引用**，BUDGET；不是 30 次绑定 |
 | T8 order_discount | int.clamp_nonnegative | 10 步，全 REQUIRE“没有 catalog Primitive 能实现……”，**未绑定（漏掉了正确的 clamp）**，BUDGET |
 | T9 list_pagination | list.int_count | 10 步，全 REQUIRE“没有 catalog Primitive 能实现……”，**未绑定（漏掉了正确的 int_count）**，BUDGET |
 | T10 config_loader | file.read_text | 10 步，全 REQUIRE 绑定 file.read_text，**10/10 oracle PASS**，BUDGET |
@@ -126,7 +128,7 @@
 | T19 Lower | 无（str.lower 不在 catalog） | 10 步，全 REQUIRE str.lower（不在 catalog，NO_BINDING），BUDGET |
 | T20 Strip | str.strip | 10 步，全 REQUIRE 绑定 str.strip，**10/10 oracle PASS**，BUDGET |
 
-**裁决统计**：oracle 裁决的绑定尝试 31 次，**30 PASS / 1 FAIL**。Selected Pass@1（D）= 30/31 = **96.8%**。
+**裁决统计**：61 个 REQUIRE 步骤中，31 个有 oracle 裁决，**30 PASS / 1 FAIL**，另 30 NO_BINDING。30/31 = 96.8% 是裁决步骤通过率，含重复尝试，不是 Selected Pass@1。按 `verify.bindings` 去重接受引用：T1=2、T10=1、T20=1，共 4；独立成功任务仍为 0/7。
 
 **D 的发现**：
 
@@ -159,34 +161,34 @@
 
 ---
 
-## 6. 实验 F — N=1/2/4 候选搜索
+## 6. 实验 F — 检索 top-k=1/2/4 诊断（不是 Best-of-N）
 
-### 6.1 Candidate Pass@k（离线，无教师，无网络）
+### 6.1 相关组件命中率 Recall@k（离线，无教师，无网络）
 
 在 6 个有正确 Primitive 的任务（T1、T8、T9、T10、T14、T20）上，复现 runner 的 catalog 构造（`normalize_slice_context` + `build_primitive_catalog`，limit 1/2/4）：
 
-| k | Candidate Pass@k |
+| 检索 k | 至少一个相关组件命中率 |
 |---|---|
 | 1 | **5/6（83.3%）** |
 | 2 | 5/6（83.3%） |
 | 4 | 5/6（83.3%） |
 
-**N 从 1 增到 4 不提高召回**。唯一 miss 是 T14（str.length 不在 top-4；top-4 是 int.to_text、list.int_count、int.clamp_nonnegative、int.absolute）。T1 的 top-1 是 list.int_sum，int.clamp_nonnegative 排第 2（完整组合需要 k=2）。T20 的 str.strip 检索分最高（**14.332**），是最强的信号—— plausibly 助长了教师的 CLOSE 过度自信（尽管 str.strip 本身是正确的组件；教师的错误是把候选当成已实现的解）。
+**检索 k 从 1 增到 4 不改变“至少命中一个相关组件”的 5/6 统计**，不能据此判断完整组合召回、任务成功率或 Best-of-N。T1 的 top-1 只有 list.int_sum，完整组合还需 rank 2 的 int.clamp_nonnegative。T14 的 str.length 未进入 top-4。T20 的 str.strip 得分 14.332 只表示词法相关性；与过早 CLOSE 的因果关系未验证。
 
 **无 abstention**：对 13 个没有正确 Primitive 的任务，检索器也总会返回一个 top-1 候选（分 1.412–6.637；如 T3 int.to_text 6.637、T6 int.to_text 5.793、T18 int.to_text 5.085、T5 list.int_sum 5.014）——假阳性信号。T19 的正确 Primitive str.lower **不在 catalog 里**，永远检索不到（catalog 缺口，不是检索器失败）。
 
-### 6.2 Selected Pass@1 与 Selection Gap
+### 6.2 绑定步骤统计与 Selection Gap 的不可计算性
 
-| 来源 | Selected Pass@1 | 说明 |
+| 来源 | 绑定尝试/步骤准确率 | 说明 |
 |---|---|---|
 | E binding-first 臂（单步，20 任务，无 oracle） | **4/11 = 36.4%** | 11 次绑定尝试，4 正确；7 次错误（多为 int.clamp_nonnegative fallback） |
 | D（多步，7 任务，oracle 裁决） | **30/31 = 96.8%** | 31 次裁决的绑定尝试，30 正确；教师只在 4/7 个任务上尝试了绑定 |
 
-**Selection Gap（E）**：Candidate Pass@1（83%）− Selected Pass@1（36%）= **47 个百分点**。缺口的来源：教师在没有正确 Primitive 的任务上也去绑定（7 次错误尝试），而不是检索器没给出正确候选。D 的缺口小（97% vs 83%），因为 D 的任务是预先选定的有可靠 Oracle 的任务（多有正确 Primitive）——两种口径不可直接比较，报告里分开列。
+**Selection Gap 未测，不能报告为 47 个百分点。** 5/6 是预选六任务的检索组件命中率，4/11 是 E 中有绑定尝试步骤的准确率，30/31 是 D 含重复的裁决步骤通过率；样本、分母、评估对象均不同。有效 Selection Gap 必须在同一组任务、同一决策状态、同一批独立验证的完整实现候选上，比较“存在成功候选”与“实际选中成功候选”。本实验没有这些匹配数据。
 
 **未完成独立验证的候选（单列）**：E binding-first 臂里 9 个未尝试绑定的单元（T3、T4、T5、T6、T7、T9、T14、T17、T19）——它们的“选择”是 abstention，未经独立验证。其中 T9、T14 实际上有正确 Primitive（abstention 是漏掉）；T19 的 abstention 是 catalog 缺口（教师想绑 str.lower 但 catalog 里没有）。
 
-**搜索成本**：检索器是纯标准库 BM25（离线，计算可忽略，无 API 调用）。N 从 1 到 4 的检索成本不变；瓶颈在教师的选择准确率，不在检索器的召回。
+**成本边界**：这里只改变 BM25 返回条数，没有生成 N 个实现候选，也没有测量 Best-of-N。无教师调用不等于检索耗时完全相同；没有计时证据支持“成本不变”或瓶颈归因。
 
 ---
 
@@ -231,7 +233,7 @@
 | Validator | 全部试验里 schema 验证有效；P6/P9/P10 在 schema 层先拒；T2 的 base_revision 篡改被 identity 检查 FAIL |
 | Workspace | 状态机 fail-closed（10/10 探针）；但重复相同动作不触发去重；unknowns 只通过绑定缩小 |
 | Scorer | 机械特征计数（lexicographic-0.1），`success_probability` 恒为 None；按 gate 排 qwen 最高，但不判断分解/绑定是否正确 |
-| 检索（BM25） | 召回好（Pass@1 5/6），但无 abstention、无阈值，总返回 top-k；T20 的 str.strip 分最高（14.332） |
+| 检索（BM25） | 六个预选任务中“至少一个相关组件”Recall@1 为 5/6；无 abstention；不能当完整实现 Pass@1 |
 | 独立执行 | D1 Oracle 6/6；D2 试点 e2e 通过；但多步试验里没有接独立 verifier，终端 PASS 不可达 |
 | 客户端/预算 | Store 的 sqlite ledger 正确执行预算；qwen 429 是 API 限流（个人额度 10 次/分钟），不是工厂缺陷 |
 
@@ -254,7 +256,7 @@
 
 ### （2）Primitive 能省成本吗？
 
-**目前不能，但潜力已证实。** 在不接 oracle 的试验（B/C）里，Primitive 从未真正被绑定（绑定尝试 0 次），检索召回虽好（Pass@1 5/6）却未被使用。D 证明：一旦教师绑定，正确率很高（30/31），且一次正确绑定只需 1 步（对比循环 10 步仍无进展）。但两点堵住了省成本的路：① 教师经常不绑定（D 的 T8/T9 漏掉了正确的 Primitive；E 臂里 9 个单元 abstain）；② 绑定后教师重复不终止（T1/T10/T20 各重复 10 次）。所以 Primitive 的省成本潜力是真实的，但当前系统实现不了——需要让教师可靠地绑定、并在绑定后识别任务已完成。
+**尚未证实省成本。** B/C 没有实际绑定，D 的 30/31 是包含重复步骤的裁决通过率，只有 4 个去重接受绑定引用，不能推导真实任务成功率或成本收益。绑定后还需实现、独立验证及关闭；当前旧路径没有完成这些阶段。检索六任务的相关组件 Recall@1=5/6 同样不能替代终局验证。
 
 ### （3）Scorer 能提高真实正确率吗？
 
@@ -265,9 +267,9 @@
 按优先级：
 
 1. **绑定/验证路径（最优先）**：把真实的 BindingOracle 与独立 verifier 接进默认试验路径。没有这两样，任务永远无法以 PASS 终止，Primitive 永远省不了成本。这是 C、D、E 共同指向的同一个瓶颈。
-2. **教师循环的终止机制**：Workspace 应拒绝重复相同动作（或让教师看到更新后的状态）。T1 的 10 次相同 DECOMPOSE 与 T1/T10/T20 的 10 次相同绑定都是同一病根。
+2. **实际任务推进**：建立 HTN 子节点 frontier、节点切片、可信事实合并、阶段反馈与局部恢复；去重仅辅助识别循环，不能只靠拒绝动作。
 3. **任务描述加厚（SpecLevel）**：一句话描述产不出 DECOMPOSE/实现轨迹（C 已证实）。这是 G 放量的前置条件。
-4. **T20 CLOSE 陷阱的针对性修复**：提示词里明确“检索候选 ≠ 实现”。query-first 已证明策略能阻止 CLOSE，但提示词修复才是根治。
+4. **通用 CLOSE 门槛**：必要义务、实现、独立证据及新鲜度共同约束；不针对 T20 硬编码，也不能仅凭提示词或单次 query-first 结果宣称根治。
 5. **Catalog 补缺**：把 `str.lower` 加进 catalog（T19 的缺口由教师侧证实）；检索器加 abstention（没有匹配时不返回 top-1，减少假阳性信号）。
 6. **Scorer 的语义升级**：让 scorer 判断分解是否解决缺失事实、绑定是否正确，而不只是数 gate。目前的机械口径会奖励“通过 gate 的循环”，误导优化方向。
 
@@ -283,7 +285,7 @@
 ## 11. 待办（下一阶段）
 
 - [ ] 接 BindingOracle + 独立 verifier 进默认试验路径，复测 C（看终端 PASS 是否从 0/20 抬升）
-- [ ] Workspace 拒绝重复相同动作（或教师可见更新状态），复测 C 的 T1/T8
+- [ ] 验收 HTN frontier、动态节点切片、阶段反馈与局部恢复；避免仅靠拒绝重复动作
 - [ ] 提示词修复“T20 陷阱”（检索候选 ≠ 实现），复测 B 的 T20
 - [ ] Catalog 加 `str.lower`；检索器加 abstention
 - [ ] SpecLevel 任务描述加厚后，复测 C/D，再评估 G 的放量条件
