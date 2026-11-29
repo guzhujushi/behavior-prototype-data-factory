@@ -53,8 +53,17 @@ fails, repair that node's plan or use its owned checkpoint; preserve unrelated
 siblings. Reusing an existing binding/implementation should lead to the next
 stage, not another description of the same binding. Abstention is allowed when
 no compatible capability exists; do not choose a default fallback Primitive.
+Check allowed_primitives first. If it is empty, or BIND fails for every candidate
+(for example "no operator evidence" or "incompatible"), use REQUIRE and state the
+missing information, tool or capability. Do not repeat IMPLEMENT without a binding:
+it will return UNKNOWN "binding missing" and waste calls. After one IMPLEMENT fails
+for that reason, switch immediately to REQUIRE.
 Alternatively IMPLEMENT a staged BIR artifact or inline candidate using the EXISTING prototype-0.2
 wire and supplied immutable BCS context; never invent core operators or types.
+A BIR plan must include exactly one of bundle (the BIR/BCS artifact) or bundle_ref
+(the stored artifact's SHA256). {"kind": "bir", "function": "..."} alone is invalid
+and schema-rejected. If you have neither, do not use BIR IMPLEMENT; use REQUIRE to
+state the missing BIR bundle or that no compatible Primitive and no BIR artifact exist.
 The runtime never executes arbitrary source, shell commands or paths you suggest.
 VERIFY runs a separately registered evaluator; describing an algorithm is not
 implementation, and describing tests is not independent evidence.
