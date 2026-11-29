@@ -31,14 +31,35 @@ def parse(text):
 
 
 def schema(name):
-    return parse((ROOT / "schemas" / (name + ".schema.json")).read_text())
+    if name in {'teacher_tool_call_v012', 'teacher_tool_result_v012', 'primitive_suggestion_v012',
+                'bir_body_v012', 'teacher_workspace_action_v012', 'teacher_exploration_v012'}:
+        from ..teacher_schema import schema_for
+        return schema_for(name)
+    value = parse((ROOT / "schemas" / (name + ".schema.json")).read_text())
+    if name in {'protocol_body_v012', 'protocol_action_v012'}:
+        from ..teacher_schema import core_defs
+        value.setdefault('$defs', {}).update(core_defs())
+        if name == 'protocol_body_v012':
+            value['properties']['params']['properties']['body'] = {'$ref': '#/$defs/body', 'minItems': 1}
+        else:
+            for branch in value['oneOf']:
+                if branch.get('properties', {}).get('version', {}).get('const') == 'protocol-body-0.1.2':
+                    branch['properties']['params']['properties']['body'] = {'$ref': '#/$defs/body', 'minItems': 1}
+    return value
+
+
+class SchemaError(ValueError):
+    def __init__(self, name, error):
+        self.details = dict(schema=name, field=error.json_path, actual=error.instance,
+                            constraint=error.validator, expected=error.validator_value)
+        super().__init__(f"{name}: {error.json_path}: {error.message}")
 
 
 def validate(name, value):
     canonical(value)
     errors = sorted(Draft202012Validator(schema(name)).iter_errors(value), key=lambda e: str(e.path))
     if errors:
-        raise ValueError(f"{name}: {errors[0].json_path}: {errors[0].message}")
+        raise SchemaError(name, errors[0])
     return value
 
 

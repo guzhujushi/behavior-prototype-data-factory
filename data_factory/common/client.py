@@ -16,11 +16,18 @@ from .schema import canonical, digest, parse, prompt, schema, validate
 from .teacher_input import validate_live_teacher_input
 
 MODES = ("json_schema", "function", "json")
-ACTION_TASKS = {"reasoning_action", "workspace_action_v012"}
+ACTION_TASKS = {"reasoning_action", "workspace_action_v012", "protocol_action_v012", "teacher_exploration_v012"}
 
 
 class ClientError(RuntimeError):
-    pass
+    def __init__(self, reason):
+        super().__init__(reason)
+        blocked = reason in {'network disabled', 'credential missing', 'call budget exhausted',
+                             'paid budget exhausted', 'paid routing requires explicit opt-in',
+                             'paid calls require a positive conservative cost reservation',
+                             'HTTPS endpoint required', 'unsupported response mode'}
+        self.feedback = dict(stage='client.request', reason=reason, error_type='ClientError',
+                             category='CONFIGURATION_BLOCKED' if blocked else 'INFRASTRUCTURE_ERROR')
 
 
 class Client:
@@ -48,7 +55,7 @@ class Client:
                 handle.flush()
                 fcntl.flock(handle, fcntl.LOCK_UN)
 
-    def request(self, route, task, visible, *, sample_id, dry_run=False, seed=None):
+    def request(self, route, task, visible, *, sample_id, dry_run=False, seed=None, tool_definitions=None):
         if not isinstance(sample_id, str) or not sample_id:
             raise ClientError("independent sample ID required")
         if task == "reasoning_action":
@@ -58,18 +65,34 @@ class Client:
             from .teacher_input import _contains_evaluator_fields
             if _contains_evaluator_fields(visible):
                 raise ClientError("evaluator fields present in live workspace input")
+        if task in {"protocol_action_v012", "teacher_exploration_v012"}:
+            from .teacher_input import _contains_evaluator_fields
+            if _contains_evaluator_fields(visible):
+                raise ClientError("evaluator fields present in live protocol input")
         provider_id = self.config["routing"][route]
         provider = self.config["providers"][provider_id]
         spec = schema(task)
+        if task == 'teacher_exploration_v012':
+            from ..teacher_schema import exploration_schema
+            permitted = [row['function']['name'] for row in visible['exploration']['tools']]
+            suggested = visible['exploration'].get('response_schema', {})
+            allow_suggestions = 'response_schema' not in visible['exploration'] or any(branch.get('properties', {}).get('kind', {}).get('const') == 'primitive_suggestion'
+                                    for branch in suggested.get('oneOf', []))
+            spec = exploration_schema(permitted, allow_suggestions=allow_suggestions)
+            if suggested and spec != suggested:
+                raise ClientError('exploration response schema does not match the enabled tool menu')
         system = prompt(task)
         transport_kind = "http" if self.transport is None else "http_fixture"
         endpoint = provider.get("base_url") or os.environ.get(provider.get("base_url_env", ""), "")
         model = provider.get("model") or os.environ.get(provider.get("model_env", ""), "UNKNOWN")
-        signature = {"task": task, "visible": visible, "prompt": system, "schema": spec,
+        signature = {"response_contract_version": 2, "task": task, "visible": visible, "prompt": system, "schema": spec,
                      "transport": transport_kind,
                      "endpoint": endpoint, "model": model, "sample_id": sample_id,
-                     "seed": seed, "generation": {"temperature": provider.get("temperature", 0),
-                     "response_mode": provider.get("response_mode", "auto")}, "versions": self.config["versions"], "provider": provider_id}
+                     "seed": seed, "tools": tool_definitions, "generation": {"temperature": provider.get("temperature", 0),
+                     "response_mode": provider.get("response_mode", "auto"),
+                     "max_output_tokens": provider.get("max_output_tokens")}, "versions": self.config["versions"], "provider": provider_id}
+        if task == 'teacher_exploration_v012':
+            signature['wire_input_version'] = 2
         from .storage import safe
         safe(signature)
         key = digest(signature)
@@ -98,9 +121,20 @@ class Client:
         if not endpoint.startswith("https://") and not self.config.get("fixture_transport", False):
             raise ClientError("HTTPS endpoint required")
         requested_mode = provider.get("response_mode", "auto")
+        if requested_mode == 'native_tools' and task == 'teacher_exploration_v012' and not tool_definitions:
+            requested_mode = 'json'  # an all-tools-disabled ablation still supports formal actions
         modes = MODES if requested_mode == "auto" else (requested_mode,)
-        if any(mode not in MODES for mode in modes):
+        if any(mode not in (*MODES, "native_tools") for mode in modes):
             raise ClientError("unsupported response mode")
+        if requested_mode == 'native_tools' and (task != 'teacher_exploration_v012' or not tool_definitions):
+            raise ClientError('native tools require the exploration schema and registered definitions')
+        if tool_definitions is not None:
+            if task != 'teacher_exploration_v012':
+                raise ClientError('tool definitions are reserved for teacher exploration')
+            from ..teacher_schema import native_definitions
+            registered = {row['function']['name']: row for row in native_definitions()}
+            if any(row != registered.get(row.get('function', {}).get('name')) for row in tool_definitions):
+                raise ClientError('native tool definition differs from the registered schema')
         attempts = []
         # Persist consumed attempts before HTTP. Crashes never refund budget.
         for mode in modes:
@@ -120,9 +154,17 @@ class Client:
                 body = {"model": model, "messages": [{"role": "system", "content": system},
                                                       {"role": "user", "content": canonical(visible)}],
                         "temperature": provider.get("temperature", 0), "stream": False}
+                if task == 'teacher_exploration_v012':
+                    body['max_tokens'] = provider.get('max_output_tokens', 4096)
                 if seed is not None:
                     body["seed"] = seed
-                if mode == "json_schema":
+                if mode == 'native_tools':
+                    from ..teacher_client import native_history
+                    value = dict(visible, exploration=dict(visible['exploration'], history=[]))
+                    body['messages'][1]['content'] = canonical(value)
+                    body['messages'].extend(native_history(visible['exploration']['history']))
+                    body.update(tools=tool_definitions, tool_choice='auto', parallel_tool_calls=False)
+                elif mode == "json_schema":
                     body["response_format"] = {"type": "json_schema", "json_schema": {
                         "name": task, "strict": True, "schema": spec}}
                 elif mode == "function":
@@ -134,11 +176,18 @@ class Client:
                         body["messages"][0]["content"] += "\nRequired JSON Schema:\n" + canonical(spec)
                 started = time.monotonic()
                 attempt_id = key + f":attempt:{attempt_number}"
+                if task == 'teacher_exploration_v012':
+                    self.store.append('raw', attempt_id + ':input', dict(kind='teacher-wire-input',
+                        request_hash=key, body_ref=self.store.artifact(body), endpoint=endpoint,
+                        transport=transport_kind, training_eligible=False))
                 try:
                     # Per-client serialization is conservative. Budget is shared across processes.
                     with self.local_lock, self.endpoint_slot(endpoint, provider.get("api_key_env", ""),
                                                                provider.get("min_interval_seconds", 0)), httpx.Client(transport=self.transport, timeout=self.config.get("timeout_seconds", 30),
                                                        follow_redirects=False, trust_env=False) as http:
+                        if task == 'teacher_exploration_v012':
+                            self.store.append('raw', attempt_id + ':http-start', dict(kind='teacher-http-attempt',
+                                request_hash=key, transport=transport_kind, training_eligible=False))
                         response = http.post(endpoint.rstrip("/") + "/chat/completions", json=body,
                                              headers={"Authorization": "Bearer " + api_key})
                     elapsed = time.monotonic() - started
@@ -164,27 +213,54 @@ class Client:
                     continue
                 if response.status_code != 200:
                     raise ClientError(f"HTTP {response.status_code}")
+                raw = None
                 try:
                     raw = response.json()
                     choice = raw["choices"][0]
                     message = choice["message"]
+                    public = {key: message[key] for key in ('content', 'refusal') if key in message}
+                    if isinstance(message.get('tool_calls'), list):
+                        public['tool_calls'] = [dict(id=call.get('id'), type=call.get('type'), function={key: call.get('function', {}).get(key)
+                            for key in ('name', 'arguments')}) for call in message['tool_calls'] if isinstance(call, dict)]
+                    public.update(model=raw.get('model', 'UNKNOWN'), usage=raw.get('usage'),
+                                  finish_reason=choice.get('finish_reason'))
+                    self.store.append('raw', attempt_id + ':public', public)
                     if choice.get("finish_reason") not in ("stop", "tool_calls") or message.get("refusal"):
                         raise ValueError("truncated or refused output")
-                    if mode == "function":
+                    native = mode == 'native_tools' and bool(message.get('tool_calls'))
+                    if native:
+                        calls = message['tool_calls']
+                        allowed = {row['function']['name'] for row in tool_definitions}
+                        if len(calls) != 1 or calls[0]['function']['name'] not in allowed:
+                            raise ValueError('exactly one registered native tool call is required')
+                        data = dict(kind='tool_call', call_id=calls[0]['id'],
+                            tool=calls[0]['function']['name'], arguments=parse(calls[0]['function']['arguments']))
+                        content = None
+                    elif mode == "function":
                         calls = message["tool_calls"]
                         if len(calls) != 1 or calls[0]["function"]["name"] != task:
                             raise ValueError("unexpected tool")
                         content = calls[0]["function"]["arguments"]
                     else:
                         content = message["content"]
-                    if not isinstance(content, str):
-                        raise ValueError("missing public content")
-                    # Save public response even if schema validation subsequently fails.
-                    self.store.append("raw", attempt_id + ":public", {"content": content,
-                                      "model": raw.get("model", "UNKNOWN"), "usage": raw.get("usage")})
-                    data = validate(task, parse(content))
-                except (ValueError, KeyError, IndexError, TypeError):
-                    raise ClientError("invalid structured response, truncated or refused") from None
+                    if not native:
+                        if not isinstance(content, str):
+                            raise ValueError("missing public content")
+                        data = parse(content) if task == 'teacher_exploration_v012' else validate(task, parse(content))
+                    if task == 'teacher_exploration_v012':
+                        from ..teacher_schema import validate_exploration
+                        validate_exploration(data, spec)
+                except (ValueError, KeyError, IndexError, TypeError) as error:
+                    from .feedback import failure
+                    details = failure(error, 'client.response', 'PROTOCOL_ERROR')
+                    details.update(request_id=key, public_response_id=attempt_id + ':public')
+                    self.store.append('raw', attempt_id + ':error', details)
+                    exception = ClientError('invalid structured response: ' + details['reason'])
+                    exception.feedback = details
+                    usage = raw.get('usage') if isinstance(raw, dict) else None
+                    if isinstance(usage, dict) and type(usage.get('total_tokens')) is int and usage['total_tokens'] >= 0:
+                        exception.usage = {'total_tokens': usage['total_tokens']}
+                    raise exception from error
                 result = {"data": data, "request_hash": key, "sample_id": sample_id,
                           "provider": provider_id, "model": raw.get("model", "UNKNOWN"),
                           "usage": raw.get("usage"), "attempts": attempts, "replay": False,

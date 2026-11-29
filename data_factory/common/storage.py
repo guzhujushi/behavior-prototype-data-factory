@@ -6,7 +6,7 @@ from pathlib import Path
 
 from .schema import canonical, digest, parse, validate
 
-SECRET = re.compile(r"(?i)(sk-[a-z0-9_-]{8,}|bearer\s+\S+|(?:api_key|password|authorization)\s*[:=]\s*\S+)")
+SECRET = re.compile(r"(?i)((?<![a-zA-Z0-9_-])sk-[a-zA-Z0-9_-]{20,}|bearer\s+\S+|(?:api_key|password|authorization)\s*[:=]\s*\S+)")
 
 
 def safe(value):
@@ -89,7 +89,8 @@ class Store:
             previous = db.execute("SELECT hash FROM records WHERE channel=? AND id=?", (channel, record_id)).fetchone()
             if previous:
                 if previous[0] != digest(value):
-                    raise ValueError("conflicting immutable record ID")
+                    raise ValueError(f"conflicting immutable record ID: channel={channel}, id={record_id}, "
+                                     f"stored={previous[0]}, incoming={digest(value)}")
                 return "duplicate"
             db.execute("INSERT INTO records VALUES(?,?,?,?)", (channel, record_id, digest(value), payload))
         return "saved"

@@ -14,6 +14,7 @@ from behavior_proto import primitive, providers, lower
 import behavior_proto.validator as validator_core
 import behavior_proto.lowering as lowering_core
 import behavior_proto.profile as profile_core
+import behavior_proto.shape as shape_core
 from behavior_proto.profile import compatible, environment
 
 from ..common.schema import canonical, digest
@@ -61,7 +62,8 @@ class PureExecution:
                     extension=module_hash(stdlib_v012),
                     provider_code=module_hash(providers), linker=module_hash(primitive),
                     validator=module_hash(validator_core), lowering=module_hash(lowering_core),
-                    profile=module_hash(profile_core),
+                    profile=module_hash(profile_core), shape=module_hash(shape_core),
+                    validator_adapter=hashlib.sha256(Path(__file__).with_name('validator.py').read_bytes()).hexdigest(),
                     worker=hashlib.sha256(Path(__file__).with_name('execution_worker_v012.py').read_bytes()).hexdigest(),
                     adapter=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                     environment=environment())
@@ -149,7 +151,8 @@ class PureExecution:
                 bundle = self.store.read(plan['bundle_ref']) if 'bundle_ref' in plan else copy.deepcopy(plan['bundle'])
                 bundle_ref = self.store.artifact(bundle)
                 if contract.get('bir_bcs_sha256') != digest(bundle.get('bcs')):
-                    return outcome('UNKNOWN', 'candidate BCS differs from operator-owned interface/context')
+                    return outcome('UNKNOWN', 'candidate BCS differs from operator-owned interface/context',
+                                   stage='implementation.interface', category='CONFIGURATION_BLOCKED')
                 adapter = ValidatorAdapter(self.store, exact_fixture_domain=self.exact_fixture_domain)
                 checked = adapter.check(bundle)
                 gate = checked['gates']['enter_behavior']
@@ -162,13 +165,16 @@ class PureExecution:
                 spec = specs[0]
                 declared = contract.get('bir_function_sha256')
                 if declared != digest(spec):
-                    return outcome('UNKNOWN', 'BIR interface lacks operator approval')
+                    return outcome('UNKNOWN', 'BIR interface lacks operator approval',
+                                   stage='implementation.interface', category='CONFIGURATION_BLOCKED')
                 source = lower(bundle, assume_annotations=self.exact_fixture_domain)
                 payload = dict(kind='bir', source=source, function=plan['function'])
                 return outcome('PASS', 'supported BIR validated and lowered; not executed',
                                payload=payload, bundle_ref=bundle_ref, validation=checked, dependency=self.fingerprint(node))
             except (KeyError, TypeError, ValueError, OSError) as error:
-                return outcome('UNKNOWN', 'BIR preparation unavailable: ' + type(error).__name__)
+                from ..common.feedback import failure
+                details = failure(error, 'implementation.prepare', 'INFRASTRUCTURE_ERROR' if isinstance(error, OSError) else 'STATIC_SEMANTIC_ERROR')
+                return outcome('UNKNOWN' if isinstance(error, OSError) else 'FAIL', details.pop('reason'), **details)
         if plan['kind'] != 'primitives':
             return outcome('FAIL', 'unsupported implementation kind')
         types, used = {}, []
@@ -187,15 +193,20 @@ class PureExecution:
                 status, reason, _ = primitive.link_primitives(identifier, args,
                     dependencies=contract.get('dependencies', []), catalog=self.catalog, providers=self.providers)
                 if status != 'PASS':
-                    return outcome(status, reason)
+                    return outcome(status, reason, stage='implementation.link',
+                                   category='STATIC_SEMANTIC_ERROR' if status == 'FAIL' else 'REASONABLE_UNKNOWN',
+                                   details=dict(node=node, step=step['id'], primitive=identifier,
+                                                actual=args, expected=expected))
                 # Binding already proved semantic authorization of this operation.
                 types[step['id']] = self.catalog[identifier]['output']
                 used.append([owner, identifier])
             returned = self._type_of(plan['output'], contract['inputs'], types)
             if compatible(returned, contract['output']) != 'PASS':
                 return outcome('FAIL', 'composition output contract differs')
-        except (KeyError, IndexError, TypeError, ValueError):
-            return outcome('FAIL', 'invalid or forward implementation reference')
+        except (KeyError, IndexError, TypeError, ValueError) as error:
+            from ..common.feedback import failure
+            details = failure(error, 'implementation.link', 'STATIC_SEMANTIC_ERROR')
+            return outcome('FAIL', details.pop('reason'), **details)
         return outcome('PASS', 'pure composition linked; not independently verified',
                        payload=copy.deepcopy(plan), used_bindings=used,
                        fact_dependencies=fact_dependencies,
@@ -232,14 +243,20 @@ class PureExecution:
                                      input=canonical(request), text=True, capture_output=True, timeout=self.timeout,
                                      env={'LANG': 'C.UTF-8'})
             if process.returncode:
-                return outcome('UNKNOWN', 'execution worker unavailable', executed=False)
+                return outcome('UNKNOWN', 'execution worker unavailable', executed=False,
+                               stage='verification.worker', category='INFRASTRUCTURE_ERROR',
+                               details=dict(actual=process.returncode, expected=0))
             result = json.loads(process.stdout)
             if not self._current():
                 return outcome('UNKNOWN', 'execution dependencies changed during verification', executed=False)
             if result.get('status') not in {'PASS', 'FAIL'} or not result.get('executed'):
-                return outcome('UNKNOWN', 'worker did not execute a supported domain', executed=False)
-        except (OSError, subprocess.TimeoutExpired, ValueError):
-            return outcome('UNKNOWN', 'execution timeout or invalid worker result', executed=False)
+                return outcome('UNKNOWN', result.get('reason', 'worker did not execute a supported domain'),
+                               executed=False, stage='verification.domain', category='REASONABLE_UNKNOWN')
+        except (OSError, subprocess.TimeoutExpired, ValueError) as error:
+            # Never include TimeoutExpired output: worker input contains private cases.
+            return outcome('UNKNOWN', 'execution timeout' if isinstance(error, subprocess.TimeoutExpired) else 'invalid worker result or unavailable worker',
+                           executed=False, stage='verification.worker', category='INFRASTRUCTURE_ERROR',
+                           error_type=type(error).__name__)
         return dict(result, dependency=self.fingerprint(node), obligations=list(obligations),
                     oracle_ref=self.store.artifact(result), strength='finite-independent-cases',
                     implementation_sha256=digest(implementation),

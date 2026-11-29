@@ -126,7 +126,8 @@ def run_arm(store, job, arm, config, *, producer=None, allow_execution=False, ru
         # Save full events/Validator feedback even when a later harness step fails.
         capture_feedback(store, runner.data['records'])
     events = [store.get('raw', 'protocol-proposal:' + record['id']) for record in runner.data['records']]
-    protocol_errors = sum(bool(e and e.get('category') == 'PROTOCOL_ERROR') for e in events)
+    protocol_errors = sum(bool(e and e.get('category') in {'PROTOCOL_ERROR', 'STATIC_SEMANTIC_ERROR'}) for e in events)
+    static_semantic_errors = sum(bool(e and e.get('category') == 'STATIC_SEMANTIC_ERROR') for e in events)
     validator_refs = []
     business_errors = 0
     verification_attempts = 0
@@ -150,7 +151,7 @@ def run_arm(store, job, arm, config, *, producer=None, allow_execution=False, ru
         business_errors += record.get('outcome') == 'business_counterexample'
     return dict(job=job['id'], arm=arm, status=result['status'], result=result,
                 context_proposal_channel='raw:protocol-*', validator_refs=validator_refs,
-                protocol_errors=protocol_errors, business_errors=business_errors,
+                protocol_errors=protocol_errors, static_semantic_errors=static_semantic_errors, business_errors=business_errors,
                 proposal_count=sum(bool(e and ('proposal_ref' in e or e.get('wire_receipt', {}).get('public_records'))) for e in events),
                 verification_attempts=verification_attempts, configuration_blocked=False,
                 executed=result['business_verified'], preparation=preparation,

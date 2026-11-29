@@ -1,0 +1,17 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object","additionalProperties":false,
+  "required":["kind","version","item_id","run_id","task_id","target","failure_id","category","attribution_scope","failure","before_ref","after_ref","context_ref","candidate_ref","observation_refs","validator_refs","source_record_id","mode","initial_status","training_eligible","automatic_negative"],
+  "properties":{
+    "kind":{"const":"teacher-repair-item"},"version":{"const":"teacher-harness-0.1.3"},
+    "item_id":{"type":"string"},"run_id":{"type":"string"},"task_id":{"type":"string"},"target":{"type":"string"},"failure_id":{"type":"string"},
+    "category":{"enum":["MODEL_ERROR","PROTOCOL_ERROR","CONFIGURATION_BLOCKED","INFRASTRUCTURE_ERROR","REASONABLE_UNKNOWN","UNATTRIBUTED"]},
+    "attribution_scope":{"type":"string"},"failure":{"type":"object"},
+    "before_ref":{"$ref":"#/$defs/ref"},"after_ref":{"$ref":"#/$defs/ref"},"context_ref":{"$ref":"#/$defs/ref"},
+    "candidate_ref":{"anyOf":[{"$ref":"#/$defs/ref"},{"type":"null"}]},
+    "observation_refs":{"type":"array","items":{"$ref":"#/$defs/ref"}},"validator_refs":{"type":"array","items":{"$ref":"#/$defs/ref"}},
+    "source_record_id":{"type":["string","null"]},"mode":{"enum":["real","mock","synthetic-fixture","operator-replay","unknown"]},
+    "initial_status":{"enum":["READY","BLOCKED","DEFERRED"]},"training_eligible":{"const":false},"automatic_negative":{"const":false}
+  },
+  "$defs":{"ref":{"type":"string","pattern":"^[a-f0-9]{64}$"}}
+}

@@ -393,7 +393,7 @@ def _task_record(store, *, run_signature, resume, index, visible, action, feedba
              "synthetic-fixture": "m3_synthetic_fixture_runtime_contract"}[mode]
     record = {
         "schema_version": "df-0.1",
-        "record_id": "m3:" + digest([run_signature, index, action])[:32],
+        "record_id": "m3-v2:" + digest([run_signature, index, action]),
         "job_id": resume,
         "task_id": action["target"],
         "source_refs": copy.deepcopy(source_refs),
@@ -418,6 +418,15 @@ def _task_record(store, *, run_signature, resume, index, visible, action, feedba
         "label_scope": label,
         "error_category": "workspace_gate_fail" if feedback.get("gate") == "FAIL" else None,
     }
+    existing = store.get('tasks', record['record_id'])
+    if existing is not None:
+        # A crash may leave a step record before its run envelope. Creation time
+        # and measured latency belong to the first durable observation.
+        record['created_at'] = existing['created_at']
+        record['usage']['seconds'] = existing['usage']['seconds']
+        if record != existing:
+            raise ValueError('resume step differs from immutable task evidence')
+        return existing
     return validate("task_record", record)
 
 
@@ -540,13 +549,14 @@ class M3Runner:
             self.task, base_revision=base_revision, context=self.context,
             catalog=self.catalog, oracle=self.oracle, verifier=self.verifier)
         self.signature = digest({
-            "runner": RUNNER_VERSION, "task": self.task, "task_meta": self.task_meta,
+            "runner": RUNNER_VERSION, "identity_version": 2, "task": self.task, "task_meta": self.task_meta,
             "base_revision": base_revision, "context": self.context,
             "slicing_sha256": digest(self.context["slicing"]),
             "catalog": self.catalog, "retrieval": self.retrieval,
             "prompt_sha256": digest(prompt("reasoning_action")),
             "schema_sha256": digest(schema("reasoning_action")),
             "versions": versions("reasoning_action"), "teacher": self.teacher_id,
+            "teacher_fingerprint": getattr(teacher, "fingerprint", None),
             "oracle": _component_name(self.oracle),
             "verifier": _component_name(self.verifier),
             "resume": resume, "max_steps": max_steps, "catalog_limit": catalog_limit,
@@ -557,7 +567,7 @@ class M3Runner:
 
     def _run_step(self, index):
         visible = self.workspace.visible()
-        sample_id = f"{self.resume}:{self.signature[:12]}:{index}"
+        sample_id = "m3-sample-v2:" + digest([self.resume, self.signature, index])
         action, metadata = _call_teacher(self.teacher, visible, step=index, sample_id=sample_id)
         mode = _response_mode(metadata, self.teacher)
         tokens, seconds = _usage(metadata)
@@ -615,7 +625,7 @@ class M3Runner:
             "base_revision": self.base_revision, "context": copy.deepcopy(self.context),
             "catalog": copy.deepcopy(self.catalog)}
         run = {
-            "schema_version": "df-0.1", "runner_version": RUNNER_VERSION,
+            "schema_version": "df-0.1", "runner_version": RUNNER_VERSION, "identity_version": 2,
             "status": self._status(terminal, gate, exhausted),
             "terminal": terminal, "mode": mode, "task_id": self.task["target"],
             "task_family": self.task_meta.get("task_family", self.task["target"]),
@@ -752,7 +762,9 @@ def verify_run(store, run, *, oracle=None, verifier=None):
                 return None
             if sources.get("versions") != training.get("versions"):
                 return None
-            sample_id = f"{run.get('resume')}:{str(run.get('resume_signature'))[:12]}:{index}"
+            sample_id = ("m3-sample-v2:" + digest([run.get('resume'), run.get('resume_signature'), index])
+                         if run.get('identity_version') == 2 else
+                         f"{run.get('resume')}:{str(run.get('resume_signature'))[:12]}:{index}")
             if (replay.get("resume_signature") != run.get("resume_signature")
                     or replay.get("sample_id") != sample_id
                     or replay.get("action_sha256") != digest(training["completion"][0]["content"])

@@ -1,0 +1,21 @@
+{
+  "version": "teacher-exploration-0.1.2",
+  "network_enabled": false,
+  "execution_enabled": false,
+  "formal_export_enabled": false,
+  "native_tools": false,
+  "structured_fallback": true,
+  "limits": {
+    "max_model_calls": 8,
+    "max_tool_calls": 16,
+    "max_tokens": 32768,
+    "token_reservation": 4096,
+    "max_seconds": 120,
+    "model_timeout_seconds": 30,
+    "max_candidates": 6,
+    "max_suggestions": 3,
+    "max_tool_cost": 32,
+    "max_transcript_bytes": 524288,
+    "max_global_model_calls": 12
+  }
+}

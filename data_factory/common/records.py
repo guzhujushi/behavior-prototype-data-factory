@@ -32,6 +32,9 @@ def make_record(store, *, identifier, task_id, visible, output, task_type="reaso
                          {"role": "user", "content": json.dumps(visible)}],
               "completion": [{"role": "assistant", "content": json.dumps(output)}],
               "terminal": "UNKNOWN", "label_scope": "mock_contract", "error_category": None}
+    previous = store.get('tasks', identifier)
+    if previous is not None:
+        record['created_at'] = previous['created_at']
     validate("task_record", record)
     store.append("tasks", identifier, record)
     return record

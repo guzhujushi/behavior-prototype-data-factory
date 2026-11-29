@@ -77,8 +77,9 @@ class QueryRegistry:
                 return dict(status='UNKNOWN', reason='evaluator fields are not visible facts')
             safe(result)
             return result
-        except (OSError, ValueError, TypeError):
-            return dict(status='UNKNOWN', reason='registered source unavailable')
+        except (OSError, ValueError, TypeError) as error:
+            from .common.feedback import failure
+            return dict(status='UNKNOWN', **failure(error, 'query.read', 'INFRASTRUCTURE_ERROR'))
 
 
 class Workspace(M3Workspace):
@@ -345,13 +346,16 @@ class Workspace(M3Workspace):
                     context_slice=dict(target=active, ancestors=lineage,
                         description=nodes[active]['description'] if active else None,
                         facts={k: f for k, f in self.state['facts'].items() if f['owner_node'] in lineage},
-                        source_context=self.state['context']),
+                        source_context=self.state['context'],
+                        last_failed_candidate=next((copy.deepcopy(row) for row in reversed(self.state['history'])
+                                                    if row['feedback']['gate'] != 'PASS'), None)),
                     next_actions=self.next_actions(active) if active else [],
                     recent_feedback=self.state['history'][-3:],
                     recovery=self.state.get('scheduling', {}))
         if _contains_evaluator_fields(view):
             raise ValueError('evaluator fields in projection')
-        return copy.deepcopy(view)
+        from .common.feedback import public_feedback
+        return public_feedback(view)
 
     def checkpoint(self, key):
         subtree = {k: copy.deepcopy(self.state['nodes'][k]) for k in sorted(self.descendants(key))}
@@ -481,7 +485,9 @@ class Workspace(M3Workspace):
             else:
                 result = self.executor.prepare(node['id'], params['plan'], self.state['nodes'])
             if result['status'] != 'PASS':
-                return dict(gate=result['status'], reason=result['reason'])
+                return dict(gate=result['status'], reason=result['reason'], preparation=result,
+                            stage=result.get('stage', 'implementation.prepare'), category=result.get('category',
+                            'STATIC_SEMANTIC_ERROR' if result['status'] == 'FAIL' else 'REASONABLE_UNKNOWN'))
             node['implementation'] = result
             node['implementation']['proposal_semantics'] = proposed
             node['generation'] += 1
@@ -516,7 +522,10 @@ class Workspace(M3Workspace):
                         node['bindings'][identifier]['status'] = 'Verified'
                 node['verification']['stamp'] = self._stamp(node['id'])
                 return dict(gate='PASS', reason='independent finite-case evidence recorded', obligation_progress=len(node['obligations']))
-            return dict(gate='FAIL' if result['status'] == 'FAIL' else 'UNKNOWN', reason=result['reason'] if 'reason' in result else 'independent case failure', verification=result)
+            return dict(gate='FAIL' if result['status'] == 'FAIL' else 'UNKNOWN', reason=result['reason'] if 'reason' in result else 'independent case failure',
+                        stage=result.get('stage', 'verification'),
+                        category=result.get('category', 'BUSINESS_ERROR' if result.get('executed') and result['status'] == 'FAIL' else 'REASONABLE_UNKNOWN'),
+                        verification=result)
         if kind == 'CLOSE':
             verification = node['verification']
             if not node['implementation'] or node['status'] not in {'VERIFIED', 'CLOSED'}:
@@ -594,7 +603,13 @@ class Workspace(M3Workspace):
             # No partial structural changes on malformed input. Observations
             # acquired by a successful query remain attributable in its event.
             self.state = before
-            feedback = dict(gate='FAIL', reason='invalid action: ' + type(error).__name__)
+            from .common.feedback import failure
+            feedback = dict(gate='FAIL', **failure(error, 'workspace.transition'))
+        if feedback['gate'] != 'PASS':
+            verification = feedback.get('verification', {})
+            feedback.setdefault('stage', 'workspace.' + str(action.get('action', 'schema') if isinstance(action, dict) else 'schema').lower())
+            feedback.setdefault('category', 'BUSINESS_ERROR' if verification.get('executed') and verification.get('status') == 'FAIL' else
+                                'REASONABLE_UNKNOWN' if feedback['gate'] == 'UNKNOWN' else 'PROTOCOL_ERROR')
         target = action.get('target') if isinstance(action, dict) else None
         if target in self.state['nodes']:
             # Local recovery changes scheduling/feedback, never invents an answer,
@@ -614,8 +629,8 @@ class Workspace(M3Workspace):
         self.state['history'].append(dict(action=copy.deepcopy(action), feedback=copy.deepcopy(feedback)))
         if feedback['gate'] != 'PASS':
             self.state['failures'].append(dict(node=action.get('target') if isinstance(action, dict) else None,
-                status=feedback['gate'], category='MISSING_INFORMATION' if feedback['gate'] == 'UNKNOWN' else 'INVALID_OR_FAILED_ACTION',
-                reason=feedback['reason'], business_counterexample=bool(feedback.get('verification', {}).get('executed'))))
+                status=feedback['gate'], category=feedback.get('category', 'REASONABLE_UNKNOWN'),
+                reason=feedback['reason'], diagnostic=copy.deepcopy(feedback), business_counterexample=bool(feedback.get('verification', {}).get('executed'))))
         after = copy.deepcopy(self.state)
         self.state = before
         self._commit(action, feedback, after)
