@@ -105,7 +105,7 @@ def tool_arguments():
         validate_primitive_plan=obj(dict(target=TARGET, candidate_id=ID, plan=plan)),
         get_diagnostics={'oneOf': [obj(dict({field: rule},
             offset={'type': 'integer', 'minimum': 0}, limit={'type': 'integer', 'minimum': 1, 'maximum': 8192}), [field])
-            for field, rule in [('call_id', ID), ('candidate_id', ID),
+            for field, rule in [('call_id', ID), ('candidate_id', ID), ('attempt_id', ID),
                                 ('action_index', {'type': 'integer', 'minimum': 0, 'maximum': 2})]]},
         get_task_context=obj(dict(target=TARGET, section={'enum': ['all', 'requirements', 'source', 'facts', 'frontier']})),
         get_task_fact=obj(dict(target=TARGET, query=TEXT)),
@@ -174,12 +174,14 @@ def schema_for(name):
     return result
 
 
-def exploration_schema(tool_names=None, *, allow_suggestions=True):
+def exploration_schema(tool_names=None, *, allow_suggestions=True, commit=False):
     """The response contract reflects the exact operator-approved tool menu."""
     available = set(tool_arguments())
     enabled = available if tool_names is None else set(tool_names)
     if not enabled <= available:
         raise ValueError('unknown exploration tool')
+    if commit:
+        return dict(oneOf=[workspace_action()], **{'$defs': core_defs()})
     branches = []
     if enabled:
         calls = tool_call()

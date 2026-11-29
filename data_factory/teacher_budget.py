@@ -33,3 +33,16 @@ class ModelBudget:
                 http_limit=http_limit, training_eligible=False)
             self.store.append('raw', identity, record)
             return dict(allowed=True, reservation=identity, **record)
+
+    def remaining(self):
+        """Independent guards: never sum model and HTTP reservations."""
+        with self.store.connect() as db:
+            models = db.execute("SELECT COUNT(*) FROM records WHERE channel='raw' AND id LIKE 'teacher-global-model:%'").fetchone()[0]
+            http = db.execute('SELECT COUNT(*) FROM ledger').fetchone()[0]
+        return min(self.limit - models, self.client.config.get('max_total_calls', 20) - http) if self.client else self.limit - models
+
+
+def commit_reserve(visible):
+    """Per open node: submission, verification, closure and recovery."""
+    return sum(2 if node.get('status') == 'VERIFIED' else 3 if node.get('implementation') else 4
+               for node in visible['nodes'].values() if node.get('status') != 'CLOSED') or 1

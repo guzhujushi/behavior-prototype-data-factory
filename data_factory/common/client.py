@@ -78,7 +78,8 @@ class Client:
             suggested = visible['exploration'].get('response_schema', {})
             allow_suggestions = 'response_schema' not in visible['exploration'] or any(branch.get('properties', {}).get('kind', {}).get('const') == 'primitive_suggestion'
                                     for branch in suggested.get('oneOf', []))
-            spec = exploration_schema(permitted, allow_suggestions=allow_suggestions)
+            spec = exploration_schema(permitted, allow_suggestions=allow_suggestions,
+                commit=visible['exploration'].get('mode') == 'COMMIT')
             if suggested and spec != suggested:
                 raise ClientError('exploration response schema does not match the enabled tool menu')
         system = prompt(task)
@@ -174,11 +175,20 @@ class Client:
                     body["response_format"] = {"type": "json_object"}
                     if task in ACTION_TASKS:
                         body["messages"][0]["content"] += "\nRequired JSON Schema:\n" + canonical(spec)
+                if task == 'teacher_exploration_v012':
+                    value = dict(visible, exploration=dict(visible['exploration']))
+                    value['exploration'].pop('response_schema', None)
+                    value['exploration'].pop('tools', None)
+                    if mode == 'native_tools':
+                        value['exploration']['history'] = []
+                        envelopes = dict(spec, oneOf=[branch for branch in spec['oneOf'] if 'kind' in branch.get('properties', {})])
+                        body['messages'][0]['content'] += '\nNon-tool response JSON Schema:\n' + canonical(envelopes)
+                    body['messages'][1]['content'] = canonical(value)
                 started = time.monotonic()
                 attempt_id = key + f":attempt:{attempt_number}"
                 if task == 'teacher_exploration_v012':
                     self.store.append('raw', attempt_id + ':input', dict(kind='teacher-wire-input',
-                        request_hash=key, body_ref=self.store.artifact(body), endpoint=endpoint,
+                        request_hash=key, sample_id=sample_id, http_reservation=attempt_number, body_ref=self.store.artifact(body), endpoint=endpoint,
                         transport=transport_kind, training_eligible=False))
                 try:
                     # Per-client serialization is conservative. Budget is shared across processes.
@@ -187,7 +197,7 @@ class Client:
                                                        follow_redirects=False, trust_env=False) as http:
                         if task == 'teacher_exploration_v012':
                             self.store.append('raw', attempt_id + ':http-start', dict(kind='teacher-http-attempt',
-                                request_hash=key, transport=transport_kind, training_eligible=False))
+                                request_hash=key, sample_id=sample_id, http_reservation=attempt_number, transport=transport_kind, training_eligible=False))
                         response = http.post(endpoint.rstrip("/") + "/chat/completions", json=body,
                                              headers={"Authorization": "Bearer " + api_key})
                     elapsed = time.monotonic() - started
