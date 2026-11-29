@@ -120,7 +120,7 @@ class SearchRunner:
         self.head = 'workspace-v012:' + digest(run_id)
         code = {name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
                 for name in ('runner_v012.py', 'workspace_v012.py', 'scorer.py')}
-        self.signature = digest(dict(version=VERSION, task=task, base_revision=base_revision,
+        self.signature = digest(dict(version=VERSION, identity_version=2, run_id=run_id, task=task, base_revision=base_revision,
             context=self.context, retrieval=self.retrieval, config=self.config,
             evaluator={key: executor.fingerprint(key) for key in sorted(executor.contracts)},
             query_sources=self.workspace.queries.fingerprint,
@@ -157,9 +157,23 @@ class SearchRunner:
             if self.data['pending']:
                 # Crash after reservation is never a free resample. Keep the
                 # interrupted sample and move to the next unique call index.
-                self.data['records'].append(dict(id=self.data['pending']['sample_id'],
+                completed = self.store.get('workspace_events', self.data['pending']['sample_id'])
+                self.data['records'].append(completed or dict(id=self.data['pending']['sample_id'],
                     status='INTERRUPTED', outcome='unavailable', explored=False,
                     cost=self.data['pending'], automatic_negative=False))
+                if completed:
+                    cost = completed['features']['cost']
+                    self.data['actions'] += 1
+                    self.data['known_tokens'] += cost['tokens'] or 0
+                    self.data['missing_usage'] += int(cost['tokens'] is None)
+                    self.data['tokens_charged'] += max(0, (cost['tokens'] or 0) - self.data['pending']['tokens_reserved'])
+                    self.data['actual_seconds'] += cost['seconds']
+                    self.data['seconds'] += cost['seconds'] - self.data['pending']['seconds_reserved']
+                    self.data['money'] += max(0, (cost['money'] or 0) - self.data['pending']['money_reserved'])
+                    self.data['verifications'] += cost.get('verification_calls', 0)
+                    if self.data['round'] is not None:
+                        self.data['round']['siblings'].append(completed['id'])
+                audit_checkpoint(self.store, self.data)
                 self.data['pending'] = None
                 if self.data['round'] is not None:
                     self.data['round']['candidate_index'] += 1
@@ -177,7 +191,8 @@ class SearchRunner:
 
     def _candidate(self, workspace, candidate_index, comparison):
         call_index = self.data['calls']
-        sample_id = f'{self.signature}:{call_index}'
+        sample_id = 'sample-v2:' + digest(dict(run_id=self.run_id, signature=self.signature,
+            parent=workspace.state['revision'], candidate=candidate_index, call=call_index))
         reserve = dict(sample_id=sample_id, calls=1, tokens_reserved=self.config['token_reservation'],
                        seconds_reserved=self.config['seconds_reservation'], money_reserved=self.config['money_reservation'])
         self.data['calls'] += 1
@@ -188,9 +203,10 @@ class SearchRunner:
         self._save()  # before a provider could be called
         started = time.monotonic()
         tokens, money = None, None
+        verification_counted = False
         before = copy.deepcopy(workspace.state)
         reads_before = workspace.queries.reads
-        action = None
+        action, response = None, None
         phase = 'proposal'
         try:
             visible = workspace.decision()
@@ -210,6 +226,7 @@ class SearchRunner:
                     feedback = dict(gate='UNKNOWN', reason='independent verification budget exhausted')
                 else:
                     self.data['verifications'] += 1
+                    verification_counted = True
                     feedback = workspace.apply(action)
             else:
                 feedback = workspace.apply(action)
@@ -218,9 +235,13 @@ class SearchRunner:
             feedback = dict(gate='UNKNOWN', reason='policy has no further proposal')
             transport = 'mock'
         except (ValueError, KeyError, TypeError, OSError, RuntimeError) as error:
-            workspace.state = before
-            feedback = dict(gate='FAIL' if phase == 'schema' else 'UNKNOWN',
-                            reason=phase + ' unavailable: ' + type(error).__name__)
+            workspace.state = copy.deepcopy(before)
+            from .common.feedback import failure
+            details = failure(error, phase, 'PROTOCOL_ERROR' if phase == 'schema' else 'INFRASTRUCTURE_ERROR')
+            feedback = dict(gate='FAIL' if details['category'] == 'PROTOCOL_ERROR' else 'UNKNOWN', **details)
+            feedback['recovery'] = 'repair-proposal-from-diagnostics'
+            failed = self.store.read(details['proposal_ref']) if details.get('proposal_ref') else action
+            workspace.state['history'].append(dict(action=failed, feedback=copy.deepcopy(feedback)))
             transport = getattr(self.policy, 'mode', 'mock')
         elapsed = time.monotonic() - started
         self.data['seconds'] += max(0, elapsed - reserve['seconds_reserved'])
@@ -234,7 +255,7 @@ class SearchRunner:
         if money is not None:
             self.data['money'] += max(0, money - reserve['money_reserved'])
         cost = dict(calls=1, tokens=tokens, seconds=elapsed, money=money,
-                    query_reads=workspace.queries.reads - reads_before)
+                    query_reads=workspace.queries.reads - reads_before, verification_calls=int(verification_counted))
         terminal = 'PASS' if workspace.state['phase'] == 'closed' else 'UNKNOWN'
         counterexample = bool(feedback.get('verification', {}).get('executed')
                               and feedback.get('verification', {}).get('status') == 'FAIL')
@@ -251,6 +272,9 @@ class SearchRunner:
             explored=action is not None, automatic_negative=False,
             mode='real' if transport == 'http' else 'mock' if transport == 'mock' else 'synthetic-fixture',
             training_eligible=False)
+        exploration = response.get('exploration_counts') if isinstance(response, dict) else feedback.get('exploration_counts')
+        if exploration is not None:
+            record['exploration_counts'] = exploration
         record['sha256'] = digest(record)
         self.store.append('workspace_events', sample_id, record)
         self.data['records'].append(record)
@@ -311,7 +335,8 @@ class SearchRunner:
                     unique = set()
                     for rank, record in enumerate(ordered):
                         after = self.store.read(record['after_ref'])
-                        fingerprint = digest({k: after[k] for k in ('nodes', 'facts', 'unknown_records', 'scheduling')})
+                        fingerprint = digest(dict(state={k: after[k] for k in ('nodes', 'facts', 'unknown_records', 'scheduling')},
+                            failure=after['history'][-1] if after['history'] and after['history'][-1]['feedback']['gate'] != 'PASS' else None))
                         if fingerprint in unique:
                             continue
                         unique.add(fingerprint)
@@ -376,6 +401,9 @@ class SearchRunner:
             network_calls=sum(r.get('transport') == 'http' for r in records),
             reserved_tokens=self.data['tokens_charged'], missing_usage=self.data['missing_usage'],
             seconds=self.data['actual_seconds'], seconds_charged=self.data['seconds'], money_charged=self.data['money'],
+            exploration_model_calls=sum(r.get('exploration_counts', {}).get('model_calls', 0) for r in records),
+            exploration_tool_calls=sum(r.get('exploration_counts', {}).get('tool_calls', 0) for r in records),
+            exploration_candidates=sum(r.get('exploration_counts', {}).get('candidates', 0) for r in records),
             candidates=len(records), interrupted=sum(r.get('status') == 'INTERRUPTED' for r in self.data['records']),
             failures=sum(r['gate'] == 'FAIL' for r in records),
             honest_unknowns=sum(r['gate'] == 'UNKNOWN' for r in records),

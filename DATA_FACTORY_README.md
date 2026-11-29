@@ -110,3 +110,13 @@ python3.12 -m data_factory.smoke_dataset examples/data-factory-demo/datasets-deb
 标准字段为 sample_id、task_type、trajectory_id、step、prompt、completion、metadata_json。completion-only loss mask 在 metadata 中作为分词前约定，实际 tokenizer mask 未执行。metadata 保留版本、质量及 null 学生 logprob。相同仓库别名、fork lineage、clone hash、任务族、任务和完整轨迹做连通分组后切分；M3 导出会额外写 `lineage_index.json`，D2 输出保持不变。正式导出的 D2 路径见 [D2 试运行和审核流程](examples/d2/README.md)，未准入的数据继续返回各自的过滤原因。
 
 [真实测试报告](reports/data_factory/TEST_REPORT.md) · [晋升与导出报告](reports/data_factory/PROMOTION_EXPORT_REPORT.md) · [审查与依赖](reports/data_factory/DATA_FACTORY_AUDIT.md) · [Scorer 报告](reports/data_factory/SCORER_REPORT.md) · [阻塞项](reports/data_factory/BLOCKERS.md)
+
+## 教师主动探索适配层（未运行验收）
+
+P1 新增独立 ToolCall/ToolResult、PrimitiveSuggestion、BIRBody、WorkspaceAction Schema，11 个观察型工具和受预算约束的 TeacherHarness。通过 AssemblyPolicy 显式注入，不自动启用旧入口或网络。工具预校验不推进 Workspace，业务观察仍需正式合并，建议不自动晋升或进入可绑定目录。
+
+接口、权限/预算、恢复和未来接入示例见 [教师探索说明](docs/teacher-exploration-v012.md)，交付及未测试边界见 [P1 报告](reports/data_factory/P1_TEACHER_EXPLORATION_v0.1.2.md)。本轮没有执行测试或模型 API。
+
+教师 Harness v0.1.3 的累计 Task 1–10 状态、工具/Schema 入口、失败队列、禁用的付费修复适配器、代表场景与指标口径见 [开发交付说明](reports/data_factory/DEVELOP_TEACHER_HARNESS_v0.1.3.md)。本轮全部新增实现均未运行测试；无模型调用、正式导出或训练。
+
+live 教师路径的响应诊断、跨步预算及正式 BIND→IMPLEMENT 修复见 [后续修复交接](reports/data_factory/FIX_LIVE_TEACHER_PATH_20261129.md)，新增实现和测试尚待 Muse 验收。

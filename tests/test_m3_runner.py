@@ -421,7 +421,7 @@ class RunnerEndToEndTests(StoreCase):
             self.assertEqual(evidence["sources"]["input_revision"],
                              "rev-1" if index == 0 else evidence["sources"]["input_revision"])
             self.assertEqual(evidence["replay"]["resume_signature"], run["resume_signature"])
-            self.assertTrue(evidence["replay"]["sample_id"].endswith(f":{index}"))
+            self.assertRegex(evidence["replay"]["sample_id"], r"^m3-sample-v2:[0-9a-f]{64}$")
             self.assertRegex(evidence["replay"]["action_sha256"], r"^[0-9a-f]{64}$")
             self.assertRegex(evidence["replay"]["event_sha256"], r"^[0-9a-f]{64}$")
             self.assertEqual(record["reasoning_action"]["source_refs"], run["source_refs"])

@@ -4,6 +4,7 @@ from pathlib import Path
 from behavior_proto.shape import shape
 from .common.schema import ROOT, canonical, digest, parse, schema, validate
 from .common.storage import safe
+from .common.feedback import ConstraintError
 
 VERSION = 'protocol-body-0.1.2'
 
@@ -36,13 +37,15 @@ def assemble(contract, function, body):
         raise ValueError('bounded nonempty body required')
     rows = copy.deepcopy(body)
     counter = 0
-    def annotate(items, depth=0):
+    def annotate(items, depth=0, path="params.body"):
         nonlocal counter
         if depth > 16:
-            raise ValueError('body nesting limit')
-        for row in items:
+            raise ConstraintError('body nesting limit', field=path, actual=depth, expected='depth <= 16')
+        if not isinstance(items, list):
+            raise ConstraintError('statement sequence required', field=path, actual=items, expected='list')
+        for index, row in enumerate(items):
             if not isinstance(row, dict):
-                raise ValueError('structured statement required')
+                raise ConstraintError('structured statement required', field=path + '[' + str(index) + ']', actual=row, expected='object')
             # IDs are deterministic tool metadata, not teacher evidence.
             row.pop('id', None)
             row['id'] = f'{fid}/op:body:{counter}'
@@ -51,7 +54,7 @@ def assemble(contract, function, body):
                 raise ValueError('body instruction limit')
             for field in ('then', 'else', 'body'):
                 if field in row:
-                    annotate(row[field], depth + 1)
+                    annotate(row[field], depth + 1, path + '[' + str(index) + '].' + field)
     annotate(rows)
     bundle = dict(version='prototype-0.2', profile='python-3.12', bcs=bcs,
                   bir={fid: rows}, source_map={})
@@ -108,7 +111,8 @@ def projected_contracts(visible, contracts):
 def public_protocol(visible, contracts, *, examples=False):
     """Whitelist projection excludes gold, approvals, source implementations."""
     validate('workspace_context_v012', visible)
-    view = copy.deepcopy(visible)
+    from .common.feedback import public_feedback
+    view = public_feedback(visible)
     interfaces = {}
     for key in visible['nodes']:
         contract = contracts.get(key, {})
@@ -149,6 +153,14 @@ class AssemblyPolicy:
         event = dict(sample_id=sample_id, context_ref=self.store.artifact(view),
                      mode=self.mode, examples=self.examples, status='REQUESTED', training_eligible=False)
         self.store.append('raw', 'protocol-request:' + sample_id, event)
+        previous = self.store.get('raw', 'protocol-proposal:' + sample_id)
+        if previous is not None:
+            if previous['context_ref'] != event['context_ref']:
+                raise ValueError('sample ID reused with different context')
+            if previous['status'] == 'ASSEMBLED':
+                return dict(self.store.read(previous['response_ref']), data=self.store.read(previous['action_ref']), replay=True)
+            from .common.feedback import ProposalError
+            raise ProposalError({k: previous[k] for k in ('stage', 'category', 'reason', 'error_type', 'context_ref', 'proposal_ref', 'details', 'public_response_id', 'request_id') if k in previous})
         phase = 'producer'
         try:
             response = self.producer.propose(view, sample_id=sample_id,
@@ -158,34 +170,48 @@ class AssemblyPolicy:
             phase = 'parser'
             proposal = parse(raw) if isinstance(raw, str) else raw
             phase = 'assembly'
-            if (not isinstance(proposal, dict) or proposal.get('target') not in visible['nodes'] or
-                    proposal.get('base_revision') != visible['base_revision'] or
-                    set(proposal.get('obligations', [])) != set(visible['nodes'][proposal['target']]['obligations'])):
-                raise ValueError('proposal target/revision/obligations differ from current context')
+            if not isinstance(proposal, dict):
+                raise ConstraintError('proposal object required', field='$', actual=proposal, expected='object')
+            if proposal.get('target') not in visible['nodes']:
+                raise ConstraintError('unknown target', field='target', actual=proposal.get('target'), expected=list(visible['nodes']))
+            for field, expected in (('base_revision', visible['base_revision']),
+                                    ('obligations', visible['nodes'][proposal['target']]['obligations'])):
+                actual = proposal.get(field)
+                equal = (isinstance(actual, list) and set(actual) == set(expected)) if field == 'obligations' else actual == expected
+                if not equal:
+                    raise ConstraintError('proposal differs from current context', field=field, actual=actual, expected=expected)
             assembled = assemble_action(proposal, projected_contracts(visible, self.contracts))
-            event.update(status='ASSEMBLED', action_ref=self.store.artifact(assembled))
+            event.update(status='ASSEMBLED', action_ref=self.store.artifact(assembled), response_ref=self.store.artifact(response))
             plan = assembled.get('params', {}).get('plan', {})
             if assembled['action'] == 'IMPLEMENT' and plan.get('kind') == 'bir':
                 from .adapters.validator import ValidatorAdapter
                 bundle = plan.get('bundle') if 'bundle' in plan else self.store.read(plan['bundle_ref'])
                 event['validation'] = ValidatorAdapter(self.store,
                     exact_fixture_domain=self.exact_fixture_domain).check(bundle)
+                event['stage'] = 'validator'
                 if event['validation']['gates']['enter_behavior'] == 'FAIL':
-                    event['category'] = 'PROTOCOL_ERROR'
+                    event['category'] = 'STATIC_SEMANTIC_ERROR'
                 elif event['validation']['gates']['enter_behavior'] == 'UNKNOWN':
-                    event['category'] = 'VALIDATION_UNKNOWN'
+                    event['category'] = 'REASONABLE_UNKNOWN'
             if hasattr(self.producer, 'receipt'):
                 event['wire_receipt'] = self.producer.receipt(sample_id)
             self.store.append('raw', 'protocol-proposal:' + sample_id, event)
             return dict(response, data=assembled)
         except (ValueError, KeyError, TypeError, RuntimeError) as error:
             protocol_error = phase != 'producer' or str(error).startswith('invalid structured response')
-            event.update(status='REJECTED', category='PROTOCOL_ERROR' if protocol_error else 'TOOL_UNAVAILABLE',
-                         stage=phase, error_type=type(error).__name__)
+            from .common.feedback import failure, ProposalError
+            details = failure(error, phase, 'PROTOCOL_ERROR' if protocol_error else 'INFRASTRUCTURE_ERROR')
+            public = self.store.get('raw', details['public_response_id']) if details.get('public_response_id') else None
+            if public is not None:
+                event['proposal_ref'] = self.store.artifact(public.get('content') if public.get('content') is not None else public.get('tool_calls'))
+            details.update(context_ref=event['context_ref'])
+            if 'proposal_ref' in event:
+                details['proposal_ref'] = event['proposal_ref']
+            event.update(status='REJECTED', **details)
             if hasattr(self.producer, 'receipt'):
                 event['wire_receipt'] = self.producer.receipt(sample_id)
             self.store.append('raw', 'protocol-proposal:' + sample_id, event)
-            raise ValueError('protocol proposal unavailable: ' + phase) from None
+            raise ProposalError(details) from error
 
 
 def capture_feedback(store, records):

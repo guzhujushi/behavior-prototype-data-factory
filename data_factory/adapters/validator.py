@@ -18,10 +18,7 @@ class ValidatorAdapter:
         start = time.perf_counter()
         report = validate(bundle, assume_annotations=self.exact_fixture_domain, allowed_writes=self.allowed_writes)
         return {"report_ref": self.store.artifact(report), "gates": report["gates"],
-                "versions": report["versions"], "diagnostics": [
-                    {key: row[key] for key in ("id", "rule_id", "stage", "status", "strength", "span",
-                                               "obligation_id", "evidence_id")}
-                    for row in report["diagnostics"]],
+                "versions": report["versions"], "diagnostics": copy.deepcopy(report["diagnostics"]),
                 "seconds": time.perf_counter() - start, "domain": "trusted-fixture" if self.exact_fixture_domain else "UNKNOWN"}
 
     def apply_patch(self, base, proposal, authorized_ids):
@@ -63,7 +60,13 @@ class ValidatorAdapter:
         envelope = {"proposal": proposal, "candidate_ref": self.store.artifact(candidate),
                     "validation": result,
                     "state": "local_validated" if result["gates"]["enter_behavior"] == "PASS" else "staging"}
-        self.store.append("reverse", digest([proposal, self.exact_fixture_domain, self.allowed_writes]), envelope)
+        identity = digest([proposal, self.exact_fixture_domain, self.allowed_writes, result['versions']])
+        previous = self.store.get('reverse', identity)
+        if previous is not None:
+            if previous['candidate_ref'] != envelope['candidate_ref'] or previous['proposal'] != proposal:
+                raise ValueError('reverse validation identity differs from immutable evidence')
+            return candidate, previous['validation']
+        self.store.append("reverse", identity, envelope)
         return candidate, result
 
 

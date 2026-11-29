@@ -398,6 +398,8 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=()):
         versions["bundle"] = digest(normalized.sparse)
     except (ValueError, RecursionError, TypeError) as exc:
         emit("SCHEMA", "FAIL", str(exc), stage="commit")
+        if hasattr(exc, "details"):
+            checks[-1]["details"] = deepcopy(exc.details)
         if isinstance(exc, IdentityError):
             emit("REF.IDENTITY", "FAIL", str(exc), stage="commit")
         normalized = None

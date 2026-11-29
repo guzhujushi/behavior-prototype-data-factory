@@ -1,0 +1,18 @@
+{
+  "version": "teacher-harness-0.1.3",
+  "status": "prepared-not-run",
+  "catalog": "configs/protocol_tasks_v012.json",
+  "scenarios": [
+    {"id":"R01","interface":"order_total","route":"bir","features":["branch","loop","collection"]},
+    {"id":"R02","interface":"sum_amounts","route":"primitive","features":["single-primitive","collection"]},
+    {"id":"R03","interface":"clamp_total","route":"primitive","features":["single-primitive"]},
+    {"id":"R04","interface":"order_total","route":"primitive","features":["multi-primitive"]},
+    {"id":"R05","interface":"lower_text","route":"primitive","features":["unicode","single-primitive"]},
+    {"id":"R06","interface":"strip_text","route":"primitive","features":["whitespace","single-primitive"]},
+    {"id":"R07","interface":"contains_sku","route":"primitive","features":["collection","single-primitive"]},
+    {"id":"R08","interface":"order_total","route":"bir","features":["unknown-query","formal-fact-merge"]},
+    {"id":"R09","interface":"order_total","route":"bir","features":["static-error","repair","local-backtrack"]},
+    {"id":"R10","interface":null,"route":"capability-boundary","features":["reasonable-refusal","primitive-suggestion"]}
+  ],
+  "expansion": {"target_semantic_tasks":50,"existing_semantic_tasks":6,"additional_required":44,"status":"blocked-pending-independent-task-evidence","admission":["public operator contract","fixed licensed provider or supported BIR","independent literal or differential oracle","execution domain and permission review","independent validation and manual review" ]}
+}

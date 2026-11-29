@@ -10,6 +10,16 @@ class Policy:
     def __init__(self, client):
         self.client = client
 
+    @property
+    def fingerprint(self):
+        import os
+        provider_id = self.client.config['routing']['high_level_decomposition']
+        provider = self.client.config['providers'][provider_id]
+        return digest(dict(provider=provider_id,
+            model=provider.get('model') or os.environ.get(provider.get('model_env', ''), ''),
+            endpoint=provider.get('base_url') or os.environ.get(provider.get('base_url_env', ''), ''),
+            temperature=provider.get('temperature', 0), response_mode=provider.get('response_mode', 'auto')))
+
     def propose(self, task, *, base_revision, sample_id):
         visible = dict(visible_slice(task), base_revision=base_revision)
         return self.client.request("high_level_decomposition", "reasoning_action",
@@ -37,6 +47,7 @@ def replay(task, actions, store, max_calls=4):
                  "feedback_ref": store.artifact(feedback), "after_ref": store.artifact(after),
                  "cost": {"calls": 1, "tokens": None}, "remaining_calls": max_calls-runner.calls,
                  "terminal": "UNKNOWN"}
+        event["event_id"] = digest({k: v for k, v in event.items() if k != "event_id"})
         validate("event_record", event)
         store.append("events", event["event_id"], event)
         rows.append(event)

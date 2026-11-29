@@ -6,16 +6,29 @@ LEGACY_VERSION = "prototype-0.1"
 
 
 class ShapeError(ValueError):
-    pass
+    def __init__(self, message, **details):
+        super().__init__(message)
+        self.details = details
+
+
+def located(function):
+    def check(value, *args, **kwargs):
+        try:
+            return function(value, *args, **kwargs)
+        except ShapeError as error:
+            error.details.setdefault('actual', value)
+            raise
+    return check
 
 
 class IdentityError(ShapeError):
     """Identity ambiguity found while walking the wire structure."""
 
 
+@located
 def record(value, required, optional=()):
     if not isinstance(value, dict) or not set(required) <= value.keys() <= set(required) | set(optional):
-        raise ShapeError(f"expected keys {required!r}, optional {optional!r}")
+        raise ShapeError(f"expected keys {required!r}, optional {optional!r}", expected=dict(required=list(required), optional=list(optional)))
     return value
 
 
@@ -30,6 +43,7 @@ def string(value):
         raise ShapeError("expected nonempty string")
 
 
+@located
 def expression(value):
     if not isinstance(value, dict):
         raise ShapeError("expected structured expression")
@@ -43,7 +57,7 @@ def expression(value):
     args = sequence(value["args"])
     op = value["expr"]
     if op in OPS and len(args) != OPS[op][1]:
-        raise ShapeError(f"invalid arity for {op}")
+        raise ShapeError(f"invalid arity for {op}", operator=op, expected=OPS[op][1], actual=len(args))
     if op == "call":
         string(value.get("primitive"))
     elif "primitive" in value:
@@ -59,21 +73,35 @@ STATEMENTS = {
 }
 
 
+@located
 def statements(body, used):
     for row in sequence(body):
-        record(row, ("id", "op"), ("target", "value", "cond", "then", "else", "iter", "body", "reason"))
-        string(row["id"])
-        string(row["op"])
-        unique(row["id"], used)
-        if row["op"] not in STATEMENTS:
-            raise ShapeError(f"unknown statement {row['op']}")
-        record(row, ("id", "op", *STATEMENTS[row["op"]]))
-        for key in sorted(row.keys() & {"target", "reason"}):
-            string(row[key])
-        for key in sorted(row.keys() & {"value", "cond", "iter"}):
+        try:
+            statement(row, used)
+        except ShapeError as error:
+            error.details.setdefault('node', row.get('id') if isinstance(row, dict) else None)
+            error.details.setdefault('operator', row.get('op') if isinstance(row, dict) else None)
+            raise
+
+
+def statement(row, used):
+    record(row, ("id", "op"), ("target", "value", "cond", "then", "else", "iter", "body", "reason"))
+    string(row["id"])
+    string(row["op"])
+    unique(row["id"], used)
+    if row["op"] not in STATEMENTS:
+        raise ShapeError(f"unknown statement {row['op']}")
+    record(row, ("id", "op", *STATEMENTS[row["op"]]))
+    for key in sorted(row.keys() & {"target", "reason"}):
+        string(row[key])
+    for key in sorted(row.keys() & {"value", "cond", "iter"}):
+        try:
             expression(row[key])
-        for key in sorted(row.keys() & {"then", "else", "body"}):
-            statements(row[key], used)
+        except ShapeError as error:
+            error.details.setdefault('field', key)
+            raise
+    for key in sorted(row.keys() & {"then", "else", "body"}):
+        statements(row[key], used)
 
 
 def unique(key, used):

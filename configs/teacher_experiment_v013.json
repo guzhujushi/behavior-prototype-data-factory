@@ -1,0 +1,10 @@
+{
+  "version": "teacher-harness-0.1.3",
+  "network_enabled": false,
+  "execution_enabled": false,
+  "formal_export_enabled": false,
+  "training_enabled": false,
+  "trusted_fixture_domain": true,
+  "ablation": {"default_enabled": true, "groups": {}, "tools": {}, "suggestions_enabled": true},
+  "search": {"beam_width": 1, "candidates_per_state": 1, "rollout_depth": 12, "max_total_calls": 12, "max_actions": 12, "max_tokens": 65536, "max_seconds": 600, "max_money": 0}
+}
