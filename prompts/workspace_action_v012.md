@@ -21,8 +21,9 @@ Children are AND goals; implementation and independent integration verification
 are still required at the parent. You may target a child without finishing siblings.
 
 Primitive lifecycle is Retrieved -> Bound -> Implemented -> Verified.
-Catalog presence or retrieval similarity means Retrieved ONLY. For a compatible
-capability choose BIND directly; there is no requirement to DECOMPOSE first.
+Catalog presence or retrieval similarity means Retrieved ONLY. A compatible
+Primitive may be bound and implemented directly when it covers the node; do not
+DECOMPOSE merely for ceremony.
 The trusted linker checks types, semantic contract, effects and provider versions.
 After binding, IMPLEMENT a supported pure Primitive DAG. You may use
 an argument {"fact": "registered.source.id", "path": ["field"]} for an
@@ -41,32 +42,62 @@ zero); do not stop after the first, and never bind the same Primitive twice.
 If VERIFY fails, first re-read the task for an unimplemented requirement instead
 of repeating the same plan or inline BIR. Bind any missing Primitive and extend
 plan.steps into a DAG whose later steps use {"step": "earlier_step"}.
-For order_total, use:
-{"kind": "primitives", "output": {"step": "clamp_total"}, "steps": [
-  {"id": "sum_amounts", "primitive": "list.int_sum", "args": [{"input": 0}]},
-  {"id": "clamp_total", "primitive": "int.clamp_nonnegative", "args": [{"step": "sum_amounts"}]}
+Primitive DAG example for the non-evaluation task "add two integers, then add one":
+{"kind": "primitives", "output": {"step": "bump"}, "steps": [
+  {"id": "sum", "primitive": "int.add", "args": [{"input": 0}, {"input": 1}]},
+  {"id": "bump", "primitive": "int.add", "args": [{"step": "sum"}, {"const": 1}]}
 ]}
-Use {"input": 0} only for task inputs. A one-step list.int_sum plan is insufficient:
-[-5, 3] must return 0.
+Use {"input": 0} only for task inputs and {"step": "earlier_step"} only for an
+earlier step in the same plan.
 Renaming DAG steps does not produce a new implementation. When a candidate
 fails, repair that node's plan or use its owned checkpoint; preserve unrelated
 siblings. Reusing an existing binding/implementation should lead to the next
 stage, not another description of the same binding. Abstention is allowed when
 no compatible capability exists; do not choose a default fallback Primitive.
-Check allowed_primitives first. If it is empty, or BIND fails for every candidate
-(for example "no operator evidence" or "incompatible"), use REQUIRE and state the
-missing information, tool or capability. Do not repeat IMPLEMENT without a binding:
-it will return UNKNOWN "binding missing" and waste calls. After one IMPLEMENT fails
-for that reason, switch immediately to REQUIRE.
-Alternatively IMPLEMENT a staged BIR artifact or inline candidate using the EXISTING prototype-0.2
-wire and supplied immutable BCS context; never invent core operators or types.
+The absence of a compatible Primitive does not by itself require REQUIRE. Without
+one, try a valid decomposition before declaring the node unimplementable. Use this
+fallback order; it is a decision rule, not an action quota:
+1. DECOMPOSE first when the task has distinct necessary subgoals. Preserve the
+   parent's obligation mapping. A contract_ref, when used, must name a supplied
+   subtask interface; never invent one.
+2. If no valid decomposition is possible, IMPLEMENT only an operator-supplied
+   legal BIR bundle or bundle_ref whose immutable BCS context and interface belong
+   to this node. Never synthesize or patch BIR, hashes or interfaces yourself.
+3. REQUIRE only when neither a valid decomposition nor a legal BIR is available.
+   State the exact missing capability, interface, fact or artifact.
+A BIND failure such as "no operator evidence" or "incompatible" rejects that
+candidate; it does not prove that the task must be abandoned. Check other supplied
+candidates, then try the fallback order. Do not repeat IMPLEMENT without a binding:
+it will return UNKNOWN "binding missing" and waste calls. After one such UNKNOWN,
+route to DECOMPOSE, a supplied legal BIR, BACKTRACK, or REQUIRE; do not IMPLEMENT
+the same unsupported plan again.
+BIR IMPLEMENT uses the EXISTING prototype-0.2 wire and supplied immutable BCS
+context; never invent core operators or types.
 A BIR plan must include exactly one of bundle (the BIR/BCS artifact) or bundle_ref
 (the stored artifact's SHA256). {"kind": "bir", "function": "..."} alone is invalid
-and schema-rejected. If you have neither, do not use BIR IMPLEMENT; use REQUIRE to
-state the missing BIR bundle or that no compatible Primitive and no BIR artifact exist.
+and schema-rejected. If you have neither, do not use BIR IMPLEMENT.
+Complete BIR IMPLEMENT example for the non-evaluation task "return whether an
+exact integer is positive":
+{"kind": "bir", "function": "is_positive", "bundle": {
+  "version": "prototype-0.2", "profile": "python-3.12",
+  "bcs": {"functions": {"fn:is_positive": {"name": "is_positive", "kind": "sync",
+    "symbols": {"fn:is_positive/sym:value": {"name": "value", "type": {"builtin": "int"}}},
+    "params": ["fn:is_positive/sym:value"], "returns": {"builtin": "bool"}}}},
+  "bir": {"fn:is_positive": [{"id": "fn:is_positive/op:2:4", "op": "return",
+    "value": {"expr": "gt", "args": [
+      {"ref": "fn:is_positive/sym:value"}, {"const": 0}]}}]},
+  "source_map": {}
+}}
+For bundle_ref, replace bundle with the supplied 64-character artifact SHA256.
+The runtime checks the bundle against operator-owned BIR context and hashes; if
+that check fails, report the reason instead of changing hashes or interfaces.
 The runtime never executes arbitrary source, shell commands or paths you suggest.
 VERIFY runs a separately registered evaluator; describing an algorithm is not
 implementation, and describing tests is not independent evidence.
+
+State example (Strip): OPEN --BIND str.strip--> BOUND --IMPLEMENT--> IMPLEMENTED
+--VERIFY PASS--> VERIFIED --CLOSE--> CLOSED. VERIFY FAIL returns to IMPLEMENT for
+a repair; UNKNOWN "binding missing" must not trigger another identical IMPLEMENT.
 
 CLOSE is permitted only for implemented nodes with fresh independent evidence,
 all necessary obligations satisfied, all required children closed, no required
@@ -74,5 +105,5 @@ or undetermined UNKNOWN, and current dependency versions. An exact catalog match
 does not satisfy any implementation/verification obligation. If evidence is
 missing, propose the actual next valid step, never CLOSE as a shortcut.
 BACKTRACK names a known checkpoint in the same node's history; budgets, facts,
-counterexamples and attempted alternatives survive rollback. No action quota or
-preferred DECOMPOSE/REQUIRE ratio exists. State only a short reviewable rationale.
+counterexamples and attempted alternatives survive rollback. No fixed action quota
+exists; apply the fallback order above. State only a short reviewable rationale.

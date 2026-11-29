@@ -1,0 +1,76 @@
+{
+  "version": "prototype-0.2",
+  "profile": "python-3.12",
+  "bcs": {
+    "functions": {
+      "fn:is_even": {
+        "name": "is_even",
+        "kind": "sync",
+        "symbols": {
+          "fn:is_even/sym:value": {
+            "name": "value",
+            "type": {
+              "builtin": "int"
+            }
+          }
+        },
+        "params": [
+          "fn:is_even/sym:value"
+        ],
+        "returns": {
+          "builtin": "bool"
+        }
+      }
+    }
+  },
+  "bir": {
+    "fn:is_even": [
+      {
+        "id": "fn:is_even/op:2:4",
+        "op": "return",
+        "value": {
+          "expr": "eq",
+          "args": [
+            {
+              "expr": "mod",
+              "args": [
+                {
+                  "ref": "fn:is_even/sym:value"
+                },
+                {
+                  "const": 2
+                }
+              ]
+            },
+            {
+              "const": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "source_map": {
+    "fn:is_even": {
+      "file": "operator-fixture.py",
+      "line": 1,
+      "column": 0,
+      "end_line": 2,
+      "end_column": 25
+    },
+    "fn:is_even/sym:value": {
+      "file": "operator-fixture.py",
+      "line": 1,
+      "column": 12,
+      "end_line": 1,
+      "end_column": 22
+    },
+    "fn:is_even/op:2:4": {
+      "file": "operator-fixture.py",
+      "line": 2,
+      "column": 4,
+      "end_line": 2,
+      "end_column": 25
+    }
+  }
+}

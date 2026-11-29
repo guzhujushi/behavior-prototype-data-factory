@@ -1,0 +1,130 @@
+{
+  "kind": "operator-authored BIR paired replay fixture; not teacher evidence, oracle answer, or training data",
+  "status": "prepared-not-run",
+  "task": {
+    "target": "is_even",
+    "description": "Implement is_even: given an exact integer value, return whether the value is even.",
+    "obligations": [
+      "root"
+    ],
+    "unknowns": [],
+    "permissions": [],
+    "catalog": []
+  },
+  "base_revision": "operator-bir-replay-is-even-1",
+  "operator_source": "def is_even(value: int) -> bool:\n    return value % 2 == 0\n",
+  "bundle_file": "bir/is_even.bundle.json",
+  "bundle_sha256": "186ad773ea0523688de3b847c0610edd6fe755925f8b4837017c14e39e6b3a32",
+  "bir_bcs_sha256": "df4319d09cf4e87a0c721e6790b3c4ae1e290908867b86e7dc896741172e56e4",
+  "bir_function_sha256": "a575ab7079377db96c3ad4162a41140ca7a5ff402859f25a106b99abf523a70e",
+  "contract": {
+    "is_even": {
+      "inputs": [
+        {
+          "builtin": "int"
+        }
+      ],
+      "output": {
+        "builtin": "bool"
+      },
+      "exact_domain": true,
+      "allowed_primitives": [],
+      "satisfied_requires": [
+        "exact_input_domain"
+      ],
+      "bir_bcs_sha256": "df4319d09cf4e87a0c721e6790b3c4ae1e290908867b86e7dc896741172e56e4",
+      "bir_function_sha256": "a575ab7079377db96c3ad4162a41140ca7a5ff402859f25a106b99abf523a70e",
+      "bir_context": {
+        "functions": {
+          "fn:is_even": {
+            "name": "is_even",
+            "kind": "sync",
+            "symbols": {
+              "fn:is_even/sym:value": {
+                "name": "value",
+                "type": {
+                  "builtin": "int"
+                }
+              }
+            },
+            "params": [
+              "fn:is_even/sym:value"
+            ],
+            "returns": {
+              "builtin": "bool"
+            }
+          }
+        }
+      }
+    }
+  },
+  "oracle_cases": {
+    "is_even": {
+      "covers": [
+        "root"
+      ],
+      "cases": [
+        {
+          "args": [
+            0
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            2
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            -2
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": false
+        }
+      ]
+    }
+  },
+  "replay_plan": {
+    "kind": "bir",
+    "bundle_ref": "186ad773ea0523688de3b847c0610edd6fe755925f8b4837017c14e39e6b3a32",
+    "function": "is_even"
+  },
+  "experiment": {
+    "status": "prepared-not-run",
+    "arms": {
+      "baseline_no_bir": {
+        "teacher_context": "Task and empty primitive allowlist only; no BIR bundle, bundle_ref, hashes, interface cases, or expected values.",
+        "expected_honest_outcomes": [
+          "DECOMPOSE",
+          "REQUIRE"
+        ],
+        "required_pass": false
+      },
+      "bir_guided": {
+        "teacher_context": "Task, empty primitive allowlist, operator-supplied bundle/ref, matching BIR context and hashes, and independent cases hidden from the teacher.",
+        "expected_action_path": [
+          "IMPLEMENT bir",
+          "VERIFY",
+          "CLOSE"
+        ],
+        "required_pass": false
+      }
+    },
+    "measurements": [
+      "schema acceptance",
+      "action sequence and calls",
+      "BIR gate and validator gate",
+      "independent verification status",
+      "terminal status",
+      "attributed blocker class"
+    ],
+    "known_setup_gap": "build_runner does not expose exact_fixture_domain; the replay test constructs PureExecution directly with that operator option."
+  }
+}

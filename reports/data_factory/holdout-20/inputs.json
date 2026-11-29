@@ -1,0 +1,482 @@
+[
+  {
+    "unit": "H1",
+    "task": {
+      "target": "holdout-parse-port",
+      "description": "Implement parse_port: given an exact string, parse a decimal TCP port in the inclusive range 1 through 65535 and return it as an integer; reject non-decimal text, whitespace-only text, values outside the range, and non-string input with ValueError.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-01",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H2",
+    "task": {
+      "target": "holdout-join-relative-path",
+      "description": "Implement join_relative_path: combine an exact base directory string and a relative POSIX-style filename into one path while preserving the base prefix; reject an absolute child path or a child that escapes the base with ValueError.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-02",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H3",
+    "task": {
+      "target": "holdout-floor-average",
+      "description": "Implement floor_average: given a non-empty list of exact integers, return the arithmetic mean rounded toward negative infinity as an integer; reject an empty list with ValueError.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-03",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H4",
+    "task": {
+      "target": "holdout-http-status-class",
+      "description": "Implement http_status_class: given an exact integer HTTP status code, return 'success' for 2xx, 'redirect' for 3xx, 'client_error' for 4xx, and 'server_error' for 5xx; raise ValueError for values outside 100 through 599.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-04",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H5",
+    "task": {
+      "target": "holdout-truncate-with-ellipsis",
+      "description": "Implement truncate_with_ellipsis: given an exact string and a non-negative maximum result length, return the string unchanged when it fits; otherwise return a prefix plus '...' whose total length is at most the maximum; reject a maximum smaller than the ellipsis with ValueError.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-05",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H6",
+    "task": {
+      "target": "holdout-first-present",
+      "description": "Implement first_present: given an exact ordered list of optional strings, return the first value that is not None; return None when every entry is None.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-06",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H7",
+    "task": {
+      "target": "holdout-parse-boolean",
+      "description": "Implement parse_boolean: given an exact string, parse case-insensitive textual Boolean values 'true', 'yes', 'on', and '1' as true and 'false', 'no', 'off', and '0' as false; reject any other text with ValueError.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-07",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H8",
+    "task": {
+      "target": "holdout-mask-email-local-part",
+      "description": "Implement mask_email_local_part: given an exact string containing one ASCII email address, replace the local part with a fixed mask while preserving the domain; raise ValueError when the input lacks exactly one '@' or has an empty local part or domain.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-08",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H9",
+    "task": {
+      "target": "holdout-stable-top-scores",
+      "description": "Implement stable_top_scores: given a list of exact integer scores and a non-negative cutoff, return at most the cutoff number of scores in descending order; equal scores retain their original first-occurrence order.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-09",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H10",
+    "task": {
+      "target": "holdout-percent-change",
+      "description": "Implement percent_change: given two finite float values old and new, return the percentage change from old to new; raise ValueError when old is zero.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-10",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H11",
+    "task": {
+      "target": "holdout-timed-decorator",
+      "description": "Implement timed: a decorator factory that wraps a function, records the monotonic elapsed seconds of each call on an attribute of the wrapper, preserves the wrapped function's name and docstring, and returns the wrapped function's result.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-11",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H12",
+    "task": {
+      "target": "holdout-retry-decorator",
+      "description": "Implement retry: a decorator factory taking an exception tuple and a positive attempt count; call the wrapped function until it succeeds or attempts are exhausted, preserve the wrapped function's name and docstring, and re-raise the last matching exception.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-12",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H13",
+    "task": {
+      "target": "holdout-http-head-status",
+      "description": "Implement head_status: given a URL string and a timeout in seconds, perform an HTTP HEAD request, always close the response, return the integer status code, and let transport exceptions propagate.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-13",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H14",
+    "task": {
+      "target": "holdout-session-form-post",
+      "description": "Implement post_form_json: given a session-like object, a URL, an authorization token, and a mapping of form fields, send a form-encoded POST carrying the authorization header, decode the JSON response, and raise for HTTP error status.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-14",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H15",
+    "task": {
+      "target": "holdout-config-precedence",
+      "description": "Implement load_config: merge a defaults mapping, an optional file mapping, and an environment mapping in that precedence order; reject keys not declared in defaults with ValueError and return a new mapping.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-15",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H16",
+    "task": {
+      "target": "holdout-cursor-page",
+      "description": "Implement cursor_page: given an opaque cursor string or None, a positive page size, and all items, return the page slice, the total item count, and the next opaque cursor, or None when no page remains.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-16",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H17",
+    "task": {
+      "target": "holdout-warehouse-allocation",
+      "description": "Implement allocate_across_warehouses: given a required quantity and an ordered list of warehouse records with available quantities, allocate greedily in preference order; raise OutOfStock when total availability is insufficient and leave the input records unmodified.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-17",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H18",
+    "task": {
+      "target": "holdout-batch-reserve",
+      "description": "Implement reserve_batch: given an idempotency key and a positive quantity, reserve stock from the first batch with enough availability and return a reservation id; repeating the same idempotency key returns the original reservation without consuming more stock.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-18",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H19",
+    "task": {
+      "target": "holdout-display-widths",
+      "description": "Implement display_widths: given a two-column text table as a list of row strings, return the display width of each column, treating combining marks as zero width and East Asian wide characters as double width, and ignoring ANSI styling bytes.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-19",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  },
+  {
+    "unit": "H20",
+    "task": {
+      "target": "holdout-normalize-option-spellings",
+      "description": "Implement normalize_option_spellings: given a list of command-line option spellings, return a list of unique slash-prefixed lowercase forms in first-occurrence order plus a parallel boolean list indicating whether each form already had a slash prefix.",
+      "obligations": ["root"],
+      "unknowns": [],
+      "permissions": [],
+      "catalog": []
+    },
+    "base_revision": "holdout-placeholder-20",
+    "slicing": {
+      "status": "fallback-full",
+      "filename": "historical_input.py",
+      "slices": [],
+      "units": [],
+      "unsupported": [],
+      "fallback": {
+        "used": true,
+        "reason": "holdout definition has no pinned source"
+      }
+    },
+    "source_note": "Holdout definition only; no source, tests, expected outputs, Primitive allowlist, or BIR artifact is supplied."
+  }
+]
