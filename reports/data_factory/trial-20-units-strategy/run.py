@@ -95,7 +95,10 @@ def main():
     parser.add_argument('--root', required=True)
     parser.add_argument('--teacher', required=True, choices=list(TEACHERS))
     parser.add_argument('--strategy', required=True, choices=list(STRATEGIES))
+    parser.add_argument('--legacy-m3', action='store_true', help='explicit historical reproduction only')
     args = parser.parse_args()
+    if not args.legacy_m3:
+        parser.error('legacy single-step strategy experiment; use python -m data_factory.workspace_experiment, or explicitly select --legacy-m3')
 
     teacher_id, model, prefix = TEACHERS[args.teacher]
     suffix = STRATEGIES[args.strategy]

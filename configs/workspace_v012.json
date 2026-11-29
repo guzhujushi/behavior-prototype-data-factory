@@ -1,0 +1,21 @@
+{
+  "version": "workspace-0.1.2",
+  "network_enabled": false,
+  "execution_enabled": false,
+  "formal_export_enabled": false,
+  "batch_max_calls": 20,
+  "search": {
+    "max_total_calls": 20,
+    "max_actions": 80,
+    "max_tokens": 100000,
+    "token_reservation": 4096,
+    "max_seconds": 600,
+    "seconds_reservation": 30,
+    "max_money": 0,
+    "money_reservation": 0,
+    "max_verifications": 10,
+    "beam_width": 2,
+    "candidates_per_state": 2,
+    "rollout_depth": 12
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "operator-authored offline fixture, not teacher evidence",
+  "jobs": [{
+    "id": "unicode-normalization",
+    "base_revision": "reviewed-public-spec-1",
+    "task": {
+      "target": "normalize",
+      "description": "Normalize the supplied text.",
+      "obligations": ["normalization"],
+      "permissions": ["text.normalization_rule"],
+      "unknowns": ["text.normalization_rule"],
+      "catalog": [],
+      "spec_levels": {
+        "1": {"description": "Normalize the supplied text to lowercase.", "unknowns": []},
+        "2": {"description": "Use Python Unicode lowercase semantics for an exact str; preserve surrounding whitespace.", "unknowns": [], "public_requirements": ["exact str input and output", "preserve whitespace", "Unicode lowercase semantics"]}
+      }
+    },
+    "trusted_contracts": {"normalize": {
+      "inputs": [{"builtin": "str"}], "output": {"builtin": "str"},
+      "exact_domain": true, "allowed_primitives": ["str.lower"], "satisfied_requires": ["exact_input_domain"]
+    }},
+    "trusted_sources": {"text.normalization_rule": {
+      "value": "Python Unicode lowercase, preserving whitespace", "source": "operator-public-requirement", "revision": "1", "status": "PASS"
+    }},
+    "oracle_cases": {"normalize": {
+      "covers": ["normalization"], "fact_revisions": {"text.normalization_rule": "1"},
+      "cases": [{"args": [" A "], "expected": " a "}, {"args": ["ÄBC"], "expected": "äbc"}, {"args": [""], "expected": ""}]
+    }},
+    "mock_actions": [
+      {"action": "REQUIRE", "params": {"query": "text.normalization_rule"}},
+      {"action": "BIND", "params": {"primitive": "str.lower"}},
+      {"action": "IMPLEMENT", "params": {"plan": {"kind": "primitives", "steps": [{"id": "lower", "primitive": "str.lower", "args": [{"input": 0}]}], "output": {"step": "lower"}}}},
+      {"action": "VERIFY"}, {"action": "CLOSE"}
+    ]
+  }]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "additionalProperties": false,
+  "required": ["version", "root", "base_revision", "nodes", "unknowns", "facts", "catalog", "checkpoints", "permissions"],
+  "properties": {
+    "version": {"const": "workspace-0.1.2"},
+    "root": {"type": "string", "minLength": 1},
+    "base_revision": {"type": "string", "minLength": 1},
+    "nodes": {"type": "object", "minProperties": 1, "additionalProperties": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "description", "parent", "obligations", "depends_on", "children", "status", "primitives", "implementation_present", "verification_status", "interface", "blocking_by_action"],
+      "properties": {
+        "id": {"type": "string"}, "description": {"type": "string"},
+        "parent": {"type": ["string", "null"]}, "obligations": {"type": "array", "items": {"type": "string"}},
+        "depends_on": {"type": "array", "items": {"type": "string"}},
+        "children": {"type": "array", "items": {"type": "string"}},
+        "status": {"enum": ["OPEN", "DECOMPOSED", "BOUND", "IMPLEMENTED", "VERIFIED", "CLOSED"]},
+        "primitives": {"type": "object", "additionalProperties": {"enum": ["Bound", "Implemented", "Verified", "STALE"]}},
+        "implementation_present": {"type": "boolean"}, "verification_status": {"type": "string"},
+        "interface": {"type": "object"}, "blocking_by_action": {"type": "object"},
+        "subtask_interfaces": {"type": "array", "items": {"type": "object"}}
+      }
+    }},
+    "unknowns": {"type": "array", "items": {"type": "object"}},
+    "facts": {"type": "object"}, "catalog": {"type": "array", "items": {"type": "object"}},
+    "checkpoints": {"type": "object", "additionalProperties": {"type": "object"}},
+    "permissions": {"type": "array", "items": {"type": "string"}},
+    "frontier": {"type": "object"}, "active_target": {"type": ["string", "null"]},
+    "spec_level": {"enum": [0, 1, 2]}, "public_requirements": {"type": "array"},
+    "context_slice": {"type": "object"}, "next_actions": {"type": "array", "items": {"type": "string"}},
+    "recent_feedback": {"type": "array", "maxItems": 3}, "recovery": {"type": "object"},
+    "retrieval": {"type": "object"},
+    "budget": {"type": "object", "additionalProperties": {"type": "number"}}
+  }
+}

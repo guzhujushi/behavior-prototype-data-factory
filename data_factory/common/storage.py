@@ -79,7 +79,8 @@ class Store:
 
     def append(self, channel, record_id, value):
         if channel not in {"raw", "projects", "review", "primitives", "primitive_promotions",
-                           "reverse", "events", "tasks", "quarantine", "d2_runs", "m3_runs"}:
+                           "reverse", "events", "tasks", "quarantine", "d2_runs", "m3_runs",
+                           "workspace_runs", "workspace_events"}:
             raise ValueError("unknown fixed channel")
         safe(value)
         payload = canonical(value)

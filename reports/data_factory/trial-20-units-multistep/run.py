@@ -81,10 +81,13 @@ class ResumePolicy(Policy):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument('--legacy-m3', action='store_true', help='explicit historical reproduction only')
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--live', action='store_true', required=True)
     parser.add_argument('--teacher', choices=['chat', 'qwen'], required=True)
     args = parser.parse_args()
+    if not args.legacy_m3:
+        parser.error('legacy M3 is not the Workspace runtime; use python -m data_factory.workspace_experiment with a new manifest/root, or --legacy-m3 for historical reproduction')
     spec = TEACHERS[args.teacher]
     OUT = ROOT / 'reports/data_factory' / spec['out']
     OUT.mkdir(parents=True, exist_ok=True)

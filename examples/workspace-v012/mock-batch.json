@@ -1,0 +1,46 @@
+{
+  "kind": "operator-authored Mock fixtures, not teacher evidence or training data",
+  "jobs": [
+    {
+      "id": "trim-pure",
+      "task": {"target": "clean", "description": "Remove leading and trailing whitespace from an exact string", "obligations": ["trim"], "unknowns": [], "permissions": [], "catalog": []},
+      "base_revision": "operator-fixture-1",
+      "trusted_contracts": {
+        "clean": {"inputs": [{"builtin": "str"}], "output": {"builtin": "str"}, "exact_domain": true, "allowed_primitives": ["str.strip"], "satisfied_requires": ["exact_input_domain"]}
+      },
+      "oracle_cases": {"clean": {"covers": ["trim"], "cases": [
+        {"args": ["  a\t"], "expected": "a"}, {"args": ["\n\t"], "expected": ""}, {"args": ["a b"], "expected": "a b"}
+      ]}},
+      "mock_actions": [
+        {"action": "BIND", "params": {"primitive": "str.strip"}},
+        {"action": "IMPLEMENT", "params": {"plan": {"kind": "primitives", "steps": [{"id": "trim", "primitive": "str.strip", "args": [{"input": 0}]}], "output": {"step": "trim"}}}},
+        {"action": "VERIFY"}, {"action": "CLOSE"}
+      ]
+    },
+    {
+      "id": "d1-pure-composition",
+      "task": {"target": "total", "description": "Sum exact integer amounts then clamp the result at zero", "obligations": ["sum-and-clamp"], "unknowns": [], "permissions": [], "catalog": []},
+      "base_revision": "operator-fixture-2",
+      "trusted_contracts": {
+        "total": {
+          "inputs": [{"list": {"builtin": "int"}}], "output": {"builtin": "int"}, "exact_domain": true,
+          "allowed_primitives": ["list.int_sum", "int.clamp_nonnegative"],
+          "binding_contracts": {
+            "list.int_sum": {"inputs": [{"list": {"builtin": "int"}}], "output": {"builtin": "int"}, "satisfied_requires": ["exact_input_domain"]},
+            "int.clamp_nonnegative": {"inputs": [{"builtin": "int"}], "output": {"builtin": "int"}, "satisfied_requires": ["exact_input_domain"]}
+          }
+        }
+      },
+      "case_source": "d1",
+      "mock_actions": [
+        {"action": "BIND", "params": {"primitive": "list.int_sum"}},
+        {"action": "BIND", "params": {"primitive": "int.clamp_nonnegative"}},
+        {"action": "IMPLEMENT", "params": {"plan": {"kind": "primitives", "steps": [
+          {"id": "sum", "primitive": "list.int_sum", "args": [{"input": 0}]},
+          {"id": "clamp", "primitive": "int.clamp_nonnegative", "args": [{"step": "sum"}]}
+        ], "output": {"step": "clamp"}}}},
+        {"action": "VERIFY"}, {"action": "CLOSE"}
+      ]
+    }
+  ]
+}
