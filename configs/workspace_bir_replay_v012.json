@@ -1,0 +1,33 @@
+{
+  "version": "workspace-0.1.2",
+  "network_enabled": false,
+  "execution_enabled": false,
+  "formal_export_enabled": false,
+  "batch_max_calls": 20,
+  "search": {
+    "max_total_calls": 20,
+    "max_actions": 40,
+    "max_tokens": 100000,
+    "token_reservation": 4096,
+    "max_seconds": 600,
+    "seconds_reservation": 30,
+    "max_money": 0,
+    "money_reservation": 0,
+    "max_verifications": 10,
+    "beam_width": 1,
+    "candidates_per_state": 1,
+    "rollout_depth": 20
+  },
+  "bir_replay": {
+    "status": "prepared-not-run",
+    "manifest": "examples/workspace-v012/bir-replay.json",
+    "harness": "tests/test_bir_replay_v012.py",
+    "future_run_requirements": {
+      "network_enabled": false,
+      "allow_execution": true,
+      "exact_fixture_domain": true,
+      "export_enabled": false
+    },
+    "known_setup_gap": "data_factory.workspace_experiment.build_runner does not expose exact_fixture_domain; the prepared harness constructs PureExecution directly and does not change Runtime."
+  }
+}
