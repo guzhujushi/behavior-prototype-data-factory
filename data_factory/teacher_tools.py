@@ -92,6 +92,20 @@ class TeacherTools:
                                training_eligible=False))
         return ref
 
+    def candidate_index(self):
+        result = []
+        for row in self.store.records('raw'):
+            if row.get('scope') == self.scope and row.get('candidate_ref'):
+                status = 'STAGED'
+                for observation in self.store.records('raw'):
+                    if observation.get('scope') == self.scope and observation.get('candidate_id') == row['candidate_id']:
+                        data = (observation.get('result') or {}).get('data') or {}
+                        check = data.get('validation') or data.get('preparation')
+                        if check:
+                            status = check.get('status', 'UNKNOWN')
+                result.append(dict(candidate_id=row['candidate_id'], status=status))
+        return result
+
     def candidate(self, identifier):
         row = self.store.get('raw', self._key('candidate', identifier))
         if row is None:
@@ -230,6 +244,11 @@ class TeacherTools:
         if name == 'validate_primitive_plan':
             return self._plan(args)
         if name == 'get_diagnostics':
+            if 'attempt_id' in args:
+                row = self.store.get('raw', args['attempt_id'])
+                if row is None or row.get('scope') != self.scope:
+                    raise PermissionError('attempt is outside this exploration session')
+                return self._diagnostics(dict(output=self.store.read(row['proposal_ref'])), args)
             if 'action_index' in args:
                 rows = self.visible.get('recent_feedback', [])
                 if args['action_index'] >= len(rows):
@@ -283,6 +302,13 @@ class TeacherTools:
             return dict(candidate_id=args['candidate_id'], candidate=candidate, validation=checked['validation'], executed=False, submitted=False)
         raise KeyError('tool is not registered')
 
+    def cached(self, call):
+        if self.store.get('raw', self._key('tool', call['call_id'])) is not None:
+            return True
+        name, args = call['tool'], call['arguments']
+        key = self._key('query-cache', digest([name, args, self.versions, sorted(self.permissions)]))
+        return name not in {'get_task_fact', 'get_diagnostics'} and self.store.get('raw', key) is not None
+
     def call(self, call, *, seconds_remaining=None):
         validate('teacher_tool_call_v012', call)
         public(call)
@@ -294,6 +320,17 @@ class TeacherTools:
                 raise ConstraintError('call ID reused with different arguments', call_id=call['call_id'])
             return copy.deepcopy(previous['result'])
         self.store.append('raw', self._key('tool-request', call['call_id']), dict(scope=self.scope, call=call, training_eligible=False))
+        # Scope includes the exact Workspace revision; versions and permissions
+        # prevent replay across source/configuration changes. Facts may be live.
+        cache_key = self._key('query-cache', digest([name, args, self.versions, sorted(self.permissions)]))
+        cacheable = name not in {'get_task_fact', 'get_diagnostics'}
+        cached = self.store.get('raw', cache_key) if cacheable else None
+        if cached is not None:
+            result = copy.deepcopy(cached['result'])
+            result['call_id'] = call['call_id']
+            self.store.append('raw', identity, dict(kind='teacher-tool-observation', scope=self.scope,
+                call=call, result=result, cache_hit=True, training_eligible=False))
+            return result
         started = time.monotonic()
         policy = TOOL_POLICY[name]
         result = dict(kind='tool_result', tool=name, call_id=call['call_id'], status='OK', data=None, error=None,
@@ -339,6 +376,8 @@ class TeacherTools:
         result['cost']['seconds'] = time.monotonic() - started
         validate('teacher_tool_result_v012', result)
         public(result)
+        if cacheable and result['error'] is None:
+            self.store.append('raw', cache_key, dict(result=result, training_eligible=False))
         candidate_id = args.get('candidate_id') or args.get('candidate', {}).get('candidate_id')
         self.store.append('raw', identity, dict(kind='teacher-tool-observation', scope=self.scope,
             call=call, result=result, candidate_id=candidate_id, training_eligible=False))

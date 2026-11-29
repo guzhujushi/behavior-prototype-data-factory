@@ -164,9 +164,11 @@ class SearchRunner:
                 if completed:
                     cost = completed['features']['cost']
                     self.data['actions'] += 1
-                    self.data['known_tokens'] += cost['tokens'] or 0
-                    self.data['missing_usage'] += int(cost['tokens'] is None)
-                    self.data['tokens_charged'] += max(0, (cost['tokens'] or 0) - self.data['pending']['tokens_reserved'])
+                    exploration = completed.get('exploration_counts')
+                    self.data['known_tokens'] += exploration.get('known_tokens', 0) if exploration is not None else cost['tokens'] or 0
+                    self.data['missing_usage'] += exploration.get('missing_usage', 0) if exploration is not None else int(cost['tokens'] is None)
+                    if cost['tokens'] is not None:
+                        self.data['tokens_charged'] += cost['tokens'] - self.data['pending']['tokens_reserved']
                     self.data['actual_seconds'] += cost['seconds']
                     self.data['seconds'] += cost['seconds'] - self.data['pending']['seconds_reserved']
                     self.data['money'] += max(0, (cost['money'] or 0) - self.data['pending']['money_reserved'])
@@ -243,13 +245,18 @@ class SearchRunner:
             failed = self.store.read(details['proposal_ref']) if details.get('proposal_ref') else action
             workspace.state['history'].append(dict(action=failed, feedback=copy.deepcopy(feedback)))
             transport = getattr(self.policy, 'mode', 'mock')
+        exploration = response.get('exploration_counts') if isinstance(response, dict) else feedback.get('exploration_counts')
+        if exploration is not None:
+            tokens = exploration.get('tokens')
         elapsed = time.monotonic() - started
         self.data['seconds'] += max(0, elapsed - reserve['seconds_reserved'])
         self.data['actual_seconds'] += elapsed
         self.data['actions'] += 1
         if tokens is not None:
-            self.data['tokens_charged'] += max(tokens - reserve['tokens_reserved'], 0)
-            self.data['known_tokens'] += tokens
+            self.data['tokens_charged'] += tokens - reserve['tokens_reserved']
+            self.data['known_tokens'] += exploration.get('known_tokens', 0) if exploration is not None else tokens
+            if exploration is not None:
+                self.data['missing_usage'] += exploration.get('missing_usage', 0)
         else:
             self.data['missing_usage'] += 1
         if money is not None:
@@ -310,6 +317,9 @@ class SearchRunner:
                             continue
                         current['parent_ref'] = self.store.artifact(parent.snapshot())
                         current['decision_budget'] = {k: self.data[k] for k in ('calls', 'actions', 'tokens_charged')}
+                        current['decision_budget'].update(remaining_calls=self.config['max_total_calls'] - self.data['calls'],
+                            remaining_tokens=self.config['max_tokens'] - self.data['tokens_charged'],
+                            remaining_seconds=self.config['max_seconds'] - self.data['seconds'])
                         current['comparison'] = digest(dict(state=parent.state, signature=self.signature,
                                                             budget=current['decision_budget']))
                         self._save()
@@ -398,7 +408,7 @@ class SearchRunner:
             gate_counts=dict(Counter(r['gate'] for r in records)),
             action_counts=dict(Counter(r['action']['action'] for r in records if r.get('action'))),
             calls=self.data['calls'], actions=self.data['actions'], known_tokens=self.data['known_tokens'],
-            network_calls=sum(r.get('transport') == 'http' for r in records),
+            network_calls=sum(r['exploration_counts'].get('network_calls', 0) if r.get('exploration_counts') is not None else int(r.get('transport') == 'http') for r in records),
             reserved_tokens=self.data['tokens_charged'], missing_usage=self.data['missing_usage'],
             seconds=self.data['actual_seconds'], seconds_charged=self.data['seconds'], money_charged=self.data['money'],
             exploration_model_calls=sum(r.get('exploration_counts', {}).get('model_calls', 0) for r in records),
