@@ -1,0 +1,62 @@
+{
+  "version": "protocol-suite-0.1.2", "status": "prepared-not-run",
+  "source_manifest": "reports/data_factory/trial-20-units/inputs.json",
+  "tasks": [
+    {"source_unit":"T1", "interface":"order_total", "routes":["bir", "primitives"], "oracle":"order_total", "body_file":"examples/protocol-v012/bodies/order_total.json", "python_file":"examples/protocol-v012/python/order_total.py", "subtasks":["sum_amounts", "clamp_total"]},
+    {"source_unit":"T2", "blocked":"CLI decorators, function objects and metadata effects outside pure worker"},
+    {"source_unit":"T3", "blocked":"HTTP I/O and response/status model unsupported"},
+    {"source_unit":"T4", "blocked":"voluptuous dict/Invalid semantics and package dependencies unsupported"},
+    {"source_unit":"T5", "blocked":"Batch object model, allocation order and OutOfStock contract incomplete"},
+    {"source_unit":"T6", "blocked":"Session/network/timeouts outside pure worker"},
+    {"source_unit":"T7", "blocked":"click decorators/function attributes outside pure worker"},
+    {"source_unit":"T8", "interface":"discount_total", "routes":["primitives"], "oracle":"discount_total", "bir_blocked":"core BIR lacks finite-float/round lowering; do not mislabel Primitive execution as BIR", "subtasks":["round_amount", "clamp_amount"]},
+    {"source_unit":"T9", "blocked":"list slicing/pagination and tuple output unsupported by existing BIR lower; invalid page semantics not specified"},
+    {"source_unit":"T10", "blocked":"filesystem/JSON/dict output outside pure worker"},
+    {"source_unit":"T11", "interface":"contains_sku", "routes":["bir", "primitives"], "oracle":"contains_sku", "body_file":"examples/protocol-v012/bodies/contains_sku.json", "python_file":"examples/protocol-v012/python/contains_sku.py", "subtasks":["same_sku"]},
+    {"source_unit":"T12", "blocked":"mutable Batch allocation state and set/object input unsupported"},
+    {"source_unit":"T13", "blocked":"Batch/OrderLine object identity, quantity semantics incomplete; no surrogate STR contract"},
+    {"source_unit":"T14", "blocked":"two-column table input schema and Unicode display width contract incomplete; str.length is only a component"},
+    {"source_unit":"T15", "blocked":"option ordering/separators and tuple result need explicit contract and string join capability"},
+    {"source_unit":"T16", "blocked":"file-like object/placeholder name protocol unsupported"},
+    {"source_unit":"T17", "blocked":"cookiejar/dict protocol and duplicate-name policy unsupported"},
+    {"source_unit":"T18", "blocked":"string join/IP address capability absent in frozen registry; invalid prefix semantics incomplete"},
+    {"source_unit":"T19", "interface":"lower_text", "routes":["primitives"], "oracle":"lower_text", "bir_blocked":"core lower does not emit str.lower calls", "subtasks":[]},
+    {"source_unit":"T20", "interface":"strip_text", "routes":["primitives"], "oracle":"strip_text", "bir_blocked":"core lower does not emit str.strip calls", "subtasks":[]}
+  ],
+  "interfaces": {
+    "order_total":{"function":"order_total", "params":[{"name":"amounts","type":{"list":{"builtin":"int"}}}], "locals":[{"name":"total","type":{"builtin":"int"}},{"name":"item","type":{"builtin":"int"}}], "returns":{"builtin":"int"}, "summary":"Exact integer list -> sum floored at zero; no mutation", "allowed_primitives":["list.int_sum","int.clamp_nonnegative"]},
+    "sum_amounts":{"bir_body_supported":true,"function":"sum_amounts", "params":[{"name":"amounts","type":{"list":{"builtin":"int"}}}], "locals":[{"name":"total","type":{"builtin":"int"}},{"name":"item","type":{"builtin":"int"}}], "returns":{"builtin":"int"}, "summary":"Sum exact integer amounts; negative results permitted", "allowed_primitives":["list.int_sum"]},
+    "clamp_total":{"bir_body_supported":true,"function":"clamp_total", "params":[{"name":"value","type":{"builtin":"int"}}], "returns":{"builtin":"int"}, "summary":"Return max(0,value)", "allowed_primitives":["int.clamp_nonnegative"]},
+    "contains_sku":{"function":"contains_sku", "params":[{"name":"sku","type":{"builtin":"str"}},{"name":"skus","type":{"list":{"builtin":"str"}}}], "locals":[{"name":"candidate","type":{"builtin":"str"}}], "returns":{"builtin":"bool"}, "summary":"Exact string membership in a supplied list of exact SKU strings; Batch object extraction is outside this profile", "allowed_primitives":["str.in_list"]},
+    "same_sku":{"bir_body_supported":true,"function":"same_sku", "params":[{"name":"left","type":{"builtin":"str"}},{"name":"right","type":{"builtin":"str"}}], "returns":{"builtin":"bool"}, "summary":"Exact case-sensitive string equality", "allowed_primitives":[]},
+    "discount_total":{"function":"discount_total", "params":[{"name":"total","type":{"builtin":"float"}},{"name":"percent","type":{"builtin":"float"}}], "returns":{"builtin":"float"}, "summary":"Finite Python floats, percent in [0,100]; total*(100-percent)/100 rounded with Python round(...,2), then clamped at 0.0", "allowed_primitives":["float.subtract","float.multiply","float.divide","float.round","float.clamp_nonnegative"]},
+    "round_amount":{"function":"round_amount", "params":[{"name":"value","type":{"builtin":"float"}},{"name":"digits","type":{"builtin":"int"}}], "returns":{"builtin":"float"}, "summary":"Python finite-float round(value,digits)", "allowed_primitives":["float.round"]},
+    "clamp_amount":{"function":"clamp_amount", "params":[{"name":"value","type":{"builtin":"float"}}], "returns":{"builtin":"float"}, "summary":"Clamp finite float at zero", "allowed_primitives":["float.clamp_nonnegative"]},
+    "lower_text":{"function":"lower_text", "params":[{"name":"text","type":{"builtin":"str"}}], "returns":{"builtin":"str"}, "summary":"Python Unicode str.lower; preserve whitespace", "allowed_primitives":["str.lower"]},
+    "strip_text":{"function":"strip_text", "params":[{"name":"text","type":{"builtin":"str"}}], "returns":{"builtin":"str"}, "summary":"Python str.strip with default Unicode whitespace; preserve interior", "allowed_primitives":["str.strip"]}
+  },
+  "oracles": {
+    "order_total":{"covers":["root"],"cases":[{"args":[[]],"expected":0},{"args":[[10,20,30]],"expected":60},{"args":[[-5,3]],"expected":0},{"args":[[5,-10,3]],"expected":0},{"args":[[0,0]],"expected":0}]},
+    "sum_amounts":{"covers":["root"],"cases":[{"args":[[]],"expected":0},{"args":[[-5,3]],"expected":-2},{"args":[[2,3]],"expected":5}]},
+    "clamp_total":{"covers":["root"],"cases":[{"args":[-2],"expected":0},{"args":[3],"expected":3},{"args":[0],"expected":0}]},
+    "contains_sku":{"covers":["root"],"cases":[{"args":["A",["B","A"]],"expected":true},{"args":["a",["A"]],"expected":false},{"args":["A",[]],"expected":false},{"args":["",[""]],"expected":true}]},
+    "same_sku":{"covers":["root"],"cases":[{"args":["A","A"],"expected":true},{"args":["A","a"],"expected":false},{"args":["", ""],"expected":true}]},
+    "discount_total":{"covers":["root"],"cases":[{"args":[100.0,20.0],"expected":80.0},{"args":[100.0,0.0],"expected":100.0},{"args":[50.0,50.0],"expected":25.0},{"args":[10.0,100.0],"expected":0.0},{"args":[-50.0,0.0],"expected":0.0}]},
+    "round_amount":{"covers":["root"],"cases":[{"args":[2.675,2],"expected":2.67},{"args":[2.5,0],"expected":2.0}]},
+    "clamp_amount":{"covers":["root"],"cases":[{"args":[-1.5],"expected":0.0},{"args":[2.0],"expected":2.0}]},
+    "lower_text":{"covers":["root"],"cases":[{"args":["ABC"],"expected":"abc"},{"args":["ÄBC"],"expected":"äbc"},{"args":[" A "],"expected":" a "},{"args":[""],"expected":""}]},
+    "strip_text":{"covers":["root"],"cases":[{"args":["  hello\t"],"expected":"hello"},{"args":["a b"],"expected":"a b"},{"args":["\n\t"],"expected":""},{"args":[""],"expected":""}]}
+  },
+  "binding_interfaces": {
+    "list.int_sum":{"inputs":[{"list":{"builtin":"int"}}],"output":{"builtin":"int"}},
+    "int.clamp_nonnegative":{"inputs":[{"builtin":"int"}],"output":{"builtin":"int"}},
+    "str.in_list":{"inputs":[{"builtin":"str"},{"list":{"builtin":"str"}}],"output":{"builtin":"bool"}},
+    "float.subtract":{"inputs":[{"builtin":"float"},{"builtin":"float"}],"output":{"builtin":"float"}},
+    "float.multiply":{"inputs":[{"builtin":"float"},{"builtin":"float"}],"output":{"builtin":"float"}},
+    "float.divide":{"inputs":[{"builtin":"float"},{"builtin":"float"}],"output":{"builtin":"float"}},
+    "float.round":{"inputs":[{"builtin":"float"},{"builtin":"int"}],"output":{"builtin":"float"}},
+    "float.clamp_nonnegative":{"inputs":[{"builtin":"float"}],"output":{"builtin":"float"}},
+    "str.lower":{"inputs":[{"builtin":"str"}],"output":{"builtin":"str"}},
+    "str.strip":{"inputs":[{"builtin":"str"}],"output":{"builtin":"str"}}
+  }
+}

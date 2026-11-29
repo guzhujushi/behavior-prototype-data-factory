@@ -1,0 +1,18 @@
+{
+  "version": "protocol-direction-0.1.2",
+  "status": "prepared-not-run",
+  "network_enabled": false,
+  "execution_enabled": false,
+  "local_replay_enabled": false,
+  "coldstart_generation_enabled": false,
+  "formal_export_enabled": false,
+  "trusted_fixture_domain": true,
+  "search": {
+    "max_total_calls": 20, "max_actions": 40,
+    "max_tokens": 100000, "token_reservation": 4096,
+    "max_seconds": 1200, "seconds_reservation": 30,
+    "max_money": 0, "money_reservation": 0,
+    "max_verifications": 10, "beam_width": 1,
+    "candidates_per_state": 1, "rollout_depth": 20, "retrieval_top_k": 5
+  }
+}

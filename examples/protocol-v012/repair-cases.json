@@ -1,0 +1,9 @@
+{
+ "kind":"operator-authored structural repair fixture, not teacher evidence",
+ "repairs":[{
+   "interface":"contains_sku",
+   "bad_body":[{"op":"return","value":{"ref":"fn:contains_sku/sym:not_declared"}}],
+   "repaired_body_file":"examples/protocol-v012/bodies/contains_sku.json",
+   "scope":"undeclared symbol repair only; business verification still required"
+ }]
+}

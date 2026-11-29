@@ -1,0 +1,6 @@
+{
+  "kind": "non-evaluation syntax example; not an answer to any configured task",
+  "function": "is_positive",
+  "public_symbols": {"fn:is_positive/sym:value": {"name": "value", "type": {"builtin": "int"}}},
+  "body": [{"op": "return", "value": {"expr": "gt", "args": [{"ref": "fn:is_positive/sym:value"}, {"const": 0}]}}]
+}

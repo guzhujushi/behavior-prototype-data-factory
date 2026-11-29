@@ -1,0 +1,6 @@
+[
+ {"op":"foreach","target":"fn:contains_sku/sym:candidate","iter":{"ref":"fn:contains_sku/sym:skus"},"body":[
+   {"op":"branch","cond":{"expr":"eq","args":[{"ref":"fn:contains_sku/sym:candidate"},{"ref":"fn:contains_sku/sym:sku"}]},"then":[{"op":"return","value":{"const":true}}],"else":[]}
+ ]},
+ {"op":"return","value":{"const":false}}
+]

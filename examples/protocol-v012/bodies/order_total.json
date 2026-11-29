@@ -1,0 +1,8 @@
+[
+ {"op":"assign","target":"fn:order_total/sym:total","value":{"const":0}},
+ {"op":"foreach","target":"fn:order_total/sym:item","iter":{"ref":"fn:order_total/sym:amounts"},"body":[
+   {"op":"assign","target":"fn:order_total/sym:total","value":{"expr":"add","args":[{"ref":"fn:order_total/sym:total"},{"ref":"fn:order_total/sym:item"}]}}
+ ]},
+ {"op":"branch","cond":{"expr":"lt","args":[{"ref":"fn:order_total/sym:total"},{"const":0}]},"then":[{"op":"return","value":{"const":0}}],"else":[]},
+ {"op":"return","value":{"ref":"fn:order_total/sym:total"}}
+]

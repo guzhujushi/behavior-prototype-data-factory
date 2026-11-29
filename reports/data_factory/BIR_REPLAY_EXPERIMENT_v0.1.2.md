@@ -115,3 +115,11 @@ python -m unittest tests.test_bir_replay_v012
 - 若 `bir_guided` 能从合法 BIR 进入 VERIFY，而 `baseline_no_bir` 诚实转向 DECOMPOSE/REQUIRE，说明 Prompt 的 BIR 指引与 bundle 说明解决了表达问题。
 - 若 `bir_guided` 仍失败，应按 gate 与动作序列区分：schema 表达错误、BIR gate 配置缺口、教师未使用提供的 artifact，或独立验证不足。
 - 本实验只验证“合法 BIR 是否能被教师正确使用”，不证明 Primitive 覆盖、Scorer 质量或保留集泛化。
+
+## 8. 后续协议方向增量（2026-11-29，仍未执行）
+
+本文件保留此前 is_even 双臂准备设计与原始哈希，不作为新实验结果。
+后续新增教师 body-only → 确定性 bundle 组装、可信配置与四臂 harness，见
+[协议方向开发报告](./DEVELOP_PROTOCOL_DIRECTION_v0.1.2.md)。新 harness 直接使用
+既有 PureExecution 的 exact_fixture_domain 参数配置已声明的人工纯函数域，
+不再借用缺少该参数的旧 build_runner，也不修改它。旧 is_even 资产未改动。
