@@ -60,9 +60,11 @@ fallback order; it is a decision rule, not an action quota:
 1. DECOMPOSE first when the task has distinct necessary subgoals. Preserve the
    parent's obligation mapping. A contract_ref, when used, must name a supplied
    subtask interface; never invent one.
-2. If no valid decomposition is possible, IMPLEMENT only an operator-supplied
-   legal BIR bundle or bundle_ref whose immutable BCS context and interface belong
-   to this node. Never synthesize or patch BIR, hashes or interfaces yourself.
+2. If no valid decomposition is possible, generate a BIR body against the supplied
+   immutable BCS when the protocol-body adapter/response_schema is present. The
+   tool assembles the bundle; do not change BCS, evidence, hashes or interfaces.
+   With the original workspace-only envelope, a full legal bundle/bundle_ref is
+   still required; do not emit an unsupported body-only envelope to that route.
 3. REQUIRE only when neither a valid decomposition nor a legal BIR is available.
    State the exact missing capability, interface, fact or artifact.
 A BIND failure such as "no operator evidence" or "incompatible" rejects that
@@ -73,9 +75,11 @@ route to DECOMPOSE, a supplied legal BIR, BACKTRACK, or REQUIRE; do not IMPLEMEN
 the same unsupported plan again.
 BIR IMPLEMENT uses the EXISTING prototype-0.2 wire and supplied immutable BCS
 context; never invent core operators or types.
-A BIR plan must include exactly one of bundle (the BIR/BCS artifact) or bundle_ref
+A core workspace BIR plan must include exactly one of bundle (the BIR/BCS artifact) or bundle_ref
 (the stored artifact's SHA256). {"kind": "bir", "function": "..."} alone is invalid
-and schema-rejected. If you have neither, do not use BIR IMPLEMENT.
+and schema-rejected. With the outer protocol-body adapter, independently generate
+the body using its response_schema; that tool supplies the immutable bundle.
+Without that adapter or an approved bundle, request the missing configuration.
 Complete BIR IMPLEMENT example for the non-evaluation task "return whether an
 exact integer is positive":
 {"kind": "bir", "function": "is_positive", "bundle": {

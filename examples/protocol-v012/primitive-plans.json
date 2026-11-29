@@ -1,0 +1,13 @@
+{
+ "order_total":{"kind":"primitives","steps":[{"id":"sum","primitive":"list.int_sum","args":[{"input":0}]},{"id":"clamp","primitive":"int.clamp_nonnegative","args":[{"step":"sum"}]}],"output":{"step":"clamp"}},
+ "contains_sku":{"kind":"primitives","steps":[{"id":"member","primitive":"str.in_list","args":[{"input":0},{"input":1}]}],"output":{"step":"member"}},
+ "lower_text":{"kind":"primitives","steps":[{"id":"lower","primitive":"str.lower","args":[{"input":0}]}],"output":{"step":"lower"}},
+ "strip_text":{"kind":"primitives","steps":[{"id":"strip","primitive":"str.strip","args":[{"input":0}]}],"output":{"step":"strip"}},
+ "discount_total":{"kind":"primitives","steps":[
+   {"id":"remaining","primitive":"float.subtract","args":[{"const":100.0},{"input":1}]},
+   {"id":"ratio","primitive":"float.divide","args":[{"step":"remaining"},{"const":100.0}]},
+   {"id":"amount","primitive":"float.multiply","args":[{"input":0},{"step":"ratio"}]},
+   {"id":"rounded","primitive":"float.round","args":[{"step":"amount"},{"const":2}]},
+   {"id":"clamped","primitive":"float.clamp_nonnegative","args":[{"step":"rounded"}]}
+ ],"output":{"step":"clamped"}}
+}

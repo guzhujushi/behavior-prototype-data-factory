@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "additionalProperties": false,
+  "required": ["version", "action", "target", "base_revision", "obligations", "params", "rationale"],
+  "properties": {
+    "version": {"const": "protocol-body-0.1.2"}, "action": {"const": "IMPLEMENT"},
+    "target": {"type": "string", "minLength": 1}, "base_revision": {"type": "string", "minLength": 1},
+    "obligations": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "rationale": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "params": {"type": "object", "additionalProperties": false, "required": ["function", "body"],
+      "properties": {"function": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+        "body": {"type": "array", "minItems": 1, "maxItems": 256, "items": {"type": "object"}}}}
+  }
+}
