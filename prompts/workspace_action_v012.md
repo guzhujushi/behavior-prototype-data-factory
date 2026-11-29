@@ -35,6 +35,19 @@ binding_node; that FAILs with "cross-node binding must belong to a closed descen
 For target Strip bound to str.strip, use
 {"id": "strip_input", "primitive": "str.strip", "args": [{"input": 0}]} (or add
 "binding_node": "Strip"), never "binding_node": "str.strip".
+A task may require several Primitives. Bind a compatible Primitive for every
+distinct behavior described by the task (for example sum and clamp negatives to
+zero); do not stop after the first, and never bind the same Primitive twice.
+If VERIFY fails, first re-read the task for an unimplemented requirement instead
+of repeating the same plan or inline BIR. Bind any missing Primitive and extend
+plan.steps into a DAG whose later steps use {"step": "earlier_step"}.
+For order_total, use:
+{"kind": "primitives", "output": {"step": "clamp_total"}, "steps": [
+  {"id": "sum_amounts", "primitive": "list.int_sum", "args": [{"input": 0}]},
+  {"id": "clamp_total", "primitive": "int.clamp_nonnegative", "args": [{"step": "sum_amounts"}]}
+]}
+Use {"input": 0} only for task inputs. A one-step list.int_sum plan is insufficient:
+[-5, 3] must return 0.
 Renaming DAG steps does not produce a new implementation. When a candidate
 fails, repair that node's plan or use its owned checkpoint; preserve unrelated
 siblings. Reusing an existing binding/implementation should lead to the next
