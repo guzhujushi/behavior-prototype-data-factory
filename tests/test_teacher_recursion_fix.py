@@ -124,8 +124,10 @@ class TeacherRecursionCases(unittest.TestCase):
                             bodies.append(parse(request.content.decode()))
                             return httpx.Response(200, json={'model': model, 'usage': {'total_tokens': 7},
                                 'choices': [{'finish_reason': 'stop', 'message': {'content': canonical(final)}}]})
+                        # Keep this protocol test in EXPLORE; a one-call budget
+                        # correctly enters COMMIT and disables tools in both arms.
                         config = dict(network_enabled=True, fixture_transport=True, max_retries=0,
-                            max_total_calls=1, max_paid_budget=0, versions={},
+                            max_total_calls=12, max_paid_budget=0, versions={},
                             routing={'high_level_decomposition': 'fixture'},
                             providers={'fixture': dict(base_url='https://fixture.invalid/v1', model=model)})
                         policy = policy_type(Client(config, store, transport=httpx.MockTransport(respond)), allow_network=True)
@@ -137,7 +139,18 @@ class TeacherRecursionCases(unittest.TestCase):
                         self.assertEqual(response['data']['action'], 'DEFER')
                         self.assertEqual(len(bodies), 1)
                         sent = parse(bodies[0]['messages'][1]['content'])
-                        self.assertEqual(bool(sent['exploration']['tools']), full)
+                        self.assertEqual(sent['exploration']['mode'], 'EXPLORE')
+                        # Structured JSON carries the response schema once in
+                        # the system message, including the enabled tool branch.
+                        wire_schema = parse(bodies[0]['messages'][0]['content'].rsplit(
+                            '\nRequired JSON Schema:\n', 1)[1])
+                        tool_names = {
+                            tool['properties']['tool']['const']
+                            for branch in wire_schema['oneOf']
+                            for tool in branch.get('oneOf', [])
+                            if tool.get('properties', {}).get('kind', {}).get('const') == 'tool_call'
+                        }
+                        self.assertEqual(bool(tool_names), full)
                         self.assertIn('teacher', bodies[0]['messages'][0]['content'].lower())
                         self.assertEqual(self.errors(store), [])
                         replay = harness.propose(self.visible(), sample_id='local-reply', candidate_index=0, call_index=0)
