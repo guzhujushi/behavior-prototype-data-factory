@@ -151,6 +151,8 @@ class TeacherRecursionCases(unittest.TestCase):
                             if tool.get('properties', {}).get('kind', {}).get('const') == 'tool_call'
                         }
                         self.assertEqual(bool(tool_names), full)
+                        self.assertEqual(set(sent['exploration']['enabled_tools']), tool_names)
+                        self.assertNotIn('tools', sent['exploration'])
                         self.assertIn('teacher', bodies[0]['messages'][0]['content'].lower())
                         self.assertEqual(self.errors(store), [])
                         replay = harness.propose(self.visible(), sample_id='local-reply', candidate_index=0, call_index=0)

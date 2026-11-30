@@ -103,6 +103,28 @@ class RepresentativeReplay:
         return ScriptedPolicy([action]).propose(visible, call_index=0, **kwargs)
 
 
+def replay_review_packet():
+    """Ten diverse recipes, not ten new or manually confirmed semantic tasks.
+
+    A human must run/review the declared offline Replay and its failure gates
+    before admitting any task toward 50. Construction grants no execution or
+    review evidence. T1 remains a separate unchanged regression fixture.
+    """
+    manifest, jobs = build_representative_jobs()
+    return dict(status='PREPARED_NOT_REPLAYED', manual_replay_confirmed=0,
+        expansion_allowed=False, regression=dict(id='T1', catalog=manifest['catalog']),
+        semantic_tasks=len({job['scenario']['interface'] for job in jobs if job['execution_eligible']}),
+        recipes=[dict(id=job['id'], features=job['scenario']['features'], route=job['scenario']['route'],
+            execution_eligible=job['execution_eligible'], job_hash=digest(job),
+            actions_hash=digest(job['actions']), oracle_hash=digest(job['oracle_cases']),
+            review_status='PENDING_MANUAL_REPLAY',
+            expected_actions=[action['action'] for action in job['actions']],
+            required_review=['current interface and literal oracle', 'offline replay with unchanged gates',
+                'inspect VERIFY execution evidence' if job['execution_eligible'] else 'honest DEFER; no business success',
+                'inspect expected UNKNOWN/FAIL and recovery events', 'reviewer identity and saved event references'])
+            for job in jobs], training_eligible=False, formal_export_enabled=False)
+
+
 def plan():
     manifest, jobs = build_representative_jobs()
     return dict(version=manifest['version'], status='NOT_RUN', semantic_tasks=6,

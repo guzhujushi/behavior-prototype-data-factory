@@ -17,6 +17,7 @@ from .teacher_deadline import deadline, DeadlineUnavailable
 from .teacher_suggestions import stage_suggestion
 from .teacher_budget import ModelBudget, commit_reserve
 from .teacher_actions import PrimitiveActionSequence
+from .teacher_candidates import candidate_key, normalized_candidate, resolve_candidate, available_candidate_ids
 
 DEFAULT_LIMITS = dict(max_model_calls=8, max_tool_calls=16, max_tokens=32768,
     token_reservation=4096, max_seconds=120, model_timeout_seconds=30,
@@ -62,7 +63,7 @@ class TeacherHarness:
             adapted_from=self.adapted_from, contracts=contracts, limits=self.limits, allow_suggestions=self.allow_suggestions, permissions=sorted(self.tool_permissions) if self.tool_permissions is not None else None,
             fixture_domain=exact_fixture_domain, queries=queries.fingerprint if queries else None,
             sources={name: (ROOT / 'data_factory' / name).read_text() for name in
-                     ('teacher_harness.py', 'teacher_tools.py', 'teacher_schema.py', 'teacher_suggestions.py', 'teacher_deadline.py', 'teacher_budget.py', 'teacher_actions.py')},
+                     ('teacher_harness.py', 'teacher_tools.py', 'teacher_schema.py', 'teacher_suggestions.py', 'teacher_deadline.py', 'teacher_budget.py', 'teacher_actions.py', 'teacher_candidates.py')},
             schema=schema('teacher_exploration_v012'), prompt=(ROOT / 'prompts/teacher_exploration_v012.md').read_text()))
         self.receipts = {}
         self.model_budget = ModelBudget(store, self.limits['max_global_model_calls'], client)
@@ -115,8 +116,14 @@ class TeacherHarness:
                     state['failure_ids'].append(pending['attempt_id'])
                 raw_turn = self.store.get('raw', pending['attempt_id'])
                 recovered_response = self.store.read(raw_turn['response_ref']) if raw_turn and raw_turn.get('response_ref') else {}
+                settlement = self.store.get('raw', pending['attempt_id'] + ':settlement')
+                error_record = self.store.get('raw', pending['attempt_id'] + ':error') or {}
+                if not recovered_response.get('usage') and error_record.get('usage'):
+                    recovered_response['usage'] = error_record['usage']
                 usage = recovered_response.get('usage') or {}
-                tokens = usage.get('total_tokens')
+                tokens = settlement['known_tokens'] if settlement else usage.get('total_tokens')
+                if recovered_response.get('replay'):
+                    tokens = 0
                 if type(tokens) is not int or tokens < 0:
                     tokens = None
                 if tokens is not None:
@@ -126,7 +133,34 @@ class TeacherHarness:
                     state['missing_usage'] += 1
                 receipt = (raw_turn or {}).get('wire_receipt') or {}
                 request_hash = receipt.get('request_hash')
-                state['network_calls'] += sum(row.get('kind') == 'teacher-http-attempt' and row.get('transport') == 'http' and (row.get('sample_id') == pending['attempt_id'] or bool(request_hash) and row.get('request_hash') == request_hash) for row in self.store.records('raw'))
+                state['network_calls'] += 0 if recovered_response.get('replay') else sum(row.get('kind') == 'teacher-http-attempt' and row.get('transport') == 'http' and (row.get('sample_id') == pending['attempt_id'] or bool(request_hash) and row.get('request_hash') == request_hash) for row in self.store.records('raw'))
+                if settlement:
+                    if settlement.get('producer_state') is not None and hasattr(self.producer, 'restore_runtime_state'):
+                        self.producer.restore_runtime_state(settlement['producer_state'])
+                    state['seconds'] += settlement['seconds'] - pending.get('seconds_reserved', 0)
+                else:
+                    self.store.append('raw', pending['attempt_id'] + ':recovery', dict(
+                        kind='teacher-model-recovery', attempt_id=pending['attempt_id'], known_tokens=tokens,
+                        unknown_reserved_tokens=self.limits['token_reservation'] if tokens is None else 0,
+                        time_reservation_retained=True, training_eligible=False))
+                recovered_output = recovered_response.get('data')
+                if isinstance(recovered_output, str):
+                    recovered_output = parse(recovered_output)
+                if isinstance(recovered_output, dict) and recovered_output.get('kind') == 'workspace_action' and not error_record and state['tokens'] <= min(self.limits['max_tokens'], visible.get('budget', {}).get('remaining_tokens', self.limits['max_tokens'])) and state['seconds'] <= min(self.limits['max_seconds'], visible.get('budget', {}).get('remaining_seconds', self.limits['max_seconds'])):
+                    from .teacher_schema import exploration_schema, validate_exploration
+                    validate_exploration(recovered_output, exploration_schema(commit=True, candidate_ids=available_candidate_ids(tools.candidate_index(), visible.get('active_target') or visible['root'])))
+                    resolved = resolve_candidate(recovered_output['action'], tools, visible)
+                    action = self.actions.submit(resolved, visible, sample_id=sample_id)
+                    state['final_response'] = dict(data=action, transport=recovered_response.get('transport', 'mock'),
+                        generated_by='teacher' if action == resolved else 'harness-prerequisite',
+                        sample_id=sample_id, usage={'total_tokens': state['known_tokens'] if not state['missing_usage'] else None},
+                        exploration_counts=dict({key: state[key] for key in ('model_calls', 'network_calls', 'tool_calls', 'tokens', 'known_tokens', 'missing_usage', 'seconds', 'tool_cost')}, candidates=len(state['candidate_keys'])))
+                    state['status'] = 'FINAL'
+                recovered_error = error_record.get('error') or {}
+                if recovered_error.get('reason') in {'call budget exhausted', 'paid budget exhausted'}:
+                    state.update(status='BUDGET', reason=recovered_error['reason'])
+                elif recovered_error.get('category') == 'CONFIGURATION_BLOCKED':
+                    state.update(status='BLOCKED', reason=recovered_error['reason'])
                 state['pending'] = None
                 save()
             def local_response(action, reason=None):
@@ -159,7 +193,7 @@ class TeacherHarness:
             while state['status'] == 'OPEN':
                 remaining = min(self.limits['max_seconds'], visible.get('budget', {}).get('remaining_seconds', self.limits['max_seconds'])) - state['seconds']
                 if (state['model_calls'] >= self.limits['max_model_calls'] or
-                        state['tokens'] + self.limits['token_reservation'] > self.limits['max_tokens'] or remaining <= 0):
+                        state['tokens'] + self.limits['token_reservation'] > min(self.limits['max_tokens'], visible.get('budget', {}).get('remaining_tokens', self.limits['max_tokens'])) or remaining <= 0):
                     state.update(status='BUDGET', reason='teacher exploration model/token/time budget exhausted')
                     break
                 if len(canonical(state['history']).encode()) > self.limits['max_transcript_bytes']:
@@ -183,20 +217,21 @@ class TeacherHarness:
                 state['model_calls'] += 1
                 state['tokens'] += self.limits['token_reservation']
                 state['seconds'] += turn_seconds
-                state['pending'] = dict(attempt_id=attempt_id, kind='model')
+                state['pending'] = dict(attempt_id=attempt_id, kind='model', seconds_reserved=turn_seconds, tool_calls_before=state['tool_calls'])
                 save()  # reserve before an injected producer could use a model
                 started = time.monotonic()
                 prompt_view = copy.deepcopy(visible)
                 from .teacher_schema import exploration_schema
                 menu = tools.definitions() if state['mode'] == 'EXPLORE' else []
                 response_schema = exploration_schema([row['function']['name'] for row in menu],
-                    allow_suggestions=self.allow_suggestions, commit=state['mode'] == 'COMMIT')
+                    allow_suggestions=self.allow_suggestions, commit=state['mode'] == 'COMMIT',
+                    candidate_ids=available_candidate_ids(tools.candidate_index(), visible.get('active_target') or visible['root']))
                 if self.actions.feedback is not None:
                     prompt_view['workflow_feedback'] = copy.deepcopy(self.actions.feedback)
                 prompt_view['exploration'] = dict(version='teacher-exploration-0.1.2',
-                    tools=menu, response_schema=response_schema, mode=state['mode'],
+                    tools=menu, enabled_tools=[row['function']['name'] for row in menu], response_schema=response_schema, mode=state['mode'],
                     instruction='预算将尽，请提交正式动作' if state['mode'] == 'COMMIT' else 'Explore or submit a formal action',
-                    candidates=[dict(candidate_id=row.get('candidate_id'), validation_status=row.get('status')) for row in tools.candidate_index()],
+                    candidates=[dict(row, validation_status=row['status']) for row in tools.candidate_index()],
                     history_index=[dict(attempt_id=row.get('attempt_id'), kind=(row.get('output') or {}).get('kind') if isinstance(row.get('output'), dict) else None) for row in state['history']],
                     history=copy.deepcopy(state['history'][-2:]), limits=copy.deepcopy(self.limits),
                     consumed={key: state[key] for key in ('model_calls', 'tool_calls', 'tokens', 'seconds', 'tool_cost')})
@@ -218,7 +253,7 @@ class TeacherHarness:
                     self.store.append('raw', attempt_id, dict(scope=identity, turn=turn,
                         proposal_ref=raw_ref,
                         response_ref=self.store.artifact({key: response[key] for key in
-                            ('data', 'request_hash', 'sample_id', 'provider', 'model', 'usage', 'attempts', 'transport', 'visible_ref', 'prompt_sha256') if key in response}),
+                            ('data', 'request_hash', 'sample_id', 'provider', 'model', 'usage', 'attempts', 'transport', 'visible_ref', 'prompt_sha256', 'replay') if key in response}),
                         wire_receipt=self.producer.receipt(attempt_id) if hasattr(self.producer, 'receipt') else {},
                         training_eligible=False))
                     output = parse(output) if isinstance(output, str) else output
@@ -232,14 +267,15 @@ class TeacherHarness:
                     entry = dict(attempt_id=attempt_id, output=copy.deepcopy(output))
                     kind = output['kind']
                     if kind == 'workspace_action':
-                        state['final_response'] = dict(data=self.actions.submit(output['action'], visible, sample_id=sample_id), transport=response.get('transport', 'mock'),
+                        resolved = resolve_candidate(output['action'], tools, visible)
+                        state['final_response'] = dict(data=self.actions.submit(resolved, visible, sample_id=sample_id), transport=response.get('transport', 'mock'),
                             usage=response.get('usage'), generated_by='teacher', sample_id=sample_id, exploration_ref=pointer)
-                        if state['final_response']['data'] != output['action']:
+                        if state['final_response']['data'] != resolved:
                             state['final_response'].update(generated_by='harness-prerequisite',
                                 teacher_intent_ref=self.store.artifact(output['action']))
                         state['status'] = 'FINAL'
                     elif kind == 'bir_body':
-                        key = digest(['body', output['target'], output['candidate_id']])
+                        key = candidate_key(output)
                         if key not in state['candidate_keys']:
                             if len(state['candidate_keys']) >= self.limits['max_candidates']:
                                 raise ValueError('candidate budget exhausted')
@@ -260,28 +296,37 @@ class TeacherHarness:
                         if state['tool_cost'] + units > self.limits['max_tool_cost']:
                             raise ValueError('tool cost budget exhausted')
                         args = output['arguments']
-                        candidate_key = None
+                        content_key = None
                         if output['tool'] in {'validate_body', 'validate_primitive_plan', 'translate_python_candidate'}:
                             candidate = args.get('candidate') or (tools.candidate(args['candidate_id'])
                                 if output['tool'] == 'validate_body' else args)
-                            candidate_key = digest(['plan' if output['tool'] == 'validate_primitive_plan' else 'body',
-                                                    candidate['target'], candidate['candidate_id']])
-                            if candidate_key not in state['candidate_keys']:
+                            try:
+                                content_key = candidate_key(candidate)
+                            except ValueError:
+                                if output['tool'] != 'validate_primitive_plan':
+                                    raise
+                                # Preserve invalid-DAG structured preflight feedback.
+                                content_key = digest(['invalid-plan', candidate['target'], candidate['plan']])
+                            if content_key not in state['candidate_keys']:
                                 if len(state['candidate_keys']) >= self.limits['max_candidates']:
                                     raise ValueError('candidate budget exhausted')
-                                state['candidate_keys'].append(candidate_key)
+                                state['candidate_keys'].append(content_key)
                         state['tool_calls'] += int(not cached_tool)
                         state['tool_cost'] += units
                         available = self.limits['max_seconds'] - state['seconds'] + turn_seconds - (time.monotonic() - started)
                         tool_reservation = max(0, min(TOOL_POLICY[output['tool']]['timeout_seconds'], available))
                         state['seconds'] += tool_reservation
-                        state['pending'] = dict(attempt_id=attempt_id, kind='tool', call_id=output['call_id'])
+                        state['pending'] = dict(attempt_id=attempt_id, kind='tool', call_id=output['call_id'], seconds_reserved=turn_seconds + tool_reservation, tool_calls_before=state['tool_calls'] - int(not cached_tool))
                         save()
                         entry['observation'] = tools.call(output, seconds_remaining=tool_reservation)
                         if entry['observation']['status'] != 'OK':
                             state['failure_ids'].append(output['call_id'])
                     novelty = copy.deepcopy(output)
                     novelty.pop('call_id', None)
+                    if kind == 'bir_body':
+                        novelty = normalized_candidate(output)
+                    elif kind == 'tool_call' and content_key is not None:
+                        novelty = dict(tool=output['tool'], content_key=content_key)
                     key = digest(novelty)
                     state['stagnant'] = state['stagnant'] + 1 if key in state['seen_outputs'] else 0
                     if key not in state['seen_outputs']:
@@ -292,10 +337,17 @@ class TeacherHarness:
                     # put a live input/exception object back into its own history.
                     if response is None and isinstance(getattr(error, 'usage', None), dict):
                         response = {'usage': copy.deepcopy(error.usage)}
-                    category = ('INFRASTRUCTURE_ERROR' if isinstance(error, (OSError, RecursionError)) else
+                    category = ('PROTOCOL_ERROR' if isinstance(error, PermissionError) else
+                        'INFRASTRUCTURE_ERROR' if isinstance(error, (OSError, RecursionError)) else
                         'CONFIGURATION_BLOCKED' if isinstance(error, DeadlineUnavailable) else 'PROTOCOL_ERROR')
                     try:
                         detail = parse(canonical(public(failure(error, 'teacher.exploration', category))))
+                        if isinstance(error, PermissionError) or 'target/revision is not current' in str(error):
+                            detail.setdefault('details', {}).update(
+                                hint='Use the current visible revision and target. If no staged candidate exists, submit full BIR body or Primitive plan.',
+                                current_base_revision=visible['base_revision'],
+                                active_target=visible.get('active_target') or visible['root'],
+                                available_candidate_ids=available_candidate_ids(tools.candidate_index(), visible.get('active_target') or visible['root']))
                     except (ValueError, RecursionError):
                         detail = dict(stage='teacher.exploration', category='INFRASTRUCTURE_ERROR',
                             error_type=type(error).__name__, reason='cyclic, over-deep or private error diagnostics withheld')
@@ -310,7 +362,7 @@ class TeacherHarness:
                             filename = path.name
                         frames.append(dict(file=filename, line=lineno, function=frame.f_code.co_name))
                     self.store.append('raw', attempt_id + ':error', dict(kind='teacher-model-error',
-                        scope=identity, error=detail, traceback_ref=self.store.artifact(dict(
+                        scope=identity, error=detail, usage=(response or {}).get('usage'), traceback_ref=self.store.artifact(dict(
                             error_type=type(error).__name__, frames=frames)), training_eligible=False))
                     try:
                         failed_output = parse(canonical(public(output)))
@@ -318,35 +370,42 @@ class TeacherHarness:
                         failed_output = None
                     state['history'].append(dict(attempt_id=attempt_id, output=failed_output, proposal_ref=raw_ref, error=detail))
                     state['failure_ids'].append(attempt_id)
-                    if isinstance(error, DeadlineUnavailable) or detail.get('category') == 'CONFIGURATION_BLOCKED':
+                    if detail.get('reason') in {'call budget exhausted', 'paid budget exhausted'}:
+                        state.update(status='BUDGET', reason=detail['reason'])
+                    elif isinstance(error, DeadlineUnavailable) or detail.get('category') == 'CONFIGURATION_BLOCKED':
                         state.update(status='BLOCKED', reason=detail['reason'])
                 elapsed = time.monotonic() - started
                 # Reserve conservatively across crashes; settle time only after a durable result.
                 state['seconds'] += elapsed - turn_seconds - tool_reservation
+                receipt = self.producer.receipt(attempt_id) if hasattr(self.producer, 'receipt') else {}
+                request_hash = receipt.get('request_hash')
+                starts = [row for row in self.store.records('raw') if row.get('kind') == 'teacher-http-attempt' and (row.get('sample_id') == attempt_id or request_hash and row.get('request_hash') == request_hash)]
                 usage = response.get('usage') if isinstance(response, dict) else None
                 tokens = usage.get('total_tokens') if isinstance(usage, dict) else None
                 if isinstance(response, dict) and response.get('replay'):
                     tokens = 0
                 if type(tokens) is not int or tokens < 0:
                     tokens = None
+                # A fully instrumented Client invocation that never entered HTTP
+                # has no token consumption, even if it reserved a ledger slot.
+                if tokens is None and request_hash and hasattr(self.producer, 'client') and not starts:
+                    tokens = 0
                 if tokens is not None:
                     state['known_tokens'] += tokens
                     state['tokens'] += tokens - self.limits['token_reservation']
                 else:
                     state['missing_usage'] += 1
-                receipt = self.producer.receipt(attempt_id) if hasattr(self.producer, 'receipt') else {}
-                request_hash = receipt.get('request_hash')
-                starts = [row for row in self.store.records('raw') if row.get('kind') == 'teacher-http-attempt' and (row.get('sample_id') == attempt_id or request_hash and row.get('request_hash') == request_hash)]
-                state['network_calls'] += sum(row.get('transport') == 'http' for row in starts)
+                state['network_calls'] += 0 if response and response.get('replay') else sum(row.get('transport') == 'http' for row in starts)
                 self.store.append('raw', attempt_id + ':settlement', dict(kind='teacher-model-settlement',
                     attempt_id=attempt_id, reservation=reservation['reservation'], request_hash=request_hash,
                     http_starts=len(starts), http_reservations=[row.get('http_reservation') for row in self.store.records('raw') if row.get('kind') == 'teacher-wire-input' and row.get('sample_id') == attempt_id],
-                    producer_invocations=1, tool_calls=state['tool_calls'], public_records=receipt.get('public_records', []),
+                    producer_state=self.producer.runtime_state() if hasattr(self.producer, 'runtime_state') else None,
+                    producer_invocations=1, seconds=elapsed, tool_calls=state['tool_calls'] - state['pending']['tool_calls_before'], public_records=receipt.get('public_records', []),
                     cache_hit=bool(response and response.get('replay')), known_tokens=tokens,
                     unknown_reserved_tokens=self.limits['token_reservation'] if tokens is None else 0,
                     training_eligible=False))
                 state['pending'] = None
-                if state['status'] != 'FINAL' and (state['tokens'] > self.limits['max_tokens'] or state['seconds'] > self.limits['max_seconds']):
+                if state['status'] != 'BLOCKED' and (state['tokens'] > min(self.limits['max_tokens'], visible.get('budget', {}).get('remaining_tokens', self.limits['max_tokens'])) or state['seconds'] > min(self.limits['max_seconds'], visible.get('budget', {}).get('remaining_seconds', self.limits['max_seconds']))):
                     state.update(status='BUDGET', reason='actual exploration usage exceeded its remaining budget')
                 if state['status'] == 'FINAL':
                     counts = {key: state[key] for key in ('model_calls', 'network_calls', 'tool_calls', 'tokens', 'known_tokens', 'missing_usage', 'seconds', 'tool_cost')}
