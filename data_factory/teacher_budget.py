@@ -44,5 +44,5 @@ class ModelBudget:
 
 def commit_reserve(visible):
     """Per open node: submission, verification, closure and recovery."""
-    return sum(2 if node.get('status') == 'VERIFIED' else 3 if node.get('implementation') else 4
+    return sum(2 if node.get('status') == 'VERIFIED' else 3 if node.get('implementation_present') else 4
                for node in visible['nodes'].values() if node.get('status') != 'CLOSED') or 1

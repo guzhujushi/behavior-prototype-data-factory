@@ -77,11 +77,16 @@ def primitive_suggestion():
         related_task=TARGET, related_failures=array(ID, 32))), **{'$defs': core_defs()})
 
 
-def workspace_action():
+def workspace_action(*, candidate_ids=()):
     # Preserve existing actions (and body assembly route); no new Runtime verbs.
     workspace = parse((ROOT / 'schemas/workspace_action_v012.schema.json').read_text())
     body = schema('protocol_body_v012')
-    return obj(dict(kind={'const': 'workspace_action'}, action={'oneOf': [workspace, body]}))
+    branches = [workspace, body]
+    if candidate_ids:
+        # Teacher-only shorthand, resolved before the unchanged core protocol.
+        branches.append(obj(dict(copy.deepcopy(workspace['properties']), action={'const': 'IMPLEMENT'},
+            params=obj({'candidate_id': dict(ID, enum=sorted(set(candidate_ids)))}))))
+    return obj(dict(kind={'const': 'workspace_action'}, action={'oneOf': branches}))
 
 
 def tool_arguments():
@@ -174,14 +179,14 @@ def schema_for(name):
     return result
 
 
-def exploration_schema(tool_names=None, *, allow_suggestions=True, commit=False):
+def exploration_schema(tool_names=None, *, allow_suggestions=True, commit=False, candidate_ids=()):
     """The response contract reflects the exact operator-approved tool menu."""
     available = set(tool_arguments())
     enabled = available if tool_names is None else set(tool_names)
     if not enabled <= available:
         raise ValueError('unknown exploration tool')
     if commit:
-        return dict(oneOf=[workspace_action()], **{'$defs': core_defs()})
+        return dict(oneOf=[workspace_action(candidate_ids=candidate_ids)], **{'$defs': core_defs()})
     branches = []
     if enabled:
         calls = tool_call()
@@ -190,7 +195,7 @@ def exploration_schema(tool_names=None, *, allow_suggestions=True, commit=False)
                           if row['properties']['tool']['const'] in enabled]
         branches.append(calls)
     for build in ([primitive_suggestion] if allow_suggestions else []) + [bir_body, workspace_action]:
-        value = build()
+        value = workspace_action(candidate_ids=candidate_ids) if build is workspace_action else build()
         value.pop('$defs', None)
         branches.append(value)
     return dict(oneOf=branches, **{'$defs': core_defs()})
@@ -213,6 +218,14 @@ def validate_exploration(value, spec, *, name='teacher_exploration_v012'):
              if 'kind' in branch.get('properties', {})]
     selected = None
     if isinstance(value, dict):
+        action = value.get('action')
+        if isinstance(action, dict) and isinstance(action.get('params'), dict) and 'candidate_id' in action['params']:
+            allowed = sorted({identifier for root in spec['oneOf'] for branch in root.get('properties', {}).get('action', {}).get('oneOf', [])
+                for identifier in branch.get('properties', {}).get('params', {}).get('properties', {}).get('candidate_id', {}).get('enum', [])})
+            if action['params']['candidate_id'] not in allowed:
+                raise ConstraintError('candidate reference is unavailable; submit full BIR body or Primitive plan, or stage a candidate in EXPLORE first',
+                    field='$.action.params.candidate_id', actual=action['params']['candidate_id'], expected=allowed,
+                    hint='An empty candidate index cannot be referenced. Never invent candidate IDs.')
         kind = value.get('kind')
         for branch in spec['oneOf']:
             if kind is not None and branch.get('properties', {}).get('kind', {}).get('const') == kind:
@@ -225,7 +238,7 @@ def validate_exploration(value, spec, *, name='teacher_exploration_v012'):
                         selected = tool
         if kind == 'tool_call' and selected is None:
             raise ConstraintError('tool is disabled or unknown in the current menu; submit a permitted Workspace action instead',
-                field='$.tool', actual=value.get('tool'), expected='a tool from exploration.tools')
+                field='$.tool', actual=value.get('tool'), expected='a tool from exploration.enabled_tools in EXPLORE mode')
         if 'tool_call' in value and kind is None:
             raise ConstraintError('do not wrap tool_call in another object; emit kind, call_id, tool, arguments at the root',
                 field='$', actual=value, expected=kinds)
@@ -236,6 +249,6 @@ def validate_exploration(value, spec, *, name='teacher_exploration_v012'):
             error = SchemaError(name, specific[0])
             error.details['hint'] = ('BIR uses {"ref":"<trusted symbol ID>"}; {"input":0}/{"step":"id"} belong only to a Primitive plan. '
                 'Use kind=workspace_action with IMPLEMENT params.plan.kind=primitives for a DAG, or correct the BIR body. '
-                'The exact output envelope and permitted tools are in exploration.response_schema.')
+                'The output schema travels in response_format, the system message or the native tool menu; check exploration.enabled_tools and mode.')
             raise error
     raise SchemaError(name, errors[0])

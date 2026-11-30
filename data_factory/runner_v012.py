@@ -171,7 +171,8 @@ class SearchRunner:
                         self.data['tokens_charged'] += cost['tokens'] - self.data['pending']['tokens_reserved']
                     self.data['actual_seconds'] += cost['seconds']
                     self.data['seconds'] += cost['seconds'] - self.data['pending']['seconds_reserved']
-                    self.data['money'] += max(0, (cost['money'] or 0) - self.data['pending']['money_reserved'])
+                    if cost['money'] is not None:
+                        self.data['money'] += cost['money'] - self.data['pending']['money_reserved']
                     self.data['verifications'] += cost.get('verification_calls', 0)
                     if self.data['round'] is not None:
                         self.data['round']['siblings'].append(completed['id'])
@@ -249,7 +250,7 @@ class SearchRunner:
         if exploration is not None:
             tokens = exploration.get('tokens')
         elapsed = time.monotonic() - started
-        self.data['seconds'] += max(0, elapsed - reserve['seconds_reserved'])
+        self.data['seconds'] += elapsed - reserve['seconds_reserved']
         self.data['actual_seconds'] += elapsed
         self.data['actions'] += 1
         if tokens is not None:
@@ -260,7 +261,7 @@ class SearchRunner:
         else:
             self.data['missing_usage'] += 1
         if money is not None:
-            self.data['money'] += max(0, money - reserve['money_reserved'])
+            self.data['money'] += money - reserve['money_reserved']
         cost = dict(calls=1, tokens=tokens, seconds=elapsed, money=money,
                     query_reads=workspace.queries.reads - reads_before, verification_calls=int(verification_counted))
         terminal = 'PASS' if workspace.state['phase'] == 'closed' else 'UNKNOWN'

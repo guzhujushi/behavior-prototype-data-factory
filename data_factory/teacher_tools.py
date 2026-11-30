@@ -17,6 +17,7 @@ from .retriever import BM25Retriever
 from .runner import _contains_evaluator_fields
 from .teacher_schema import core_defs, bir_body, tool_arguments, native_definitions
 from .teacher_deadline import deadline
+from .teacher_candidates import candidate_key, normalized_candidate
 
 # Operator policy, never configurable by a teacher envelope.
 TOOL_POLICY = {name: dict(permission='explore:' + name,
@@ -87,24 +88,46 @@ class TeacherTools:
             if previous['target'] != candidate['target']:
                 raise PermissionError('repair parent belongs to a different target')
         ref = self.store.artifact(candidate)
+        content_key = candidate_key(candidate)
+        self.store.append('raw', self._key('candidate-content', content_key),
+            dict(scope=self.scope, content_key=content_key, content=normalized_candidate(candidate), training_eligible=False))
         self.store.append('raw', self._key('candidate', candidate['candidate_id']),
-                          dict(scope=self.scope, candidate_id=candidate['candidate_id'], candidate_ref=ref,
+                          dict(scope=self.scope, candidate_id=candidate['candidate_id'], candidate_ref=ref, content_key=content_key,
                                training_eligible=False))
         return ref
 
     def candidate_index(self):
-        result = []
-        for row in self.store.records('raw'):
-            if row.get('scope') == self.scope and row.get('candidate_ref'):
-                status = 'STAGED'
-                for observation in self.store.records('raw'):
-                    if observation.get('scope') == self.scope and observation.get('candidate_id') == row['candidate_id']:
-                        data = (observation.get('result') or {}).get('data') or {}
-                        check = data.get('validation') or data.get('preparation')
-                        if check:
-                            status = check.get('status', 'UNKNOWN')
-                result.append(dict(candidate_id=row['candidate_id'], status=status))
-        return result
+        rows = self.store.records('raw')
+        result = {}
+        for row in rows:
+            if row.get('scope') != self.scope or not row.get('candidate_ref'):
+                continue
+            key = row['content_key']
+            item = result.setdefault(key, dict(candidate_id=row['candidate_id'], content_key=key,
+                target=self.candidate(row['candidate_id'])['target'], status='STAGED', aliases=[]))
+            item['aliases'].append(row['candidate_id'])
+            for observation in rows:
+                if observation.get('scope') == self.scope and observation.get('candidate_id') == row['candidate_id']:
+                    data = (observation.get('result') or {}).get('data') or {}
+                    check = data.get('validation') or data.get('preparation')
+                    if check:
+                        # Immutable observations can disagree; never pick a PASS.
+                        status = check.get('gates', {}).get('enter_behavior', check.get('status', 'UNKNOWN'))
+                        item['status'] = status if item['status'] in {'STAGED', status} else 'UNKNOWN'
+        return list(result.values())
+
+    def register_plan(self, args):
+        validate('teacher_tool_call_v012', dict(kind='tool_call', call_id='stage', tool='validate_primitive_plan', arguments=args))
+        self._node(args['target'])
+        public(args)
+        candidate = dict(kind='primitive_plan', **copy.deepcopy(args))
+        key = candidate_key(candidate)
+        ref = self.store.artifact(candidate)
+        self.store.append('raw', self._key('candidate-content', key),
+            dict(scope=self.scope, content_key=key, content=normalized_candidate(candidate), training_eligible=False))
+        self.store.append('raw', self._key('candidate', args['candidate_id']),
+            dict(scope=self.scope, candidate_id=args['candidate_id'], candidate_ref=ref, content_key=key, training_eligible=False))
+        return ref
 
     def candidate(self, identifier):
         row = self.store.get('raw', self._key('candidate', identifier))
@@ -123,6 +146,8 @@ class TeacherTools:
 
     def _candidate_body(self, args):
         candidate = copy.deepcopy(args.get('candidate')) if 'candidate' in args else self.candidate(args['candidate_id'])
+        if candidate.get('kind') != 'bir_body':
+            raise ValueError('validate_body requires a BIR candidate')
         self.register_candidate(candidate)
         contract = self.contracts.get(candidate['target'], {})
         if not contract.get('bir_context') or contract.get('body_supported') is False:
@@ -139,8 +164,6 @@ class TeacherTools:
     def _plan(self, args):
         target, plan = args['target'], args['plan']
         self._node(target)
-        self.store.append('raw', self._key('plan', args['candidate_id']),
-                          dict(scope=self.scope, target=target, candidate_id=args['candidate_id'], plan=plan, training_eligible=False))
         # Hypothetical bindings only. Actual BIND must later repeat authorization.
         nodes = {key: dict(bindings={}) for key in self.visible['nodes']}
         checks = []
@@ -161,6 +184,10 @@ class TeacherTools:
         # Lowered source/payloads need not be projected as a supposed verification.
         preparation = select(prepared, ('status', 'reason', 'validation', 'stage', 'category', 'details', 'error_type'))
         preparation['binding_checks'] = checks
+        # Invalid wiring must reach prepare and retain actionable diagnostics.
+        # Only a successful preflight is eligible for shorthand staging.
+        if prepared.get('status') == 'PASS':
+            self.register_plan(args)
         return dict(candidate_id=args['candidate_id'], preparation=preparation, submitted=False, independent_evidence=False)
 
     def _diagnostics(self, value, args):
@@ -302,11 +329,22 @@ class TeacherTools:
             return dict(candidate_id=args['candidate_id'], candidate=candidate, validation=checked['validation'], executed=False, submitted=False)
         raise KeyError('tool is not registered')
 
+    def _cache_key(self, name, args):
+        identity = args
+        if name in {'validate_body', 'validate_primitive_plan'}:
+            try:
+                candidate = (args.get('candidate') or self.candidate(args['candidate_id'])) if name == 'validate_body' else args
+                identity = dict(content_key=candidate_key(candidate))
+            except (ValueError, KeyError, TypeError):
+                # Invalid input must reach dispatch for its durable diagnostic.
+                identity = args
+        return self._key('query-cache', digest([name, identity, self.versions, sorted(self.permissions)]))
+
     def cached(self, call):
         if self.store.get('raw', self._key('tool', call['call_id'])) is not None:
             return True
         name, args = call['tool'], call['arguments']
-        key = self._key('query-cache', digest([name, args, self.versions, sorted(self.permissions)]))
+        key = self._cache_key(name, args)
         return name not in {'get_task_fact', 'get_diagnostics'} and self.store.get('raw', key) is not None
 
     def call(self, call, *, seconds_remaining=None):
@@ -316,20 +354,29 @@ class TeacherTools:
         identity = self._key('tool', call['call_id'])
         previous = self.store.get('raw', identity)
         if previous is not None:
+            if TOOL_POLICY[name]['permission'] not in self.permissions:
+                raise PermissionError('exploration tool is not authorized')
             if previous['call'] != call:
                 raise ConstraintError('call ID reused with different arguments', call_id=call['call_id'])
             return copy.deepcopy(previous['result'])
         self.store.append('raw', self._key('tool-request', call['call_id']), dict(scope=self.scope, call=call, training_eligible=False))
         # Scope includes the exact Workspace revision; versions and permissions
         # prevent replay across source/configuration changes. Facts may be live.
-        cache_key = self._key('query-cache', digest([name, args, self.versions, sorted(self.permissions)]))
+        cache_key = self._cache_key(name, args)
         cacheable = name not in {'get_task_fact', 'get_diagnostics'}
-        cached = self.store.get('raw', cache_key) if cacheable else None
+        cached = self.store.get('raw', cache_key) if cacheable and TOOL_POLICY[name]['permission'] in self.permissions else None
         if cached is not None:
+            if name == 'validate_body':
+                self.register_candidate(args.get('candidate') or self.candidate(args['candidate_id']))
+            elif name == 'validate_primitive_plan' and (cached['result'].get('data') or {}).get('preparation', {}).get('status') == 'PASS':
+                self.register_plan(args)
             result = copy.deepcopy(cached['result'])
             result['call_id'] = call['call_id']
+            candidate_id = args.get('candidate_id') or args.get('candidate', {}).get('candidate_id')
+            if candidate_id and result.get('data') and 'candidate_id' in result['data']:
+                result['data']['candidate_id'] = candidate_id
             self.store.append('raw', identity, dict(kind='teacher-tool-observation', scope=self.scope,
-                call=call, result=result, cache_hit=True, training_eligible=False))
+                call=call, result=result, candidate_id=candidate_id, cache_hit=True, cache_source=cache_key, charged_cost=dict(calls=0, units=0, seconds=0.0), training_eligible=False))
             return result
         started = time.monotonic()
         policy = TOOL_POLICY[name]
@@ -380,5 +427,5 @@ class TeacherTools:
             self.store.append('raw', cache_key, dict(result=result, training_eligible=False))
         candidate_id = args.get('candidate_id') or args.get('candidate', {}).get('candidate_id')
         self.store.append('raw', identity, dict(kind='teacher-tool-observation', scope=self.scope,
-            call=call, result=result, candidate_id=candidate_id, training_eligible=False))
+            call=call, result=result, candidate_id=candidate_id, cache_hit=False, charged_cost=copy.deepcopy(result['cost']), training_eligible=False))
         return result

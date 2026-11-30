@@ -74,15 +74,19 @@ class Client:
         spec = schema(task)
         if task == 'teacher_exploration_v012':
             from ..teacher_schema import exploration_schema
+            from ..teacher_candidates import available_candidate_ids, CANDIDATE_REFERENCE_GUIDANCE
             permitted = [row['function']['name'] for row in visible['exploration']['tools']]
             suggested = visible['exploration'].get('response_schema', {})
             allow_suggestions = 'response_schema' not in visible['exploration'] or any(branch.get('properties', {}).get('kind', {}).get('const') == 'primitive_suggestion'
                                     for branch in suggested.get('oneOf', []))
             spec = exploration_schema(permitted, allow_suggestions=allow_suggestions,
-                commit=visible['exploration'].get('mode') == 'COMMIT')
+                commit=visible['exploration'].get('mode') == 'COMMIT',
+                candidate_ids=available_candidate_ids(visible['exploration'].get('candidates', []), visible.get('active_target') or visible.get('root')))
             if suggested and spec != suggested:
                 raise ClientError('exploration response schema does not match the enabled tool menu')
         system = prompt(task)
+        if task == 'teacher_exploration_v012' and available_candidate_ids(visible['exploration'].get('candidates', []), visible.get('active_target') or visible.get('root')):
+            system += '\n' + CANDIDATE_REFERENCE_GUIDANCE
         transport_kind = "http" if self.transport is None else "http_fixture"
         endpoint = provider.get("base_url") or os.environ.get(provider.get("base_url_env", ""), "")
         model = provider.get("model") or os.environ.get(provider.get("model_env", ""), "UNKNOWN")
@@ -179,6 +183,8 @@ class Client:
                     value = dict(visible, exploration=dict(visible['exploration']))
                     value['exploration'].pop('response_schema', None)
                     value['exploration'].pop('tools', None)
+                    value['exploration']['enabled_tools'] = permitted
+                    value['exploration']['mode'] = visible['exploration'].get('mode', 'EXPLORE')
                     if mode == 'native_tools':
                         value['exploration']['history'] = []
                         envelopes = dict(spec, oneOf=[branch for branch in spec['oneOf'] if 'kind' in branch.get('properties', {})])
