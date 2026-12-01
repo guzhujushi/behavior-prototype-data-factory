@@ -1,0 +1,4028 @@
+{
+  "flatten": {
+    "argv": [
+      "-m",
+      "data_factory.reverse_translate",
+      "--input",
+      "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/reverse-pilot/inputs/flatten.py",
+      "--root",
+      "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/reverse-fix-20261130/pilot-cli-store-be75551b5651",
+      "--context",
+      "slice",
+      "--resume",
+      "fix-flatten"
+    ],
+    "output": {
+      "bundle_ref": "92ca55f06f0d4e2b652dd88719e0c85d3bbe76e2d7466537e12d382fbff66683",
+      "context": "slice",
+      "context_note": "dependency-safe slices selected: 1 component(s), 1 target(s)",
+      "coverage": {
+        "counts": {
+          "A": 0,
+          "E": 0,
+          "H": 0,
+          "P": 0,
+          "U0": 7
+        },
+        "explicit": 0.0,
+        "mapped": 0.0,
+        "total": 7
+      },
+      "inventory": {
+        "scopes": {
+          "scope:module": {
+            "kind": "module",
+            "line": 0,
+            "name": "top",
+            "parent": null,
+            "symbols": {
+              "flatten": {
+                "assigns": true,
+                "identity_status": "PASS",
+                "reads": false,
+                "role": "module",
+                "target": "scope:module/sym:flatten",
+                "value_status": "UNKNOWN"
+              }
+            }
+          },
+          "scope:module/flatten:1:0": {
+            "kind": "function",
+            "line": 1,
+            "name": "flatten",
+            "parent": "scope:module",
+            "symbols": {
+              "chain": {
+                "assigns": false,
+                "identity_status": "UNKNOWN",
+                "reads": true,
+                "role": "global_or_builtin",
+                "target": null,
+                "value_status": "UNKNOWN"
+              },
+              "list_of_lists": {
+                "assigns": false,
+                "identity_status": "PASS",
+                "reads": true,
+                "role": "parameter",
+                "target": "scope:module/flatten:1:0/sym:list_of_lists",
+                "value_status": "UNKNOWN"
+              }
+            }
+          }
+        },
+        "units": [
+          {
+            "boundary": "top-level-function",
+            "column": 0,
+            "decorators": [],
+            "end_column": 45,
+            "end_line": 10,
+            "line": 1,
+            "name": "flatten",
+            "selected": true,
+            "selection_status": "selected",
+            "signature": "list_of_lists"
+          }
+        ]
+      },
+      "mode": "static",
+      "requested_context": "slice",
+      "revision": "92ca55f06f0d4e2b652dd88719e0c85d3bbe76e2d7466537e12d382fbff66683",
+      "semantic": "NOT_RUN",
+      "slicing": {
+        "fallback": {
+          "reason": null,
+          "used": false
+        },
+        "filename": "selected-source.py",
+        "slices": [
+          {
+            "dependencies": [
+              {
+                "definition_range": null,
+                "kind": "unknown-global",
+                "name": "chain",
+                "reference_ranges": [
+                  {
+                    "column": 11,
+                    "end_column": 16,
+                    "end_line": 10,
+                    "file": "selected-source.py",
+                    "line": 10
+                  }
+                ],
+                "target": null
+              }
+            ],
+            "dependency_symbols": [
+              "chain"
+            ],
+            "ranges": [
+              {
+                "column": 0,
+                "end_column": 45,
+                "end_line": 10,
+                "file": "selected-source.py",
+                "line": 1
+              }
+            ],
+            "slice_id": "slice:4e23c492897e42e5",
+            "source_sha256": "e2fb8313d6ba54a5be8960c7be7833f2e6a7a8c83bb6dd12a5255666b79a9a3b",
+            "symbols": {
+              "fn:flatten": {
+                "free": [],
+                "globals": [
+                  {
+                    "assigned": false,
+                    "declared_global": false,
+                    "name": "chain",
+                    "referenced": true
+                  }
+                ],
+                "imports": [],
+                "locals": [],
+                "other": [],
+                "parameters": [
+                  {
+                    "assigned": false,
+                    "declared_global": false,
+                    "name": "list_of_lists",
+                    "referenced": true
+                  }
+                ]
+              }
+            },
+            "targets": [
+              "fn:flatten"
+            ]
+          }
+        ],
+        "status": "sliced",
+        "units": [
+          {
+            "boundary": "top-level-function",
+            "decorators": [],
+            "kind": "function",
+            "name": "flatten",
+            "qualified_name": "flatten",
+            "range": {
+              "column": 0,
+              "end_column": 45,
+              "end_line": 10,
+              "file": "selected-source.py",
+              "line": 1
+            },
+            "signature": "list_of_lists",
+            "symbols": {
+              "free": [],
+              "globals": [
+                {
+                  "assigned": false,
+                  "declared_global": false,
+                  "name": "chain",
+                  "referenced": true
+                }
+              ],
+              "imports": [],
+              "locals": [],
+              "other": [],
+              "parameters": [
+                {
+                  "assigned": false,
+                  "declared_global": false,
+                  "name": "list_of_lists",
+                  "referenced": true
+                }
+              ]
+            },
+            "translation": {
+              "reason": null,
+              "status": "supported"
+            }
+          }
+        ],
+        "unsupported": []
+      },
+      "syntax_coverage": {
+        "counts": {
+          "A": 0,
+          "E": 6,
+          "H": 0,
+          "P": 0,
+          "U0": 1
+        },
+        "explicit": 0.8571428571428571,
+        "mapped": 0.8571428571428571,
+        "scope": "AST mapping only; not validated semantic coverage",
+        "total": 7
+      },
+      "target_ids": [
+        "fn:flatten"
+      ],
+      "validation": {
+        "diagnostics": [
+          {
+            "dependencies": {
+              "bundle": "52b346cc1c61293723df6d722395a9b014e211ef428e05423096faaad2421c50",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:flatten": "28f6cf21bf5e67ec51d158aced995b8c2fd6f9ffe0ea064fe8b1124feebd7920",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:flatten",
+            "id": "check:3a4b3ad1da9eda9325973361:1",
+            "level": "L2",
+            "message": "no supported exact runtime domain for fn:flatten/sym:list_of_lists",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:flatten",
+            "obligation_id": "obligation:check:3a4b3ad1da9eda9325973361:1",
+            "observed": "UNKNOWN",
+            "rule_id": "TYPE.INPUT",
+            "span": {
+              "column": 0,
+              "end_column": 45,
+              "end_line": 10,
+              "file": "selected-source.py",
+              "line": 1
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "52b346cc1c61293723df6d722395a9b014e211ef428e05423096faaad2421c50",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:flatten": "28f6cf21bf5e67ec51d158aced995b8c2fd6f9ffe0ea064fe8b1124feebd7920",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:flatten",
+            "id": "check:0791826b2a34c333e798016d:1",
+            "level": "L3",
+            "message": "analysis-only Python statement: docstring: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:flatten/op:2:4",
+            "obligation_id": "obligation:check:0791826b2a34c333e798016d:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 4,
+              "end_column": 7,
+              "end_line": 9,
+              "file": "selected-source.py",
+              "line": 2
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "52b346cc1c61293723df6d722395a9b014e211ef428e05423096faaad2421c50",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:flatten": "28f6cf21bf5e67ec51d158aced995b8c2fd6f9ffe0ea064fe8b1124feebd7920",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:flatten",
+            "id": "check:890254a6168a9b6a99400753:1",
+            "level": "L3",
+            "message": "analysis-only Python operation: call: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:flatten/op:10:4",
+            "obligation_id": "obligation:check:890254a6168a9b6a99400753:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 4,
+              "end_column": 45,
+              "end_line": 10,
+              "file": "selected-source.py",
+              "line": 10
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "52b346cc1c61293723df6d722395a9b014e211ef428e05423096faaad2421c50",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:flatten": "28f6cf21bf5e67ec51d158aced995b8c2fd6f9ffe0ea064fe8b1124feebd7920",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:flatten",
+            "id": "check:8999fcc8a810fdef7fed48ab:1",
+            "level": "L2",
+            "message": "expected {'unknown': True}, observed {'unknown': True}",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:flatten/op:10:4",
+            "obligation_id": "obligation:check:8999fcc8a810fdef7fed48ab:1",
+            "observed": "UNKNOWN",
+            "rule_id": "TYPE.RETURN",
+            "span": {
+              "column": 4,
+              "end_column": 45,
+              "end_line": 10,
+              "file": "selected-source.py",
+              "line": 10
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "52b346cc1c61293723df6d722395a9b014e211ef428e05423096faaad2421c50",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:flatten": "28f6cf21bf5e67ec51d158aced995b8c2fd6f9ffe0ea064fe8b1124feebd7920",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:flatten",
+            "id": "check:1549a25c779fa2281cf83c7d:1",
+            "level": "L3",
+            "message": "shared-effect upper bound could not be established",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:flatten",
+            "obligation_id": "obligation:check:1549a25c779fa2281cf83c7d:1",
+            "observed": "UNKNOWN",
+            "rule_id": "EFFECT.BOUNDARY",
+            "span": {
+              "column": 0,
+              "end_column": 45,
+              "end_line": 10,
+              "file": "selected-source.py",
+              "line": 1
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "52b346cc1c61293723df6d722395a9b014e211ef428e05423096faaad2421c50",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:flatten": "28f6cf21bf5e67ec51d158aced995b8c2fd6f9ffe0ea064fe8b1124feebd7920",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:flatten",
+            "id": "check:1670f2a6558c01e944efb442:1",
+            "level": "L2",
+            "message": "local binding, control, type, interface and effect checks",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:flatten",
+            "obligation_id": "obligation:check:1670f2a6558c01e944efb442:1",
+            "observed": "UNKNOWN",
+            "rule_id": "FUNCTION.LOCAL",
+            "span": {
+              "column": 0,
+              "end_column": 45,
+              "end_line": 10,
+              "file": "selected-source.py",
+              "line": 1
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "52b346cc1c61293723df6d722395a9b014e211ef428e05423096faaad2421c50",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": null,
+            "id": "check:0ba92e4f249eba84491576db:1",
+            "level": "L4",
+            "message": "external integration and acceptance evidence is not ingested",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": null,
+            "obligation_id": "obligation:check:0ba92e4f249eba84491576db:1",
+            "observed": "UNKNOWN",
+            "rule_id": "EVIDENCE.INDEPENDENT",
+            "span": null,
+            "stage": "final",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          }
+        ],
+        "domain": "UNKNOWN",
+        "gates": {
+          "enter_behavior": "UNKNOWN",
+          "final_acceptance": "UNKNOWN",
+          "workspace_commit": "PASS"
+        },
+        "projection_ref": "d36bc2cebe7d8aaf8db383fc6db8f1bc82460f0fd00914477a973976ec4410a5",
+        "report_ref": "58696daf602e6ea5a867c124cdf053d400daa970fc5deeea20931a14a2083c7e",
+        "scope": "conservative kernel projection; analysis-only operations remain UNKNOWN",
+        "seconds": 0.06994610419496894,
+        "versions": {
+          "bundle": "52b346cc1c61293723df6d722395a9b014e211ef428e05423096faaad2421c50",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "function:fn:flatten": "28f6cf21bf5e67ec51d158aced995b8c2fd6f9ffe0ea064fe8b1124feebd7920",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "validator": "0.2.0"
+        }
+      }
+    },
+    "bundle": {
+      "bcs": {
+        "functions": {
+          "fn:flatten": {
+            "kind": "sync",
+            "name": "flatten",
+            "params": [
+              "fn:flatten/sym:list_of_lists"
+            ],
+            "returns": {
+              "unknown": true
+            },
+            "symbols": {
+              "fn:flatten/sym:list_of_lists": {
+                "name": "list_of_lists",
+                "type": {
+                  "unknown": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "bir": {
+        "fn:flatten": [
+          {
+            "id": "fn:flatten/op:2:4",
+            "op": "python",
+            "python": "docstring",
+            "semantics": "UNKNOWN",
+            "text": "Return an iterator flattening one level of nesting in a list of lists.\n\n        >>> list(flatten([[0, 1], [2, 3]]))\n        [0, 1, 2, 3]\n\n    See also :func:`collapse`, which can flatten multiple levels of nesting.\n\n    "
+          },
+          {
+            "id": "fn:flatten/op:10:4",
+            "op": "return",
+            "value": {
+              "args": [
+                {
+                  "ref": "fn:flatten/sym:list_of_lists"
+                }
+              ],
+              "candidate_result_type": {
+                "named": {
+                  "base": {
+                    "unknown": true
+                  },
+                  "id": "python.iterator"
+                }
+              },
+              "keywords": [],
+              "python": "call",
+              "resolution": "UNKNOWN: missing import; candidate based on spelling only",
+              "result_type": {
+                "unknown": true
+              },
+              "semantics": "UNKNOWN",
+              "target": "itertools.chain.from_iterable"
+            }
+          }
+        ]
+      },
+      "profile": "python-3.12",
+      "source_map": {
+        "fn:flatten": {
+          "column": 0,
+          "end_column": 45,
+          "end_line": 10,
+          "file": "selected-source.py",
+          "line": 1
+        },
+        "fn:flatten/op:10:4": {
+          "column": 4,
+          "end_column": 45,
+          "end_line": 10,
+          "file": "selected-source.py",
+          "line": 10
+        },
+        "fn:flatten/op:2:4": {
+          "column": 4,
+          "end_column": 7,
+          "end_line": 9,
+          "file": "selected-source.py",
+          "line": 2
+        },
+        "fn:flatten/sym:list_of_lists": {
+          "column": 12,
+          "end_column": 25,
+          "end_line": 1,
+          "file": "selected-source.py",
+          "line": 1
+        }
+      },
+      "version": "reverse-ast-1"
+    }
+  },
+  "chunked": {
+    "argv": [
+      "-m",
+      "data_factory.reverse_translate",
+      "--input",
+      "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/reverse-pilot/inputs/chunked.py",
+      "--root",
+      "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/reverse-fix-20261130/pilot-cli-store-be75551b5651",
+      "--context",
+      "slice",
+      "--resume",
+      "fix-chunked"
+    ],
+    "output": {
+      "bundle_ref": "545fad3abfd748b92582719379de4d6f0e24eb529de86af5bfce9296c549e01f",
+      "context": "slice",
+      "context_note": "dependency-safe slices selected: 1 component(s), 1 target(s)",
+      "coverage": {
+        "counts": {
+          "A": 0,
+          "E": 0,
+          "H": 0,
+          "P": 0,
+          "U0": 56
+        },
+        "explicit": 0.0,
+        "mapped": 0.0,
+        "total": 56
+      },
+      "inventory": {
+        "scopes": {
+          "scope:module": {
+            "kind": "module",
+            "line": 0,
+            "name": "top",
+            "parent": null,
+            "symbols": {
+              "chunked": {
+                "assigns": true,
+                "identity_status": "PASS",
+                "reads": false,
+                "role": "module",
+                "target": "scope:module/sym:chunked",
+                "value_status": "UNKNOWN"
+              }
+            }
+          },
+          "scope:module/chunked:1:0": {
+            "kind": "function",
+            "line": 1,
+            "name": "chunked",
+            "parent": "scope:module",
+            "symbols": {
+              "ValueError": {
+                "assigns": false,
+                "identity_status": "UNKNOWN",
+                "reads": true,
+                "role": "global_or_builtin",
+                "target": null,
+                "value_status": "UNKNOWN"
+              },
+              "iter": {
+                "assigns": false,
+                "identity_status": "UNKNOWN",
+                "reads": true,
+                "role": "global_or_builtin",
+                "target": null,
+                "value_status": "UNKNOWN"
+              },
+              "iterable": {
+                "assigns": false,
+                "identity_status": "PASS",
+                "reads": true,
+                "role": "parameter",
+                "target": "scope:module/chunked:1:0/sym:iterable",
+                "value_status": "UNKNOWN"
+              },
+              "iterator": {
+                "assigns": true,
+                "identity_status": "PASS",
+                "reads": true,
+                "role": "local",
+                "target": "scope:module/chunked:1:0/sym:iterator",
+                "value_status": "UNKNOWN"
+              },
+              "n": {
+                "assigns": false,
+                "identity_status": "PASS",
+                "reads": true,
+                "role": "parameter",
+                "target": "scope:module/chunked:1:0/sym:n",
+                "value_status": "UNKNOWN"
+              },
+              "partial": {
+                "assigns": false,
+                "identity_status": "UNKNOWN",
+                "reads": true,
+                "role": "global_or_builtin",
+                "target": null,
+                "value_status": "UNKNOWN"
+              },
+              "ret": {
+                "assigns": true,
+                "identity_status": "PASS",
+                "reads": true,
+                "role": "local",
+                "target": "scope:module/chunked:1:0/sym:ret",
+                "value_status": "UNKNOWN"
+              },
+              "strict": {
+                "assigns": false,
+                "identity_status": "PASS",
+                "reads": true,
+                "role": "parameter",
+                "target": "scope:module/chunked:1:0/sym:strict",
+                "value_status": "UNKNOWN"
+              },
+              "take": {
+                "assigns": false,
+                "identity_status": "UNKNOWN",
+                "reads": true,
+                "role": "global_or_builtin",
+                "target": null,
+                "value_status": "UNKNOWN"
+              }
+            }
+          },
+          "scope:module/chunked:1:0/ret:28:0": {
+            "kind": "function",
+            "line": 28,
+            "name": "ret",
+            "parent": "scope:module/chunked:1:0",
+            "symbols": {
+              "ValueError": {
+                "assigns": false,
+                "identity_status": "UNKNOWN",
+                "reads": true,
+                "role": "global_or_builtin",
+                "target": null,
+                "value_status": "UNKNOWN"
+              },
+              "chunk": {
+                "assigns": true,
+                "identity_status": "PASS",
+                "reads": true,
+                "role": "local",
+                "target": "scope:module/chunked:1:0/ret:28:0/sym:chunk",
+                "value_status": "UNKNOWN"
+              },
+              "iterator": {
+                "assigns": false,
+                "identity_status": "PASS",
+                "reads": true,
+                "role": "free",
+                "target": "scope:module/chunked:1:0/sym:iterator",
+                "value_status": "UNKNOWN"
+              },
+              "len": {
+                "assigns": false,
+                "identity_status": "UNKNOWN",
+                "reads": true,
+                "role": "global_or_builtin",
+                "target": null,
+                "value_status": "UNKNOWN"
+              },
+              "n": {
+                "assigns": false,
+                "identity_status": "PASS",
+                "reads": true,
+                "role": "free",
+                "target": "scope:module/chunked:1:0/sym:n",
+                "value_status": "UNKNOWN"
+              }
+            }
+          }
+        },
+        "units": [
+          {
+            "boundary": "top-level-function",
+            "column": 0,
+            "decorators": [],
+            "end_column": 23,
+            "end_line": 36,
+            "line": 1,
+            "name": "chunked",
+            "selected": true,
+            "selection_status": "selected",
+            "signature": "iterable, n, strict=False"
+          },
+          {
+            "boundary": "L0-only",
+            "column": 8,
+            "decorators": [],
+            "end_column": 27,
+            "end_line": 32,
+            "line": 28,
+            "name": "chunked.ret",
+            "selected": false,
+            "selection_status": "not_selected",
+            "signature": ""
+          }
+        ]
+      },
+      "mode": "static",
+      "requested_context": "slice",
+      "revision": "545fad3abfd748b92582719379de4d6f0e24eb529de86af5bfce9296c549e01f",
+      "semantic": "NOT_RUN",
+      "slicing": {
+        "fallback": {
+          "reason": null,
+          "used": false
+        },
+        "filename": "selected-source.py",
+        "slices": [
+          {
+            "dependencies": [
+              {
+                "definition_range": null,
+                "kind": "builtin",
+                "name": "ValueError",
+                "reference_ranges": [
+                  {
+                    "column": 14,
+                    "end_column": 24,
+                    "end_line": 21,
+                    "file": "selected-source.py",
+                    "line": 21
+                  },
+                  {
+                    "column": 18,
+                    "end_column": 28,
+                    "end_line": 26,
+                    "file": "selected-source.py",
+                    "line": 26
+                  },
+                  {
+                    "column": 26,
+                    "end_column": 36,
+                    "end_line": 31,
+                    "file": "selected-source.py",
+                    "line": 31
+                  }
+                ],
+                "target": null
+              },
+              {
+                "definition_range": null,
+                "kind": "builtin",
+                "name": "iter",
+                "reference_ranges": [
+                  {
+                    "column": 15,
+                    "end_column": 19,
+                    "end_line": 23,
+                    "file": "selected-source.py",
+                    "line": 23
+                  },
+                  {
+                    "column": 37,
+                    "end_column": 41,
+                    "end_line": 23,
+                    "file": "selected-source.py",
+                    "line": 23
+                  }
+                ],
+                "target": null
+              },
+              {
+                "definition_range": null,
+                "kind": "unknown-global",
+                "name": "partial",
+                "reference_ranges": [
+                  {
+                    "column": 20,
+                    "end_column": 27,
+                    "end_line": 23,
+                    "file": "selected-source.py",
+                    "line": 23
+                  }
+                ],
+                "target": null
+              },
+              {
+                "definition_range": null,
+                "kind": "unknown-global",
+                "name": "take",
+                "reference_ranges": [
+                  {
+                    "column": 28,
+                    "end_column": 32,
+                    "end_line": 23,
+                    "file": "selected-source.py",
+                    "line": 23
+                  }
+                ],
+                "target": null
+              }
+            ],
+            "dependency_symbols": [
+              "ValueError",
+              "iter",
+              "partial",
+              "take"
+            ],
+            "ranges": [
+              {
+                "column": 0,
+                "end_column": 23,
+                "end_line": 36,
+                "file": "selected-source.py",
+                "line": 1
+              }
+            ],
+            "slice_id": "slice:a3d2953404939566",
+            "source_sha256": "6a09a7c709df5abae4bf3b05ad36f9d13e7d4b1557a4f182a0cb0c1a27c320cc",
+            "symbols": {
+              "fn:chunked": {
+                "free": [],
+                "globals": [
+                  {
+                    "assigned": false,
+                    "declared_global": false,
+                    "name": "ValueError",
+                    "referenced": true
+                  },
+                  {
+                    "assigned": false,
+                    "declared_global": false,
+                    "name": "iter",
+                    "referenced": true
+                  },
+                  {
+                    "assigned": false,
+                    "declared_global": false,
+                    "name": "partial",
+                    "referenced": true
+                  },
+                  {
+                    "assigned": false,
+                    "declared_global": false,
+                    "name": "take",
+                    "referenced": true
+                  }
+                ],
+                "imports": [],
+                "locals": [
+                  {
+                    "assigned": true,
+                    "declared_global": false,
+                    "name": "iterator",
+                    "referenced": true
+                  },
+                  {
+                    "assigned": true,
+                    "declared_global": false,
+                    "name": "ret",
+                    "referenced": true
+                  }
+                ],
+                "other": [],
+                "parameters": [
+                  {
+                    "assigned": false,
+                    "declared_global": false,
+                    "name": "iterable",
+                    "referenced": true
+                  },
+                  {
+                    "assigned": false,
+                    "declared_global": false,
+                    "name": "n",
+                    "referenced": true
+                  },
+                  {
+                    "assigned": false,
+                    "declared_global": false,
+                    "name": "strict",
+                    "referenced": true
+                  }
+                ]
+              }
+            },
+            "targets": [
+              "fn:chunked"
+            ]
+          }
+        ],
+        "status": "sliced",
+        "units": [
+          {
+            "boundary": "top-level-function",
+            "decorators": [],
+            "kind": "function",
+            "name": "chunked",
+            "qualified_name": "chunked",
+            "range": {
+              "column": 0,
+              "end_column": 23,
+              "end_line": 36,
+              "file": "selected-source.py",
+              "line": 1
+            },
+            "signature": "iterable, n, strict=False",
+            "symbols": {
+              "free": [],
+              "globals": [
+                {
+                  "assigned": false,
+                  "declared_global": false,
+                  "name": "ValueError",
+                  "referenced": true
+                },
+                {
+                  "assigned": false,
+                  "declared_global": false,
+                  "name": "iter",
+                  "referenced": true
+                },
+                {
+                  "assigned": false,
+                  "declared_global": false,
+                  "name": "partial",
+                  "referenced": true
+                },
+                {
+                  "assigned": false,
+                  "declared_global": false,
+                  "name": "take",
+                  "referenced": true
+                }
+              ],
+              "imports": [],
+              "locals": [
+                {
+                  "assigned": true,
+                  "declared_global": false,
+                  "name": "iterator",
+                  "referenced": true
+                },
+                {
+                  "assigned": true,
+                  "declared_global": false,
+                  "name": "ret",
+                  "referenced": true
+                }
+              ],
+              "other": [],
+              "parameters": [
+                {
+                  "assigned": false,
+                  "declared_global": false,
+                  "name": "iterable",
+                  "referenced": true
+                },
+                {
+                  "assigned": false,
+                  "declared_global": false,
+                  "name": "n",
+                  "referenced": true
+                },
+                {
+                  "assigned": false,
+                  "declared_global": false,
+                  "name": "strict",
+                  "referenced": true
+                }
+              ]
+            },
+            "translation": {
+              "reason": null,
+              "status": "supported"
+            }
+          },
+          {
+            "boundary": "L0-only",
+            "decorators": [],
+            "kind": "nested-function",
+            "name": "chunked.ret",
+            "qualified_name": "chunked.ret",
+            "range": {
+              "column": 8,
+              "end_column": 27,
+              "end_line": 32,
+              "file": "selected-source.py",
+              "line": 28
+            },
+            "signature": "",
+            "translation": {
+              "reason": "current translator only lowers top-level functions",
+              "status": "unsupported"
+            }
+          }
+        ],
+        "unsupported": [
+          {
+            "boundary": "L0-only",
+            "kind": "nested-function",
+            "name": "chunked.ret",
+            "range": {
+              "column": 8,
+              "end_column": 27,
+              "end_line": 32,
+              "file": "selected-source.py",
+              "line": 28
+            },
+            "reason": "current translator only lowers top-level functions"
+          }
+        ]
+      },
+      "syntax_coverage": {
+        "counts": {
+          "A": 0,
+          "E": 38,
+          "H": 0,
+          "P": 0,
+          "U0": 18
+        },
+        "explicit": 0.6785714285714286,
+        "mapped": 0.6785714285714286,
+        "scope": "AST mapping only; not validated semantic coverage",
+        "total": 56
+      },
+      "target_ids": [
+        "fn:chunked"
+      ],
+      "validation": {
+        "diagnostics": [
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:14eee47a511db738bd3ba86d:1",
+            "level": "L2",
+            "message": "no supported exact runtime domain for fn:chunked/sym:iterable",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked",
+            "obligation_id": "obligation:check:14eee47a511db738bd3ba86d:1",
+            "observed": "UNKNOWN",
+            "rule_id": "TYPE.INPUT",
+            "span": {
+              "column": 0,
+              "end_column": 23,
+              "end_line": 36,
+              "file": "selected-source.py",
+              "line": 1
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:14eee47a511db738bd3ba86d:2",
+            "level": "L2",
+            "message": "no supported exact runtime domain for fn:chunked/sym:n",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked",
+            "obligation_id": "obligation:check:14eee47a511db738bd3ba86d:2",
+            "observed": "UNKNOWN",
+            "rule_id": "TYPE.INPUT",
+            "span": {
+              "column": 0,
+              "end_column": 23,
+              "end_line": 36,
+              "file": "selected-source.py",
+              "line": 1
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:14eee47a511db738bd3ba86d:3",
+            "level": "L2",
+            "message": "no supported exact runtime domain for fn:chunked/sym:strict",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked",
+            "obligation_id": "obligation:check:14eee47a511db738bd3ba86d:3",
+            "observed": "UNKNOWN",
+            "rule_id": "TYPE.INPUT",
+            "span": {
+              "column": 0,
+              "end_column": 23,
+              "end_line": 36,
+              "file": "selected-source.py",
+              "line": 1
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:d06f4da9df2feb05a113c5ab:1",
+            "level": "L3",
+            "message": "definition-time defaults and parameter modes require semantic support: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked/signature-analysis",
+            "obligation_id": "obligation:check:d06f4da9df2feb05a113c5ab:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": null,
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:55aa89434f7ee1ea4ca76ccf:1",
+            "level": "L3",
+            "message": "analysis-only Python statement: docstring: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked/op:2:4",
+            "obligation_id": "obligation:check:55aa89434f7ee1ea4ca76ccf:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 4,
+              "end_column": 7,
+              "end_line": 19,
+              "file": "selected-source.py",
+              "line": 2
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:8998b7791b54bb8e2036ff67:1",
+            "level": "L3",
+            "message": "analysis-only Python operation: compare: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked/op:20:4",
+            "obligation_id": "obligation:check:8998b7791b54bb8e2036ff67:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 4,
+              "end_column": 48,
+              "end_line": 21,
+              "file": "selected-source.py",
+              "line": 20
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:8998b7791b54bb8e2036ff67:2",
+            "level": "L3",
+            "message": "lt: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked/op:20:4",
+            "obligation_id": "obligation:check:8998b7791b54bb8e2036ff67:2",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 4,
+              "end_column": 48,
+              "end_line": 21,
+              "file": "selected-source.py",
+              "line": 20
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:8998b7791b54bb8e2036ff67:3",
+            "level": "L3",
+            "message": "truth test: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked/op:20:4",
+            "obligation_id": "obligation:check:8998b7791b54bb8e2036ff67:3",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 4,
+              "end_column": 48,
+              "end_line": 21,
+              "file": "selected-source.py",
+              "line": 20
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:8998b7791b54bb8e2036ff67:4",
+            "level": "L3",
+            "message": "truth test: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked/op:20:4",
+            "obligation_id": "obligation:check:8998b7791b54bb8e2036ff67:4",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 4,
+              "end_column": 48,
+              "end_line": 21,
+              "file": "selected-source.py",
+              "line": 20
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:da8a85c9f8cfd3d39694aa3e:1",
+            "level": "L3",
+            "message": "analysis-only Python statement: raise: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked/op:21:8",
+            "obligation_id": "obligation:check:da8a85c9f8cfd3d39694aa3e:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 8,
+              "end_column": 48,
+              "end_line": 21,
+              "file": "selected-source.py",
+              "line": 21
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:96ccead2fe1fe67550383e4e:1",
+            "level": "L3",
+            "message": "analysis-only Python operation: call: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked/op:23:4",
+            "obligation_id": "obligation:check:96ccead2fe1fe67550383e4e:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 4,
+              "end_column": 57,
+              "end_line": 23,
+              "file": "selected-source.py",
+              "line": 23
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:0193c8adb268d1fde49e763c:1",
+            "level": "L2",
+            "message": "binding fn:chunked/sym:iterator",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked/op:23:4",
+            "obligation_id": "obligation:check:0193c8adb268d1fde49e763c:1",
+            "observed": "UNKNOWN",
+            "rule_id": "TYPE.ASSIGN",
+            "span": {
+              "column": 4,
+              "end_column": 57,
+              "end_line": 23,
+              "file": "selected-source.py",
+              "line": 23
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:d7ed302328db77233380393c:1",
+            "level": "L3",
+            "message": "truth test: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked/op:24:4",
+            "obligation_id": "obligation:check:d7ed302328db77233380393c:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 4,
+              "end_column": 23,
+              "end_line": 36,
+              "file": "selected-source.py",
+              "line": 24
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:cb5a1051ace42d63299664e0:1",
+            "level": "L3",
+            "message": "analysis-only Python operation: compare: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked/op:25:8",
+            "obligation_id": "obligation:check:cb5a1051ace42d63299664e0:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 8,
+              "end_column": 74,
+              "end_line": 26,
+              "file": "selected-source.py",
+              "line": 25
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:cb5a1051ace42d63299664e0:2",
+            "level": "L3",
+            "message": "truth test: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked/op:25:8",
+            "obligation_id": "obligation:check:cb5a1051ace42d63299664e0:2",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 8,
+              "end_column": 74,
+              "end_line": 26,
+              "file": "selected-source.py",
+              "line": 25
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:38625b656a9756e372b91c83:1",
+            "level": "L3",
+            "message": "analysis-only Python statement: raise: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked/op:26:12",
+            "obligation_id": "obligation:check:38625b656a9756e372b91c83:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 12,
+              "end_column": 74,
+              "end_line": 26,
+              "file": "selected-source.py",
+              "line": 26
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:5905a92cd541a6445d86cc98:1",
+            "level": "L3",
+            "message": "FunctionDef: nested function requires closure/cell and definition-time binding model: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked/op:28:8",
+            "obligation_id": "obligation:check:5905a92cd541a6445d86cc98:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 8,
+              "end_column": 27,
+              "end_line": 32,
+              "file": "selected-source.py",
+              "line": 28
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:3eef8d963da577881dc446d0:1",
+            "level": "L3",
+            "message": "callable: dynamic __call__ or unresolved function: ret: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked/op:34:8",
+            "obligation_id": "obligation:check:3eef8d963da577881dc446d0:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 8,
+              "end_column": 20,
+              "end_line": 34,
+              "file": "selected-source.py",
+              "line": 34
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:03ac29209898731e520facdb:1",
+            "level": "L2",
+            "message": "expected {'unknown': True}, observed {'unknown': True}",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked/op:34:8",
+            "obligation_id": "obligation:check:03ac29209898731e520facdb:1",
+            "observed": "UNKNOWN",
+            "rule_id": "TYPE.RETURN",
+            "span": {
+              "column": 8,
+              "end_column": 20,
+              "end_line": 34,
+              "file": "selected-source.py",
+              "line": 34
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:a13f3d17848fea1b2d81b1bf:1",
+            "level": "L2",
+            "message": "expected {'unknown': True}, observed {'unknown': True}",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked/op:36:8",
+            "obligation_id": "obligation:check:a13f3d17848fea1b2d81b1bf:1",
+            "observed": "UNKNOWN",
+            "rule_id": "TYPE.RETURN",
+            "span": {
+              "column": 8,
+              "end_column": 23,
+              "end_line": 36,
+              "file": "selected-source.py",
+              "line": 36
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:0e2272acbf0f853044b4eccd:1",
+            "level": "L3",
+            "message": "shared-effect upper bound could not be established",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked",
+            "obligation_id": "obligation:check:0e2272acbf0f853044b4eccd:1",
+            "observed": "UNKNOWN",
+            "rule_id": "EFFECT.BOUNDARY",
+            "span": {
+              "column": 0,
+              "end_column": 23,
+              "end_line": 36,
+              "file": "selected-source.py",
+              "line": 1
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:chunked",
+            "id": "check:c09adef944e4f831150e7bab:1",
+            "level": "L2",
+            "message": "local binding, control, type, interface and effect checks",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:chunked",
+            "obligation_id": "obligation:check:c09adef944e4f831150e7bab:1",
+            "observed": "UNKNOWN",
+            "rule_id": "FUNCTION.LOCAL",
+            "span": {
+              "column": 0,
+              "end_column": 23,
+              "end_line": 36,
+              "file": "selected-source.py",
+              "line": 1
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": null,
+            "id": "check:0ba92e4f249eba84491576db:1",
+            "level": "L4",
+            "message": "external integration and acceptance evidence is not ingested",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": null,
+            "obligation_id": "obligation:check:0ba92e4f249eba84491576db:1",
+            "observed": "UNKNOWN",
+            "rule_id": "EVIDENCE.INDEPENDENT",
+            "span": null,
+            "stage": "final",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          }
+        ],
+        "domain": "UNKNOWN",
+        "gates": {
+          "enter_behavior": "UNKNOWN",
+          "final_acceptance": "UNKNOWN",
+          "workspace_commit": "PASS"
+        },
+        "projection_ref": "8b607e4a4d6e1c7bf303a14b7048fc3a690811ae0e0603f1baf6d08a59fd0c49",
+        "report_ref": "755ef873d353aac979a5ae5b729670db684d79ce06a4f49b5fe95b50638ed415",
+        "scope": "conservative kernel projection; analysis-only operations remain UNKNOWN",
+        "seconds": 0.06174149503931403,
+        "versions": {
+          "bundle": "1f45ac76bb1a6051db3295c5491da6e71b9b67648ad26f5fb4eea7b4b14093f2",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "function:fn:chunked": "2225845c2b6ae6439d6c1868f51e938a7145ae97cbcea8def30e6180d219d1d5",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "validator": "0.2.0"
+        }
+      }
+    },
+    "bundle": {
+      "bcs": {
+        "functions": {
+          "fn:chunked": {
+            "kind": "sync",
+            "name": "chunked",
+            "params": [
+              "fn:chunked/sym:iterable",
+              "fn:chunked/sym:n",
+              "fn:chunked/sym:strict"
+            ],
+            "returns": {
+              "unknown": true
+            },
+            "signature": [
+              {
+                "mode": "positional",
+                "parameter": "fn:chunked/sym:iterable"
+              },
+              {
+                "mode": "positional",
+                "parameter": "fn:chunked/sym:n"
+              },
+              {
+                "default": {
+                  "const": false
+                },
+                "default_type": {
+                  "builtin": "bool"
+                },
+                "mode": "positional",
+                "parameter": "fn:chunked/sym:strict"
+              }
+            ],
+            "symbols": {
+              "fn:chunked/sym:iterable": {
+                "name": "iterable",
+                "type": {
+                  "unknown": true
+                }
+              },
+              "fn:chunked/sym:iterator": {
+                "name": "iterator",
+                "type": {
+                  "named": {
+                    "base": {
+                      "unknown": true
+                    },
+                    "id": "python.iterator"
+                  }
+                }
+              },
+              "fn:chunked/sym:n": {
+                "name": "n",
+                "type": {
+                  "unknown": true
+                }
+              },
+              "fn:chunked/sym:ret": {
+                "name": "ret",
+                "type": {
+                  "unknown": true
+                }
+              },
+              "fn:chunked/sym:strict": {
+                "name": "strict",
+                "type": {
+                  "unknown": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "bir": {
+        "fn:chunked": [
+          {
+            "id": "fn:chunked/op:2:4",
+            "op": "python",
+            "python": "docstring",
+            "semantics": "UNKNOWN",
+            "text": "Break *iterable* into lists of length *n*:\n\n        >>> list(chunked([1, 2, 3, 4, 5, 6], 3))\n        [[1, 2, 3], [4, 5, 6]]\n\n    By the default, the last yielded list will have fewer than *n* elements\n    if the length of *iterable* is not divisible by *n*:\n\n        >>> list(chunked([1, 2, 3, 4, 5, 6, 7, 8], 3))\n        [[1, 2, 3], [4, 5, 6], [7, 8]]\n\n    To use a fill-in value instead, see the :func:`grouper` recipe.\n\n    If the length of *iterable* is not divisible by *n* and *strict* is\n    ``True``, then ``ValueError`` will be raised before the last\n    list is yielded.\n\n    "
+          },
+          {
+            "cond": {
+              "args": [
+                {
+                  "operands": [
+                    {
+                      "ref": "fn:chunked/sym:n"
+                    },
+                    {
+                      "const": null
+                    }
+                  ],
+                  "operators": [
+                    "IsNot"
+                  ],
+                  "python": "compare",
+                  "result_type": {
+                    "builtin": "bool"
+                  },
+                  "semantics": "UNKNOWN"
+                },
+                {
+                  "args": [
+                    {
+                      "ref": "fn:chunked/sym:n"
+                    },
+                    {
+                      "const": 0
+                    }
+                  ],
+                  "expr": "lt"
+                }
+              ],
+              "expr": "and"
+            },
+            "else": [],
+            "id": "fn:chunked/op:20:4",
+            "op": "branch",
+            "then": [
+              {
+                "cause": {
+                  "const": null
+                },
+                "exception": {
+                  "args": [
+                    {
+                      "const": "n must be at least 0"
+                    }
+                  ],
+                  "candidate_result_type": {
+                    "unknown": true
+                  },
+                  "keywords": [],
+                  "python": "call",
+                  "resolution": "builtin",
+                  "result_type": {
+                    "unknown": true
+                  },
+                  "semantics": "UNKNOWN",
+                  "target": "builtins.ValueError"
+                },
+                "id": "fn:chunked/op:21:8",
+                "op": "python",
+                "python": "raise",
+                "semantics": "UNKNOWN"
+              }
+            ]
+          },
+          {
+            "id": "fn:chunked/op:23:4",
+            "op": "assign",
+            "target": "fn:chunked/sym:iterator",
+            "value": {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "name": "take",
+                      "python": "global",
+                      "reason": "binding/value not established; identity may matter",
+                      "semantics": "UNKNOWN"
+                    },
+                    {
+                      "ref": "fn:chunked/sym:n"
+                    },
+                    {
+                      "args": [
+                        {
+                          "ref": "fn:chunked/sym:iterable"
+                        }
+                      ],
+                      "candidate_result_type": {
+                        "named": {
+                          "base": {
+                            "unknown": true
+                          },
+                          "id": "python.iterator"
+                        }
+                      },
+                      "keywords": [],
+                      "python": "call",
+                      "resolution": "builtin",
+                      "result_type": {
+                        "named": {
+                          "base": {
+                            "unknown": true
+                          },
+                          "id": "python.iterator"
+                        }
+                      },
+                      "semantics": "UNKNOWN",
+                      "target": "builtins.iter"
+                    }
+                  ],
+                  "candidate_result_type": {
+                    "unknown": true
+                  },
+                  "keywords": [],
+                  "python": "call",
+                  "resolution": "UNKNOWN: missing import; candidate based on spelling only",
+                  "result_type": {
+                    "unknown": true
+                  },
+                  "semantics": "UNKNOWN",
+                  "target": "functools.partial"
+                },
+                {
+                  "args": [],
+                  "expr": "list"
+                }
+              ],
+              "candidate_result_type": {
+                "named": {
+                  "base": {
+                    "unknown": true
+                  },
+                  "id": "python.iterator"
+                }
+              },
+              "keywords": [],
+              "python": "call",
+              "resolution": "builtin",
+              "result_type": {
+                "named": {
+                  "base": {
+                    "unknown": true
+                  },
+                  "id": "python.iterator"
+                }
+              },
+              "semantics": "UNKNOWN",
+              "target": "builtins.iter"
+            }
+          },
+          {
+            "cond": {
+              "ref": "fn:chunked/sym:strict"
+            },
+            "else": [
+              {
+                "id": "fn:chunked/op:36:8",
+                "op": "return",
+                "value": {
+                  "ref": "fn:chunked/sym:iterator"
+                }
+              }
+            ],
+            "id": "fn:chunked/op:24:4",
+            "op": "branch",
+            "then": [
+              {
+                "cond": {
+                  "operands": [
+                    {
+                      "ref": "fn:chunked/sym:n"
+                    },
+                    {
+                      "const": null
+                    }
+                  ],
+                  "operators": [
+                    "Is"
+                  ],
+                  "python": "compare",
+                  "result_type": {
+                    "builtin": "bool"
+                  },
+                  "semantics": "UNKNOWN"
+                },
+                "else": [],
+                "id": "fn:chunked/op:25:8",
+                "op": "branch",
+                "then": [
+                  {
+                    "cause": {
+                      "const": null
+                    },
+                    "exception": {
+                      "args": [
+                        {
+                          "const": "n must not be None when using strict mode."
+                        }
+                      ],
+                      "candidate_result_type": {
+                        "unknown": true
+                      },
+                      "keywords": [],
+                      "python": "call",
+                      "resolution": "builtin",
+                      "result_type": {
+                        "unknown": true
+                      },
+                      "semantics": "UNKNOWN",
+                      "target": "builtins.ValueError"
+                    },
+                    "id": "fn:chunked/op:26:12",
+                    "op": "python",
+                    "python": "raise",
+                    "semantics": "UNKNOWN"
+                  }
+                ]
+              },
+              {
+                "id": "fn:chunked/op:28:8",
+                "op": "unsupported",
+                "reason": "FunctionDef: nested function requires closure/cell and definition-time binding model",
+                "source": "def ret():\n    for chunk in iterator:\n        if len(chunk) != n:\n            raise ValueError('iterable is not divisible by n.')\n        yield chunk"
+              },
+              {
+                "id": "fn:chunked/op:34:8",
+                "op": "return",
+                "value": {
+                  "details": {
+                    "args": [],
+                    "callee": "ret",
+                    "keywords": [],
+                    "python": "call",
+                    "semantics": "UNKNOWN"
+                  },
+                  "unsupported": "callable: dynamic __call__ or unresolved function: ret"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "profile": "python-3.12",
+      "source_map": {
+        "fn:chunked": {
+          "column": 0,
+          "end_column": 23,
+          "end_line": 36,
+          "file": "selected-source.py",
+          "line": 1
+        },
+        "fn:chunked/op:20:4": {
+          "column": 4,
+          "end_column": 48,
+          "end_line": 21,
+          "file": "selected-source.py",
+          "line": 20
+        },
+        "fn:chunked/op:21:8": {
+          "column": 8,
+          "end_column": 48,
+          "end_line": 21,
+          "file": "selected-source.py",
+          "line": 21
+        },
+        "fn:chunked/op:23:4": {
+          "column": 4,
+          "end_column": 57,
+          "end_line": 23,
+          "file": "selected-source.py",
+          "line": 23
+        },
+        "fn:chunked/op:24:4": {
+          "column": 4,
+          "end_column": 23,
+          "end_line": 36,
+          "file": "selected-source.py",
+          "line": 24
+        },
+        "fn:chunked/op:25:8": {
+          "column": 8,
+          "end_column": 74,
+          "end_line": 26,
+          "file": "selected-source.py",
+          "line": 25
+        },
+        "fn:chunked/op:26:12": {
+          "column": 12,
+          "end_column": 74,
+          "end_line": 26,
+          "file": "selected-source.py",
+          "line": 26
+        },
+        "fn:chunked/op:28:8": {
+          "column": 8,
+          "end_column": 27,
+          "end_line": 32,
+          "file": "selected-source.py",
+          "line": 28
+        },
+        "fn:chunked/op:2:4": {
+          "column": 4,
+          "end_column": 7,
+          "end_line": 19,
+          "file": "selected-source.py",
+          "line": 2
+        },
+        "fn:chunked/op:34:8": {
+          "column": 8,
+          "end_column": 20,
+          "end_line": 34,
+          "file": "selected-source.py",
+          "line": 34
+        },
+        "fn:chunked/op:36:8": {
+          "column": 8,
+          "end_column": 23,
+          "end_line": 36,
+          "file": "selected-source.py",
+          "line": 36
+        },
+        "fn:chunked/sym:iterable": {
+          "column": 12,
+          "end_column": 20,
+          "end_line": 1,
+          "file": "selected-source.py",
+          "line": 1
+        },
+        "fn:chunked/sym:iterator": {
+          "column": 4,
+          "end_column": 12,
+          "end_line": 23,
+          "file": "selected-source.py",
+          "line": 23
+        },
+        "fn:chunked/sym:n": {
+          "column": 22,
+          "end_column": 23,
+          "end_line": 1,
+          "file": "selected-source.py",
+          "line": 1
+        },
+        "fn:chunked/sym:strict": {
+          "column": 25,
+          "end_column": 31,
+          "end_line": 1,
+          "file": "selected-source.py",
+          "line": 1
+        }
+      },
+      "version": "reverse-ast-1"
+    }
+  },
+  "first": {
+    "argv": [
+      "-m",
+      "data_factory.reverse_translate",
+      "--input",
+      "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/reverse-pilot/inputs/first.py",
+      "--root",
+      "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/reverse-fix-20261130/pilot-cli-store-be75551b5651",
+      "--context",
+      "slice",
+      "--resume",
+      "fix-first"
+    ],
+    "output": {
+      "bundle_ref": "86ec8ae3a7af03ca03a529538928f6d6e8ec8e831fbfbba40e1ea36049348d62",
+      "context": "slice",
+      "context_note": "dependency-safe slices selected: 1 component(s), 1 target(s)",
+      "coverage": {
+        "counts": {
+          "A": 0,
+          "E": 0,
+          "H": 0,
+          "P": 0,
+          "U0": 16
+        },
+        "explicit": 0.0,
+        "mapped": 0.0,
+        "total": 16
+      },
+      "inventory": {
+        "scopes": {
+          "scope:module": {
+            "kind": "module",
+            "line": 0,
+            "name": "top",
+            "parent": null,
+            "symbols": {
+              "_marker": {
+                "assigns": false,
+                "identity_status": "UNKNOWN",
+                "reads": true,
+                "role": "module",
+                "target": null,
+                "value_status": "UNKNOWN"
+              },
+              "first": {
+                "assigns": true,
+                "identity_status": "PASS",
+                "reads": false,
+                "role": "module",
+                "target": "scope:module/sym:first",
+                "value_status": "UNKNOWN"
+              }
+            }
+          },
+          "scope:module/first:1:0": {
+            "kind": "function",
+            "line": 1,
+            "name": "first",
+            "parent": "scope:module",
+            "symbols": {
+              "ValueError": {
+                "assigns": false,
+                "identity_status": "UNKNOWN",
+                "reads": true,
+                "role": "global_or_builtin",
+                "target": null,
+                "value_status": "UNKNOWN"
+              },
+              "_marker": {
+                "assigns": false,
+                "identity_status": "UNKNOWN",
+                "reads": true,
+                "role": "global_or_builtin",
+                "target": null,
+                "value_status": "UNKNOWN"
+              },
+              "default": {
+                "assigns": false,
+                "identity_status": "PASS",
+                "reads": true,
+                "role": "parameter",
+                "target": "scope:module/first:1:0/sym:default",
+                "value_status": "UNKNOWN"
+              },
+              "item": {
+                "assigns": true,
+                "identity_status": "PASS",
+                "reads": true,
+                "role": "local",
+                "target": "scope:module/first:1:0/sym:item",
+                "value_status": "UNKNOWN"
+              },
+              "iterable": {
+                "assigns": false,
+                "identity_status": "PASS",
+                "reads": true,
+                "role": "parameter",
+                "target": "scope:module/first:1:0/sym:iterable",
+                "value_status": "UNKNOWN"
+              }
+            }
+          }
+        },
+        "units": [
+          {
+            "boundary": "top-level-function",
+            "column": 0,
+            "decorators": [],
+            "end_column": 18,
+            "end_line": 25,
+            "line": 1,
+            "name": "first",
+            "selected": true,
+            "selection_status": "selected",
+            "signature": "iterable, default=_marker"
+          }
+        ]
+      },
+      "mode": "static",
+      "requested_context": "slice",
+      "revision": "86ec8ae3a7af03ca03a529538928f6d6e8ec8e831fbfbba40e1ea36049348d62",
+      "semantic": "NOT_RUN",
+      "slicing": {
+        "fallback": {
+          "reason": null,
+          "used": false
+        },
+        "filename": "selected-source.py",
+        "slices": [
+          {
+            "dependencies": [
+              {
+                "definition_range": null,
+                "kind": "builtin",
+                "name": "ValueError",
+                "reference_ranges": [
+                  {
+                    "column": 14,
+                    "end_column": 24,
+                    "end_line": 21,
+                    "file": "selected-source.py",
+                    "line": 21
+                  }
+                ],
+                "target": null
+              },
+              {
+                "definition_range": null,
+                "kind": "unknown-global",
+                "name": "_marker",
+                "reference_ranges": [
+                  {
+                    "column": 28,
+                    "end_column": 35,
+                    "end_line": 1,
+                    "file": "selected-source.py",
+                    "line": 1
+                  },
+                  {
+                    "column": 18,
+                    "end_column": 25,
+                    "end_line": 20,
+                    "file": "selected-source.py",
+                    "line": 20
+                  }
+                ],
+                "target": null
+              }
+            ],
+            "dependency_symbols": [
+              "ValueError",
+              "_marker"
+            ],
+            "ranges": [
+              {
+                "column": 0,
+                "end_column": 18,
+                "end_line": 25,
+                "file": "selected-source.py",
+                "line": 1
+              }
+            ],
+            "slice_id": "slice:fefed2b7bcaa55bd",
+            "source_sha256": "3f0f831ee19aa135d8072f96ab6aa02a2f0f641edff3182bca59801b00358238",
+            "symbols": {
+              "fn:first": {
+                "free": [],
+                "globals": [
+                  {
+                    "assigned": false,
+                    "declared_global": false,
+                    "name": "ValueError",
+                    "referenced": true
+                  },
+                  {
+                    "assigned": false,
+                    "declared_global": false,
+                    "name": "_marker",
+                    "referenced": true
+                  }
+                ],
+                "imports": [],
+                "locals": [
+                  {
+                    "assigned": true,
+                    "declared_global": false,
+                    "name": "item",
+                    "referenced": true
+                  }
+                ],
+                "other": [],
+                "parameters": [
+                  {
+                    "assigned": false,
+                    "declared_global": false,
+                    "name": "default",
+                    "referenced": true
+                  },
+                  {
+                    "assigned": false,
+                    "declared_global": false,
+                    "name": "iterable",
+                    "referenced": true
+                  }
+                ]
+              }
+            },
+            "targets": [
+              "fn:first"
+            ]
+          }
+        ],
+        "status": "sliced",
+        "units": [
+          {
+            "boundary": "top-level-function",
+            "decorators": [],
+            "kind": "function",
+            "name": "first",
+            "qualified_name": "first",
+            "range": {
+              "column": 0,
+              "end_column": 18,
+              "end_line": 25,
+              "file": "selected-source.py",
+              "line": 1
+            },
+            "signature": "iterable, default=_marker",
+            "symbols": {
+              "free": [],
+              "globals": [
+                {
+                  "assigned": false,
+                  "declared_global": false,
+                  "name": "ValueError",
+                  "referenced": true
+                },
+                {
+                  "assigned": false,
+                  "declared_global": false,
+                  "name": "_marker",
+                  "referenced": true
+                }
+              ],
+              "imports": [],
+              "locals": [
+                {
+                  "assigned": true,
+                  "declared_global": false,
+                  "name": "item",
+                  "referenced": true
+                }
+              ],
+              "other": [],
+              "parameters": [
+                {
+                  "assigned": false,
+                  "declared_global": false,
+                  "name": "default",
+                  "referenced": true
+                },
+                {
+                  "assigned": false,
+                  "declared_global": false,
+                  "name": "iterable",
+                  "referenced": true
+                }
+              ]
+            },
+            "translation": {
+              "reason": null,
+              "status": "supported"
+            }
+          }
+        ],
+        "unsupported": []
+      },
+      "syntax_coverage": {
+        "counts": {
+          "A": 0,
+          "E": 16,
+          "H": 0,
+          "P": 0,
+          "U0": 0
+        },
+        "explicit": 1.0,
+        "mapped": 1.0,
+        "scope": "AST mapping only; not validated semantic coverage",
+        "total": 16
+      },
+      "target_ids": [
+        "fn:first"
+      ],
+      "validation": {
+        "diagnostics": [
+          {
+            "dependencies": {
+              "bundle": "375fb026873c457012d5ec0f39296b6e8f8afa2b37fc0db46182564a01e95ec4",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:first": "bb82509d266ca2189fcadd52d4c3cb5eeca009da41b4fe1f6458953ff00ff51d",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:first",
+            "id": "check:3f043f383e758b87ceee012e:1",
+            "level": "L2",
+            "message": "no supported exact runtime domain for fn:first/sym:iterable",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:first",
+            "obligation_id": "obligation:check:3f043f383e758b87ceee012e:1",
+            "observed": "UNKNOWN",
+            "rule_id": "TYPE.INPUT",
+            "span": {
+              "column": 0,
+              "end_column": 18,
+              "end_line": 25,
+              "file": "selected-source.py",
+              "line": 1
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "375fb026873c457012d5ec0f39296b6e8f8afa2b37fc0db46182564a01e95ec4",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:first": "bb82509d266ca2189fcadd52d4c3cb5eeca009da41b4fe1f6458953ff00ff51d",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:first",
+            "id": "check:3f043f383e758b87ceee012e:2",
+            "level": "L2",
+            "message": "no supported exact runtime domain for fn:first/sym:default",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:first",
+            "obligation_id": "obligation:check:3f043f383e758b87ceee012e:2",
+            "observed": "UNKNOWN",
+            "rule_id": "TYPE.INPUT",
+            "span": {
+              "column": 0,
+              "end_column": 18,
+              "end_line": 25,
+              "file": "selected-source.py",
+              "line": 1
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "375fb026873c457012d5ec0f39296b6e8f8afa2b37fc0db46182564a01e95ec4",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:first": "bb82509d266ca2189fcadd52d4c3cb5eeca009da41b4fe1f6458953ff00ff51d",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:first",
+            "id": "check:7a6d925c21ae7e586dfd9cb9:1",
+            "level": "L3",
+            "message": "definition-time defaults and parameter modes require semantic support: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:first/signature-analysis",
+            "obligation_id": "obligation:check:7a6d925c21ae7e586dfd9cb9:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": null,
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "375fb026873c457012d5ec0f39296b6e8f8afa2b37fc0db46182564a01e95ec4",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:first": "bb82509d266ca2189fcadd52d4c3cb5eeca009da41b4fe1f6458953ff00ff51d",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:first",
+            "id": "check:4d39157a21d87344d2352e45:1",
+            "level": "L3",
+            "message": "analysis-only Python statement: docstring: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:first/op:2:4",
+            "obligation_id": "obligation:check:4d39157a21d87344d2352e45:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 4,
+              "end_column": 7,
+              "end_line": 17,
+              "file": "selected-source.py",
+              "line": 2
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "375fb026873c457012d5ec0f39296b6e8f8afa2b37fc0db46182564a01e95ec4",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:first": "bb82509d266ca2189fcadd52d4c3cb5eeca009da41b4fe1f6458953ff00ff51d",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:first",
+            "id": "check:1abb0126919956f3b9b1afbe:1",
+            "level": "L3",
+            "message": "iteration outside homogeneous exact-int sequence: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:first/op:18:4",
+            "obligation_id": "obligation:check:1abb0126919956f3b9b1afbe:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 4,
+              "end_column": 19,
+              "end_line": 19,
+              "file": "selected-source.py",
+              "line": 18
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "375fb026873c457012d5ec0f39296b6e8f8afa2b37fc0db46182564a01e95ec4",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:first": "bb82509d266ca2189fcadd52d4c3cb5eeca009da41b4fe1f6458953ff00ff51d",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:first",
+            "id": "check:9edc6abcf674094e4bd21d42:1",
+            "level": "L2",
+            "message": "expected {'unknown': True}, observed {'unknown': True}",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:first/op:19:8",
+            "obligation_id": "obligation:check:9edc6abcf674094e4bd21d42:1",
+            "observed": "UNKNOWN",
+            "rule_id": "TYPE.RETURN",
+            "span": {
+              "column": 8,
+              "end_column": 19,
+              "end_line": 19,
+              "file": "selected-source.py",
+              "line": 19
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "375fb026873c457012d5ec0f39296b6e8f8afa2b37fc0db46182564a01e95ec4",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:first": "bb82509d266ca2189fcadd52d4c3cb5eeca009da41b4fe1f6458953ff00ff51d",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:first",
+            "id": "check:a5b8d2a931a254893d8fc42a:1",
+            "level": "L3",
+            "message": "analysis-only Python operation: compare: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:first/op:20:4",
+            "obligation_id": "obligation:check:a5b8d2a931a254893d8fc42a:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 4,
+              "end_column": 9,
+              "end_line": 24,
+              "file": "selected-source.py",
+              "line": 20
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "375fb026873c457012d5ec0f39296b6e8f8afa2b37fc0db46182564a01e95ec4",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:first": "bb82509d266ca2189fcadd52d4c3cb5eeca009da41b4fe1f6458953ff00ff51d",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:first",
+            "id": "check:a5b8d2a931a254893d8fc42a:2",
+            "level": "L3",
+            "message": "truth test: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:first/op:20:4",
+            "obligation_id": "obligation:check:a5b8d2a931a254893d8fc42a:2",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 4,
+              "end_column": 9,
+              "end_line": 24,
+              "file": "selected-source.py",
+              "line": 20
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "375fb026873c457012d5ec0f39296b6e8f8afa2b37fc0db46182564a01e95ec4",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:first": "bb82509d266ca2189fcadd52d4c3cb5eeca009da41b4fe1f6458953ff00ff51d",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:first",
+            "id": "check:3459f56600e6cc6189faa4e8:1",
+            "level": "L3",
+            "message": "analysis-only Python statement: raise: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:first/op:21:8",
+            "obligation_id": "obligation:check:3459f56600e6cc6189faa4e8:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 8,
+              "end_column": 9,
+              "end_line": 24,
+              "file": "selected-source.py",
+              "line": 21
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "375fb026873c457012d5ec0f39296b6e8f8afa2b37fc0db46182564a01e95ec4",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:first": "bb82509d266ca2189fcadd52d4c3cb5eeca009da41b4fe1f6458953ff00ff51d",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:first",
+            "id": "check:9ef3aa2d135e5650f0e0db25:1",
+            "level": "L2",
+            "message": "expected {'unknown': True}, observed {'unknown': True}",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:first/op:25:4",
+            "obligation_id": "obligation:check:9ef3aa2d135e5650f0e0db25:1",
+            "observed": "UNKNOWN",
+            "rule_id": "TYPE.RETURN",
+            "span": {
+              "column": 4,
+              "end_column": 18,
+              "end_line": 25,
+              "file": "selected-source.py",
+              "line": 25
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "375fb026873c457012d5ec0f39296b6e8f8afa2b37fc0db46182564a01e95ec4",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:first": "bb82509d266ca2189fcadd52d4c3cb5eeca009da41b4fe1f6458953ff00ff51d",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:first",
+            "id": "check:04a0d3d05f516a3596c23fc6:1",
+            "level": "L3",
+            "message": "shared-effect upper bound could not be established",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:first",
+            "obligation_id": "obligation:check:04a0d3d05f516a3596c23fc6:1",
+            "observed": "UNKNOWN",
+            "rule_id": "EFFECT.BOUNDARY",
+            "span": {
+              "column": 0,
+              "end_column": 18,
+              "end_line": 25,
+              "file": "selected-source.py",
+              "line": 1
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "375fb026873c457012d5ec0f39296b6e8f8afa2b37fc0db46182564a01e95ec4",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:first": "bb82509d266ca2189fcadd52d4c3cb5eeca009da41b4fe1f6458953ff00ff51d",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:first",
+            "id": "check:27d76062065599b36db99d5d:1",
+            "level": "L2",
+            "message": "local binding, control, type, interface and effect checks",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:first",
+            "obligation_id": "obligation:check:27d76062065599b36db99d5d:1",
+            "observed": "UNKNOWN",
+            "rule_id": "FUNCTION.LOCAL",
+            "span": {
+              "column": 0,
+              "end_column": 18,
+              "end_line": 25,
+              "file": "selected-source.py",
+              "line": 1
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "375fb026873c457012d5ec0f39296b6e8f8afa2b37fc0db46182564a01e95ec4",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": null,
+            "id": "check:0ba92e4f249eba84491576db:1",
+            "level": "L4",
+            "message": "external integration and acceptance evidence is not ingested",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": null,
+            "obligation_id": "obligation:check:0ba92e4f249eba84491576db:1",
+            "observed": "UNKNOWN",
+            "rule_id": "EVIDENCE.INDEPENDENT",
+            "span": null,
+            "stage": "final",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          }
+        ],
+        "domain": "UNKNOWN",
+        "gates": {
+          "enter_behavior": "UNKNOWN",
+          "final_acceptance": "UNKNOWN",
+          "workspace_commit": "PASS"
+        },
+        "projection_ref": "7d25015705fb542d2bdfa7060e51ae82b1d3db1a79c4ad1c8db1d0edd496c3b7",
+        "report_ref": "2eb9483b7660020e97e0fc1f5f68a49086740a4ff1e6cc44dd913bced4d48553",
+        "scope": "conservative kernel projection; analysis-only operations remain UNKNOWN",
+        "seconds": 0.06133845797739923,
+        "versions": {
+          "bundle": "375fb026873c457012d5ec0f39296b6e8f8afa2b37fc0db46182564a01e95ec4",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "function:fn:first": "bb82509d266ca2189fcadd52d4c3cb5eeca009da41b4fe1f6458953ff00ff51d",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "validator": "0.2.0"
+        }
+      }
+    },
+    "bundle": {
+      "bcs": {
+        "functions": {
+          "fn:first": {
+            "kind": "sync",
+            "name": "first",
+            "params": [
+              "fn:first/sym:iterable",
+              "fn:first/sym:default"
+            ],
+            "returns": {
+              "unknown": true
+            },
+            "signature": [
+              {
+                "mode": "positional",
+                "parameter": "fn:first/sym:iterable"
+              },
+              {
+                "default": {
+                  "reason": "definition-time value/identity not established",
+                  "source": "_marker",
+                  "unknown": true
+                },
+                "mode": "positional",
+                "parameter": "fn:first/sym:default"
+              }
+            ],
+            "symbols": {
+              "fn:first/sym:default": {
+                "name": "default",
+                "type": {
+                  "unknown": true
+                }
+              },
+              "fn:first/sym:item": {
+                "name": "item",
+                "type": {
+                  "unknown": true
+                }
+              },
+              "fn:first/sym:iterable": {
+                "name": "iterable",
+                "type": {
+                  "unknown": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "bir": {
+        "fn:first": [
+          {
+            "id": "fn:first/op:2:4",
+            "op": "python",
+            "python": "docstring",
+            "semantics": "UNKNOWN",
+            "text": "Return the first item of *iterable*, or *default* if *iterable* is\n    empty.\n\n        >>> first([0, 1, 2, 3])\n        0\n        >>> first([], 'some default')\n        'some default'\n\n    If *default* is not provided and there are no items in the iterable,\n    raise ``ValueError``.\n\n    :func:`first` is useful when you have a generator of expensive-to-retrieve\n    values and want any arbitrary one. It is marginally shorter than\n    ``next(iter(iterable), default)``.\n\n    "
+          },
+          {
+            "body": [
+              {
+                "id": "fn:first/op:19:8",
+                "op": "return",
+                "value": {
+                  "ref": "fn:first/sym:item"
+                }
+              }
+            ],
+            "id": "fn:first/op:18:4",
+            "iter": {
+              "ref": "fn:first/sym:iterable"
+            },
+            "op": "foreach",
+            "target": "fn:first/sym:item"
+          },
+          {
+            "cond": {
+              "operands": [
+                {
+                  "ref": "fn:first/sym:default"
+                },
+                {
+                  "name": "_marker",
+                  "python": "global",
+                  "reason": "binding/value not established; identity may matter",
+                  "semantics": "UNKNOWN"
+                }
+              ],
+              "operators": [
+                "Is"
+              ],
+              "python": "compare",
+              "result_type": {
+                "builtin": "bool"
+              },
+              "semantics": "UNKNOWN"
+            },
+            "else": [],
+            "id": "fn:first/op:20:4",
+            "op": "branch",
+            "then": [
+              {
+                "cause": {
+                  "const": null
+                },
+                "exception": {
+                  "args": [
+                    {
+                      "const": "first() was called on an empty iterable, and no default value was provided."
+                    }
+                  ],
+                  "candidate_result_type": {
+                    "unknown": true
+                  },
+                  "keywords": [],
+                  "python": "call",
+                  "resolution": "builtin",
+                  "result_type": {
+                    "unknown": true
+                  },
+                  "semantics": "UNKNOWN",
+                  "target": "builtins.ValueError"
+                },
+                "id": "fn:first/op:21:8",
+                "op": "python",
+                "python": "raise",
+                "semantics": "UNKNOWN"
+              }
+            ]
+          },
+          {
+            "id": "fn:first/op:25:4",
+            "op": "return",
+            "value": {
+              "ref": "fn:first/sym:default"
+            }
+          }
+        ]
+      },
+      "profile": "python-3.12",
+      "source_map": {
+        "fn:first": {
+          "column": 0,
+          "end_column": 18,
+          "end_line": 25,
+          "file": "selected-source.py",
+          "line": 1
+        },
+        "fn:first/op:18:4": {
+          "column": 4,
+          "end_column": 19,
+          "end_line": 19,
+          "file": "selected-source.py",
+          "line": 18
+        },
+        "fn:first/op:19:8": {
+          "column": 8,
+          "end_column": 19,
+          "end_line": 19,
+          "file": "selected-source.py",
+          "line": 19
+        },
+        "fn:first/op:20:4": {
+          "column": 4,
+          "end_column": 9,
+          "end_line": 24,
+          "file": "selected-source.py",
+          "line": 20
+        },
+        "fn:first/op:21:8": {
+          "column": 8,
+          "end_column": 9,
+          "end_line": 24,
+          "file": "selected-source.py",
+          "line": 21
+        },
+        "fn:first/op:25:4": {
+          "column": 4,
+          "end_column": 18,
+          "end_line": 25,
+          "file": "selected-source.py",
+          "line": 25
+        },
+        "fn:first/op:2:4": {
+          "column": 4,
+          "end_column": 7,
+          "end_line": 17,
+          "file": "selected-source.py",
+          "line": 2
+        },
+        "fn:first/sym:default": {
+          "column": 20,
+          "end_column": 27,
+          "end_line": 1,
+          "file": "selected-source.py",
+          "line": 1
+        },
+        "fn:first/sym:item": {
+          "column": 8,
+          "end_column": 12,
+          "end_line": 18,
+          "file": "selected-source.py",
+          "line": 18
+        },
+        "fn:first/sym:iterable": {
+          "column": 10,
+          "end_column": 18,
+          "end_line": 1,
+          "file": "selected-source.py",
+          "line": 1
+        }
+      },
+      "version": "reverse-ast-1"
+    }
+  },
+  "flatten-with-imports": {
+    "argv": [
+      "-m",
+      "data_factory.reverse_translate",
+      "--input",
+      "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/reverse-pilot/inputs/flatten-with-imports.py",
+      "--root",
+      "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/reverse-fix-20261130/pilot-cli-store-be75551b5651",
+      "--context",
+      "slice",
+      "--resume",
+      "fix-flatten-with-imports"
+    ],
+    "output": {
+      "bundle_ref": "2ba429913f0c65893ba1cd12412cbdf2c7fcd8c2eb3bc7bf01d9bbbee5e52095",
+      "context": "slice",
+      "context_note": "dependency-safe slices selected: 1 component(s), 1 target(s)",
+      "coverage": {
+        "counts": {
+          "A": 0,
+          "E": 0,
+          "H": 0,
+          "P": 0,
+          "U0": 7
+        },
+        "explicit": 0.0,
+        "mapped": 0.0,
+        "total": 7
+      },
+      "inventory": {
+        "scopes": {
+          "scope:module": {
+            "kind": "module",
+            "line": 0,
+            "name": "top",
+            "parent": null,
+            "symbols": {
+              "chain": {
+                "assigns": false,
+                "identity_status": "PASS",
+                "reads": false,
+                "role": "module",
+                "target": "scope:module/sym:chain",
+                "value_status": "UNKNOWN"
+              },
+              "flatten": {
+                "assigns": true,
+                "identity_status": "PASS",
+                "reads": false,
+                "role": "module",
+                "target": "scope:module/sym:flatten",
+                "value_status": "UNKNOWN"
+              }
+            }
+          },
+          "scope:module/flatten:3:0": {
+            "kind": "function",
+            "line": 3,
+            "name": "flatten",
+            "parent": "scope:module",
+            "symbols": {
+              "chain": {
+                "assigns": false,
+                "identity_status": "PASS",
+                "reads": true,
+                "role": "global_or_builtin",
+                "target": "scope:module/sym:chain",
+                "value_status": "UNKNOWN"
+              },
+              "list_of_lists": {
+                "assigns": false,
+                "identity_status": "PASS",
+                "reads": true,
+                "role": "parameter",
+                "target": "scope:module/flatten:3:0/sym:list_of_lists",
+                "value_status": "UNKNOWN"
+              }
+            }
+          }
+        },
+        "units": [
+          {
+            "boundary": "top-level-function",
+            "column": 0,
+            "decorators": [],
+            "end_column": 45,
+            "end_line": 12,
+            "line": 3,
+            "name": "flatten",
+            "selected": true,
+            "selection_status": "selected",
+            "signature": "list_of_lists"
+          }
+        ]
+      },
+      "mode": "static",
+      "requested_context": "slice",
+      "revision": "2ba429913f0c65893ba1cd12412cbdf2c7fcd8c2eb3bc7bf01d9bbbee5e52095",
+      "semantic": "NOT_RUN",
+      "slicing": {
+        "fallback": {
+          "reason": null,
+          "used": false
+        },
+        "filename": "selected-source.py",
+        "slices": [
+          {
+            "dependencies": [
+              {
+                "definition_range": {
+                  "column": 0,
+                  "end_column": 27,
+                  "end_line": 1,
+                  "file": "selected-source.py",
+                  "line": 1
+                },
+                "imported": "chain",
+                "kind": "import",
+                "level": 0,
+                "module": "itertools",
+                "name": "chain",
+                "reference_ranges": [
+                  {
+                    "column": 11,
+                    "end_column": 16,
+                    "end_line": 12,
+                    "file": "selected-source.py",
+                    "line": 12
+                  }
+                ],
+                "target": null
+              }
+            ],
+            "dependency_symbols": [
+              "chain"
+            ],
+            "ranges": [
+              {
+                "column": 0,
+                "end_column": 27,
+                "end_line": 1,
+                "file": "selected-source.py",
+                "line": 1
+              },
+              {
+                "column": 0,
+                "end_column": 45,
+                "end_line": 12,
+                "file": "selected-source.py",
+                "line": 3
+              }
+            ],
+            "slice_id": "slice:58a30e6ea82cd925",
+            "source_sha256": "23a658df11c0732568612f7443a52d1a1f11023a1cb16f9d37beb199714efd60",
+            "symbols": {
+              "fn:flatten": {
+                "free": [],
+                "globals": [
+                  {
+                    "assigned": false,
+                    "declared_global": false,
+                    "name": "chain",
+                    "referenced": true
+                  }
+                ],
+                "imports": [],
+                "locals": [],
+                "other": [],
+                "parameters": [
+                  {
+                    "assigned": false,
+                    "declared_global": false,
+                    "name": "list_of_lists",
+                    "referenced": true
+                  }
+                ]
+              }
+            },
+            "targets": [
+              "fn:flatten"
+            ]
+          }
+        ],
+        "status": "sliced",
+        "units": [
+          {
+            "boundary": "top-level-function",
+            "decorators": [],
+            "kind": "function",
+            "name": "flatten",
+            "qualified_name": "flatten",
+            "range": {
+              "column": 0,
+              "end_column": 45,
+              "end_line": 12,
+              "file": "selected-source.py",
+              "line": 3
+            },
+            "signature": "list_of_lists",
+            "symbols": {
+              "free": [],
+              "globals": [
+                {
+                  "assigned": false,
+                  "declared_global": false,
+                  "name": "chain",
+                  "referenced": true
+                }
+              ],
+              "imports": [],
+              "locals": [],
+              "other": [],
+              "parameters": [
+                {
+                  "assigned": false,
+                  "declared_global": false,
+                  "name": "list_of_lists",
+                  "referenced": true
+                }
+              ]
+            },
+            "translation": {
+              "reason": null,
+              "status": "supported"
+            }
+          }
+        ],
+        "unsupported": []
+      },
+      "syntax_coverage": {
+        "counts": {
+          "A": 0,
+          "E": 6,
+          "H": 0,
+          "P": 0,
+          "U0": 1
+        },
+        "explicit": 0.8571428571428571,
+        "mapped": 0.8571428571428571,
+        "scope": "AST mapping only; not validated semantic coverage",
+        "total": 7
+      },
+      "target_ids": [
+        "fn:flatten"
+      ],
+      "validation": {
+        "diagnostics": [
+          {
+            "dependencies": {
+              "bundle": "dc3baca6e10d4ac22b1858560e2e3d5fa8fc44e05ea7d0e2cf196b740a87edc3",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:flatten": "08b2de69dbd55d653d917a369a6856c11ff263f134469f9b0a17979f50f3208f",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:flatten",
+            "id": "check:3a4b3ad1da9eda9325973361:1",
+            "level": "L2",
+            "message": "no supported exact runtime domain for fn:flatten/sym:list_of_lists",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:flatten",
+            "obligation_id": "obligation:check:3a4b3ad1da9eda9325973361:1",
+            "observed": "UNKNOWN",
+            "rule_id": "TYPE.INPUT",
+            "span": {
+              "column": 0,
+              "end_column": 45,
+              "end_line": 12,
+              "file": "selected-source.py",
+              "line": 3
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "dc3baca6e10d4ac22b1858560e2e3d5fa8fc44e05ea7d0e2cf196b740a87edc3",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:flatten": "08b2de69dbd55d653d917a369a6856c11ff263f134469f9b0a17979f50f3208f",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:flatten",
+            "id": "check:e98d58df7e1021367861d78c:1",
+            "level": "L3",
+            "message": "analysis-only Python statement: docstring: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:flatten/op:4:4",
+            "obligation_id": "obligation:check:e98d58df7e1021367861d78c:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 4,
+              "end_column": 7,
+              "end_line": 11,
+              "file": "selected-source.py",
+              "line": 4
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "dc3baca6e10d4ac22b1858560e2e3d5fa8fc44e05ea7d0e2cf196b740a87edc3",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:flatten": "08b2de69dbd55d653d917a369a6856c11ff263f134469f9b0a17979f50f3208f",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:flatten",
+            "id": "check:77532deff65f63a065e9c55f:1",
+            "level": "L3",
+            "message": "analysis-only Python operation: call: dynamic protocol may call, raise or affect shared state",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:flatten/op:12:4",
+            "obligation_id": "obligation:check:77532deff65f63a065e9c55f:1",
+            "observed": "UNKNOWN",
+            "rule_id": "PY.DYNAMIC",
+            "span": {
+              "column": 4,
+              "end_column": 45,
+              "end_line": 12,
+              "file": "selected-source.py",
+              "line": 12
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "dc3baca6e10d4ac22b1858560e2e3d5fa8fc44e05ea7d0e2cf196b740a87edc3",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:flatten": "08b2de69dbd55d653d917a369a6856c11ff263f134469f9b0a17979f50f3208f",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:flatten",
+            "id": "check:adbb5e874a19a0fcbf912ecb:1",
+            "level": "L2",
+            "message": "expected {'named': {'id': 'python.iterator', 'base': {'unknown': True}}}, observed {'unknown': True}",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:flatten/op:12:4",
+            "obligation_id": "obligation:check:adbb5e874a19a0fcbf912ecb:1",
+            "observed": "UNKNOWN",
+            "rule_id": "TYPE.RETURN",
+            "span": {
+              "column": 4,
+              "end_column": 45,
+              "end_line": 12,
+              "file": "selected-source.py",
+              "line": 12
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "dc3baca6e10d4ac22b1858560e2e3d5fa8fc44e05ea7d0e2cf196b740a87edc3",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:flatten": "08b2de69dbd55d653d917a369a6856c11ff263f134469f9b0a17979f50f3208f",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:flatten",
+            "id": "check:1549a25c779fa2281cf83c7d:1",
+            "level": "L3",
+            "message": "shared-effect upper bound could not be established",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:flatten",
+            "obligation_id": "obligation:check:1549a25c779fa2281cf83c7d:1",
+            "observed": "UNKNOWN",
+            "rule_id": "EFFECT.BOUNDARY",
+            "span": {
+              "column": 0,
+              "end_column": 45,
+              "end_line": 12,
+              "file": "selected-source.py",
+              "line": 3
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "dc3baca6e10d4ac22b1858560e2e3d5fa8fc44e05ea7d0e2cf196b740a87edc3",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "function:fn:flatten": "08b2de69dbd55d653d917a369a6856c11ff263f134469f9b0a17979f50f3208f",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": "fn:flatten",
+            "id": "check:1670f2a6558c01e944efb442:1",
+            "level": "L2",
+            "message": "local binding, control, type, interface and effect checks",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": "fn:flatten",
+            "obligation_id": "obligation:check:1670f2a6558c01e944efb442:1",
+            "observed": "UNKNOWN",
+            "rule_id": "FUNCTION.LOCAL",
+            "span": {
+              "column": 0,
+              "end_column": 45,
+              "end_line": 12,
+              "file": "selected-source.py",
+              "line": 3
+            },
+            "stage": "behavior",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          },
+          {
+            "dependencies": {
+              "bundle": "dc3baca6e10d4ac22b1858560e2e3d5fa8fc44e05ea7d0e2cf196b740a87edc3",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "validator": "0.2.0"
+            },
+            "evidence_id": null,
+            "expected": "PASS for this check's scope",
+            "function": null,
+            "id": "check:0ba92e4f249eba84491576db:1",
+            "level": "L4",
+            "message": "external integration and acceptance evidence is not ingested",
+            "necessary": true,
+            "next_action": "supply facts or extend supported semantics",
+            "node": null,
+            "obligation_id": "obligation:check:0ba92e4f249eba84491576db:1",
+            "observed": "UNKNOWN",
+            "rule_id": "EVIDENCE.INDEPENDENT",
+            "span": null,
+            "stage": "final",
+            "status": "UNKNOWN",
+            "strength": "static_subset",
+            "validator": "0.2.0"
+          }
+        ],
+        "domain": "UNKNOWN",
+        "gates": {
+          "enter_behavior": "UNKNOWN",
+          "final_acceptance": "UNKNOWN",
+          "workspace_commit": "PASS"
+        },
+        "projection_ref": "065770af47419f5c4b0d40875e0ea93f2778f9d37acc3dfcf5c4d65e88d59d3c",
+        "report_ref": "91a1bebc2b3e2ac0be31023cd8ed8f99f9eba6d38f57a9a8ca4706440d521860",
+        "scope": "conservative kernel projection; analysis-only operations remain UNKNOWN",
+        "seconds": 0.03438424598425627,
+        "versions": {
+          "bundle": "dc3baca6e10d4ac22b1858560e2e3d5fa8fc44e05ea7d0e2cf196b740a87edc3",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "function:fn:flatten": "08b2de69dbd55d653d917a369a6856c11ff263f134469f9b0a17979f50f3208f",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "validator": "0.2.0"
+        }
+      }
+    },
+    "bundle": {
+      "bcs": {
+        "functions": {
+          "fn:flatten": {
+            "kind": "sync",
+            "name": "flatten",
+            "params": [
+              "fn:flatten/sym:list_of_lists"
+            ],
+            "returns": {
+              "named": {
+                "base": {
+                  "unknown": true
+                },
+                "id": "python.iterator"
+              }
+            },
+            "symbols": {
+              "fn:flatten/sym:list_of_lists": {
+                "name": "list_of_lists",
+                "type": {
+                  "unknown": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "bir": {
+        "fn:flatten": [
+          {
+            "id": "fn:flatten/op:4:4",
+            "op": "python",
+            "python": "docstring",
+            "semantics": "UNKNOWN",
+            "text": "Return an iterator flattening one level of nesting in a list of lists.\n\n        >>> list(flatten([[0, 1], [2, 3]]))\n        [0, 1, 2, 3]\n\n    See also :func:`collapse`, which can flatten multiple levels of nesting.\n\n    "
+          },
+          {
+            "id": "fn:flatten/op:12:4",
+            "op": "return",
+            "value": {
+              "args": [
+                {
+                  "ref": "fn:flatten/sym:list_of_lists"
+                }
+              ],
+              "candidate_result_type": {
+                "named": {
+                  "base": {
+                    "unknown": true
+                  },
+                  "id": "python.iterator"
+                }
+              },
+              "keywords": [],
+              "python": "call",
+              "resolution": "import",
+              "result_type": {
+                "named": {
+                  "base": {
+                    "unknown": true
+                  },
+                  "id": "python.iterator"
+                }
+              },
+              "semantics": "UNKNOWN",
+              "target": "itertools.chain.from_iterable"
+            }
+          }
+        ]
+      },
+      "profile": "python-3.12",
+      "source_map": {
+        "fn:flatten": {
+          "column": 0,
+          "end_column": 45,
+          "end_line": 12,
+          "file": "selected-source.py",
+          "line": 3
+        },
+        "fn:flatten/op:12:4": {
+          "column": 4,
+          "end_column": 45,
+          "end_line": 12,
+          "file": "selected-source.py",
+          "line": 12
+        },
+        "fn:flatten/op:4:4": {
+          "column": 4,
+          "end_column": 7,
+          "end_line": 11,
+          "file": "selected-source.py",
+          "line": 4
+        },
+        "fn:flatten/sym:list_of_lists": {
+          "column": 12,
+          "end_column": 25,
+          "end_line": 3,
+          "file": "selected-source.py",
+          "line": 3
+        }
+      },
+      "version": "reverse-ast-1"
+    }
+  }
+}
