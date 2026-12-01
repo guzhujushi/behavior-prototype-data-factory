@@ -6,12 +6,13 @@ not validation evidence. Arbitrary source imports/defaults are never executed.
 import ast
 import builtins
 from dataclasses import dataclass, field
+from copy import copy
 import inspect
-from types import ModuleType
+from types import ModuleType, SimpleNamespace
 
 from .inventory import annotation, contains_yield
 from .primitive import CATALOG, link_primitives
-from .profile import UNKNOWN, environment, valid_type
+from .profile import UNKNOWN, environment, valid_type, annotation_type, truth_refinement
 from .resolve import Value, join, scope_inventory
 from .validator import FunctionCheck, literal_type
 
@@ -25,9 +26,13 @@ import math
 import operator
 import os.path
 import random
+import typing
+import __future__
 
 TRUSTED_MODULES = {m.__name__: m for m in (builtins, collections, contextlib, datetime,
-                  functools, itertools, math, operator, os, random)}
+                  functools, itertools, math, operator, os, random, typing, __future__)}
+PINNED_BUILTINS={name:getattr(builtins,name) for name in dir(builtins)}
+PINNED_PARTIAL=functools.partial
 ITERATOR_FACTORIES = tuple(getattr(itertools, name) for name in dir(itertools)
                            if not name.startswith('_') and name != 'tee' and callable(getattr(itertools, name))) + (itertools.chain.from_iterable,)
 
@@ -78,7 +83,7 @@ def query_operator(op, facts):
     """Reuse the frozen kernel's expression typing, without issuing evidence."""
     symbols = {str(i): {'name': 'arg' + str(i), 'type': f.type} for i, f in enumerate(facts)}
     spec = {'symbols': symbols, 'writes': []}
-    checker = FunctionCheck('query', spec, lambda *a: None, environment(), False, {}, frozenset())
+    checker = FunctionCheck('query', spec, lambda *a: None, environment(), False, {}, frozenset(), semantic_kernel=True)
     expression = {'expr': op, 'args': [{'ref': str(i)} for i in range(len(facts))]}
     state = {str(i): Value(f.type) for i, f in enumerate(facts)}
     result = checker.expression(expression, state, lambda *a: None, 'type-query', False).type
@@ -128,6 +133,60 @@ class PythonReverseProfile:
         self.imports = {k: v for k, v in self.imports.items() if k not in stores | self.global_writes}
         self.star_import = stars
 
+    def annotation_type(self,node):
+        context=SimpleNamespace(table=self.module_table,node=self.tree,expr=lambda *args:Fact())
+        def resolve(expr):
+            candidate=copy(self)
+            candidate.environment_obligations=[]
+            _,value,_=candidate.resolve(context,self.module_table,expr,{})
+            return value
+        return annotation_type(node,resolve)
+
+    def prelude_obligations(self):
+        bound=set(PINNED_BUILTINS)
+        reasons=[]
+        future=any(isinstance(n,ast.ImportFrom) and n.module=='__future__' and any(a.name=='annotations' for a in n.names) for n in self.tree.body)
+        def pure(expr):
+            if expr is None or isinstance(expr,ast.Constant):return True
+            if isinstance(expr,ast.Name):return expr.id in bound
+            if isinstance(expr,(ast.List,ast.Tuple,ast.Set)):return all(pure(x) for x in expr.elts)
+            if isinstance(expr,ast.Dict):return all(k is not None and pure(k) and pure(v) for k,v in zip(expr.keys,expr.values))
+            if isinstance(expr,ast.Subscript):
+                if isinstance(expr.value,ast.Name):
+                    name=expr.value.id
+                    target=self.imports.get(name,(None,None))[1]
+                    return ((name=='list' and name not in self.module_names) or target is typing.Optional) and pure(expr.slice)
+                if isinstance(expr.value,ast.Attribute) and isinstance(expr.value.value,ast.Name):
+                    owner=self.imports.get(expr.value.value.id,(None,None))[1]
+                    return owner is typing and expr.value.attr=='Optional' and pure(expr.slice)
+            if isinstance(expr,ast.BinOp) and isinstance(expr.op,ast.BitOr):
+                def builtin_type(n):return isinstance(n,ast.Name) and n.id in {'int','bool','str','list','tuple','object'} and n.id not in self.module_names
+                return (builtin_type(expr.left) or isinstance(expr.left,ast.Constant) and expr.left.value is None) and (builtin_type(expr.right) or isinstance(expr.right,ast.Constant) and expr.right.value is None) and (builtin_type(expr.left) or builtin_type(expr.right))
+            return False
+        for node in self.tree.body:
+            if isinstance(node,(ast.Import,ast.ImportFrom)):
+                names=[a.name for a in node.names] if isinstance(node,ast.Import) else [node.module]
+                if any(name not in TRUSTED_MODULES for name in names) or any(a.name=='*' for a in node.names):reasons.append('unreviewed module initialization/import bindings')
+                bound.update(a.asname or (a.name.split('.')[0] if isinstance(node,ast.Import) else a.name) for a in node.names)
+            elif isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef)):
+                parameters=node.args.posonlyargs+node.args.args+node.args.kwonlyargs
+                expressions=[*node.args.defaults,*[v for v in node.args.kw_defaults if v is not None]]
+                if not future:expressions.extend([p.annotation for p in parameters]+[node.returns])
+                if node.decorator_list or not all(pure(e) for e in expressions):reasons.append('definition-time evaluation/environment is not established')
+                bound.add(node.name)
+            elif isinstance(node,(ast.Assign,ast.AnnAssign)):
+                targets=node.targets if isinstance(node,ast.Assign) else [node.target]
+                if not all(isinstance(t,ast.Name) for t in targets) or not pure(node.value) or isinstance(node,ast.AnnAssign) and not future and not pure(node.annotation):reasons.append('module assignment may execute unknown behavior')
+                bound.update(t.id for t in targets if isinstance(t,ast.Name))
+            elif not isinstance(node,ast.Pass) and not (isinstance(node,ast.Expr) and isinstance(node.value,ast.Constant)):
+                reasons.append('module prelude is not statically established')
+        for node in ast.walk(self.tree):
+            if isinstance(node,ast.Attribute) and isinstance(node.ctx,(ast.Store,ast.Del)):
+                root=node.value
+                while isinstance(root,ast.Attribute):root=root.value
+                if isinstance(root,ast.Name) and root.id in self.imports:reasons.append('imported object may be reassigned by source')
+        return sorted(set(reasons))
+
     def resolve(self, function, table, node, env):
         """Resolve actual trusted objects; never infer imports from suffixes."""
         if isinstance(node, ast.Name):
@@ -138,6 +197,8 @@ class PythonReverseProfile:
                 if value.callable_node is not None:
                     return 'local:' + value.callable_node.name, value.callable_node, None
                 return None, None, 'name_unresolved: local/free binding has no static callable value'
+            if getattr(self,'environment_obligations',[]):
+                return None,None,'environment_missing: source prelude or imported-object writes unresolved'
             if name in self.imports:
                 target, value = self.imports[name]
                 return (target, value, None) if value is not None else (None, None, 'environment_missing: imported attribute absent')
@@ -202,52 +263,56 @@ class PythonReverseProfile:
         elif target:
             # Conditional normal-return type facts; not behavioral contracts.
             # No bare 'chain' or unknown '.from_iterable' spelling is sufficient.
-            if value in (builtins.iter, builtins.map, builtins.zip, builtins.enumerate, builtins.reversed, builtins.filter) or value in ITERATOR_FACTORIES:
+            if value in (PINNED_BUILTINS['iter'], PINNED_BUILTINS['map'], PINNED_BUILTINS['zip'], PINNED_BUILTINS['enumerate'], PINNED_BUILTINS['reversed'], PINNED_BUILTINS['filter']) or value in ITERATOR_FACTORIES:
                 if value is not None and callable(value):
                     fact = Fact(nominal('Iterator'), True)
-            elif value is functools.partial:
+            elif value is PINNED_PARTIAL:
                 fact = Fact(nominal('Callable'), True)
-            elif value is builtins.range:
+            elif value is PINNED_BUILTINS['range']:
                 fact = Fact(nominal('range'), True, {'builtin': 'int'})
-            elif value in (builtins.list, builtins.sorted):
+            elif value in (PINNED_BUILTINS['list'], PINNED_BUILTINS['sorted']):
                 fact = Fact({'list': UNKNOWN}, True)
-            elif value in (builtins.len, builtins.int, builtins.id):
+            elif value in (PINNED_BUILTINS['len'], PINNED_BUILTINS['int'], PINNED_BUILTINS['id']):
                 fact = Fact({'builtin': 'int'}, True)
-            elif value in (builtins.str, builtins.repr):
+            elif value in (PINNED_BUILTINS['str'], PINNED_BUILTINS['repr']):
                 # User __str__/__repr__ may return a str subclass with overridden
                 # protocols. A normal string category does not prove an exact
                 # builtin receiver eligible for a Primitive contract.
-                fact = Fact({'builtin': 'str'}, value is builtins.str and not node.args and not node.keywords)
-            elif value in (builtins.bool, builtins.all, builtins.any, builtins.callable, builtins.isinstance, builtins.hasattr):
+                fact = Fact({'builtin': 'str'}, value is PINNED_BUILTINS['str'] and not node.args and not node.keywords)
+            elif value in (PINNED_BUILTINS['bool'], PINNED_BUILTINS['all'], PINNED_BUILTINS['any'], PINNED_BUILTINS['callable'], PINNED_BUILTINS['isinstance'], PINNED_BUILTINS['hasattr']):
                 fact = Fact({'builtin': 'bool'}, True)
             elif receiver is not None and receiver.exact and receiver.type == {'builtin': 'str'}:
                 if node.func.attr in {'join', 'strip', 'lstrip', 'rstrip', 'upper', 'lower', 'replace', 'format', 'casefold'}:
                     fact = Fact({'builtin': 'str'}, True)
             if not node.keywords and not any(isinstance(x, ast.Starred) for x in node.args):
-                if value in (builtins.list, builtins.tuple) and not args:
-                    info.update(native='list' if value is builtins.list else 'tuple', rule='PY.ALIAS', state='CALL_MODELED', semantically_modeled=True, reason='exact empty constructor expanded to existing allocation expression', argument_binding='BOUND')
-                    fact = Fact({'list': UNKNOWN}, True) if value is builtins.list else Fact()
-                elif value is builtins.bool and len(args) <= 1:
+                if value in (PINNED_BUILTINS['list'], PINNED_BUILTINS['tuple']) and not args:
+                    info.update(native='list' if value is PINNED_BUILTINS['list'] else 'tuple', rule='PY.ALIAS', state='CALL_MODELED', semantically_modeled=True, reason='exact empty constructor expanded to existing allocation expression', argument_binding='BOUND')
+                    fact = Fact({'list': UNKNOWN}, True) if value is PINNED_BUILTINS['list'] else Fact()
+                elif value is PINNED_BUILTINS['bool'] and len(args) <= 1:
                     info.update(native='bool', rule='PY.SHORT', state='CALL_MODELED', semantically_modeled=True, reason='bool(x) expands to not(not(x)); one truth-protocol invocation', argument_binding='BOUND')
                     fact = Fact({'builtin': 'bool'}, True)
                 else:
                     primitive, supplied = None, args
-                    if value is builtins.abs and len(args) == 1 and args[0].exact and args[0].type == {'builtin': 'int'}:
+                    if value is PINNED_BUILTINS['abs'] and len(args) == 1 and args[0].exact and args[0].type == {'builtin': 'int'}:
                         primitive = 'int.absolute'
-                    elif value is builtins.str and len(args) == 1 and args[0].exact and args[0].type == {'builtin': 'int'}:
+                    elif value is PINNED_BUILTINS['str'] and len(args) == 1 and args[0].exact and args[0].type == {'builtin': 'int'}:
                         primitive = 'int.to_text'
-                    elif value is builtins.len and len(args) == 1 and args[0].exact:
+                    elif value is PINNED_BUILTINS['len'] and len(args) == 1 and args[0].exact:
                         primitive = 'str.length' if args[0].type == {'builtin': 'str'} else 'list.int_count' if args[0].type == {'list': {'builtin': 'int'}} else None
-                    elif value is builtins.sum and len(args) == 1 and args[0].exact and args[0].type == {'list': {'builtin': 'int'}}:
+                    elif value is PINNED_BUILTINS['sum'] and len(args) == 1 and args[0].exact and args[0].type == {'list': {'builtin': 'int'}}:
                         primitive = 'list.int_sum'
                     elif receiver is not None and receiver.exact and receiver.type == {'builtin': 'str'} and not args:
                         primitive = {'builtins.str.strip': 'str.strip', 'builtins.str.upper': 'str.upper'}.get(target)
                         supplied = [receiver]
                     if primitive is not None:
                         status, message, provider = link_primitives(primitive, [x.type for x in supplied])
+                        from .primitive_semantics import certify
+                        lowering_status, proof = certify(primitive) if status == 'PASS' else ('UNKNOWN', {'reason':'input link unresolved'})
+                        modeled = status == 'PASS' and lowering_status == 'PASS'
                         info.update(primitive=primitive, argument_binding='BOUND', link_status=status, link_reason=message,
-                                    state='CALL_MODELED' if status == 'PASS' else 'CALL_PARTIALLY_MODELED',
-                                    semantically_modeled=status == 'PASS', reason='existing catalog contract and provider; source-derived exact input domain')
+                                    lowering_status=lowering_status, lowering_reason=proof['reason'],
+                                    state='CALL_MODELED' if modeled else 'CALL_PARTIALLY_MODELED',
+                                    semantically_modeled=modeled, reason='catalog link plus verified canonical expansion' if modeled else 'semantic lowering or input evidence unresolved')
                         fact = Fact(CATALOG[primitive]['output'], all(x.exact for x in supplied))
                         if receiver is not None and not args:
                             info['receiver_argument'] = True
@@ -302,7 +367,7 @@ class ReturnInference:
             fact = combine([self.expr(node.body, env), self.expr(node.orelse, env)])
         elif isinstance(node, ast.Subscript):
             base = self.expr(node.value, env)
-            selected = base.type if isinstance(node.slice, ast.Slice) else base.element
+            selected = base.type if isinstance(node.slice, ast.Slice) else {'builtin':'str'} if base.type == {'builtin':'str'} else base.element
             # Category inference is conditional on successful native indexing.
             fact = Fact(selected, base.exact and selected != UNKNOWN)
         elif isinstance(node, ast.UnaryOp) or isinstance(node, ast.BinOp) or isinstance(node, ast.BoolOp) or isinstance(node, ast.Compare):
@@ -332,7 +397,7 @@ class ReturnInference:
 
     def merge_env(self, left, right):
         # Binding intersection and type joins are authoritative Resolver behavior.
-        merged = join({k: Value(v.type) for k, v in left.items()}, {k: Value(v.type) for k, v in right.items()})
+        merged = join({k: Value(v.type) for k, v in left.items()}, {k: Value(v.type) for k, v in right.items()}, semantic_kernel=True)
         return {k: Fact(v.type, left[k].exact and right[k].exact,
                         left[k].element if left[k].element == right[k].element else UNKNOWN,
                         callable_node=left[k].callable_node if left[k].callable_node is right[k].callable_node else None)
@@ -378,11 +443,24 @@ class ReturnInference:
                 env[row.target.id] = query_operator(OP_NAMES[type(row.op)], [left, right]) if type(row.op) in OP_NAMES else Fact()
             elif isinstance(row, ast.If):
                 self.expr(row.test, env)
-                left, lr, lf = self.suite(row.body, env)
-                right, rr, rf = self.suite(row.orelse, env)
+                left_env,right_env=dict(env),dict(env)
+                if isinstance(row.test,ast.Name) and row.test.id in env:
+                    fact=env[row.test.id]
+                    left_env[row.test.id]=Fact(truth_refinement(fact.type,True),fact.exact,fact.element,fact.relation)
+                left, lr, lf = self.suite(row.body, left_env)
+                right, rr, rf = self.suite(row.orelse, right_env)
                 returns.extend(lr + rr)
                 env = self.merge_env(left, right) if lf and rf else left if lf else right
                 falls = lf or rf
+            elif isinstance(row, ast.While):
+                self.expr(row.test,env)
+                after,values,body_falls=self.suite(row.body,env)
+                returns.extend(values)
+                env=self.merge_env(env,after)
+                env,values,_=self.suite(row.orelse,env)
+                returns.extend(values)
+                if isinstance(row.test,ast.Constant) and bool(row.test.value) and not any(isinstance(n,ast.Break) for n in ast.walk(row)) and not body_falls:
+                    falls=False
             elif isinstance(row, (ast.For, ast.AsyncFor)):
                 iterable = self.expr(row.iter, env)
                 inner = dict(env)
@@ -404,7 +482,11 @@ class ReturnInference:
                 returns.extend(values)
                 states, fall_options = [after], [body_falls]
                 for handler in row.handlers:
-                    state, values, handler_falls = self.suite(handler.body, env)
+                    handler_env=dict(env)
+                    if handler.name:
+                        handler_env[handler.name]=Fact(nominal('Exception'),False)
+                    state, values, handler_falls = self.suite(handler.body, handler_env)
+                    if handler.name:state.pop(handler.name,None)
                     states.append(state)
                     returns.extend(values)
                     fall_options.append(handler_falls)
@@ -418,10 +500,10 @@ class ReturnInference:
                 falls = any(fall_options)
                 if row.finalbody:
                     env, values, final_falls = self.suite(row.finalbody, env)
-                    if values:
-                        # Overrides and exception suppression are not represented
-                        # by the frozen control grammar: do not guess a winner.
-                        returns = [Fact()]
+                    if not final_falls:
+                        returns=values
+                    else:
+                        returns.extend(values)
                     falls = falls and final_falls
             else:
                 for target in ast.walk(row):
@@ -437,7 +519,12 @@ class ReturnInference:
         return env, returns, falls
 
     def run(self):
-        env = {p.arg: Fact(annotation(p.annotation), False, annotation(p.annotation).get('list', UNKNOWN), relation={'parameter': p.arg}) for p in self.parameters}
+        supplied = getattr(self.profile, 'parameter_types', {}).get('fn:' + self.node.name,{})
+        env = {}
+        for p in self.parameters:
+            domain = supplied.get('fn:' + self.node.name + '/sym:' + p.arg)
+            kind = domain['type'] if domain else self.profile.annotation_type(p.annotation)
+            env[p.arg] = Fact(kind, bool(domain), kind.get('list',UNKNOWN), relation={'parameter':p.arg, 'basis':'supplied_task_domain' if domain else 'declaration'})
         _, values, falls = self.suite(self.node.body, env)
         if falls:
             values.append(Fact({'builtin': 'none'}, True))
@@ -448,10 +535,12 @@ class ReturnInference:
         if generator:
             inferred = Fact(nominal('Generator'), True, combine(self.yield_rows).type)
             values = [inferred]
-        declared = annotation(self.node.returns)
+        declared = self.profile.annotation_type(self.node.returns)
         result = declared if declared != UNKNOWN else inferred.type
         return {'type': result, 'basis': 'explicit_declaration' if declared != UNKNOWN else 'static_inference',
                 'verification': 'NOT_RUN',
+                'input_fact_basis': 'supplied_task_domain' if supplied else 'source_only',
+                'runtime_observation': 'NOT_RUN',
                 'declaration': {'source': ast.unparse(self.node.returns) if self.node.returns is not None else None,
                                 'type': declared, 'verified_runtime_contract': False},
                 'normal_return_candidates': [v.wire() for v in values],

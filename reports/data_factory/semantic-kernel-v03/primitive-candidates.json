@@ -1,0 +1,217 @@
+[
+  {
+    "target": "itertools.chain.from_iterable",
+    "target_module": null,
+    "target_qualname": "chain.from_iterable",
+    "environment": {
+      "implementation": "CPython",
+      "python": "3.12.3"
+    },
+    "input_notation": "Iterable[Iterable[T]]",
+    "output_notation": "Iterator[T]",
+    "type_notation_is_formal": false,
+    "contract": "Acquire outer iterator at construction; consume outer and inner lazily; preserve order and exception timing",
+    "effects": "Input protocols and callbacks may read/write/raise; no purity assumption",
+    "exceptions": "TypeError and exceptions from user protocols/callbacks; next may raise StopIteration",
+    "state": "BLOCKED_BY_APPROVAL",
+    "admitted": false,
+    "formal_library_modified": false,
+    "binding_modes": [
+      "fixed/variadic modes must be reviewed"
+    ],
+    "dependencies": {
+      "CPython": "3.12.3",
+      "libraries": "stdlib only"
+    },
+    "independent_evidence": {
+      "python": "3.12.3",
+      "implementation": "CPython",
+      "ir_equivalence": "NOT_RUN: candidate not admitted and generic iterator semantics pending approval",
+      "outer_iterator_acquisition": [
+        "outer.__iter__"
+      ],
+      "bad_outer": "TypeError during construction",
+      "bad_inner": "TypeError during consumption",
+      "events_before_next": [],
+      "events_after_first": [
+        "outer-start",
+        "inner-start"
+      ],
+      "events_after_all": [
+        "outer-start",
+        "inner-start",
+        "inner-next",
+        "outer-next"
+      ],
+      "normal_results": [
+        1,
+        2,
+        3
+      ],
+      "invalid_inner_exception": "TypeError"
+    },
+    "limitations": [
+      "generic iterator type relation needs approval",
+      "no universal Python dynamic-protocol proof",
+      "no provider binding or task admission"
+    ]
+  },
+  {
+    "target": "builtins.iter",
+    "target_module": "builtins",
+    "target_qualname": "iter",
+    "environment": {
+      "implementation": "CPython",
+      "python": "3.12.3"
+    },
+    "input_notation": "Iterable[T]",
+    "output_notation": "Iterator[T]",
+    "type_notation_is_formal": false,
+    "contract": "Calls iteration protocol; returned iterator may share input identity/state",
+    "effects": "Input protocols and callbacks may read/write/raise; no purity assumption",
+    "exceptions": "TypeError and exceptions from user protocols/callbacks; next may raise StopIteration",
+    "state": "BLOCKED_BY_APPROVAL",
+    "admitted": false,
+    "formal_library_modified": false,
+    "binding_modes": [
+      "one iterable argument",
+      "callable plus sentinel (separate contract review)"
+    ],
+    "dependencies": {
+      "CPython": "3.12.3",
+      "libraries": "stdlib only"
+    },
+    "independent_evidence": "NOT_RUN: dossier only",
+    "limitations": [
+      "generic iterator type relation needs approval",
+      "no universal Python dynamic-protocol proof",
+      "no provider binding or task admission"
+    ]
+  },
+  {
+    "target": "builtins.next",
+    "target_module": "builtins",
+    "target_qualname": "next",
+    "environment": {
+      "implementation": "CPython",
+      "python": "3.12.3"
+    },
+    "input_notation": "Iterator[T], optional default D",
+    "output_notation": "T or D",
+    "type_notation_is_formal": false,
+    "contract": "Consumes one element; absent default raises StopIteration",
+    "effects": "Input protocols and callbacks may read/write/raise; no purity assumption",
+    "exceptions": "TypeError and exceptions from user protocols/callbacks; next may raise StopIteration",
+    "state": "BLOCKED_BY_APPROVAL",
+    "admitted": false,
+    "formal_library_modified": false,
+    "binding_modes": [
+      "one iterator argument",
+      "iterator plus explicit default"
+    ],
+    "dependencies": {
+      "CPython": "3.12.3",
+      "libraries": "stdlib only"
+    },
+    "independent_evidence": "NOT_RUN: dossier only",
+    "limitations": [
+      "generic iterator type relation needs approval",
+      "no universal Python dynamic-protocol proof",
+      "no provider binding or task admission"
+    ]
+  },
+  {
+    "target": "functools.partial",
+    "target_module": "functools",
+    "target_qualname": "partial",
+    "environment": {
+      "implementation": "CPython",
+      "python": "3.12.3"
+    },
+    "input_notation": "Callable, bound positional/keyword values",
+    "output_notation": "Callable",
+    "type_notation_is_formal": false,
+    "contract": "Captures argument object identities; invocation performs ordinary Python binding; no eager target invocation",
+    "effects": "Input protocols and callbacks may read/write/raise; no purity assumption",
+    "exceptions": "TypeError and exceptions from user protocols/callbacks; next may raise StopIteration",
+    "state": "BLOCKED_BY_APPROVAL",
+    "admitted": false,
+    "formal_library_modified": false,
+    "binding_modes": [
+      "fixed/variadic modes must be reviewed"
+    ],
+    "dependencies": {
+      "CPython": "3.12.3",
+      "libraries": "stdlib only"
+    },
+    "independent_evidence": "NOT_RUN: dossier only",
+    "limitations": [
+      "generic iterator type relation needs approval",
+      "no universal Python dynamic-protocol proof",
+      "no provider binding or task admission"
+    ]
+  },
+  {
+    "target": "itertools.islice",
+    "target_module": "itertools",
+    "target_qualname": "islice",
+    "environment": {
+      "implementation": "CPython",
+      "python": "3.12.3"
+    },
+    "input_notation": "Iterable[T], stop or start/stop/step",
+    "output_notation": "Iterator[T]",
+    "type_notation_is_formal": false,
+    "contract": "Acquire iterator at construction; consume skipped and selected elements lazily; validate slice parameters",
+    "effects": "Input protocols and callbacks may read/write/raise; no purity assumption",
+    "exceptions": "TypeError and exceptions from user protocols/callbacks; next may raise StopIteration",
+    "state": "BLOCKED_BY_APPROVAL",
+    "admitted": false,
+    "formal_library_modified": false,
+    "binding_modes": [
+      "fixed/variadic modes must be reviewed"
+    ],
+    "dependencies": {
+      "CPython": "3.12.3",
+      "libraries": "stdlib only"
+    },
+    "independent_evidence": "NOT_RUN: dossier only",
+    "limitations": [
+      "generic iterator type relation needs approval",
+      "no universal Python dynamic-protocol proof",
+      "no provider binding or task admission"
+    ]
+  },
+  {
+    "target": "more_itertools.recipes.take",
+    "target_module": "more_itertools.recipes",
+    "target_qualname": "take",
+    "environment": {
+      "implementation": "CPython",
+      "python": "3.12.3"
+    },
+    "input_notation": "nonnegative integer n, Iterable[T]",
+    "output_notation": "list[T]",
+    "type_notation_is_formal": false,
+    "contract": "Locked corpus implementation returns list(islice(iterable,n)); consumes at most n elements eagerly",
+    "effects": "Input protocols and callbacks may read/write/raise; no purity assumption",
+    "exceptions": "TypeError and exceptions from user protocols/callbacks; next may raise StopIteration",
+    "state": "BLOCKED_BY_APPROVAL",
+    "admitted": false,
+    "formal_library_modified": false,
+    "binding_modes": [
+      "fixed/variadic modes must be reviewed"
+    ],
+    "dependencies": {
+      "CPython": "3.12.3",
+      "libraries": "more-itertools aa9977698a5e6ae15d3fdfac08a5fc5621c4e179"
+    },
+    "independent_evidence": "NOT_RUN: source-pinned dossier; no target execution, admission or IR equivalence claim",
+    "limitations": [
+      "generic iterator type relation needs approval",
+      "no universal Python dynamic-protocol proof",
+      "no provider binding or task admission"
+    ],
+    "source_sha256": "b570dd814cdab8bf0a669c22c3d0998ac74c05b03fd43216c454144fcf792b91"
+  }
+]

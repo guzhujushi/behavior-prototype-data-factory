@@ -1,7 +1,7 @@
 """Reference and binding helpers for a single Python function scope."""
 from dataclasses import dataclass, field
 
-from .profile import UNKNOWN
+from .profile import UNKNOWN, join_type
 
 
 @dataclass(frozen=True)
@@ -20,14 +20,14 @@ def resolve_symbols(ref, symbols, bindings, report, *, read=True):
     return bindings.get(ref, Value())
 
 
-def join(left, right):
+def join(left, right, *, semantic_kernel=False):
     merged = {}
     for ref in sorted(left.keys() & right.keys()):
         a, b = left[ref], right[ref]
         locations = a.locations | b.locations
         if locations and (not a.locations or not b.locations):
             locations |= {"unknown:alternative"}
-        merged[ref] = Value(a.type if a.type == b.type else UNKNOWN, locations)
+        merged[ref] = Value(join_type(a.type,b.type) if semantic_kernel else a.type if a.type == b.type else UNKNOWN, locations)
     return merged
 
 

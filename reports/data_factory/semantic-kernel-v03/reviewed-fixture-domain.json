@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "functions": {
+    "fn:_cardinalize_time_unit": {
+      "fn:_cardinalize_time_unit/sym:unit": {
+        "type": {
+          "builtin": "str"
+        },
+        "constraints": {}
+      },
+      "fn:_cardinalize_time_unit/sym:value": {
+        "type": {
+          "builtin": "int"
+        },
+        "constraints": {}
+      }
+    }
+  },
+  "source": {
+    "kind": "fixture",
+    "reference": "locked repository fixture boltons:timeutils.py:_cardinalize_time_unit"
+  },
+  "environment": {
+    "implementation": "CPython",
+    "python": "3.12.3",
+    "optimize": 0
+  },
+  "review": {
+    "state": "approved",
+    "reviewer": "repository fixture author; NOT production/human task admission",
+    "evidence_ref": "tests/semantic_kernel_worker_v03.py; finite cases plus exact-domain kernel checks"
+  },
+  "bundle_digest": "5b9c2d269bdd30437fdd97c7f5821d8be72a947fa68868ae06b8e1c40aeabc1f",
+  "source_hash": "395159b35e6ae382951e8b57ae2d50c6cecf191712b184f47622d1a626f0868d",
+  "boundary": "exact-builtin-task-domain"
+}

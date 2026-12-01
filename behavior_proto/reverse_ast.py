@@ -23,10 +23,13 @@ class SemanticTranslate(Translate):
     def __init__(self, node, table, filename, profile, spec):
         super().__init__(node, table, filename)
         self.spec = deepcopy(spec)
+        for parameter in self.params:
+            self.spec['symbols'][self.symbol_ids[parameter.arg]]['type']=profile.annotation_type(parameter.annotation)
         self.inference = ReturnInference(node, table, profile)
         self.return_info = self.inference.run()
         self.obligations, self.traces, self.defaults = [], [], []
         self.emitted_calls = set()
+        self.call_wires = {}
         self.temp_count = 0
 
     def unknown(self, node, reason, kind='semantic_unsupported'):
@@ -55,6 +58,7 @@ class SemanticTranslate(Translate):
             else:
                 return self.unknown(node, info['reason'], 'external_contract_missing' if info['target'] else 'name_unresolved')
             self.emitted_calls.add(node)
+            self.call_wires[node] = value
             self.mapped.add(node)
             self.mapped.add(node.func)
             # Only simple trusted callee paths are represented by the canonical
@@ -87,8 +91,12 @@ class SemanticTranslate(Translate):
             return self.unknown(node, 'chained comparison needs single-evaluation temporaries and short circuit; no safe expansion established')
         if isinstance(node, ast.Compare) and any(type(op) not in OP_NAMES for op in node.ops):
             return self.unknown(node, 'identity/membership operators are absent from frozen OPS', 'frozen_wire_gap')
+        if isinstance(node, ast.Subscript) and not isinstance(node.slice, ast.Slice):
+            self.mapped.add(node)
+            self.trace(node, 'PY.GET_ITEM: exact-domain checks deferred to kernel')
+            return {'expr':'get_item','args':[self.expr(node.value),self.expr(node.slice)]}
         if isinstance(node, (ast.Subscript, ast.Slice)):
-            return self.unknown(node, 'get_item/slice protocols are absent from executable prototype grammar', 'frozen_wire_gap')
+            return self.unknown(node, 'slice object construction is not implemented', 'semantic_unsupported')
         if isinstance(node, ast.Name) and node.id not in self.symbol_ids:
             return self.unknown(node, 'global/free value is not established: ' + node.id, 'name_unresolved')
         value = super().expr(node)
@@ -161,6 +169,47 @@ class SemanticTranslate(Translate):
                   and self.inference.facts[node.target].exact and self.inference.facts[node.target].type == {'builtin': 'int'}):
                 row.update(op='assign', target=self.symbol_ids[node.target.id],
                            value={'expr': OP_NAMES[type(node.op)], 'args': [{'ref': self.symbol_ids[node.target.id]}, self.expr(node.value)]})
+            elif isinstance(node,ast.While):
+                row.update(op='while',cond=self.expr(node.test),body=self.suite(node.body),**{'else':self.suite(node.orelse)})
+            elif isinstance(node,(ast.Break,ast.Continue)):
+                row.update(op='break' if isinstance(node,ast.Break) else 'continue')
+            elif isinstance(node,ast.Raise) and node.exc is None and node.cause is None:
+                row.update(op='raise',exception=None,args=[])
+            elif isinstance(node,ast.Raise) and isinstance(node.exc,ast.Call) and not node.exc.keywords and not any(isinstance(a,ast.Starred) for a in node.exc.args):
+                from .kernel_control import EXCEPTIONS
+                target,value,_=self.inference.profile.resolve(self.inference,self.table,node.exc.func,{})
+                if target in {'builtins.'+name for name in EXCEPTIONS} and value is EXCEPTIONS[target.split('.')[-1]]:
+                    row.update(op='raise',exception=target.split('.')[-1],args=[self.expr(a) for a in node.exc.args])
+                    if node.cause is not None:row['cause']=self.expr(node.cause)
+                    self.mapped.update((node.exc,node.exc.func))
+                    self.emitted_calls.add(node.exc)
+                    self.call_wires[node.exc] = row
+                    info=self.inference.calls.get(node.exc)
+                    if info:info.update(state='CALL_MODELED',semantically_modeled=True,argument_binding='BOUND',unknowns=[],reason='exact builtin exception construction in existing raise semantics')
+                else:
+                    self.unknown(node,'exception constructor binding is not established','semantic_unsupported')
+                    row.update(op='unsupported',reason='exception constructor binding is not established')
+            elif isinstance(node,ast.Try) and all((h.name is None or h.name in self.symbol_ids) and (h.type is None or isinstance(h.type,(ast.Name,ast.Attribute))) for h in node.handlers):
+                from .kernel_control import EXCEPTIONS
+                handlers=[]
+                valid=True
+                for handler in node.handlers:
+                    target,value,_=(None,None,None) if handler.type is None else self.inference.profile.resolve(self.inference,self.table,handler.type,{})
+                    if handler.type is not None and not (target in {'builtins.'+name for name in EXCEPTIONS} and value is EXCEPTIONS[target.split('.')[-1]]):
+                        valid=False;break
+                    handlers.append((handler,None if handler.type is None else target.split('.')[-1]))
+                if valid:
+                    clauses=[]
+                    for handler,exception in handlers:
+                        clause={'exception':exception,'body':self.suite(handler.body)}
+                        if handler.name is not None:clause['target']=self.symbol_ids[handler.name]
+                        clauses.append(clause)
+                        if handler.type is not None:self.mapped.update(n for n in ast.walk(handler.type) if isinstance(n,ast.expr))
+                    row.update(op='try_catch',body=self.suite(node.body),handlers=clauses,
+                               **{'else':self.suite(node.orelse),'finally':self.suite(node.finalbody)})
+                else:
+                    self.unknown(node,'exception handler binding is not established','semantic_unsupported')
+                    row.update(op='unsupported',reason='exception handler binding is not established')
             elif isinstance(node, ast.If):
                 row.update(op='branch', cond=self.expr(node.test), then=self.suite(node.body), **{'else': self.suite(node.orelse)})
             elif isinstance(node, ast.For) and not node.orelse and isinstance(node.target, ast.Name) and node.target.id in self.symbol_ids:
@@ -183,12 +232,13 @@ class SemanticTranslate(Translate):
                     self.spans.pop(self.fid + '/temporary-op:' + str(self.temp_count), None)
                     row = first
             else:
-                reason = {'Try': 'exception regions/handlers/finally absent from executable frozen statements',
-                          'Raise': 'raise/cause absent from executable frozen statements',
+                reason = {'Try': 'non-local handler binding or dynamic/compound exception targets are not implemented',
+                          'Raise': 'bare raise or explicit exception cause not implemented',
                           'FunctionDef': 'nested FunctionDef requires closure/cell and definition-time binding model',
                           'AsyncFunctionDef': 'nested FunctionDef requires closure/cell and definition-time binding model'}.get(type(node).__name__, type(node).__name__ + ' has no established canonical expansion')
-                self.unknown(node, reason, 'frozen_wire_gap')
-                row.update(op='unsupported', reason='frozen_wire_gap: ' + reason)
+                kind='implementation_gap' if isinstance(node,(ast.Try,ast.Raise)) else 'binding_protocol_gap' if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef)) else 'syntax_unsupported'
+                self.unknown(node, reason, kind)
+                row.update(op='unsupported', reason=kind + ': ' + reason)
             rows.append(row)
             self.trace(node, 'PY.BIND' if row['op'] == 'assign' else 'PY.KIND' if row['op'] == 'return' else 'PY.DYNAMIC', iid)
         return rows
@@ -236,10 +286,33 @@ class SemanticTranslate(Translate):
             self.spec.setdefault('contracts', []).append({'id': contract_id, 'phase': 'requires',
                 'text': 'Unresolved Python definition-time defaults and parameter binding: ' + ast.unparse(self.node.args)})
             self.spans[contract_id] = span(self.node, self.filename)
+        contexts=list(getattr(self.inference.profile,'environment_obligations',[]))
+        annotations=[p.annotation for p in self.params]+[self.node.returns]
+        if any(a is not None and self.inference.profile.annotation_type(a)==UNKNOWN for a in annotations):
+            contexts.append('explicit type declaration is unresolved; reviewed domain does not prove compatibility with an unknown declaration')
+        if contexts:
+            identity=self.fid+'/context-obligation'
+            reason='environment_or_type_information_missing: '+'; '.join(contexts)
+            body.insert(0,{'id':identity,'op':'unsupported','reason':reason})
+            self.spans[identity]=span(self.node,self.filename)
+            contract_id=self.fid+'/context-contract'
+            self.spec.setdefault('contracts',[]).append({'id':contract_id,'phase':'requires','text':reason})
+            self.spans[contract_id]=span(self.node,self.filename)
         if self.node.decorator_list or getattr(self.node, 'type_params', []):
             identity = self.fid + '/decorator-obligation'
             body.insert(0, {'id': identity, 'op': 'unsupported', 'reason': 'definition-time decorator/type parameter semantics are not established'})
             self.spans[identity] = span(self.node, self.filename)
+        # Keep only calls physically present in the final canonical body. A
+        # tentative child expansion discarded with an unsupported parent is
+        # analysis, never a repaired source call site.
+        def objects(value):
+            if isinstance(value,dict):
+                yield id(value)
+                for child in value.values():yield from objects(child)
+            elif isinstance(value,list):
+                for child in value:yield from objects(child)
+        present=set(objects(body))
+        self.emitted_calls={node for node,wire in self.call_wires.items() if id(wire) in present}
         # Never infer source call repairs merely from their absence in BIR.
         tables = {(self.node.name, self.node.lineno): self.table}
         def visit_table(table):
@@ -278,7 +351,9 @@ class SemanticTranslate(Translate):
                 context.calls, context.facts = {}, {}
                 context.table = tables.get((parent.name, parent.lineno), self.table) if parent is not None else self.inference.profile.module_table
                 context.node = parent if parent is not None else self.node
-                corrected, _ = self.inference.profile.call(context, node, {})
+                context.profile=copy(self.inference.profile)
+                context.profile.environment_obligations=[]
+                corrected, _ = context.profile.call(context, node, {})
                 info.update(corrected)
                 candidate = info.get('target')
                 info.update(candidate_target=candidate, target=None, evaluation_scope='enclosing lexical definition-time' if parent is not None else 'module definition-time',
@@ -305,12 +380,14 @@ class SemanticTranslate(Translate):
         return self.spec, body
 
 
-def elaborate_reverse(source, filename='<source>'):
+def elaborate_reverse(source, filename='<source>', *, parameter_types=None):
     legacy, legacy_units = translate_source(source, filename)
     tree = ast.parse(source, filename, feature_version=(3, 12))
     table = symtable.symtable(source, filename, 'exec')
     profile = PythonReverseProfile(source, tree, filename)
     profile.module_table = table
+    profile.parameter_types = parameter_types or {}
+    profile.environment_obligations = profile.prelude_obligations()
     tables = {(t.get_name(), t.get_lineno()): t for t in table.get_children()}
     units, calls, returns, signatures, obligations, traces = [], [], {}, {}, [], []
     bundle = deepcopy(legacy)
@@ -342,8 +419,9 @@ def elaborate_reverse(source, filename='<source>'):
     def identities(rows):
         for row in rows:
             used.add(row['id'])
-            for key in ('then', 'else', 'body'):
+            for key in ('then', 'else', 'body', 'finally'):
                 identities(row.get(key, []))
+            for handler in row.get('handlers',[]):identities(handler['body'])
     for rows in bundle['bir'].values():
         identities(rows)
     bundle['source_map'] = {k: v for k, v in bundle['source_map'].items() if k in used}
@@ -357,9 +435,9 @@ def elaborate_reverse(source, filename='<source>'):
     return bundle, units, diagnostic
 
 
-def translate_reverse(source, filename='<source>'):
+def translate_reverse(source, filename='<source>', *, parameter_types=None):
     """Compatibility entry: now returns canonical wire, never an analysis dialect."""
-    bundle, units, _ = elaborate_reverse(source, filename)
+    bundle, units, _ = elaborate_reverse(source, filename, parameter_types=parameter_types)
     return bundle, units
 
 

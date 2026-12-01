@@ -127,10 +127,12 @@ class SemanticElaborationTests(unittest.TestCase):
                 self.assertIsNone(d['calls'][0]['target'])
 
     def test_enclosing_unknown_region_never_counts_disappearing_call_as_fixed(self):
-        bundle, _, d = elaborate('def f():\n try: return bool(1)\n finally: pass')
+        bundle, _, d = elaborate('def f(exc):\n try: return bool(1)\n except exc: return False')
         self.assertFalse(d['calls'][0]['emitted'])
         self.assertFalse(d['calls'][0]['semantically_modeled'])
         self.assertTrue(any(row.get('op') == 'unsupported' for row in bundle['bir']['fn:f']))
+        known, _, _ = elaborate('def f():\n try: return bool(1)\n finally: pass')
+        self.assertEqual(validate(known, semantic_kernel=True)['gates']['enter_behavior'], 'PASS')
 
     def test_constant_container_and_local_flow_return_types(self):
         for source, expected in [('def f(): return 3', {'builtin': 'int'}), ('def f(): return [1,2]', {'list': {'builtin': 'int'}}),
@@ -196,7 +198,7 @@ class SemanticElaborationTests(unittest.TestCase):
                              ('return xs is None','identity'), ('raise ValueError()','raise')]:
             source = 'def f(xs):\n ' + body
             b, _, d = elaborate(source)
-            self.assertTrue(any(reason in x.get('reason', '') or reason in x.get('unsupported','') for x in rows(b['bir'])))
+            self.assertTrue(any(reason in x.get('reason', '') or reason in x.get('unsupported','') or (reason == 'exception' and x.get('op') == 'try_catch') or (reason == 'get_item' and x.get('expr') == 'get_item') or (reason == 'raise' and x.get('op') == 'raise') for x in rows(b['bir'])))
             self.assertEqual(d['source'], source)
 
     def test_coverage_spec_block_is_reproduced_without_changing_formula(self):

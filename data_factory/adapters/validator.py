@@ -9,17 +9,24 @@ from ..common.schema import digest
 
 
 class ValidatorAdapter:
-    def __init__(self, store, *, exact_fixture_domain=False, allowed_writes=()):
+    def __init__(self, store, *, exact_fixture_domain=False, allowed_writes=(), semantic_kernel=False, input_domain=None, domain_approvals=(), source_context=None):
         self.store = store
         self.exact_fixture_domain = exact_fixture_domain
         self.allowed_writes = tuple(allowed_writes)
+        self.semantic_kernel = semantic_kernel
+        self.source_context = source_context
+        self.input_domain = copy.deepcopy(input_domain)
+        self.domain_approvals = tuple(domain_approvals)
 
     def check(self, bundle):
         start = time.perf_counter()
-        report = validate(bundle, assume_annotations=self.exact_fixture_domain, allowed_writes=self.allowed_writes)
+        report = validate(bundle, assume_annotations=self.exact_fixture_domain, allowed_writes=self.allowed_writes,
+                          semantic_kernel=self.semantic_kernel, input_domain=self.input_domain,
+                          domain_approvals=self.domain_approvals, source_context=self.source_context)
         return {"report_ref": self.store.artifact(report), "gates": report["gates"],
                 "versions": report["versions"], "diagnostics": copy.deepcopy(report["diagnostics"]),
-                "seconds": time.perf_counter() - start, "domain": "trusted-fixture" if self.exact_fixture_domain else "UNKNOWN"}
+                "seconds": time.perf_counter() - start, "domain": report['input_domain'] if self.input_domain is not None else
+                "trusted-fixture" if self.exact_fixture_domain else "UNKNOWN"}
 
     def apply_patch(self, base, proposal, authorized_ids):
         from ..common.schema import validate as validate_envelope
@@ -45,7 +52,8 @@ class ValidatorAdapter:
                 from behavior_proto.reverse_ast import translate_reverse
                 if source_artifact["translator_revision"] != semantic_revision():
                     raise ValueError("source translator revision is stale")
-                original, _ = translate_reverse(source_artifact["source"], mapping["path"])
+                original, _ = translate_reverse(source_artifact["source"], mapping["path"],
+                                                parameter_types=source_artifact.get('parameter_types'))
             else:
                 # Unversioned historical fixtures retain their original compiler.
                 original, _ = translate_source(source_artifact["source"], mapping["path"])

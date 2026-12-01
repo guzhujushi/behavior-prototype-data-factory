@@ -1,0 +1,898 @@
+{
+  "comparisons": 32,
+  "records": [
+    {
+      "source_sha256": "9fe046605c81c9767bbd04cbe1341b242b3ce15c5f7b442c7f68f43d9a92886f",
+      "name": "f",
+      "args": [],
+      "native": [
+        [
+          "return",
+          "int",
+          17
+        ],
+        []
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          17
+        ],
+        []
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "19f80086cd6005059e2260d3271233fa80ac2b0db8ea4552069c639c91e3d7ab",
+      "name": "f",
+      "args": [],
+      "native": [
+        [
+          "return",
+          "int",
+          2
+        ],
+        []
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          2
+        ],
+        []
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "5131a684ddcd2140707a440f73cd3f750e7e9474ebe4926a60f82dc8edb85cf6",
+      "name": "f",
+      "args": [],
+      "native": [
+        [
+          "return",
+          "str",
+          "λ"
+        ],
+        []
+      ],
+      "lowered": [
+        [
+          "return",
+          "str",
+          "λ"
+        ],
+        []
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "cd01acdc2e45f976019a9a9a29fbccc5cb2eed2a8db9a537f85257c80f2b1720",
+      "name": "f",
+      "args": [],
+      "native": [
+        [
+          "return",
+          "str",
+          "STRASSE"
+        ],
+        []
+      ],
+      "lowered": [
+        [
+          "return",
+          "str",
+          "STRASSE"
+        ],
+        []
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "3aa1ca7687af93d41c99505facdabe89729a0565f8f5abb7bdb71f5f65b19930",
+      "name": "f",
+      "args": [],
+      "native": [
+        [
+          "return",
+          "str",
+          "-12"
+        ],
+        []
+      ],
+      "lowered": [
+        [
+          "return",
+          "str",
+          "-12"
+        ],
+        []
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "04451302717e546f2e57a71e823ce7cc4c6317cea3d9d7675c837a2b8554c0ae",
+      "name": "f",
+      "args": [],
+      "native": [
+        [
+          "return",
+          "int",
+          1
+        ],
+        []
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          1
+        ],
+        []
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "00a7032c47b616ada664a383533e72987671639e1411f913f4dadf4c8b1da937",
+      "name": "f",
+      "args": [],
+      "native": [
+        [
+          "return",
+          "int",
+          4
+        ],
+        []
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          4
+        ],
+        []
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "f88814fe5d2b05db0ab0c08ad2aa696637a8f5b532f29267d7206ff4018864db",
+      "name": "f",
+      "args": [
+        -100
+      ],
+      "native": [
+        [
+          "return",
+          "int",
+          100
+        ],
+        [
+          -100
+        ]
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          100
+        ],
+        [
+          -100
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "f88814fe5d2b05db0ab0c08ad2aa696637a8f5b532f29267d7206ff4018864db",
+      "name": "f",
+      "args": [
+        0
+      ],
+      "native": [
+        [
+          "return",
+          "int",
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "f88814fe5d2b05db0ab0c08ad2aa696637a8f5b532f29267d7206ff4018864db",
+      "name": "f",
+      "args": [
+        100000000000000000000000000000000000000000000000000
+      ],
+      "native": [
+        [
+          "return",
+          "int",
+          100000000000000000000000000000000000000000000000000
+        ],
+        [
+          100000000000000000000000000000000000000000000000000
+        ]
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          100000000000000000000000000000000000000000000000000
+        ],
+        [
+          100000000000000000000000000000000000000000000000000
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "ee6cae7c864f9077419aaf55def980497012df1a76a250d80f4dbd168e8e6f2d",
+      "name": "f",
+      "args": [
+        ""
+      ],
+      "native": [
+        [
+          "return",
+          "int",
+          0
+        ],
+        [
+          ""
+        ]
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          0
+        ],
+        [
+          ""
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "ee6cae7c864f9077419aaf55def980497012df1a76a250d80f4dbd168e8e6f2d",
+      "name": "f",
+      "args": [
+        "λ🙂a"
+      ],
+      "native": [
+        [
+          "return",
+          "int",
+          3
+        ],
+        [
+          "λ🙂a"
+        ]
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          3
+        ],
+        [
+          "λ🙂a"
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "7189e20b8ea2f185a17dfb76818a2c8e7749ff6de782aaa86570fc0d5f497de9",
+      "name": "f",
+      "args": [
+        []
+      ],
+      "native": [
+        [
+          "raise",
+          "IndexError",
+          [
+            "list index out of range"
+          ]
+        ],
+        [
+          []
+        ]
+      ],
+      "lowered": [
+        [
+          "raise",
+          "IndexError",
+          [
+            "list index out of range"
+          ]
+        ],
+        [
+          []
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "7189e20b8ea2f185a17dfb76818a2c8e7749ff6de782aaa86570fc0d5f497de9",
+      "name": "f",
+      "args": [
+        [
+          1
+        ]
+      ],
+      "native": [
+        [
+          "return",
+          "int",
+          1
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          1
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "7189e20b8ea2f185a17dfb76818a2c8e7749ff6de782aaa86570fc0d5f497de9",
+      "name": "f",
+      "args": [
+        [
+          -4,
+          2
+        ]
+      ],
+      "native": [
+        [
+          "return",
+          "int",
+          -4
+        ],
+        [
+          [
+            -4,
+            2
+          ]
+        ]
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          -4
+        ],
+        [
+          [
+            -4,
+            2
+          ]
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "25f018d6cab7018b084d221043b34fb0fbe216823b317c9066ba265cbce52855",
+      "name": "f",
+      "args": [
+        [
+          [
+            2
+          ]
+        ]
+      ],
+      "native": [
+        [
+          "return",
+          "int",
+          2
+        ],
+        [
+          [
+            [
+              2
+            ]
+          ]
+        ]
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          2
+        ],
+        [
+          [
+            [
+              2
+            ]
+          ]
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "25f018d6cab7018b084d221043b34fb0fbe216823b317c9066ba265cbce52855",
+      "name": "f",
+      "args": [
+        [
+          []
+        ]
+      ],
+      "native": [
+        [
+          "raise",
+          "IndexError",
+          [
+            "list index out of range"
+          ]
+        ],
+        [
+          [
+            []
+          ]
+        ]
+      ],
+      "lowered": [
+        [
+          "raise",
+          "IndexError",
+          [
+            "list index out of range"
+          ]
+        ],
+        [
+          [
+            []
+          ]
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "19740c3581f8814d3d95d842792638b6efa8a3d58743e7262e9e6737a9091a16",
+      "name": "f",
+      "args": [
+        -5
+      ],
+      "native": [
+        [
+          "return",
+          "int",
+          -4
+        ],
+        [
+          -5
+        ]
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          -4
+        ],
+        [
+          -5
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "19740c3581f8814d3d95d842792638b6efa8a3d58743e7262e9e6737a9091a16",
+      "name": "f",
+      "args": [
+        0
+      ],
+      "native": [
+        [
+          "return",
+          "int",
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "19740c3581f8814d3d95d842792638b6efa8a3d58743e7262e9e6737a9091a16",
+      "name": "f",
+      "args": [
+        5
+      ],
+      "native": [
+        [
+          "return",
+          "int",
+          6
+        ],
+        [
+          5
+        ]
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          6
+        ],
+        [
+          5
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "a676c62e9d3d5b7e65e8529b2194632850ef148df23910805ee7d4fb31a28658",
+      "name": "f",
+      "args": [],
+      "native": [
+        [
+          "return",
+          "int",
+          4
+        ],
+        []
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          4
+        ],
+        []
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "684bdf2b9476cf18b9372f1f94c8d0fc062b469513e3d65431d802815aed6745",
+      "name": "f",
+      "args": [],
+      "native": [
+        [
+          "return",
+          "int",
+          4
+        ],
+        []
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          4
+        ],
+        []
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "7f942f6374352be81b8cb1b5b6e0a5814ec250f38611af1da5c64332393571a1",
+      "name": "f",
+      "args": [],
+      "native": [
+        [
+          "return",
+          "int",
+          7
+        ],
+        []
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          7
+        ],
+        []
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "0dad7ca50dc2e75e870923ac1b0af27c8a5a63df0a4b34b672e8a7bd61ebc869",
+      "name": "f",
+      "args": [],
+      "native": [
+        [
+          "raise",
+          "IndexError",
+          [
+            "handler"
+          ]
+        ],
+        []
+      ],
+      "lowered": [
+        [
+          "raise",
+          "IndexError",
+          [
+            "handler"
+          ]
+        ],
+        []
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "62c21ccbc0362e46eda78e217dfb4bc376fb763e312583311a3cced6452069c2",
+      "name": "f",
+      "args": [],
+      "native": [
+        [
+          "return",
+          "int",
+          16
+        ],
+        []
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          16
+        ],
+        []
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "5fda9e7f158be016d3062e3b9afc354b741c6c500afe4b267f0d45a17976f1e4",
+      "name": "f",
+      "args": [
+        0
+      ],
+      "native": [
+        [
+          "return",
+          "int",
+          9
+        ],
+        [
+          0
+        ]
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          9
+        ],
+        [
+          0
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "5fda9e7f158be016d3062e3b9afc354b741c6c500afe4b267f0d45a17976f1e4",
+      "name": "f",
+      "args": [
+        2
+      ],
+      "native": [
+        [
+          "return",
+          "int",
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "5fda9e7f158be016d3062e3b9afc354b741c6c500afe4b267f0d45a17976f1e4",
+      "name": "f",
+      "args": [
+        -2
+      ],
+      "native": [
+        [
+          "return",
+          "int",
+          -2
+        ],
+        [
+          -2
+        ]
+      ],
+      "lowered": [
+        [
+          "return",
+          "int",
+          -2
+        ],
+        [
+          -2
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "395159b35e6ae382951e8b57ae2d50c6cecf191712b184f47622d1a626f0868d",
+      "name": "_cardinalize_time_unit",
+      "args": [
+        "day",
+        1
+      ],
+      "native": [
+        [
+          "return",
+          "str",
+          "day"
+        ],
+        [
+          "day",
+          1
+        ]
+      ],
+      "lowered": [
+        [
+          "return",
+          "str",
+          "day"
+        ],
+        [
+          "day",
+          1
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "395159b35e6ae382951e8b57ae2d50c6cecf191712b184f47622d1a626f0868d",
+      "name": "_cardinalize_time_unit",
+      "args": [
+        "day",
+        2
+      ],
+      "native": [
+        [
+          "return",
+          "str",
+          "days"
+        ],
+        [
+          "day",
+          2
+        ]
+      ],
+      "lowered": [
+        [
+          "return",
+          "str",
+          "days"
+        ],
+        [
+          "day",
+          2
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "395159b35e6ae382951e8b57ae2d50c6cecf191712b184f47622d1a626f0868d",
+      "name": "_cardinalize_time_unit",
+      "args": [
+        "",
+        0
+      ],
+      "native": [
+        [
+          "return",
+          "str",
+          "s"
+        ],
+        [
+          "",
+          0
+        ]
+      ],
+      "lowered": [
+        [
+          "return",
+          "str",
+          "s"
+        ],
+        [
+          "",
+          0
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    },
+    {
+      "source_sha256": "395159b35e6ae382951e8b57ae2d50c6cecf191712b184f47622d1a626f0868d",
+      "name": "_cardinalize_time_unit",
+      "args": [
+        "λ",
+        -1
+      ],
+      "native": [
+        [
+          "return",
+          "str",
+          "λs"
+        ],
+        [
+          "λ",
+          -1
+        ]
+      ],
+      "lowered": [
+        [
+          "return",
+          "str",
+          "λs"
+        ],
+        [
+          "λ",
+          -1
+        ]
+      ],
+      "comparison": "PASS (finite fixture only)"
+    }
+  ],
+  "not_run": [
+    {
+      "source": "def f()->int: return abs(10**2)",
+      "reason": "unsupported power; no equivalence claim"
+    }
+  ],
+  "real_corpus_function": "boltons:timeutils.py:_cardinalize_time_unit",
+  "source_sha256": "395159b35e6ae382951e8b57ae2d50c6cecf191712b184f47622d1a626f0868d",
+  "oracle": "independent CPython original source; no Provider execution used as evidence",
+  "universal_equivalence": "NOT_PROVEN",
+  "task_admission": 0,
+  "formal_primitive_admissions": 0
+}

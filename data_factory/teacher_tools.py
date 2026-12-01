@@ -4,7 +4,7 @@ import time
 from pathlib import Path
 from jsonschema import Draft202012Validator
 
-from behavior_proto.profile import OPS, PROFILE, BUILTINS
+from behavior_proto.profile import OPS, SPECIAL_ARITIES, PROFILE, BUILTINS
 from behavior_proto.shape import STATEMENTS
 from .common.schema import ROOT, canonical, digest, schema, validate, SchemaError
 from .common.storage import safe
@@ -203,9 +203,9 @@ class TeacherTools:
         if name == 'list_bir_capabilities':
             return dict(capabilities=dict(statements={k: list(v) for k, v in STATEMENTS.items()},
                 operators={k: dict(arity=v[1]) for k, v in OPS.items()},
-                other_expressions=['const', 'ref', 'unsupported', 'list', 'tuple', 'call'],
+                other_expressions=['const', 'ref', 'unsupported', *SPECIAL_ARITIES],
                 builtin_types=sorted(BUILTINS), profile=PROFILE, grammar=core_defs(),
-                execution_boundary='Static Schema/Shape acceptance is not execution support. BIR Validator exact-list inputs currently require list[int]; Primitive workers also support their explicitly approved recursive input types. Unsupported domains remain UNKNOWN. No raw Python execution.'))
+                execution_boundary='Static Schema/Shape acceptance is not execution support. Legacy task Runtime keeps its prior domain and execution limits. Reverse v0.3 uses explicit reviewed input domains and an explicit semantic context; schema acceptance does not authorize that context or task admission. Unsupported domains remain UNKNOWN. No raw Python execution.'))
         if name == 'get_bir_reference':
             topic = args['topic']
             defs = core_defs()
@@ -216,6 +216,10 @@ class TeacherTools:
                     foreach=dict(op='foreach', target='fn:syntax_example/sym:item', iter={'ref': 'fn:syntax_example/sym:items'}, body=[]),
                     append=dict(op='append', target='fn:syntax_example/sym:items', value={'const': 0}),
                     unsupported=dict(op='unsupported', reason='unavailable behavior'))
+                examples.update({'while':dict(op='while',cond={'const':False},body=[],**{'else':[]}),
+                    'break':{'op':'break'},'continue':{'op':'continue'},
+                    'raise':{'op':'raise','exception':'ValueError','args':[{'const':'example'}]},
+                    'try_catch':{'op':'try_catch','body':[],'handlers':[{'exception':'ValueError','body':[]}],'else':[],'finally':[]}})
                 value = dict(topic=topic, fields=list(STATEMENTS[topic]), example=examples[topic],
                     example_symbols={'fn:syntax_example/sym:item': {'name': 'item', 'type': {'builtin': 'int'}},
                                      'fn:syntax_example/sym:items': {'name': 'items', 'type': {'list': {'builtin': 'int'}}}},
@@ -224,9 +228,10 @@ class TeacherTools:
             elif topic in OPS:
                 value = dict(topic=topic, arity=OPS[topic][1], grammar=defs['expression'],
                              example=dict(expr=topic, args=[{'const': 1}] * OPS[topic][1]))
-            elif topic in {'list', 'tuple', 'call', 'const', 'ref', 'unsupported'}:
+            elif topic in set(SPECIAL_ARITIES) | {'const','ref','unsupported'}:
                 examples = dict(list={'expr': 'list', 'args': [{'const': 1}]},
                     tuple={'expr': 'tuple', 'args': [{'const': 1}, {'const': True}]},
+                    get_item={'expr':'get_item','args':[{'expr':'list','args':[{'const':1}]},{'const':0}]},
                     call={'expr': 'call', 'primitive': 'int.absolute', 'args': [{'const': -1}]},
                     const={'const': 1}, ref={'ref': 'fn:syntax_example/sym:item'}, unsupported={'unsupported': 'unknown behavior'})
                 value = dict(topic=topic, grammar=defs['expression'], example=examples[topic],

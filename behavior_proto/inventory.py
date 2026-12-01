@@ -14,13 +14,8 @@ def span(node, filename):
 
 
 def annotation(node):
-    if isinstance(node, ast.Name) and node.id in {"int", "bool", "str"}:
-        return {"builtin": node.id}
-    if isinstance(node, ast.Constant) and node.value is None:
-        return {"builtin": "none"}
-    if isinstance(node, ast.Subscript) and isinstance(node.value, ast.Name) and node.value.id == "list":
-        return {"list": annotation(node.slice)}
-    return UNKNOWN
+    from .profile import annotation_type
+    return annotation_type(node)
 
 
 def contains_yield(node):

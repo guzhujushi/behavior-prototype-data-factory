@@ -5,7 +5,8 @@ checks wire shape; Assembly/Shape/Resolver/Validator still own semantic gates.
 """
 import copy
 from behavior_proto.shape import STATEMENTS
-from behavior_proto.profile import OPS, BUILTINS
+from behavior_proto.profile import OPS, SPECIAL_ARITIES, BUILTINS
+from behavior_proto.kernel_control import EXCEPTIONS
 from behavior_proto.validator import EXPRESSION_OPS
 from .common.schema import ROOT, parse, schema
 
@@ -25,7 +26,7 @@ def array(item, limit=128):
 
 
 def core_defs(symbols=None):
-    if set(EXPRESSION_OPS) - set(OPS) != {'list', 'tuple', 'call'}:
+    if set(EXPRESSION_OPS) - set(OPS) != set(SPECIAL_ARITIES):
         raise RuntimeError('core special expression grammar changed; update the schema field adapter')
     symbol = ({'enum': list(symbols)} if symbols else {'not': {}}) if symbols is not None else {'type': 'string', 'minLength': 1}
     expression = {'$ref': '#/$defs/expression'}
@@ -39,18 +40,27 @@ def core_defs(symbols=None):
         variants.append(obj({'expr': {'const': name}, 'args': array(expression)}))
     variants.append(obj({'expr': {'const': 'call'}, 'args': array(expression),
                          'primitive': {'type': 'string', 'minLength': 1}}))
+    for name,arity in SPECIAL_ARITIES.items():
+        if arity is not None:
+            variants.append(obj({'expr':{'const':name},'args':dict(type='array',items=expression,minItems=arity,maxItems=arity)}))
     # Shape accepts unknown expression names for diagnostic preservation. They
     # are not advertised as executable capabilities; Validator must reject them.
     variants.append(obj({'expr': {'type': 'string', 'minLength': 1,
-                                  'not': {'enum': sorted(set(OPS) | {'list', 'tuple', 'call'})}},
+                                  'not': {'enum': sorted(set(OPS) | set(SPECIAL_ARITIES))}},
                          'args': array(expression)}))
     roles = dict(target=symbol, value=expression, cond=expression, iter=expression,
-                 then=body, **{'else': body}, body=body, reason=TEXT)
+                 then=body, **{'else': body,'finally':body}, body=body, reason=TEXT,
+                 exception={'enum':[None,*sorted(EXCEPTIONS)]},args=array(expression),
+                 handlers=array(obj({'exception':{'enum':[None,*sorted(EXCEPTIONS)]},'body':body,'target':symbol},['exception','body'])))
     statements = []
     for name, fields in sorted(STATEMENTS.items()):
         properties = dict(op={'const': name}, id={'type': 'string', 'minLength': 1})
         properties.update({field: roles[field] for field in fields})
-        statements.append(obj(properties, ['op', *fields]))
+        if name == 'raise':properties['cause']=expression
+        rule=obj(properties,['op',*fields])
+        if name == 'raise':
+            rule['allOf']=[{'if':{'properties':{'exception':{'type':'null'}}},'then':{'properties':{'args':{'maxItems':0}},'not':{'required':['cause']}}}]
+        statements.append(rule)
     type_ref = {'$ref': '#/$defs/profile_type'}
     return dict(value=parse((ROOT / 'schemas/workspace_action_v012.schema.json').read_text())['$defs']['value'],
         expression={'oneOf': variants}, statement={'oneOf': statements}, body=body,
