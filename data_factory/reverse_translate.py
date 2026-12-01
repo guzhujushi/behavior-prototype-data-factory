@@ -5,7 +5,7 @@ import hashlib
 import symtable
 from copy import deepcopy
 
-from behavior_proto import translate_source
+from behavior_proto.reverse_ast import elaborate_reverse
 from behavior_proto.inventory import coverage
 from behavior_proto.profile import identifier
 
@@ -28,10 +28,9 @@ def _translation_status(node, *, boundary):
         return {"status": "unsupported", "reason": "current translator only lowers top-level functions"}
     if not identifier(node.name):
         return {"status": "unsupported", "reason": "function name is not a supported identifier"}
-    if (node.decorator_list or node.args.defaults or node.args.posonlyargs or node.args.kwonlyargs
-            or node.args.vararg or node.args.kwarg or getattr(node, "type_params", [])):
+    if node.decorator_list or getattr(node, "type_params", []):
         return {"status": "unsupported",
-                "reason": "decorators, parameter modes/defaults or type params are not supported"}
+                "reason": "decorators or type params are not supported"}
     return {"status": "supported", "reason": None}
 
 
@@ -195,6 +194,24 @@ def _dependency_records(function_node, table, bindings, filename):
                 record = {"name": name, "kind": "unknown-global", "target": None,
                           "definition_range": None, "reference_ranges": references}
             records.append(record)
+    # Defaults execute in the enclosing module scope and do not appear in the
+    # function symtable. Include them explicitly in the dependency-safe slice.
+    defaults = list(function_node.args.defaults) + [value for value in function_node.args.kw_defaults if value is not None]
+    default_names = {item.id for value in defaults for item in ast.walk(value)
+                     if isinstance(item, ast.Name) and isinstance(item.ctx, ast.Load)}
+    present = {item["name"] for item in records}
+    for name in sorted(default_names - present):
+        binding = bindings.get(name)
+        record = {"name": name, "kind": "builtin" if hasattr(builtins, name) else "unknown-global",
+                  "target": None, "definition_range": None,
+                  "reference_ranges": _reference_ranges(function_node, {name}, filename),
+                  "evaluation_scope": "definition-time module"}
+        if binding is not None:
+            record.update(kind=binding["kind"], target=binding.get("target"), definition_range=binding["range"])
+            for key in ("module", "imported", "level", "assignment"):
+                if key in binding:
+                    record[key] = binding[key]
+        records.append(record)
     return symbols, records
 
 
@@ -321,11 +338,15 @@ def _restrict_bundle(bundle, target_ids):
             "source_map": {key: deepcopy(value) for key, value in bundle["source_map"].items() if belongs(key)}}
 
 
-def reverse(source, store, *, context="full", trusted_fixture=False):
+def reverse(source, store, *, context="full", trusted_fixture=False, input_domain=None, domain_approvals=()):
     if context not in {"full", "slice"}:
         raise ValueError("context must be full or slice")
     filename = "selected-source.py"
-    full_bundle, full_units = translate_source(source, filename)
+    from behavior_proto.input_domain import authorize
+    input_domain = deepcopy(input_domain)
+    domain_approvals = tuple(domain_approvals)
+    domain_status, parameter_types, domain_evidence = authorize(input_domain, domain_approvals, source=source)
+    full_bundle, full_units, translation = elaborate_reverse(source, filename,parameter_types=parameter_types)
     plan = analyze_slices(source, filename)
     target_ids = sorted({target for item in plan["slices"] for target in item["targets"]})
     sliced = context == "slice" and plan["status"] == "sliced" and bool(target_ids)
@@ -333,8 +354,19 @@ def reverse(source, store, *, context="full", trusted_fixture=False):
     selected_units = ([item for item in full_units if item["function"] in set(target_ids)]
                       if sliced else full_units)
 
-    adapter = ValidatorAdapter(store, exact_fixture_domain=trusted_fixture)
+    if sliced:
+        translation = deepcopy(translation)
+        for section in ("returns", "signatures"):
+            translation[section] = {fid: entry for fid, entry in translation[section].items() if fid in target_ids}
+        translation["calls"] = [row for row in translation["calls"] if row["owner_function"] in target_ids]
+        for section in ("unknowns", "elaboration_trace"):
+            translation[section] = [row for row in translation[section] if row["function"] in target_ids]
+
+    adapter = ValidatorAdapter(store, exact_fixture_domain=trusted_fixture, semantic_kernel=True,
+                               input_domain=input_domain,domain_approvals=domain_approvals, source_context=source)
     result = adapter.check(bundle)
+    result["scope"] = "exact delivered canonical bundle"
+    result["input_ref"] = store.artifact(bundle)
     frozen = inventory(source)
     selected_names = {target[3:] for target in target_ids} if sliced else None
     for unit in frozen["units"]:
@@ -351,10 +383,31 @@ def reverse(source, store, *, context="full", trusted_fixture=False):
         context_note = None
     return {"mode": "synthetic-fixture" if trusted_fixture else "static",
             "bundle_ref": store.artifact(bundle), "validation": result, "inventory": frozen,
+            "translation": translation, "analysis_ref": store.artifact(translation),
+            "source_ref": store.artifact({"source": source, "filename": filename,
+                                           "translator_revision": semantic_revision(), 'parameter_types':parameter_types}),
+            'input_domain':dict(domain_evidence, preparation_status=domain_status),
             "coverage": coverage(selected_units, report),
+            "syntax_coverage": dict(coverage(selected_units, {"checks": []}),
+                                    scope="AST mapping only; not validated semantic coverage"),
             "context": context if sliced else "full", "requested_context": context,
             "context_note": context_note, "slicing": plan, "target_ids": target_ids,
             "semantic": "NOT_RUN", "revision": digest(bundle)}
+
+
+def semantic_revision():
+    """Invalidate static CLI replay when its actual semantic dependencies change."""
+    from pathlib import Path
+    from behavior_proto import reverse_ast, reverse_profile, elaborate, resolve, profile, shape, validator
+    from behavior_proto import inventory as source_inventory
+    from behavior_proto import primitive, providers, primitive_semantics, input_domain, kernel_control
+    modules = [reverse_ast, reverse_profile, elaborate, resolve, profile, shape,
+               validator, source_inventory, primitive, providers, primitive_semantics, input_domain, kernel_control]
+    files = [Path(__file__), Path(__file__).parent / "adapters" / "validator.py",
+             *[Path(module.__file__) for module in modules]]
+    files += [profile.DATA / name for name in ('python-3.12.json', 'primitives.json', 'providers.json', 'semantic-lowering-pins.json')]
+    return digest({'files': {'/'.join(path.parts[-2:]): hashlib.sha256(path.read_bytes()).hexdigest() for path in files},
+                   'environment': profile.environment()})
 
 
 def main():

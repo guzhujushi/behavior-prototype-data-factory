@@ -38,7 +38,18 @@ def _run(command):
     parser.add_argument("--limit", type=int, default=1)
     parser.add_argument("--context", choices=["full", "slice"], default="full")
     parser.add_argument("--live", action="store_true", help="explicitly enable configured network teacher requests")
+    parser.add_argument('--input-domain',type=Path,help='reviewed task/fixture domain document; reverse static only')
+    parser.add_argument('--domain-approval',type=Path,help='explicit external trust root containing approved_domain_digests')
     args = parser.parse_args()
+    if (args.input_domain or args.domain_approval) and (command != 'reverse' or args.live):
+        parser.error('input domains require static reverse')
+    if bool(args.input_domain) != bool(args.domain_approval):
+        parser.error('both domain document and external approval file are required')
+    domain = parse(args.input_domain.read_text()) if args.input_domain else None
+    approval = parse(args.domain_approval.read_text()) if args.domain_approval else {'approved_domain_digests':[]}
+    if not isinstance(approval,dict) or approval.keys() != {'approved_domain_digests'} or not isinstance(approval['approved_domain_digests'],list):
+        parser.error('invalid domain approval file')
+    domain_approvals = approval['approved_domain_digests']
     if args.limit < 1 or args.limit > 20:
         parser.error("limit must be 1..20 for preparation")
     config = parse(args.config.read_text())
@@ -49,6 +60,11 @@ def _run(command):
         if command == "teacher":
             validate_live_teacher_input(visible)
         signature_input.extend([prompt(TASKS[command]), schema(TASKS[command])])
+    if command == "reverse" and not args.live:
+        from .reverse_translate import semantic_revision
+        signature_input.append({"reverse_semantics": semantic_revision()})
+    if domain is not None:
+        signature_input.append({'input_domain':domain,'domain_approvals':domain_approvals})
     signature = digest(signature_input)
     if args.dry_run:
         print(canonical({"mode": "DRY_RUN", "job_id": args.resume, "signature": signature,
@@ -78,7 +94,7 @@ def _run(command):
                   "save": store.save_project_candidate({"record": record})}
     elif command == "reverse":
         from .reverse_translate import reverse
-        output = reverse(text, store, context=args.context)
+        output = reverse(text, store, context=args.context,input_domain=domain,domain_approvals=domain_approvals)
         store.append("reverse", signature, output)
     elif command == "ingest":
         from .primitive_ingest import ingest

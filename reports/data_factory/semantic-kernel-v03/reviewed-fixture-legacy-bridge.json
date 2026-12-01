@@ -1,0 +1,3150 @@
+{
+  "kind": "controlled legacy fixture-domain bridge; NOT the raw f85040a output",
+  "reason": "legacy public interface has no reviewed-domain API; supply identical reviewed fixture interface facts explicitly",
+  "source_hash": "395159b35e6ae382951e8b57ae2d50c6cecf191712b184f47622d1a626f0868d",
+  "raw_bundle": {
+    "version": "prototype-0.2",
+    "profile": "python-3.12",
+    "bcs": {
+      "functions": {
+        "fn:_cardinalize_time_unit": {
+          "name": "_cardinalize_time_unit",
+          "kind": "sync",
+          "symbols": {
+            "fn:_cardinalize_time_unit/sym:unit": {
+              "name": "unit",
+              "type": {
+                "unknown": true
+              }
+            },
+            "fn:_cardinalize_time_unit/sym:value": {
+              "name": "value",
+              "type": {
+                "unknown": true
+              }
+            }
+          },
+          "params": [
+            "fn:_cardinalize_time_unit/sym:unit",
+            "fn:_cardinalize_time_unit/sym:value"
+          ],
+          "returns": {
+            "unknown": true
+          }
+        }
+      }
+    },
+    "bir": {
+      "fn:_cardinalize_time_unit": [
+        {
+          "id": "fn:_cardinalize_time_unit/op:4:4",
+          "op": "branch",
+          "cond": {
+            "expr": "eq",
+            "args": [
+              {
+                "ref": "fn:_cardinalize_time_unit/sym:value"
+              },
+              {
+                "const": 1
+              }
+            ]
+          },
+          "then": [
+            {
+              "id": "fn:_cardinalize_time_unit/op:5:8",
+              "op": "return",
+              "value": {
+                "ref": "fn:_cardinalize_time_unit/sym:unit"
+              }
+            }
+          ],
+          "else": []
+        },
+        {
+          "id": "fn:_cardinalize_time_unit/op:6:4",
+          "op": "return",
+          "value": {
+            "expr": "add",
+            "args": [
+              {
+                "ref": "fn:_cardinalize_time_unit/sym:unit"
+              },
+              {
+                "const": "s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "source_map": {
+      "fn:_cardinalize_time_unit": {
+        "file": "selected-source.py",
+        "line": 1,
+        "column": 0,
+        "end_line": 6,
+        "end_column": 21
+      },
+      "fn:_cardinalize_time_unit/sym:unit": {
+        "file": "selected-source.py",
+        "line": 1,
+        "column": 27,
+        "end_line": 1,
+        "end_column": 31
+      },
+      "fn:_cardinalize_time_unit/sym:value": {
+        "file": "selected-source.py",
+        "line": 1,
+        "column": 33,
+        "end_line": 1,
+        "end_column": 38
+      },
+      "fn:_cardinalize_time_unit/op:4:4": {
+        "file": "selected-source.py",
+        "line": 4,
+        "column": 4,
+        "end_line": 5,
+        "end_column": 19
+      },
+      "fn:_cardinalize_time_unit/op:5:8": {
+        "file": "selected-source.py",
+        "line": 5,
+        "column": 8,
+        "end_line": 5,
+        "end_column": 19
+      },
+      "fn:_cardinalize_time_unit/op:6:4": {
+        "file": "selected-source.py",
+        "line": 6,
+        "column": 4,
+        "end_line": 6,
+        "end_column": 21
+      }
+    }
+  },
+  "raw_validation": {
+    "effective_view": {
+      "fn:_cardinalize_time_unit": {
+        "properties": {
+          "atomic": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2,
+            "value": "UNKNOWN"
+          },
+          "evaluation": {
+            "kind": "profile_default",
+            "source": "profile",
+            "rule_id": "DEFAULT.PROFILE",
+            "profile_revision": 2,
+            "value": "ordered"
+          },
+          "idempotent": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2,
+            "value": "UNKNOWN"
+          },
+          "kind": {
+            "kind": "explicit",
+            "source": "bcs",
+            "rule_id": "PY.KIND",
+            "profile_revision": 2,
+            "value": "sync"
+          },
+          "no_alias": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2,
+            "value": "UNKNOWN"
+          },
+          "pure": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2,
+            "value": "UNKNOWN"
+          },
+          "scope_model": {
+            "kind": "profile_rule",
+            "source": "profile",
+            "rule_id": "DEFAULT.INTRINSIC",
+            "profile_revision": 2,
+            "value": "python-function-lexical"
+          },
+          "short_circuit": {
+            "kind": "profile_rule",
+            "source": "profile",
+            "rule_id": "DEFAULT.INTRINSIC",
+            "profile_revision": 2,
+            "value": "operand"
+          },
+          "thread_safe": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2,
+            "value": "UNKNOWN"
+          }
+        },
+        "effects": [
+          "possible_call",
+          "possible_exception",
+          "unknown_shared_effect"
+        ],
+        "read_locations": [
+          "param:fn:_cardinalize_time_unit/sym:unit",
+          "param:fn:_cardinalize_time_unit/sym:value"
+        ],
+        "write_locations": [],
+        "aliases": [
+          {
+            "node": "fn:_cardinalize_time_unit",
+            "symbols": [
+              "fn:_cardinalize_time_unit/sym:unit",
+              "fn:_cardinalize_time_unit/sym:value"
+            ],
+            "relation": "MAY_ALIAS"
+          }
+        ],
+        "primitive_bindings": {}
+      }
+    },
+    "normalized": {
+      "profile": "python-3.12",
+      "functions": {
+        "fn:_cardinalize_time_unit": {
+          "name": "_cardinalize_time_unit",
+          "kind": "sync",
+          "params": [
+            "fn:_cardinalize_time_unit/sym:unit",
+            "fn:_cardinalize_time_unit/sym:value"
+          ],
+          "symbols": {
+            "fn:_cardinalize_time_unit/sym:unit": {
+              "name": "unit",
+              "type": {
+                "unknown": true
+              }
+            },
+            "fn:_cardinalize_time_unit/sym:value": {
+              "name": "value",
+              "type": {
+                "unknown": true
+              }
+            }
+          },
+          "returns": {
+            "unknown": true
+          },
+          "contracts": [],
+          "writes": [],
+          "effects": [],
+          "properties": {
+            "atomic": "UNKNOWN",
+            "evaluation": "ordered",
+            "idempotent": "UNKNOWN",
+            "kind": "sync",
+            "no_alias": "UNKNOWN",
+            "pure": "UNKNOWN",
+            "scope_model": "python-function-lexical",
+            "short_circuit": "operand",
+            "thread_safe": "UNKNOWN"
+          }
+        }
+      },
+      "bir": {
+        "fn:_cardinalize_time_unit": [
+          {
+            "id": "fn:_cardinalize_time_unit/op:4:4",
+            "op": "branch",
+            "cond": {
+              "expr": "eq",
+              "args": [
+                {
+                  "ref": "fn:_cardinalize_time_unit/sym:value"
+                },
+                {
+                  "const": 1
+                }
+              ]
+            },
+            "then": [
+              {
+                "id": "fn:_cardinalize_time_unit/op:5:8",
+                "op": "return",
+                "value": {
+                  "ref": "fn:_cardinalize_time_unit/sym:unit"
+                }
+              }
+            ],
+            "else": []
+          },
+          {
+            "id": "fn:_cardinalize_time_unit/op:6:4",
+            "op": "return",
+            "value": {
+              "expr": "add",
+              "args": [
+                {
+                  "ref": "fn:_cardinalize_time_unit/sym:unit"
+                },
+                {
+                  "const": "s"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "resources": {},
+      "environment": {
+        "implementation": "CPython",
+        "python": "3.12.3",
+        "optimize": 0
+      }
+    },
+    "provenance": {
+      "functions": {
+        "fn:_cardinalize_time_unit": {
+          "atomic": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2
+          },
+          "evaluation": {
+            "kind": "profile_default",
+            "source": "profile",
+            "rule_id": "DEFAULT.PROFILE",
+            "profile_revision": 2
+          },
+          "idempotent": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2
+          },
+          "kind": {
+            "kind": "explicit",
+            "source": "bcs",
+            "rule_id": "PY.KIND",
+            "profile_revision": 2
+          },
+          "no_alias": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2
+          },
+          "pure": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2
+          },
+          "scope_model": {
+            "kind": "profile_rule",
+            "source": "profile",
+            "rule_id": "DEFAULT.INTRINSIC",
+            "profile_revision": 2
+          },
+          "short_circuit": {
+            "kind": "profile_rule",
+            "source": "profile",
+            "rule_id": "DEFAULT.INTRINSIC",
+            "profile_revision": 2
+          },
+          "thread_safe": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2
+          },
+          "type_paths": {
+            "return": {
+              "kind": "explicit",
+              "references": []
+            },
+            "fn:_cardinalize_time_unit/sym:unit": {
+              "kind": "explicit",
+              "references": []
+            },
+            "fn:_cardinalize_time_unit/sym:value": {
+              "kind": "explicit",
+              "references": []
+            }
+          }
+        }
+      },
+      "environment": {
+        "kind": "observed",
+        "source": "interpreter",
+        "rule_id": "PY.ENV",
+        "profile_revision": 2
+      }
+    },
+    "levels": {
+      "L0": {
+        "count": 1,
+        "status": "PASS"
+      },
+      "L1": {
+        "count": 1,
+        "status": "PASS"
+      },
+      "L2": {
+        "count": 5,
+        "status": "UNKNOWN"
+      },
+      "L3": {
+        "count": 4,
+        "status": "UNKNOWN"
+      },
+      "L4": {
+        "count": 1,
+        "status": "UNKNOWN"
+      }
+    },
+    "checks": [
+      {
+        "id": "check:a2fb9968e0df000829bc3a38:1",
+        "rule_id": "SCHEMA",
+        "status": "PASS",
+        "level": "L0",
+        "message": "prototype wire shape and global IDs",
+        "function": null,
+        "node": null,
+        "span": null,
+        "stage": "commit",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "PASS",
+        "obligation_id": null,
+        "evidence_id": "evidence:check:a2fb9968e0df000829bc3a38:1",
+        "strength": "static_subset",
+        "next_action": null
+      },
+      {
+        "id": "check:b64cecca45e78815ed9ae9de:1",
+        "rule_id": "REF.BODY",
+        "status": "PASS",
+        "level": "L1",
+        "message": "BIR symbol IDs and declared primitive IDs resolve",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit",
+        "span": {
+          "file": "selected-source.py",
+          "line": 1,
+          "column": 0,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "commit",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "PASS",
+        "obligation_id": null,
+        "evidence_id": "evidence:check:b64cecca45e78815ed9ae9de:1",
+        "strength": "static_subset",
+        "next_action": null
+      },
+      {
+        "id": "check:692a319ea270098543c177d3:1",
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "level": "L2",
+        "message": "no supported exact runtime domain for fn:_cardinalize_time_unit/sym:unit",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit",
+        "span": {
+          "file": "selected-source.py",
+          "line": 1,
+          "column": 0,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:692a319ea270098543c177d3:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:692a319ea270098543c177d3:2",
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "level": "L2",
+        "message": "no supported exact runtime domain for fn:_cardinalize_time_unit/sym:value",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit",
+        "span": {
+          "file": "selected-source.py",
+          "line": 1,
+          "column": 0,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:692a319ea270098543c177d3:2",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:6a3de0babf2533fa137eaf3e:1",
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "level": "L3",
+        "message": "eq: dynamic protocol may call, raise or affect shared state",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit/op:4:4",
+        "span": {
+          "file": "selected-source.py",
+          "line": 4,
+          "column": 4,
+          "end_line": 5,
+          "end_column": 19
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:6a3de0babf2533fa137eaf3e:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:6a3de0babf2533fa137eaf3e:2",
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "level": "L3",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit/op:4:4",
+        "span": {
+          "file": "selected-source.py",
+          "line": 4,
+          "column": 4,
+          "end_line": 5,
+          "end_column": 19
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:6a3de0babf2533fa137eaf3e:2",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:274a08825b6e17d7e89cdc2d:1",
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "level": "L2",
+        "message": "expected {'unknown': True}, observed {'unknown': True}",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit/op:5:8",
+        "span": {
+          "file": "selected-source.py",
+          "line": 5,
+          "column": 8,
+          "end_line": 5,
+          "end_column": 19
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:274a08825b6e17d7e89cdc2d:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:d339dba35a6d55640a007d04:1",
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "level": "L3",
+        "message": "add: dynamic protocol may call, raise or affect shared state",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit/op:6:4",
+        "span": {
+          "file": "selected-source.py",
+          "line": 6,
+          "column": 4,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:d339dba35a6d55640a007d04:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:fb3cf61a4bc1fad89879cfde:1",
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "level": "L2",
+        "message": "expected {'unknown': True}, observed {'unknown': True}",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit/op:6:4",
+        "span": {
+          "file": "selected-source.py",
+          "line": 6,
+          "column": 4,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:fb3cf61a4bc1fad89879cfde:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:b5ad553ac6e239c694b34165:1",
+        "rule_id": "EFFECT.BOUNDARY",
+        "status": "UNKNOWN",
+        "level": "L3",
+        "message": "shared-effect upper bound could not be established",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit",
+        "span": {
+          "file": "selected-source.py",
+          "line": 1,
+          "column": 0,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:b5ad553ac6e239c694b34165:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:37021af0666ec36972fd41e0:1",
+        "rule_id": "FUNCTION.LOCAL",
+        "status": "UNKNOWN",
+        "level": "L2",
+        "message": "local binding, control, type, interface and effect checks",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit",
+        "span": {
+          "file": "selected-source.py",
+          "line": 1,
+          "column": 0,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:37021af0666ec36972fd41e0:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:0ba92e4f249eba84491576db:1",
+        "rule_id": "EVIDENCE.INDEPENDENT",
+        "status": "UNKNOWN",
+        "level": "L4",
+        "message": "external integration and acceptance evidence is not ingested",
+        "function": null,
+        "node": null,
+        "span": null,
+        "stage": "final",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:0ba92e4f249eba84491576db:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      }
+    ],
+    "diagnostics": [
+      {
+        "id": "check:692a319ea270098543c177d3:1",
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "level": "L2",
+        "message": "no supported exact runtime domain for fn:_cardinalize_time_unit/sym:unit",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit",
+        "span": {
+          "file": "selected-source.py",
+          "line": 1,
+          "column": 0,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:692a319ea270098543c177d3:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:692a319ea270098543c177d3:2",
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "level": "L2",
+        "message": "no supported exact runtime domain for fn:_cardinalize_time_unit/sym:value",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit",
+        "span": {
+          "file": "selected-source.py",
+          "line": 1,
+          "column": 0,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:692a319ea270098543c177d3:2",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:6a3de0babf2533fa137eaf3e:1",
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "level": "L3",
+        "message": "eq: dynamic protocol may call, raise or affect shared state",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit/op:4:4",
+        "span": {
+          "file": "selected-source.py",
+          "line": 4,
+          "column": 4,
+          "end_line": 5,
+          "end_column": 19
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:6a3de0babf2533fa137eaf3e:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:6a3de0babf2533fa137eaf3e:2",
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "level": "L3",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit/op:4:4",
+        "span": {
+          "file": "selected-source.py",
+          "line": 4,
+          "column": 4,
+          "end_line": 5,
+          "end_column": 19
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:6a3de0babf2533fa137eaf3e:2",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:274a08825b6e17d7e89cdc2d:1",
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "level": "L2",
+        "message": "expected {'unknown': True}, observed {'unknown': True}",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit/op:5:8",
+        "span": {
+          "file": "selected-source.py",
+          "line": 5,
+          "column": 8,
+          "end_line": 5,
+          "end_column": 19
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:274a08825b6e17d7e89cdc2d:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:d339dba35a6d55640a007d04:1",
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "level": "L3",
+        "message": "add: dynamic protocol may call, raise or affect shared state",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit/op:6:4",
+        "span": {
+          "file": "selected-source.py",
+          "line": 6,
+          "column": 4,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:d339dba35a6d55640a007d04:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:fb3cf61a4bc1fad89879cfde:1",
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "level": "L2",
+        "message": "expected {'unknown': True}, observed {'unknown': True}",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit/op:6:4",
+        "span": {
+          "file": "selected-source.py",
+          "line": 6,
+          "column": 4,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:fb3cf61a4bc1fad89879cfde:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:b5ad553ac6e239c694b34165:1",
+        "rule_id": "EFFECT.BOUNDARY",
+        "status": "UNKNOWN",
+        "level": "L3",
+        "message": "shared-effect upper bound could not be established",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit",
+        "span": {
+          "file": "selected-source.py",
+          "line": 1,
+          "column": 0,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:b5ad553ac6e239c694b34165:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:37021af0666ec36972fd41e0:1",
+        "rule_id": "FUNCTION.LOCAL",
+        "status": "UNKNOWN",
+        "level": "L2",
+        "message": "local binding, control, type, interface and effect checks",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit",
+        "span": {
+          "file": "selected-source.py",
+          "line": 1,
+          "column": 0,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:37021af0666ec36972fd41e0:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:0ba92e4f249eba84491576db:1",
+        "rule_id": "EVIDENCE.INDEPENDENT",
+        "status": "UNKNOWN",
+        "level": "L4",
+        "message": "external integration and acceptance evidence is not ingested",
+        "function": null,
+        "node": null,
+        "span": null,
+        "stage": "final",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:0ba92e4f249eba84491576db:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "obligation:check:692a319ea270098543c177d3:1",
+        "check_id": "check:692a319ea270098543c177d3:1",
+        "node": "fn:_cardinalize_time_unit",
+        "function": "fn:_cardinalize_time_unit",
+        "status": "UNKNOWN",
+        "phase": "TYPE.INPUT",
+        "stage": "behavior",
+        "necessary": true,
+        "evidence_id": null
+      },
+      {
+        "id": "obligation:check:692a319ea270098543c177d3:2",
+        "check_id": "check:692a319ea270098543c177d3:2",
+        "node": "fn:_cardinalize_time_unit",
+        "function": "fn:_cardinalize_time_unit",
+        "status": "UNKNOWN",
+        "phase": "TYPE.INPUT",
+        "stage": "behavior",
+        "necessary": true,
+        "evidence_id": null
+      },
+      {
+        "id": "obligation:check:6a3de0babf2533fa137eaf3e:1",
+        "check_id": "check:6a3de0babf2533fa137eaf3e:1",
+        "node": "fn:_cardinalize_time_unit/op:4:4",
+        "function": "fn:_cardinalize_time_unit",
+        "status": "UNKNOWN",
+        "phase": "PY.DYNAMIC",
+        "stage": "behavior",
+        "necessary": true,
+        "evidence_id": null
+      },
+      {
+        "id": "obligation:check:6a3de0babf2533fa137eaf3e:2",
+        "check_id": "check:6a3de0babf2533fa137eaf3e:2",
+        "node": "fn:_cardinalize_time_unit/op:4:4",
+        "function": "fn:_cardinalize_time_unit",
+        "status": "UNKNOWN",
+        "phase": "PY.DYNAMIC",
+        "stage": "behavior",
+        "necessary": true,
+        "evidence_id": null
+      },
+      {
+        "id": "obligation:check:274a08825b6e17d7e89cdc2d:1",
+        "check_id": "check:274a08825b6e17d7e89cdc2d:1",
+        "node": "fn:_cardinalize_time_unit/op:5:8",
+        "function": "fn:_cardinalize_time_unit",
+        "status": "UNKNOWN",
+        "phase": "TYPE.RETURN",
+        "stage": "behavior",
+        "necessary": true,
+        "evidence_id": null
+      },
+      {
+        "id": "obligation:check:d339dba35a6d55640a007d04:1",
+        "check_id": "check:d339dba35a6d55640a007d04:1",
+        "node": "fn:_cardinalize_time_unit/op:6:4",
+        "function": "fn:_cardinalize_time_unit",
+        "status": "UNKNOWN",
+        "phase": "PY.DYNAMIC",
+        "stage": "behavior",
+        "necessary": true,
+        "evidence_id": null
+      },
+      {
+        "id": "obligation:check:fb3cf61a4bc1fad89879cfde:1",
+        "check_id": "check:fb3cf61a4bc1fad89879cfde:1",
+        "node": "fn:_cardinalize_time_unit/op:6:4",
+        "function": "fn:_cardinalize_time_unit",
+        "status": "UNKNOWN",
+        "phase": "TYPE.RETURN",
+        "stage": "behavior",
+        "necessary": true,
+        "evidence_id": null
+      },
+      {
+        "id": "obligation:check:b5ad553ac6e239c694b34165:1",
+        "check_id": "check:b5ad553ac6e239c694b34165:1",
+        "node": "fn:_cardinalize_time_unit",
+        "function": "fn:_cardinalize_time_unit",
+        "status": "UNKNOWN",
+        "phase": "EFFECT.BOUNDARY",
+        "stage": "behavior",
+        "necessary": true,
+        "evidence_id": null
+      },
+      {
+        "id": "obligation:check:37021af0666ec36972fd41e0:1",
+        "check_id": "check:37021af0666ec36972fd41e0:1",
+        "node": "fn:_cardinalize_time_unit",
+        "function": "fn:_cardinalize_time_unit",
+        "status": "UNKNOWN",
+        "phase": "FUNCTION.LOCAL",
+        "stage": "behavior",
+        "necessary": true,
+        "evidence_id": null
+      },
+      {
+        "id": "obligation:check:0ba92e4f249eba84491576db:1",
+        "check_id": "check:0ba92e4f249eba84491576db:1",
+        "node": null,
+        "function": null,
+        "status": "UNKNOWN",
+        "phase": "EVIDENCE.INDEPENDENT",
+        "stage": "final",
+        "necessary": true,
+        "evidence_id": null
+      }
+    ],
+    "evidence": [
+      {
+        "id": "check:a2fb9968e0df000829bc3a38:1",
+        "rule_id": "SCHEMA",
+        "status": "PASS",
+        "level": "L0",
+        "message": "prototype wire shape and global IDs",
+        "function": null,
+        "node": null,
+        "span": null,
+        "stage": "commit",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "PASS",
+        "obligation_id": null,
+        "evidence_id": "evidence:check:a2fb9968e0df000829bc3a38:1",
+        "strength": "static_subset",
+        "next_action": null
+      },
+      {
+        "id": "check:b64cecca45e78815ed9ae9de:1",
+        "rule_id": "REF.BODY",
+        "status": "PASS",
+        "level": "L1",
+        "message": "BIR symbol IDs and declared primitive IDs resolve",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit",
+        "span": {
+          "file": "selected-source.py",
+          "line": 1,
+          "column": 0,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "commit",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+          "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "PASS",
+        "obligation_id": null,
+        "evidence_id": "evidence:check:b64cecca45e78815ed9ae9de:1",
+        "strength": "static_subset",
+        "next_action": null
+      }
+    ],
+    "edges": [
+      [
+        "profile",
+        "check:a2fb9968e0df000829bc3a38:1"
+      ],
+      [
+        "environment",
+        "check:a2fb9968e0df000829bc3a38:1"
+      ],
+      [
+        "primitive-catalog",
+        "check:a2fb9968e0df000829bc3a38:1"
+      ],
+      [
+        "providers",
+        "check:a2fb9968e0df000829bc3a38:1"
+      ],
+      [
+        "input-domain",
+        "check:a2fb9968e0df000829bc3a38:1"
+      ],
+      [
+        "effect-policy",
+        "check:a2fb9968e0df000829bc3a38:1"
+      ],
+      [
+        "validator",
+        "check:a2fb9968e0df000829bc3a38:1"
+      ],
+      [
+        "bundle",
+        "check:a2fb9968e0df000829bc3a38:1"
+      ],
+      [
+        "profile",
+        "check:b64cecca45e78815ed9ae9de:1"
+      ],
+      [
+        "environment",
+        "check:b64cecca45e78815ed9ae9de:1"
+      ],
+      [
+        "primitive-catalog",
+        "check:b64cecca45e78815ed9ae9de:1"
+      ],
+      [
+        "providers",
+        "check:b64cecca45e78815ed9ae9de:1"
+      ],
+      [
+        "input-domain",
+        "check:b64cecca45e78815ed9ae9de:1"
+      ],
+      [
+        "effect-policy",
+        "check:b64cecca45e78815ed9ae9de:1"
+      ],
+      [
+        "validator",
+        "check:b64cecca45e78815ed9ae9de:1"
+      ],
+      [
+        "bundle",
+        "check:b64cecca45e78815ed9ae9de:1"
+      ],
+      [
+        "function:fn:_cardinalize_time_unit",
+        "check:b64cecca45e78815ed9ae9de:1"
+      ],
+      [
+        "profile",
+        "check:692a319ea270098543c177d3:1"
+      ],
+      [
+        "environment",
+        "check:692a319ea270098543c177d3:1"
+      ],
+      [
+        "primitive-catalog",
+        "check:692a319ea270098543c177d3:1"
+      ],
+      [
+        "providers",
+        "check:692a319ea270098543c177d3:1"
+      ],
+      [
+        "input-domain",
+        "check:692a319ea270098543c177d3:1"
+      ],
+      [
+        "effect-policy",
+        "check:692a319ea270098543c177d3:1"
+      ],
+      [
+        "validator",
+        "check:692a319ea270098543c177d3:1"
+      ],
+      [
+        "bundle",
+        "check:692a319ea270098543c177d3:1"
+      ],
+      [
+        "function:fn:_cardinalize_time_unit",
+        "check:692a319ea270098543c177d3:1"
+      ],
+      [
+        "profile",
+        "check:692a319ea270098543c177d3:2"
+      ],
+      [
+        "environment",
+        "check:692a319ea270098543c177d3:2"
+      ],
+      [
+        "primitive-catalog",
+        "check:692a319ea270098543c177d3:2"
+      ],
+      [
+        "providers",
+        "check:692a319ea270098543c177d3:2"
+      ],
+      [
+        "input-domain",
+        "check:692a319ea270098543c177d3:2"
+      ],
+      [
+        "effect-policy",
+        "check:692a319ea270098543c177d3:2"
+      ],
+      [
+        "validator",
+        "check:692a319ea270098543c177d3:2"
+      ],
+      [
+        "bundle",
+        "check:692a319ea270098543c177d3:2"
+      ],
+      [
+        "function:fn:_cardinalize_time_unit",
+        "check:692a319ea270098543c177d3:2"
+      ],
+      [
+        "profile",
+        "check:6a3de0babf2533fa137eaf3e:1"
+      ],
+      [
+        "environment",
+        "check:6a3de0babf2533fa137eaf3e:1"
+      ],
+      [
+        "primitive-catalog",
+        "check:6a3de0babf2533fa137eaf3e:1"
+      ],
+      [
+        "providers",
+        "check:6a3de0babf2533fa137eaf3e:1"
+      ],
+      [
+        "input-domain",
+        "check:6a3de0babf2533fa137eaf3e:1"
+      ],
+      [
+        "effect-policy",
+        "check:6a3de0babf2533fa137eaf3e:1"
+      ],
+      [
+        "validator",
+        "check:6a3de0babf2533fa137eaf3e:1"
+      ],
+      [
+        "bundle",
+        "check:6a3de0babf2533fa137eaf3e:1"
+      ],
+      [
+        "function:fn:_cardinalize_time_unit",
+        "check:6a3de0babf2533fa137eaf3e:1"
+      ],
+      [
+        "profile",
+        "check:6a3de0babf2533fa137eaf3e:2"
+      ],
+      [
+        "environment",
+        "check:6a3de0babf2533fa137eaf3e:2"
+      ],
+      [
+        "primitive-catalog",
+        "check:6a3de0babf2533fa137eaf3e:2"
+      ],
+      [
+        "providers",
+        "check:6a3de0babf2533fa137eaf3e:2"
+      ],
+      [
+        "input-domain",
+        "check:6a3de0babf2533fa137eaf3e:2"
+      ],
+      [
+        "effect-policy",
+        "check:6a3de0babf2533fa137eaf3e:2"
+      ],
+      [
+        "validator",
+        "check:6a3de0babf2533fa137eaf3e:2"
+      ],
+      [
+        "bundle",
+        "check:6a3de0babf2533fa137eaf3e:2"
+      ],
+      [
+        "function:fn:_cardinalize_time_unit",
+        "check:6a3de0babf2533fa137eaf3e:2"
+      ],
+      [
+        "profile",
+        "check:274a08825b6e17d7e89cdc2d:1"
+      ],
+      [
+        "environment",
+        "check:274a08825b6e17d7e89cdc2d:1"
+      ],
+      [
+        "primitive-catalog",
+        "check:274a08825b6e17d7e89cdc2d:1"
+      ],
+      [
+        "providers",
+        "check:274a08825b6e17d7e89cdc2d:1"
+      ],
+      [
+        "input-domain",
+        "check:274a08825b6e17d7e89cdc2d:1"
+      ],
+      [
+        "effect-policy",
+        "check:274a08825b6e17d7e89cdc2d:1"
+      ],
+      [
+        "validator",
+        "check:274a08825b6e17d7e89cdc2d:1"
+      ],
+      [
+        "bundle",
+        "check:274a08825b6e17d7e89cdc2d:1"
+      ],
+      [
+        "function:fn:_cardinalize_time_unit",
+        "check:274a08825b6e17d7e89cdc2d:1"
+      ],
+      [
+        "profile",
+        "check:d339dba35a6d55640a007d04:1"
+      ],
+      [
+        "environment",
+        "check:d339dba35a6d55640a007d04:1"
+      ],
+      [
+        "primitive-catalog",
+        "check:d339dba35a6d55640a007d04:1"
+      ],
+      [
+        "providers",
+        "check:d339dba35a6d55640a007d04:1"
+      ],
+      [
+        "input-domain",
+        "check:d339dba35a6d55640a007d04:1"
+      ],
+      [
+        "effect-policy",
+        "check:d339dba35a6d55640a007d04:1"
+      ],
+      [
+        "validator",
+        "check:d339dba35a6d55640a007d04:1"
+      ],
+      [
+        "bundle",
+        "check:d339dba35a6d55640a007d04:1"
+      ],
+      [
+        "function:fn:_cardinalize_time_unit",
+        "check:d339dba35a6d55640a007d04:1"
+      ],
+      [
+        "profile",
+        "check:fb3cf61a4bc1fad89879cfde:1"
+      ],
+      [
+        "environment",
+        "check:fb3cf61a4bc1fad89879cfde:1"
+      ],
+      [
+        "primitive-catalog",
+        "check:fb3cf61a4bc1fad89879cfde:1"
+      ],
+      [
+        "providers",
+        "check:fb3cf61a4bc1fad89879cfde:1"
+      ],
+      [
+        "input-domain",
+        "check:fb3cf61a4bc1fad89879cfde:1"
+      ],
+      [
+        "effect-policy",
+        "check:fb3cf61a4bc1fad89879cfde:1"
+      ],
+      [
+        "validator",
+        "check:fb3cf61a4bc1fad89879cfde:1"
+      ],
+      [
+        "bundle",
+        "check:fb3cf61a4bc1fad89879cfde:1"
+      ],
+      [
+        "function:fn:_cardinalize_time_unit",
+        "check:fb3cf61a4bc1fad89879cfde:1"
+      ],
+      [
+        "profile",
+        "check:b5ad553ac6e239c694b34165:1"
+      ],
+      [
+        "environment",
+        "check:b5ad553ac6e239c694b34165:1"
+      ],
+      [
+        "primitive-catalog",
+        "check:b5ad553ac6e239c694b34165:1"
+      ],
+      [
+        "providers",
+        "check:b5ad553ac6e239c694b34165:1"
+      ],
+      [
+        "input-domain",
+        "check:b5ad553ac6e239c694b34165:1"
+      ],
+      [
+        "effect-policy",
+        "check:b5ad553ac6e239c694b34165:1"
+      ],
+      [
+        "validator",
+        "check:b5ad553ac6e239c694b34165:1"
+      ],
+      [
+        "bundle",
+        "check:b5ad553ac6e239c694b34165:1"
+      ],
+      [
+        "function:fn:_cardinalize_time_unit",
+        "check:b5ad553ac6e239c694b34165:1"
+      ],
+      [
+        "profile",
+        "check:37021af0666ec36972fd41e0:1"
+      ],
+      [
+        "environment",
+        "check:37021af0666ec36972fd41e0:1"
+      ],
+      [
+        "primitive-catalog",
+        "check:37021af0666ec36972fd41e0:1"
+      ],
+      [
+        "providers",
+        "check:37021af0666ec36972fd41e0:1"
+      ],
+      [
+        "input-domain",
+        "check:37021af0666ec36972fd41e0:1"
+      ],
+      [
+        "effect-policy",
+        "check:37021af0666ec36972fd41e0:1"
+      ],
+      [
+        "validator",
+        "check:37021af0666ec36972fd41e0:1"
+      ],
+      [
+        "bundle",
+        "check:37021af0666ec36972fd41e0:1"
+      ],
+      [
+        "function:fn:_cardinalize_time_unit",
+        "check:37021af0666ec36972fd41e0:1"
+      ],
+      [
+        "profile",
+        "check:0ba92e4f249eba84491576db:1"
+      ],
+      [
+        "environment",
+        "check:0ba92e4f249eba84491576db:1"
+      ],
+      [
+        "primitive-catalog",
+        "check:0ba92e4f249eba84491576db:1"
+      ],
+      [
+        "providers",
+        "check:0ba92e4f249eba84491576db:1"
+      ],
+      [
+        "input-domain",
+        "check:0ba92e4f249eba84491576db:1"
+      ],
+      [
+        "effect-policy",
+        "check:0ba92e4f249eba84491576db:1"
+      ],
+      [
+        "validator",
+        "check:0ba92e4f249eba84491576db:1"
+      ],
+      [
+        "bundle",
+        "check:0ba92e4f249eba84491576db:1"
+      ]
+    ],
+    "versions": {
+      "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+      "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+      "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+      "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+      "input-domain": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "validator": "0.2.0",
+      "bundle": "fbf9af32e1d815a9112000bf32ce028dc968af669a708be872bb834d003ea384",
+      "function:fn:_cardinalize_time_unit": "10a2d41372b9214e8317fad89d8affa8c2deb389d039a642a6126ff164f1e6c9"
+    },
+    "environment": {
+      "implementation": "CPython",
+      "python": "3.12.3",
+      "optimize": 0
+    },
+    "gates": {
+      "workspace_commit": "PASS",
+      "enter_behavior": "UNKNOWN",
+      "final_acceptance": "UNKNOWN"
+    }
+  },
+  "raw_coverage": {
+    "counts": {
+      "E": 0,
+      "P": 0,
+      "A": 0,
+      "H": 0,
+      "U0": 10
+    },
+    "total": 10,
+    "explicit": 0.0,
+    "mapped": 0.0
+  },
+  "bridged_bundle": {
+    "version": "prototype-0.2",
+    "profile": "python-3.12",
+    "bcs": {
+      "functions": {
+        "fn:_cardinalize_time_unit": {
+          "name": "_cardinalize_time_unit",
+          "kind": "sync",
+          "symbols": {
+            "fn:_cardinalize_time_unit/sym:unit": {
+              "name": "unit",
+              "type": {
+                "builtin": "str"
+              }
+            },
+            "fn:_cardinalize_time_unit/sym:value": {
+              "name": "value",
+              "type": {
+                "builtin": "int"
+              }
+            }
+          },
+          "params": [
+            "fn:_cardinalize_time_unit/sym:unit",
+            "fn:_cardinalize_time_unit/sym:value"
+          ],
+          "returns": {
+            "builtin": "str"
+          }
+        }
+      }
+    },
+    "bir": {
+      "fn:_cardinalize_time_unit": [
+        {
+          "id": "fn:_cardinalize_time_unit/op:4:4",
+          "op": "branch",
+          "cond": {
+            "expr": "eq",
+            "args": [
+              {
+                "ref": "fn:_cardinalize_time_unit/sym:value"
+              },
+              {
+                "const": 1
+              }
+            ]
+          },
+          "then": [
+            {
+              "id": "fn:_cardinalize_time_unit/op:5:8",
+              "op": "return",
+              "value": {
+                "ref": "fn:_cardinalize_time_unit/sym:unit"
+              }
+            }
+          ],
+          "else": []
+        },
+        {
+          "id": "fn:_cardinalize_time_unit/op:6:4",
+          "op": "return",
+          "value": {
+            "expr": "add",
+            "args": [
+              {
+                "ref": "fn:_cardinalize_time_unit/sym:unit"
+              },
+              {
+                "const": "s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "source_map": {
+      "fn:_cardinalize_time_unit": {
+        "file": "selected-source.py",
+        "line": 1,
+        "column": 0,
+        "end_line": 6,
+        "end_column": 21
+      },
+      "fn:_cardinalize_time_unit/sym:unit": {
+        "file": "selected-source.py",
+        "line": 1,
+        "column": 27,
+        "end_line": 1,
+        "end_column": 31
+      },
+      "fn:_cardinalize_time_unit/sym:value": {
+        "file": "selected-source.py",
+        "line": 1,
+        "column": 33,
+        "end_line": 1,
+        "end_column": 38
+      },
+      "fn:_cardinalize_time_unit/op:4:4": {
+        "file": "selected-source.py",
+        "line": 4,
+        "column": 4,
+        "end_line": 5,
+        "end_column": 19
+      },
+      "fn:_cardinalize_time_unit/op:5:8": {
+        "file": "selected-source.py",
+        "line": 5,
+        "column": 8,
+        "end_line": 5,
+        "end_column": 19
+      },
+      "fn:_cardinalize_time_unit/op:6:4": {
+        "file": "selected-source.py",
+        "line": 6,
+        "column": 4,
+        "end_line": 6,
+        "end_column": 21
+      }
+    }
+  },
+  "bridged_validation": {
+    "effective_view": {
+      "fn:_cardinalize_time_unit": {
+        "properties": {
+          "atomic": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2,
+            "value": "UNKNOWN"
+          },
+          "evaluation": {
+            "kind": "profile_default",
+            "source": "profile",
+            "rule_id": "DEFAULT.PROFILE",
+            "profile_revision": 2,
+            "value": "ordered"
+          },
+          "idempotent": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2,
+            "value": "UNKNOWN"
+          },
+          "kind": {
+            "kind": "explicit",
+            "source": "bcs",
+            "rule_id": "PY.KIND",
+            "profile_revision": 2,
+            "value": "sync"
+          },
+          "no_alias": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2,
+            "value": "UNKNOWN"
+          },
+          "pure": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2,
+            "value": "UNKNOWN"
+          },
+          "scope_model": {
+            "kind": "profile_rule",
+            "source": "profile",
+            "rule_id": "DEFAULT.INTRINSIC",
+            "profile_revision": 2,
+            "value": "python-function-lexical"
+          },
+          "short_circuit": {
+            "kind": "profile_rule",
+            "source": "profile",
+            "rule_id": "DEFAULT.INTRINSIC",
+            "profile_revision": 2,
+            "value": "operand"
+          },
+          "thread_safe": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2,
+            "value": "UNKNOWN"
+          }
+        },
+        "effects": [
+          "possible_call",
+          "possible_exception",
+          "unknown_shared_effect"
+        ],
+        "read_locations": [],
+        "write_locations": [],
+        "aliases": [],
+        "primitive_bindings": {}
+      }
+    },
+    "normalized": {
+      "profile": "python-3.12",
+      "functions": {
+        "fn:_cardinalize_time_unit": {
+          "name": "_cardinalize_time_unit",
+          "kind": "sync",
+          "params": [
+            "fn:_cardinalize_time_unit/sym:unit",
+            "fn:_cardinalize_time_unit/sym:value"
+          ],
+          "symbols": {
+            "fn:_cardinalize_time_unit/sym:unit": {
+              "name": "unit",
+              "type": {
+                "builtin": "str"
+              }
+            },
+            "fn:_cardinalize_time_unit/sym:value": {
+              "name": "value",
+              "type": {
+                "builtin": "int"
+              }
+            }
+          },
+          "returns": {
+            "builtin": "str"
+          },
+          "contracts": [],
+          "writes": [],
+          "effects": [],
+          "properties": {
+            "atomic": "UNKNOWN",
+            "evaluation": "ordered",
+            "idempotent": "UNKNOWN",
+            "kind": "sync",
+            "no_alias": "UNKNOWN",
+            "pure": "UNKNOWN",
+            "scope_model": "python-function-lexical",
+            "short_circuit": "operand",
+            "thread_safe": "UNKNOWN"
+          }
+        }
+      },
+      "bir": {
+        "fn:_cardinalize_time_unit": [
+          {
+            "id": "fn:_cardinalize_time_unit/op:4:4",
+            "op": "branch",
+            "cond": {
+              "expr": "eq",
+              "args": [
+                {
+                  "ref": "fn:_cardinalize_time_unit/sym:value"
+                },
+                {
+                  "const": 1
+                }
+              ]
+            },
+            "then": [
+              {
+                "id": "fn:_cardinalize_time_unit/op:5:8",
+                "op": "return",
+                "value": {
+                  "ref": "fn:_cardinalize_time_unit/sym:unit"
+                }
+              }
+            ],
+            "else": []
+          },
+          {
+            "id": "fn:_cardinalize_time_unit/op:6:4",
+            "op": "return",
+            "value": {
+              "expr": "add",
+              "args": [
+                {
+                  "ref": "fn:_cardinalize_time_unit/sym:unit"
+                },
+                {
+                  "const": "s"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "resources": {},
+      "environment": {
+        "implementation": "CPython",
+        "python": "3.12.3",
+        "optimize": 0
+      }
+    },
+    "provenance": {
+      "functions": {
+        "fn:_cardinalize_time_unit": {
+          "atomic": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2
+          },
+          "evaluation": {
+            "kind": "profile_default",
+            "source": "profile",
+            "rule_id": "DEFAULT.PROFILE",
+            "profile_revision": 2
+          },
+          "idempotent": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2
+          },
+          "kind": {
+            "kind": "explicit",
+            "source": "bcs",
+            "rule_id": "PY.KIND",
+            "profile_revision": 2
+          },
+          "no_alias": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2
+          },
+          "pure": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2
+          },
+          "scope_model": {
+            "kind": "profile_rule",
+            "source": "profile",
+            "rule_id": "DEFAULT.INTRINSIC",
+            "profile_revision": 2
+          },
+          "short_circuit": {
+            "kind": "profile_rule",
+            "source": "profile",
+            "rule_id": "DEFAULT.INTRINSIC",
+            "profile_revision": 2
+          },
+          "thread_safe": {
+            "kind": "unknown",
+            "source": "profile",
+            "rule_id": "DEFAULT.UNKNOWN",
+            "profile_revision": 2
+          },
+          "type_paths": {
+            "return": {
+              "kind": "explicit",
+              "references": []
+            },
+            "fn:_cardinalize_time_unit/sym:unit": {
+              "kind": "explicit",
+              "references": []
+            },
+            "fn:_cardinalize_time_unit/sym:value": {
+              "kind": "explicit",
+              "references": []
+            }
+          }
+        }
+      },
+      "environment": {
+        "kind": "observed",
+        "source": "interpreter",
+        "rule_id": "PY.ENV",
+        "profile_revision": 2
+      }
+    },
+    "levels": {
+      "L0": {
+        "count": 1,
+        "status": "PASS"
+      },
+      "L1": {
+        "count": 1,
+        "status": "PASS"
+      },
+      "L2": {
+        "count": 3,
+        "status": "UNKNOWN"
+      },
+      "L3": {
+        "count": 2,
+        "status": "UNKNOWN"
+      },
+      "L4": {
+        "count": 1,
+        "status": "UNKNOWN"
+      }
+    },
+    "checks": [
+      {
+        "id": "check:a2fb9968e0df000829bc3a38:1",
+        "rule_id": "SCHEMA",
+        "status": "PASS",
+        "level": "L0",
+        "message": "prototype wire shape and global IDs",
+        "function": null,
+        "node": null,
+        "span": null,
+        "stage": "commit",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "9cdfd90c4b13d545c0a9383fca0aee0858206930f92ed18fb99b2bffa5321f22"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "PASS",
+        "obligation_id": null,
+        "evidence_id": "evidence:check:a2fb9968e0df000829bc3a38:1",
+        "strength": "static_subset",
+        "next_action": null
+      },
+      {
+        "id": "check:b64cecca45e78815ed9ae9de:1",
+        "rule_id": "REF.BODY",
+        "status": "PASS",
+        "level": "L1",
+        "message": "BIR symbol IDs and declared primitive IDs resolve",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit",
+        "span": {
+          "file": "selected-source.py",
+          "line": 1,
+          "column": 0,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "commit",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "9cdfd90c4b13d545c0a9383fca0aee0858206930f92ed18fb99b2bffa5321f22",
+          "function:fn:_cardinalize_time_unit": "f2a1bc57b54ba89bccf8146733397f739366f1844b3f02b9a0c78cc495cb86a9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "PASS",
+        "obligation_id": null,
+        "evidence_id": "evidence:check:b64cecca45e78815ed9ae9de:1",
+        "strength": "static_subset",
+        "next_action": null
+      },
+      {
+        "id": "check:274a08825b6e17d7e89cdc2d:1",
+        "rule_id": "TYPE.RETURN",
+        "status": "PASS",
+        "level": "L2",
+        "message": "expected {'builtin': 'str'}, observed {'builtin': 'str'}",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit/op:5:8",
+        "span": {
+          "file": "selected-source.py",
+          "line": 5,
+          "column": 8,
+          "end_line": 5,
+          "end_column": 19
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "9cdfd90c4b13d545c0a9383fca0aee0858206930f92ed18fb99b2bffa5321f22",
+          "function:fn:_cardinalize_time_unit": "f2a1bc57b54ba89bccf8146733397f739366f1844b3f02b9a0c78cc495cb86a9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "PASS",
+        "obligation_id": null,
+        "evidence_id": "evidence:check:274a08825b6e17d7e89cdc2d:1",
+        "strength": "static_subset",
+        "next_action": null
+      },
+      {
+        "id": "check:d339dba35a6d55640a007d04:1",
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "level": "L3",
+        "message": "add: dynamic protocol may call, raise or affect shared state",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit/op:6:4",
+        "span": {
+          "file": "selected-source.py",
+          "line": 6,
+          "column": 4,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "9cdfd90c4b13d545c0a9383fca0aee0858206930f92ed18fb99b2bffa5321f22",
+          "function:fn:_cardinalize_time_unit": "f2a1bc57b54ba89bccf8146733397f739366f1844b3f02b9a0c78cc495cb86a9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:d339dba35a6d55640a007d04:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:fb3cf61a4bc1fad89879cfde:1",
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "level": "L2",
+        "message": "expected {'builtin': 'str'}, observed {'unknown': True}",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit/op:6:4",
+        "span": {
+          "file": "selected-source.py",
+          "line": 6,
+          "column": 4,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "9cdfd90c4b13d545c0a9383fca0aee0858206930f92ed18fb99b2bffa5321f22",
+          "function:fn:_cardinalize_time_unit": "f2a1bc57b54ba89bccf8146733397f739366f1844b3f02b9a0c78cc495cb86a9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:fb3cf61a4bc1fad89879cfde:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:b5ad553ac6e239c694b34165:1",
+        "rule_id": "EFFECT.BOUNDARY",
+        "status": "UNKNOWN",
+        "level": "L3",
+        "message": "shared-effect upper bound could not be established",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit",
+        "span": {
+          "file": "selected-source.py",
+          "line": 1,
+          "column": 0,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "9cdfd90c4b13d545c0a9383fca0aee0858206930f92ed18fb99b2bffa5321f22",
+          "function:fn:_cardinalize_time_unit": "f2a1bc57b54ba89bccf8146733397f739366f1844b3f02b9a0c78cc495cb86a9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:b5ad553ac6e239c694b34165:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:37021af0666ec36972fd41e0:1",
+        "rule_id": "FUNCTION.LOCAL",
+        "status": "UNKNOWN",
+        "level": "L2",
+        "message": "local binding, control, type, interface and effect checks",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit",
+        "span": {
+          "file": "selected-source.py",
+          "line": 1,
+          "column": 0,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "9cdfd90c4b13d545c0a9383fca0aee0858206930f92ed18fb99b2bffa5321f22",
+          "function:fn:_cardinalize_time_unit": "f2a1bc57b54ba89bccf8146733397f739366f1844b3f02b9a0c78cc495cb86a9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:37021af0666ec36972fd41e0:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:0ba92e4f249eba84491576db:1",
+        "rule_id": "EVIDENCE.INDEPENDENT",
+        "status": "UNKNOWN",
+        "level": "L4",
+        "message": "external integration and acceptance evidence is not ingested",
+        "function": null,
+        "node": null,
+        "span": null,
+        "stage": "final",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "9cdfd90c4b13d545c0a9383fca0aee0858206930f92ed18fb99b2bffa5321f22"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:0ba92e4f249eba84491576db:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      }
+    ],
+    "diagnostics": [
+      {
+        "id": "check:d339dba35a6d55640a007d04:1",
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "level": "L3",
+        "message": "add: dynamic protocol may call, raise or affect shared state",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit/op:6:4",
+        "span": {
+          "file": "selected-source.py",
+          "line": 6,
+          "column": 4,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "9cdfd90c4b13d545c0a9383fca0aee0858206930f92ed18fb99b2bffa5321f22",
+          "function:fn:_cardinalize_time_unit": "f2a1bc57b54ba89bccf8146733397f739366f1844b3f02b9a0c78cc495cb86a9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:d339dba35a6d55640a007d04:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:fb3cf61a4bc1fad89879cfde:1",
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "level": "L2",
+        "message": "expected {'builtin': 'str'}, observed {'unknown': True}",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit/op:6:4",
+        "span": {
+          "file": "selected-source.py",
+          "line": 6,
+          "column": 4,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "9cdfd90c4b13d545c0a9383fca0aee0858206930f92ed18fb99b2bffa5321f22",
+          "function:fn:_cardinalize_time_unit": "f2a1bc57b54ba89bccf8146733397f739366f1844b3f02b9a0c78cc495cb86a9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:fb3cf61a4bc1fad89879cfde:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:b5ad553ac6e239c694b34165:1",
+        "rule_id": "EFFECT.BOUNDARY",
+        "status": "UNKNOWN",
+        "level": "L3",
+        "message": "shared-effect upper bound could not be established",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit",
+        "span": {
+          "file": "selected-source.py",
+          "line": 1,
+          "column": 0,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "9cdfd90c4b13d545c0a9383fca0aee0858206930f92ed18fb99b2bffa5321f22",
+          "function:fn:_cardinalize_time_unit": "f2a1bc57b54ba89bccf8146733397f739366f1844b3f02b9a0c78cc495cb86a9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:b5ad553ac6e239c694b34165:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:37021af0666ec36972fd41e0:1",
+        "rule_id": "FUNCTION.LOCAL",
+        "status": "UNKNOWN",
+        "level": "L2",
+        "message": "local binding, control, type, interface and effect checks",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit",
+        "span": {
+          "file": "selected-source.py",
+          "line": 1,
+          "column": 0,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "9cdfd90c4b13d545c0a9383fca0aee0858206930f92ed18fb99b2bffa5321f22",
+          "function:fn:_cardinalize_time_unit": "f2a1bc57b54ba89bccf8146733397f739366f1844b3f02b9a0c78cc495cb86a9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:37021af0666ec36972fd41e0:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      },
+      {
+        "id": "check:0ba92e4f249eba84491576db:1",
+        "rule_id": "EVIDENCE.INDEPENDENT",
+        "status": "UNKNOWN",
+        "level": "L4",
+        "message": "external integration and acceptance evidence is not ingested",
+        "function": null,
+        "node": null,
+        "span": null,
+        "stage": "final",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "9cdfd90c4b13d545c0a9383fca0aee0858206930f92ed18fb99b2bffa5321f22"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "UNKNOWN",
+        "obligation_id": "obligation:check:0ba92e4f249eba84491576db:1",
+        "evidence_id": null,
+        "strength": "static_subset",
+        "next_action": "supply facts or extend supported semantics"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "obligation:check:d339dba35a6d55640a007d04:1",
+        "check_id": "check:d339dba35a6d55640a007d04:1",
+        "node": "fn:_cardinalize_time_unit/op:6:4",
+        "function": "fn:_cardinalize_time_unit",
+        "status": "UNKNOWN",
+        "phase": "PY.DYNAMIC",
+        "stage": "behavior",
+        "necessary": true,
+        "evidence_id": null
+      },
+      {
+        "id": "obligation:check:fb3cf61a4bc1fad89879cfde:1",
+        "check_id": "check:fb3cf61a4bc1fad89879cfde:1",
+        "node": "fn:_cardinalize_time_unit/op:6:4",
+        "function": "fn:_cardinalize_time_unit",
+        "status": "UNKNOWN",
+        "phase": "TYPE.RETURN",
+        "stage": "behavior",
+        "necessary": true,
+        "evidence_id": null
+      },
+      {
+        "id": "obligation:check:b5ad553ac6e239c694b34165:1",
+        "check_id": "check:b5ad553ac6e239c694b34165:1",
+        "node": "fn:_cardinalize_time_unit",
+        "function": "fn:_cardinalize_time_unit",
+        "status": "UNKNOWN",
+        "phase": "EFFECT.BOUNDARY",
+        "stage": "behavior",
+        "necessary": true,
+        "evidence_id": null
+      },
+      {
+        "id": "obligation:check:37021af0666ec36972fd41e0:1",
+        "check_id": "check:37021af0666ec36972fd41e0:1",
+        "node": "fn:_cardinalize_time_unit",
+        "function": "fn:_cardinalize_time_unit",
+        "status": "UNKNOWN",
+        "phase": "FUNCTION.LOCAL",
+        "stage": "behavior",
+        "necessary": true,
+        "evidence_id": null
+      },
+      {
+        "id": "obligation:check:0ba92e4f249eba84491576db:1",
+        "check_id": "check:0ba92e4f249eba84491576db:1",
+        "node": null,
+        "function": null,
+        "status": "UNKNOWN",
+        "phase": "EVIDENCE.INDEPENDENT",
+        "stage": "final",
+        "necessary": true,
+        "evidence_id": null
+      }
+    ],
+    "evidence": [
+      {
+        "id": "check:a2fb9968e0df000829bc3a38:1",
+        "rule_id": "SCHEMA",
+        "status": "PASS",
+        "level": "L0",
+        "message": "prototype wire shape and global IDs",
+        "function": null,
+        "node": null,
+        "span": null,
+        "stage": "commit",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "9cdfd90c4b13d545c0a9383fca0aee0858206930f92ed18fb99b2bffa5321f22"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "PASS",
+        "obligation_id": null,
+        "evidence_id": "evidence:check:a2fb9968e0df000829bc3a38:1",
+        "strength": "static_subset",
+        "next_action": null
+      },
+      {
+        "id": "check:b64cecca45e78815ed9ae9de:1",
+        "rule_id": "REF.BODY",
+        "status": "PASS",
+        "level": "L1",
+        "message": "BIR symbol IDs and declared primitive IDs resolve",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit",
+        "span": {
+          "file": "selected-source.py",
+          "line": 1,
+          "column": 0,
+          "end_line": 6,
+          "end_column": 21
+        },
+        "stage": "commit",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "9cdfd90c4b13d545c0a9383fca0aee0858206930f92ed18fb99b2bffa5321f22",
+          "function:fn:_cardinalize_time_unit": "f2a1bc57b54ba89bccf8146733397f739366f1844b3f02b9a0c78cc495cb86a9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "PASS",
+        "obligation_id": null,
+        "evidence_id": "evidence:check:b64cecca45e78815ed9ae9de:1",
+        "strength": "static_subset",
+        "next_action": null
+      },
+      {
+        "id": "check:274a08825b6e17d7e89cdc2d:1",
+        "rule_id": "TYPE.RETURN",
+        "status": "PASS",
+        "level": "L2",
+        "message": "expected {'builtin': 'str'}, observed {'builtin': 'str'}",
+        "function": "fn:_cardinalize_time_unit",
+        "node": "fn:_cardinalize_time_unit/op:5:8",
+        "span": {
+          "file": "selected-source.py",
+          "line": 5,
+          "column": 8,
+          "end_line": 5,
+          "end_column": 19
+        },
+        "stage": "behavior",
+        "necessary": true,
+        "dependencies": {
+          "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "bundle": "9cdfd90c4b13d545c0a9383fca0aee0858206930f92ed18fb99b2bffa5321f22",
+          "function:fn:_cardinalize_time_unit": "f2a1bc57b54ba89bccf8146733397f739366f1844b3f02b9a0c78cc495cb86a9"
+        },
+        "validator": "0.2.0",
+        "expected": "PASS for this check's scope",
+        "observed": "PASS",
+        "obligation_id": null,
+        "evidence_id": "evidence:check:274a08825b6e17d7e89cdc2d:1",
+        "strength": "static_subset",
+        "next_action": null
+      }
+    ],
+    "edges": [
+      [
+        "profile",
+        "check:a2fb9968e0df000829bc3a38:1"
+      ],
+      [
+        "environment",
+        "check:a2fb9968e0df000829bc3a38:1"
+      ],
+      [
+        "primitive-catalog",
+        "check:a2fb9968e0df000829bc3a38:1"
+      ],
+      [
+        "providers",
+        "check:a2fb9968e0df000829bc3a38:1"
+      ],
+      [
+        "input-domain",
+        "check:a2fb9968e0df000829bc3a38:1"
+      ],
+      [
+        "effect-policy",
+        "check:a2fb9968e0df000829bc3a38:1"
+      ],
+      [
+        "validator",
+        "check:a2fb9968e0df000829bc3a38:1"
+      ],
+      [
+        "bundle",
+        "check:a2fb9968e0df000829bc3a38:1"
+      ],
+      [
+        "profile",
+        "check:b64cecca45e78815ed9ae9de:1"
+      ],
+      [
+        "environment",
+        "check:b64cecca45e78815ed9ae9de:1"
+      ],
+      [
+        "primitive-catalog",
+        "check:b64cecca45e78815ed9ae9de:1"
+      ],
+      [
+        "providers",
+        "check:b64cecca45e78815ed9ae9de:1"
+      ],
+      [
+        "input-domain",
+        "check:b64cecca45e78815ed9ae9de:1"
+      ],
+      [
+        "effect-policy",
+        "check:b64cecca45e78815ed9ae9de:1"
+      ],
+      [
+        "validator",
+        "check:b64cecca45e78815ed9ae9de:1"
+      ],
+      [
+        "bundle",
+        "check:b64cecca45e78815ed9ae9de:1"
+      ],
+      [
+        "function:fn:_cardinalize_time_unit",
+        "check:b64cecca45e78815ed9ae9de:1"
+      ],
+      [
+        "profile",
+        "check:274a08825b6e17d7e89cdc2d:1"
+      ],
+      [
+        "environment",
+        "check:274a08825b6e17d7e89cdc2d:1"
+      ],
+      [
+        "primitive-catalog",
+        "check:274a08825b6e17d7e89cdc2d:1"
+      ],
+      [
+        "providers",
+        "check:274a08825b6e17d7e89cdc2d:1"
+      ],
+      [
+        "input-domain",
+        "check:274a08825b6e17d7e89cdc2d:1"
+      ],
+      [
+        "effect-policy",
+        "check:274a08825b6e17d7e89cdc2d:1"
+      ],
+      [
+        "validator",
+        "check:274a08825b6e17d7e89cdc2d:1"
+      ],
+      [
+        "bundle",
+        "check:274a08825b6e17d7e89cdc2d:1"
+      ],
+      [
+        "function:fn:_cardinalize_time_unit",
+        "check:274a08825b6e17d7e89cdc2d:1"
+      ],
+      [
+        "profile",
+        "check:d339dba35a6d55640a007d04:1"
+      ],
+      [
+        "environment",
+        "check:d339dba35a6d55640a007d04:1"
+      ],
+      [
+        "primitive-catalog",
+        "check:d339dba35a6d55640a007d04:1"
+      ],
+      [
+        "providers",
+        "check:d339dba35a6d55640a007d04:1"
+      ],
+      [
+        "input-domain",
+        "check:d339dba35a6d55640a007d04:1"
+      ],
+      [
+        "effect-policy",
+        "check:d339dba35a6d55640a007d04:1"
+      ],
+      [
+        "validator",
+        "check:d339dba35a6d55640a007d04:1"
+      ],
+      [
+        "bundle",
+        "check:d339dba35a6d55640a007d04:1"
+      ],
+      [
+        "function:fn:_cardinalize_time_unit",
+        "check:d339dba35a6d55640a007d04:1"
+      ],
+      [
+        "profile",
+        "check:fb3cf61a4bc1fad89879cfde:1"
+      ],
+      [
+        "environment",
+        "check:fb3cf61a4bc1fad89879cfde:1"
+      ],
+      [
+        "primitive-catalog",
+        "check:fb3cf61a4bc1fad89879cfde:1"
+      ],
+      [
+        "providers",
+        "check:fb3cf61a4bc1fad89879cfde:1"
+      ],
+      [
+        "input-domain",
+        "check:fb3cf61a4bc1fad89879cfde:1"
+      ],
+      [
+        "effect-policy",
+        "check:fb3cf61a4bc1fad89879cfde:1"
+      ],
+      [
+        "validator",
+        "check:fb3cf61a4bc1fad89879cfde:1"
+      ],
+      [
+        "bundle",
+        "check:fb3cf61a4bc1fad89879cfde:1"
+      ],
+      [
+        "function:fn:_cardinalize_time_unit",
+        "check:fb3cf61a4bc1fad89879cfde:1"
+      ],
+      [
+        "profile",
+        "check:b5ad553ac6e239c694b34165:1"
+      ],
+      [
+        "environment",
+        "check:b5ad553ac6e239c694b34165:1"
+      ],
+      [
+        "primitive-catalog",
+        "check:b5ad553ac6e239c694b34165:1"
+      ],
+      [
+        "providers",
+        "check:b5ad553ac6e239c694b34165:1"
+      ],
+      [
+        "input-domain",
+        "check:b5ad553ac6e239c694b34165:1"
+      ],
+      [
+        "effect-policy",
+        "check:b5ad553ac6e239c694b34165:1"
+      ],
+      [
+        "validator",
+        "check:b5ad553ac6e239c694b34165:1"
+      ],
+      [
+        "bundle",
+        "check:b5ad553ac6e239c694b34165:1"
+      ],
+      [
+        "function:fn:_cardinalize_time_unit",
+        "check:b5ad553ac6e239c694b34165:1"
+      ],
+      [
+        "profile",
+        "check:37021af0666ec36972fd41e0:1"
+      ],
+      [
+        "environment",
+        "check:37021af0666ec36972fd41e0:1"
+      ],
+      [
+        "primitive-catalog",
+        "check:37021af0666ec36972fd41e0:1"
+      ],
+      [
+        "providers",
+        "check:37021af0666ec36972fd41e0:1"
+      ],
+      [
+        "input-domain",
+        "check:37021af0666ec36972fd41e0:1"
+      ],
+      [
+        "effect-policy",
+        "check:37021af0666ec36972fd41e0:1"
+      ],
+      [
+        "validator",
+        "check:37021af0666ec36972fd41e0:1"
+      ],
+      [
+        "bundle",
+        "check:37021af0666ec36972fd41e0:1"
+      ],
+      [
+        "function:fn:_cardinalize_time_unit",
+        "check:37021af0666ec36972fd41e0:1"
+      ],
+      [
+        "profile",
+        "check:0ba92e4f249eba84491576db:1"
+      ],
+      [
+        "environment",
+        "check:0ba92e4f249eba84491576db:1"
+      ],
+      [
+        "primitive-catalog",
+        "check:0ba92e4f249eba84491576db:1"
+      ],
+      [
+        "providers",
+        "check:0ba92e4f249eba84491576db:1"
+      ],
+      [
+        "input-domain",
+        "check:0ba92e4f249eba84491576db:1"
+      ],
+      [
+        "effect-policy",
+        "check:0ba92e4f249eba84491576db:1"
+      ],
+      [
+        "validator",
+        "check:0ba92e4f249eba84491576db:1"
+      ],
+      [
+        "bundle",
+        "check:0ba92e4f249eba84491576db:1"
+      ]
+    ],
+    "versions": {
+      "profile": "eeafc3aecfa1dad05e288016aa67983522982382ab7c6240b57ef3674d281167",
+      "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+      "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+      "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+      "input-domain": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "validator": "0.2.0",
+      "bundle": "9cdfd90c4b13d545c0a9383fca0aee0858206930f92ed18fb99b2bffa5321f22",
+      "function:fn:_cardinalize_time_unit": "f2a1bc57b54ba89bccf8146733397f739366f1844b3f02b9a0c78cc495cb86a9"
+    },
+    "environment": {
+      "implementation": "CPython",
+      "python": "3.12.3",
+      "optimize": 0
+    },
+    "gates": {
+      "workspace_commit": "PASS",
+      "enter_behavior": "UNKNOWN",
+      "final_acceptance": "UNKNOWN"
+    }
+  },
+  "bridged_coverage": {
+    "counts": {
+      "E": 0,
+      "P": 0,
+      "A": 0,
+      "H": 0,
+      "U0": 10
+    },
+    "total": 10,
+    "explicit": 0.0,
+    "mapped": 0.0
+  }
+}

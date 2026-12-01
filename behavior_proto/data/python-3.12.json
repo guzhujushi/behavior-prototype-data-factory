@@ -1,6 +1,6 @@
 {
   "id": "python-3.12",
-  "revision": 2,
+  "revision": 3,
   "defaults": {
     "evaluation": "ordered"
   },
@@ -42,6 +42,21 @@
     "PY.NUMERIC": [
       "exact int operands for integer arithmetic and single comparisons",
       "retain native operators and ZeroDivisionError; other dynamic types UNKNOWN",
+      "reference/expressions.html#binary-arithmetic-operations"
+    ],
+    "PY.SEQUENCE": [
+      "v0.3 exact builtin sequence domain; nested element types retained",
+      "get_item preserves IndexError; str/list/tuple iteration has no user iterator callbacks; mutable loop carry remains conservative",
+      "reference/expressions.html#subscriptions"
+    ],
+    "PY.CONTROL": [
+      "v0.3 structured while/break/continue and builtin exception regions",
+      "prefix-state intersection for handlers; pending loop transfer across finally UNKNOWN; no general termination proof",
+      "reference/compound_stmts.html"
+    ],
+    "PY.STRING": [
+      "v0.3 exact str operands",
+      "native concatenation and comparisons; subclasses and dynamic protocols are not inferred exact",
       "reference/expressions.html#binary-arithmetic-operations"
     ]
   },

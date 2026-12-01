@@ -1,0 +1,685 @@
+{
+  "meaning": "raw scanner fully_lowerable means no unsupported marker; reverse-ast-1 also contains analysis-only UNKNOWN operations, not executable/validated kernel support",
+  "before": {
+    "total": 361,
+    "by_library": {
+      "more-itertools": {
+        "total": 184,
+        "fully_lowerable": 0,
+        "fully_lowerable_pct": 0.0,
+        "sliced": 84,
+        "rejected": 184,
+        "error": 0
+      },
+      "boltons": {
+        "total": 177,
+        "fully_lowerable": 2,
+        "fully_lowerable_pct": 1.1,
+        "sliced": 65,
+        "rejected": 175,
+        "error": 0
+      }
+    },
+    "combined": {
+      "total": 361,
+      "fully_lowerable": 2,
+      "fully_lowerable_pct": 0.6,
+      "sliced": 149,
+      "rejected": 359,
+      "error": 0
+    },
+    "rejection_categories": {
+      "defaults": 211,
+      "decorators": 1,
+      "nested function": 0,
+      "unmodelable call": 115,
+      "other": 32
+    },
+    "rejection_categories_by_library": {
+      "more-itertools": {
+        "defaults": 99,
+        "decorators": 1,
+        "nested function": 0,
+        "unmodelable call": 72,
+        "other": 12
+      },
+      "boltons": {
+        "defaults": 112,
+        "decorators": 0,
+        "nested function": 0,
+        "unmodelable call": 43,
+        "other": 20
+      }
+    },
+    "docstring_only_failures": 1,
+    "pilot_functions": {
+      "chunked": {
+        "verdict": "rejected",
+        "category": "defaults",
+        "sliced": false,
+        "bir_unsupported_count": 1
+      },
+      "first": {
+        "verdict": "rejected",
+        "category": "defaults",
+        "sliced": false,
+        "bir_unsupported_count": 1
+      },
+      "flatten": {
+        "verdict": "rejected",
+        "category": "unmodelable call",
+        "sliced": true,
+        "bir_unsupported_count": 2
+      }
+    },
+    "elapsed_seconds": 38.6
+  },
+  "after": {
+    "total": 361,
+    "by_library": {
+      "more-itertools": {
+        "total": 184,
+        "fully_lowerable": 51,
+        "fully_lowerable_pct": 27.7,
+        "sliced": 183,
+        "rejected": 133,
+        "error": 0
+      },
+      "boltons": {
+        "total": 177,
+        "fully_lowerable": 14,
+        "fully_lowerable_pct": 7.9,
+        "sliced": 177,
+        "rejected": 163,
+        "error": 0
+      }
+    },
+    "combined": {
+      "total": 361,
+      "fully_lowerable": 65,
+      "fully_lowerable_pct": 18.0,
+      "sliced": 360,
+      "rejected": 296,
+      "error": 0
+    },
+    "rejection_categories": {
+      "defaults": 0,
+      "decorators": 0,
+      "nested function": 0,
+      "unmodelable call": 228,
+      "other": 68
+    },
+    "rejection_categories_by_library": {
+      "more-itertools": {
+        "defaults": 0,
+        "decorators": 0,
+        "nested function": 0,
+        "unmodelable call": 89,
+        "other": 44
+      },
+      "boltons": {
+        "defaults": 0,
+        "decorators": 0,
+        "nested function": 0,
+        "unmodelable call": 139,
+        "other": 24
+      }
+    },
+    "docstring_only_failures": 0,
+    "pilot_functions": {
+      "chunked": {
+        "verdict": "rejected",
+        "category": "unmodelable call",
+        "sliced": true,
+        "bir_unsupported_count": 1
+      },
+      "first": {
+        "verdict": "fully_lowerable",
+        "category": null,
+        "sliced": true,
+        "bir_unsupported_count": 0
+      },
+      "flatten": {
+        "verdict": "rejected",
+        "category": "unmodelable call",
+        "sliced": true,
+        "bir_unsupported_count": 1
+      }
+    },
+    "elapsed_seconds": 6.3
+  },
+  "original_call_rejection_cohort": {
+    "size": 115,
+    "remaining_call_rejections": 72,
+    "now_without_unsupported": 22
+  },
+  "original_sliced_cohort_call_hits": {
+    "before": 304,
+    "after": 196
+  },
+  "source_call_frequency": [
+    [
+      "len",
+      125
+    ],
+    [
+      "ValueError",
+      106
+    ],
+    [
+      "tuple",
+      64
+    ],
+    [
+      "range",
+      63
+    ],
+    [
+      "isinstance",
+      62
+    ],
+    [
+      "map",
+      59
+    ],
+    [
+      "list",
+      56
+    ],
+    [
+      "iter",
+      51
+    ],
+    [
+      "next",
+      35
+    ],
+    [
+      "zip",
+      35
+    ],
+    [
+      "islice",
+      34
+    ],
+    [
+      "TypeError",
+      33
+    ],
+    [
+      "type",
+      31
+    ],
+    [
+      "enumerate",
+      29
+    ],
+    [
+      "repeat",
+      23
+    ],
+    [
+      "set",
+      22
+    ],
+    [
+      "getattr",
+      22
+    ],
+    [
+      "int",
+      21
+    ],
+    [
+      "deque",
+      19
+    ],
+    [
+      "key",
+      19
+    ],
+    [
+      "callable",
+      19
+    ],
+    [
+      "chain",
+      17
+    ],
+    [
+      "sorted",
+      16
+    ],
+    [
+      "result.append",
+      16
+    ],
+    [
+      "str",
+      16
+    ],
+    [
+      "reversed",
+      15
+    ],
+    [
+      "print",
+      15
+    ],
+    [
+      "func",
+      14
+    ],
+    [
+      "''.join",
+      14
+    ],
+    [
+      "tee",
+      13
+    ],
+    [
+      "ret.append",
+      13
+    ],
+    [
+      "max",
+      12
+    ],
+    [
+      "min",
+      12
+    ],
+    [
+      "count",
+      11
+    ],
+    [
+      "itemgetter",
+      11
+    ],
+    [
+      "log",
+      11
+    ],
+    [
+      "chain.from_iterable",
+      10
+    ],
+    [
+      "pred",
+      10
+    ],
+    [
+      "all",
+      10
+    ],
+    [
+      "seen.add",
+      9
+    ],
+    [
+      "float",
+      9
+    ],
+    [
+      "suppress",
+      8
+    ],
+    [
+      "filter",
+      8
+    ],
+    [
+      "randrange",
+      8
+    ],
+    [
+      "word.endswith",
+      8
+    ],
+    [
+      "', '.join",
+      8
+    ],
+    [
+      "hasattr",
+      8
+    ],
+    [
+      "id",
+      8
+    ],
+    [
+      "is_iterable",
+      8
+    ],
+    [
+      "compress",
+      7
+    ],
+    [
+      "random",
+      7
+    ],
+    [
+      "groupby",
+      6
+    ],
+    [
+      "starmap",
+      6
+    ],
+    [
+      "zip_longest",
+      6
+    ],
+    [
+      "comb",
+      6
+    ],
+    [
+      "abs",
+      6
+    ],
+    [
+      "ret_list.append",
+      6
+    ],
+    [
+      "result.extend",
+      6
+    ],
+    [
+      "hook",
+      6
+    ],
+    [
+      "append",
+      6
+    ],
+    [
+      "specs.append",
+      6
+    ],
+    [
+      "window.append",
+      5
+    ],
+    [
+      "_index",
+      5
+    ],
+    [
+      "shuffle",
+      5
+    ],
+    [
+      "divmod",
+      5
+    ]
+  ],
+  "pilot_rows_by_library": [
+    {
+      "library": "more-itertools",
+      "file": "more.py",
+      "name": "chunked",
+      "line": 215,
+      "is_async": false,
+      "features": {
+        "has_defaults": true,
+        "has_param_modes": false,
+        "has_type_params": false,
+        "has_decorators": false,
+        "decorator_count": 0,
+        "has_nested_def": true,
+        "nested_def_names": [
+          "ret"
+        ],
+        "has_nested_class": false
+      },
+      "sliced": true,
+      "bir_unsupported_hits": [
+        {
+          "path": "bir.fn:chunked[3].then[1]",
+          "kind": "unsupported-op",
+          "reason": "FunctionDef: nested function requires closure/cell and definition-time binding model"
+        },
+        {
+          "path": "bir.fn:chunked[3].then[2].value",
+          "kind": "unsupported-value",
+          "reason": "callable: dynamic __call__ or unresolved function: ret"
+        }
+      ],
+      "bir_unsupported_count": 2,
+      "coverage": {
+        "counts": {
+          "E": 0,
+          "P": 0,
+          "A": 0,
+          "H": 0,
+          "U0": 56
+        },
+        "total": 56,
+        "explicit": 0.0,
+        "mapped": 0.0
+      },
+      "plan_fallback_reason": null,
+      "plan_unsupported_reasons": [
+        "current translator only lowers top-level functions"
+      ],
+      "verdict": "rejected",
+      "category": "unmodelable call",
+      "detail": "FunctionDef: nested function requires closure/cell and definition-time binding model; callable: dynamic __call__ or unresolved function: ret",
+      "docstring_only_failure": false,
+      "seconds": 0.02
+    },
+    {
+      "library": "more-itertools",
+      "file": "more.py",
+      "name": "first",
+      "line": 253,
+      "is_async": false,
+      "features": {
+        "has_defaults": true,
+        "has_param_modes": false,
+        "has_type_params": false,
+        "has_decorators": false,
+        "decorator_count": 0,
+        "has_nested_def": false,
+        "nested_def_names": [],
+        "has_nested_class": false
+      },
+      "sliced": true,
+      "bir_unsupported_hits": [],
+      "bir_unsupported_count": 0,
+      "coverage": {
+        "counts": {
+          "E": 0,
+          "P": 0,
+          "A": 0,
+          "H": 0,
+          "U0": 16
+        },
+        "total": 16,
+        "explicit": 0.0,
+        "mapped": 0.0
+      },
+      "plan_fallback_reason": null,
+      "plan_unsupported_reasons": [],
+      "verdict": "fully_lowerable",
+      "category": null,
+      "detail": null,
+      "docstring_only_failure": false,
+      "seconds": 0.012
+    },
+    {
+      "library": "more-itertools",
+      "file": "recipes.py",
+      "name": "flatten",
+      "line": 301,
+      "is_async": false,
+      "features": {
+        "has_defaults": false,
+        "has_param_modes": false,
+        "has_type_params": false,
+        "has_decorators": false,
+        "decorator_count": 0,
+        "has_nested_def": false,
+        "nested_def_names": [],
+        "has_nested_class": false
+      },
+      "sliced": true,
+      "bir_unsupported_hits": [],
+      "bir_unsupported_count": 0,
+      "coverage": {
+        "counts": {
+          "E": 0,
+          "P": 0,
+          "A": 0,
+          "H": 0,
+          "U0": 7
+        },
+        "total": 7,
+        "explicit": 0.0,
+        "mapped": 0.0
+      },
+      "plan_fallback_reason": null,
+      "plan_unsupported_reasons": [],
+      "verdict": "fully_lowerable",
+      "category": null,
+      "detail": null,
+      "docstring_only_failure": false,
+      "seconds": 0.009
+    },
+    {
+      "library": "boltons",
+      "file": "iterutils.py",
+      "name": "chunked",
+      "line": 288,
+      "is_async": false,
+      "features": {
+        "has_defaults": true,
+        "has_param_modes": true,
+        "has_type_params": false,
+        "has_decorators": false,
+        "decorator_count": 0,
+        "has_nested_def": false,
+        "nested_def_names": [],
+        "has_nested_class": false
+      },
+      "sliced": true,
+      "bir_unsupported_hits": [
+        {
+          "path": "bir.fn:chunked[1].value",
+          "kind": "unsupported-value",
+          "reason": "callable: dynamic __call__ or unresolved function: chunked_iter"
+        }
+      ],
+      "bir_unsupported_count": 1,
+      "coverage": {
+        "counts": {
+          "E": 0,
+          "P": 0,
+          "A": 0,
+          "H": 0,
+          "U0": 24
+        },
+        "total": 24,
+        "explicit": 0.0,
+        "mapped": 0.0
+      },
+      "plan_fallback_reason": null,
+      "plan_unsupported_reasons": [],
+      "verdict": "rejected",
+      "category": "unmodelable call",
+      "detail": "callable: dynamic __call__ or unresolved function: chunked_iter",
+      "docstring_only_failure": false,
+      "seconds": 0.014
+    },
+    {
+      "library": "boltons",
+      "file": "iterutils.py",
+      "name": "first",
+      "line": 1013,
+      "is_async": false,
+      "features": {
+        "has_defaults": true,
+        "has_param_modes": false,
+        "has_type_params": false,
+        "has_decorators": false,
+        "decorator_count": 0,
+        "has_nested_def": false,
+        "nested_def_names": [],
+        "has_nested_class": false
+      },
+      "sliced": true,
+      "bir_unsupported_hits": [],
+      "bir_unsupported_count": 0,
+      "coverage": {
+        "counts": {
+          "E": 0,
+          "P": 0,
+          "A": 0,
+          "H": 0,
+          "U0": 10
+        },
+        "total": 10,
+        "explicit": 0.0,
+        "mapped": 0.0
+      },
+      "plan_fallback_reason": null,
+      "plan_unsupported_reasons": [],
+      "verdict": "fully_lowerable",
+      "category": null,
+      "detail": null,
+      "docstring_only_failure": false,
+      "seconds": 0.011
+    },
+    {
+      "library": "boltons",
+      "file": "iterutils.py",
+      "name": "flatten",
+      "line": 1057,
+      "is_async": false,
+      "features": {
+        "has_defaults": false,
+        "has_param_modes": false,
+        "has_type_params": false,
+        "has_decorators": false,
+        "decorator_count": 0,
+        "has_nested_def": false,
+        "nested_def_names": [],
+        "has_nested_class": false
+      },
+      "sliced": true,
+      "bir_unsupported_hits": [
+        {
+          "path": "bir.fn:flatten[1].value.args[0]",
+          "kind": "unsupported-value",
+          "reason": "callable: dynamic __call__ or unresolved function: flatten_iter"
+        }
+      ],
+      "bir_unsupported_count": 1,
+      "coverage": {
+        "counts": {
+          "E": 0,
+          "P": 0,
+          "A": 0,
+          "H": 0,
+          "U0": 8
+        },
+        "total": 8,
+        "explicit": 0.0,
+        "mapped": 0.0
+      },
+      "plan_fallback_reason": null,
+      "plan_unsupported_reasons": [],
+      "verdict": "rejected",
+      "category": "unmodelable call",
+      "detail": "callable: dynamic __call__ or unresolved function: flatten_iter",
+      "docstring_only_failure": false,
+      "seconds": 0.007
+    }
+  ]
+}

@@ -5,19 +5,22 @@ import json
 import operator
 from collections import Counter
 from copy import deepcopy
+from pathlib import Path
 
 from .elaborate import normalize
 from .primitive import CATALOG, PROVIDERS, link_primitives
-from .profile import OPS, PROFILE, UNKNOWN, compatible, environment
+from .profile import OPS, SPECIAL_ARITIES, PROFILE, UNKNOWN, compatible, environment, truth_domain, truth_refinement
 from .resolve import Value, alias, join, resolve_symbols
 from .shape import IdentityError
+from .input_domain import exact_domain_type
+from . import kernel_control  # Preload before independent fixture I/O audits.
 
 INT = {"builtin": "int"}
 BOOL = {"builtin": "bool"}
 NONE = {"builtin": "none"}
 SCALARS = [INT, BOOL, NONE, {"builtin": "str"}]
 PREDICATES = {name: getattr(operator, name) for name in ("lt", "le", "eq", "gt", "ge", "ne")}
-EXPRESSION_OPS = OPS.keys() | {"list", "tuple", "call"}
+EXPRESSION_OPS = OPS.keys() | SPECIAL_ARITIES.keys()
 VALIDATOR_REVISION = "0.2.0"
 
 
@@ -40,6 +43,14 @@ def literal_type(value):
 def digest(value):
     serialized = json.dumps(value, sort_keys=True, ensure_ascii=True, allow_nan=False)
     return hashlib.sha256(serialized.encode()).hexdigest()
+
+
+# Fingerprint the code loaded by this interpreter, before any fixture I/O audit
+# is installed. Validation never re-opens files or executes input/provider code.
+_IMPLEMENTATION_FILES=('validator.py','profile.py','resolve.py','shape.py','lowering.py',
+                       'primitive_semantics.py','kernel_control.py','input_domain.py','inventory.py','primitive.py','providers.py','elaborate.py')
+SEMANTIC_IMPLEMENTATION=digest({name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+                                for name in _IMPLEMENTATION_FILES})
 
 
 def gate_status(checks):
@@ -75,11 +86,19 @@ def refresh_evidence(checks, current_versions):
 
 
 class FunctionCheck:
-    def __init__(self, fid, spec, report, env, assume_annotations, resources, allowed_writes):
+    def __init__(self, fid, spec, report, env, assume_annotations, resources, allowed_writes, *, semantic_kernel=False, input_types=None):
         self.fid, self.spec, self.report, self.env = fid, spec, report, env
         self.symbols = spec["symbols"]
         self.assume_annotations = assume_annotations
+        self.semantic_kernel = semantic_kernel
+        self.input_types = input_types or {}
         self.effects = set()
+        self.scalar_types = SCALARS
+        self.exception_regions = []
+        self.return_frames = []
+        self.completion_scopes = []
+        self.raise_events = []
+        self.active_exceptions = []
         self.aliases = []
         self.bindings = {}
         self.resources = resources
@@ -88,6 +107,14 @@ class FunctionCheck:
         self.writes = set()
         self.param_locations = set()
         self.declared = set(spec["writes"])
+
+    def note_error(self, name, state):
+        self.effects.add('raises:'+name)
+        self.raise_events.append({'exception':name,'state':state.copy(),'handled':False})
+
+    def sync_errors(self):
+        self.effects.difference_update({effect for effect in self.effects if effect.startswith('raises:')})
+        self.effects.update('raises:'+event['exception'] for event in self.raise_events if not event['handled'])
 
     def resolve(self, ref, bindings, report, read=True):
         # The reference pass owns dangling-ID diagnostics, including unreachable code.
@@ -101,7 +128,7 @@ class FunctionCheck:
         return Value()
 
     def truth(self, value, report):
-        if value.type not in SCALARS and not value.type.keys() & {"list", "tuple"}:
+        if not (self.semantic_kernel and truth_domain(value.type)) and value.type not in SCALARS and not value.type.keys() & {"list", "tuple"}:
             self.unknown_protocol(report, "truth test")
 
     def expression(self, expr, state, report, site, repeated):
@@ -128,11 +155,34 @@ class FunctionCheck:
             if provider is None:
                 self.effects.update(("possible_call", "possible_exception", "unknown_shared_effect"))
                 return Value()
-            self.effects.update("raises:" + item for item in CATALOG[ref]["errors"])
+            for item in CATALOG[ref]["errors"]:self.note_error(item,state)
             self.bindings[site] = {"primitive": ref, "provider": provider["id"],
                                    "provider_revision": provider["revision"]}
-            report("PRIMITIVE.LOWER", "UNKNOWN", "linked calls are analysis-only in this prototype")
+            if self.semantic_kernel:
+                from .primitive_semantics import certify
+                verdict, proof = certify(ref, observed=self.env)
+                report("PRIMITIVE.LOWER", verdict, proof['reason'])
+                self.bindings[site]['semantic_expansion'] = proof
+                self.bindings[site]['execution_route'] = 'canonical-semantic-expansion'
+            else:
+                report("PRIMITIVE.LOWER", "UNKNOWN", "linked calls require explicit v0.3 semantic context")
             return Value(CATALOG[ref]["output"])
+        if self.semantic_kernel and op == "get_item":
+            collection, index = args
+            if types[1] != INT:
+                report("TYPE.INDEX", compatible(types[1], INT), "index requires exact int")
+                return self.unknown_protocol(report, "index domain unknown")
+            item = types[0].get('list', types[0].get('tuple',
+                   {"builtin":"str"} if types[0] == {"builtin":"str"} else UNKNOWN))
+            if not types[0].keys() & {'list','tuple'} and types[0] != {"builtin":"str"}:
+                return self.unknown_protocol(report, "getitem outside exact builtin sequence")
+            self.note_error('IndexError',state)
+            report('TYPE.GET_ITEM', 'UNKNOWN' if item == UNKNOWN else 'PASS', 'exact sequence element propagation; IndexError retained')
+            locations = collection.locations if 'list' in item else frozenset()
+            return Value(item, locations)
+        if self.semantic_kernel and all(t == {"builtin":"str"} for t in types) and (op == 'add' or op in PREDICATES):
+            report('PY.STRING','PASS','exact builtin string operation')
+            return Value({"builtin":"str"} if op == 'add' else BOOL)
         if op not in OPS:
             report("EXPR.OP", "FAIL", f"unknown operator: {op}")
             return Value()
@@ -144,10 +194,10 @@ class FunctionCheck:
             if "const" in expr["args"][0]:
                 take_right = bool(expr["args"][0]["const"]) == (op == "and")
                 return right if take_right else left
-            return join({"value": left}, {"value": right})["value"]
+            return join({"value": left}, {"value": right},semantic_kernel=self.semantic_kernel)["value"]
         if all(t == INT for t in types):
             if op in ("floor_div", "mod"):
-                self.effects.add("raises:ZeroDivisionError")
+                self.note_error("ZeroDivisionError",state)
             return Value(BOOL if op in PREDICATES else INT)
         return self.unknown_protocol(report, op)
 
@@ -175,10 +225,15 @@ class FunctionCheck:
                 inspect(rule, status, message, stmt["id"])
             if "target" in stmt:
                 self.resolve(stmt["target"], {}, report, read=False)
-            for key in ("value", "cond", "iter"):
+            for key in ("value", "cond", "iter", "cause"):
                 if key in stmt:
                     refs(stmt[key], report)
-            for key in ("body", "then", "else"):
+            for arg in stmt.get('args',[]):
+                refs(arg,report)
+            for handler in stmt.get('handlers',[]):
+                if 'target' in handler:self.resolve(handler['target'],{},report,read=False)
+                if not self.scan_references(handler['body']):valid=False
+            for key in ("body", "then", "else", "finally"):
                 if key in stmt and not self.scan_references(stmt[key]):
                     valid = False
         return valid
@@ -190,13 +245,15 @@ class FunctionCheck:
             report("TYPE.ASSIGN", compatible(value.type, expected), f"binding {target}")
         state[target] = value
 
-    def flow(self, body, state, repeated=False):
+    def flow(self, body, state, repeated=False, *, loop_context=None):
         for stmt in body:
             if state is None:
                 self.report("FLOW.UNREACHABLE", "UNKNOWN",
                             "unreachable operations require separate semantic checking", stmt["id"])
                 break
             node, op = stmt["id"], stmt["op"]
+            if self.exception_regions:
+                self.exception_regions[-1].append(state.copy())
 
             def report(rule, status, message):
                 self.report(rule, status, message, node)
@@ -204,7 +261,10 @@ class FunctionCheck:
             def expr(key):
                 return self.expression(stmt[key], state, report, f"{node}/{key}", repeated)
 
-            if op == "assign":
+            if self.semantic_kernel and op in {'while','break','continue','raise','try_catch'}:
+                from .kernel_control import flow_statement
+                state=flow_statement(self,stmt,state,report,repeated,loop_context)
+            elif op == "assign":
                 self.assign(stmt["target"], expr("value"), state, report)
                 for left, right in itertools.combinations(sorted(state), 2):
                     relation = alias(state[left].locations, state[right].locations)
@@ -212,29 +272,47 @@ class FunctionCheck:
                         self.aliases.append({"node": node, "symbols": [left, right], "relation": relation})
             elif op == "return":
                 value = expr("value")
-                report("TYPE.RETURN", compatible(value.type, self.spec["returns"]),
-                       f"expected {self.spec['returns']}, observed {value.type}")
+                if self.semantic_kernel and self.return_frames:
+                    self.return_frames[-1].append({'kind':'return','value':value,'state':state.copy(),'node':node})
+                else:
+                    report("TYPE.RETURN", compatible(value.type, self.spec["returns"]),
+                           f"expected {self.spec['returns']}, observed {value.type}")
                 state = None
             elif op == "branch":
                 self.truth(expr("cond"), report)
-                left = self.flow(stmt["then"], state.copy(), repeated)
-                right = self.flow(stmt["else"], state.copy(), repeated)
-                state = right if left is None else left if right is None else join(left, right)
+                left_state,right_state=state.copy(),state.copy()
+                if self.semantic_kernel and 'ref' in stmt['cond'] and stmt['cond']['ref'] in state:
+                    ref=stmt['cond']['ref'];value=state[ref]
+                    left_state[ref]=Value(truth_refinement(value.type,True),value.locations)
+                left = self.flow(stmt["then"], left_state, repeated,loop_context=loop_context)
+                right = self.flow(stmt["else"], right_state, repeated,loop_context=loop_context)
+                state = right if left is None else left if right is None else join(left, right,semantic_kernel=self.semantic_kernel)
             elif op == "foreach":
                 collection = expr("iter")
-                element = collection.type.get("list", collection.type.get("tuple", UNKNOWN))
-                if element != INT:
+                element = collection.type.get("list", collection.type.get("tuple",
+                          {"builtin":"str"} if self.semantic_kernel and collection.type == {"builtin":"str"} else UNKNOWN))
+                supported = (element == INT or self.semantic_kernel and
+                             ('list' in collection.type or 'tuple' in collection.type or collection.type == {"builtin":"str"}))
+                if not supported:
                     self.unknown_protocol(report, "iteration outside homogeneous exact-int sequence")
+                if self.semantic_kernel and supported:
+                    report('TYPE.ITERATOR','PASS','exact builtin sequence iteration; element domain propagated')
                 entry = state.copy()
-                self.assign(stmt["target"], Value(element), entry, report)
+                self.assign(stmt["target"], Value(element, collection.locations if "list" in element else frozenset()), entry, report)
                 # Restrict loop carry to scalar values. Allocation-site alias tracking
                 # inside loops is deliberately analysis-only.
-                after = self.flow(stmt["body"], entry, repeated=True)
+                context={'break':[],'continue':[]}
+                after = self.flow(stmt["body"], entry, repeated=True,loop_context=context)
+                if self.semantic_kernel:
+                    from .kernel_control import merge,carry
+                    exits=[after,*context['break'],*context['continue']]
+                    carry(self,state,exits,report)
+                    after=merge(exits)
                 if after is not None:
                     for ref, value in state.items():
                         if after[ref] != value and (after[ref].type != value.type or value.type not in SCALARS):
                             report("FLOW.CARRY", "UNKNOWN", f"unverified loop-carried binding: {ref}")
-                    state = join(state, after)
+                    state = join(state, after,semantic_kernel=self.semantic_kernel)
             elif op == "append":
                 base = self.resolve(stmt["target"], state, report)
                 item = expr("value")
@@ -253,9 +331,9 @@ class FunctionCheck:
                     self.unknown_protocol(report, "append")
                 report("LOWER.MUTATION", "UNKNOWN", "mutation is analysis-only")
             else:
-                if stmt["reason"] == "Assert":
+                if stmt.get("reason") == "Assert":
                     report("PY.ASSERT", "UNKNOWN", f"assert lowering unsupported (optimize={self.env['optimize']})")
-                self.unknown_protocol(report, stmt["reason"])
+                self.unknown_protocol(report, stmt.get("reason",op))
         return state
 
     def record_write(self, locations, report, repeated):
@@ -318,13 +396,17 @@ class FunctionCheck:
         state = {}
         for ref in self.spec["params"]:
             declared = self.symbols[ref]["type"]
-            value_type = declared if self.assume_annotations else UNKNOWN
+            supplied = self.input_types.get(ref)
+            value_type = supplied['type'] if supplied else declared if self.assume_annotations else UNKNOWN
+            if supplied and declared != UNKNOWN:
+                self.report('TYPE.DOMAIN', compatible(value_type, declared), 'reviewed runtime domain versus source declaration')
             loc = frozenset({"param:" + ref}) if "list" in value_type or "unknown" in value_type else frozenset()
             state[ref] = Value(value_type, loc)
             self.param_locations.update(loc)
             if "unknown" in value_type or "named" in value_type:
                 self.report("TYPE.INPUT", "UNKNOWN", f"no supported exact runtime domain for {ref}")
-            elif value_type not in SCALARS and value_type != {"list": INT}:
+            elif value_type not in SCALARS and value_type != {"list": INT} and not (
+                    self.semantic_kernel and exact_domain_type(value_type)):
                 self.report("TYPE.INPUT", "UNKNOWN", f"unsupported parameter domain: {value_type}")
         for left, right in itertools.combinations(sorted(state), 2):
             relation = alias(state[left].locations, state[right].locations)
@@ -352,9 +434,22 @@ class FunctionCheck:
                 "aliases": self.aliases, "primitive_bindings": self.bindings}
 
 
-def validate(bundle, *, assume_annotations=False, allowed_writes=()):
+def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_kernel=False, input_domain=None, domain_approvals=(), source_context=None):
     checks, effective, obligations, normalized = [], {}, {}, None
     env = environment()
+    input_domain = deepcopy(input_domain)
+    if isinstance(domain_approvals,(str,bytes)):
+        raise TypeError('domain approvals must be a digest allowlist')
+    domain_approvals = tuple(domain_approvals)
+    if any(not isinstance(value,str) or len(value)!=64 or any(c not in '0123456789abcdef' for c in value) for value in domain_approvals):
+        raise ValueError('invalid domain approval digest')
+    if type(semantic_kernel) is not bool:
+        raise TypeError('semantic_kernel must be Boolean')
+    from .input_domain import authorize
+    domain_status, domain_types, domain_evidence = authorize(input_domain, domain_approvals, bundle=bundle, observed=env, source=source_context)
+    if not semantic_kernel and input_domain is not None:
+        domain_status, domain_types = 'UNKNOWN', {}
+        domain_evidence = dict(domain_evidence, reason='input domains require v0.3 semantic context')
     if type(assume_annotations) is not bool or isinstance(allowed_writes, (str, bytes)):
         raise TypeError("expected a Boolean domain flag and an iterable of resource IDs")
     allowed_writes = frozenset(allowed_writes)
@@ -364,6 +459,13 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=()):
                 "primitive-catalog": digest(CATALOG), "providers": digest(PROVIDERS),
                 "input-domain": digest(assume_annotations), "effect-policy": digest(sorted(allowed_writes)),
                 "validator": VALIDATOR_REVISION}
+    if semantic_kernel:
+        from .primitive_semantics import SOURCES, PINS
+        versions['semantic-kernel'] = 'python-v03'
+        versions['semantic-expansions'] = digest([SOURCES, PINS])
+        versions['semantic-implementation'] = SEMANTIC_IMPLEMENTATION
+    if input_domain is not None:
+        versions['input-domain'] = digest([assume_annotations, input_domain, sorted(domain_approvals)])
     occurrences = Counter()
 
     def emit(rule, status, message, fid=None, node=None, stage="behavior"):
@@ -407,6 +509,8 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=()):
         source_map = normalized.sparse.get("source_map", {})
         view = normalized.semantic
         emit("SCHEMA", "PASS", "prototype wire shape and global IDs", stage="commit")
+        if input_domain is not None:
+            emit('DOMAIN.AUTHORIZATION', domain_status, domain_evidence['reason'], stage='commit')
         if env["implementation"] != "CPython" or env["python"].split(".")[:2] != ["3", "12"]:
             emit("PY.ENV", "UNKNOWN", "reference runtime is CPython 3.12")
         for fid, fn in view["functions"].items():
@@ -417,7 +521,8 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=()):
             def report(rule, status, message, node=None, stage="behavior"):
                 emit(rule, status, message, fid, node, stage)
 
-            checker = FunctionCheck(fid, fn, report, env, assume_annotations, view["resources"], allowed_writes)
+            checker = FunctionCheck(fid, fn, report, env, assume_annotations, view["resources"], allowed_writes,
+                                    semantic_kernel=semantic_kernel, input_types=domain_types.get(fid,{}))
             analysis = checker.run(view["bir"][fid])
             status = gate_status(c for c in checks if c["function"] in (fid, None) and c["stage"] != "final")
             report("FUNCTION.LOCAL", status, "local binding, control, type, interface and effect checks")
@@ -435,4 +540,4 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=()):
             "obligations": list(obligations.values()),
             "evidence": [c for c in checks if c["evidence_id"]],
             "edges": [[dep, c["id"]] for c in checks for dep in c["dependencies"]],
-            "versions": versions, "environment": env, "gates": gates(checks)}
+            "versions": versions, "environment": env, "input_domain": dict(domain_evidence,status=domain_status,source_bound=source_context is not None), "gates": gates(checks)}

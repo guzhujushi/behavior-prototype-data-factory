@@ -1,5 +1,5 @@
 """Closed wire grammar. Cross-reference and semantic checks live elsewhere."""
-from .profile import OPS, identifier, valid_type
+from .profile import OPS, SPECIAL_ARITIES, identifier, valid_type
 
 VERSION = "prototype-0.2"
 LEGACY_VERSION = "prototype-0.1"
@@ -58,6 +58,8 @@ def expression(value):
     op = value["expr"]
     if op in OPS and len(args) != OPS[op][1]:
         raise ShapeError(f"invalid arity for {op}", operator=op, expected=OPS[op][1], actual=len(args))
+    if op in SPECIAL_ARITIES and SPECIAL_ARITIES[op] is not None and len(args) != SPECIAL_ARITIES[op]:
+        raise ShapeError('invalid arity for '+op)
     if op == "call":
         string(value.get("primitive"))
     elif "primitive" in value:
@@ -70,6 +72,8 @@ STATEMENTS = {
     "assign": ("target", "value"), "return": ("value",),
     "branch": ("cond", "then", "else"), "foreach": ("target", "iter", "body"),
     "append": ("target", "value"), "unsupported": ("reason",),
+    'while':('cond','body','else'), 'break':(), 'continue':(),
+    'raise':('exception','args'), 'try_catch':('body','handlers','else','finally'),
 }
 
 
@@ -85,13 +89,32 @@ def statements(body, used):
 
 
 def statement(row, used):
-    record(row, ("id", "op"), ("target", "value", "cond", "then", "else", "iter", "body", "reason"))
+    record(row, ("id", "op"), ("target", "value", "cond", "then", "else", "iter", "body", "reason", "exception", "args", "handlers", "finally", "cause"))
     string(row["id"])
     string(row["op"])
     unique(row["id"], used)
     if row["op"] not in STATEMENTS:
         raise ShapeError(f"unknown statement {row['op']}")
-    record(row, ("id", "op", *STATEMENTS[row["op"]]))
+    record(row, ("id", "op", *STATEMENTS[row["op"]]),("cause",) if row["op"] == "raise" else ())
+    if row['op'] == 'raise':
+        from .kernel_control import EXCEPTIONS
+        if row['exception'] is not None and row['exception'] not in EXCEPTIONS:
+            raise ShapeError('unsupported exception constructor')
+        for arg in sequence(row['args']):expression(arg)
+        if row['exception'] is None and (row['args'] or 'cause' in row):raise ShapeError('bare re-raise has no arguments/cause')
+        if 'cause' in row:expression(row['cause'])
+    if row['op'] == 'try_catch':
+        from .kernel_control import EXCEPTIONS
+        if not row['handlers'] and row['else']:
+            raise ShapeError('try requires handlers or finally; else requires handlers')
+        if any(h.get('exception') is None for h in sequence(row['handlers'])[:-1]):
+            raise ShapeError('bare exception handler must be last')
+        for handler in sequence(row['handlers']):
+            record(handler,('exception','body'),('target',))
+            if 'target' in handler:string(handler['target'])
+            if handler['exception'] is not None and handler['exception'] not in EXCEPTIONS:
+                raise ShapeError('unsupported exception handler')
+            statements(handler['body'],used)
     for key in sorted(row.keys() & {"target", "reason"}):
         string(row[key])
     for key in sorted(row.keys() & {"value", "cond", "iter"}):
@@ -100,7 +123,7 @@ def statement(row, used):
         except ShapeError as error:
             error.details.setdefault('field', key)
             raise
-    for key in sorted(row.keys() & {"then", "else", "body"}):
+    for key in sorted(row.keys() & {"then", "else", "body", "finally"}):
         statements(row[key], used)
 
 

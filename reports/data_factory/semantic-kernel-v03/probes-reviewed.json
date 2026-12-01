@@ -1,0 +1,3859 @@
+{
+  "typed_parameter": {
+    "source": "def f(x: int) -> int:\n    return x + 1\n",
+    "domain": {
+      "version": 1,
+      "functions": {
+        "fn:f": {
+          "fn:f/sym:x": {
+            "type": {
+              "builtin": "int"
+            },
+            "constraints": {}
+          }
+        }
+      },
+      "source": {
+        "kind": "fixture",
+        "reference": "repository-owned required probe typed_parameter"
+      },
+      "environment": {
+        "implementation": "CPython",
+        "python": "3.12.3",
+        "optimize": 0
+      },
+      "review": {
+        "state": "approved",
+        "reviewer": "test fixture harness; not task admission",
+        "evidence_ref": "tests/test_semantic_kernel_v03.py and bounded independent worker"
+      },
+      "bundle_digest": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+      "source_hash": "71c896ad4429d28508afd7314bd5cc4e5cf0739eb57a239d20648c723f0b8105",
+      "boundary": "exact-builtin-task-domain"
+    },
+    "approved_domain_digest": "431b6beb5dc77b93b5ceef48d41b44d42ca5bea524ffbc5d124e4ced6e9f222c",
+    "output": {
+      "mode": "static",
+      "bundle_ref": "be2b48975acda9996cdcedc3e619bb1afe90bd61a2a3967e59732742fbaa5616",
+      "validation": {
+        "report_ref": "67e88221e44413bfef83c87fcb6de562ef624adfe83b8289c92df6e82319f90c",
+        "gates": {
+          "workspace_commit": "PASS",
+          "enter_behavior": "PASS",
+          "final_acceptance": "UNKNOWN"
+        },
+        "versions": {
+          "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "semantic-kernel": "python-v03",
+          "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+          "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+          "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+          "function:fn:f": "d28bb9a3f899bbb6dd48b7bfe7b18e5dddae19e35ab9e787472ac117b704560b"
+        },
+        "diagnostics": [
+          {
+            "id": "check:0ba92e4f249eba84491576db:1",
+            "rule_id": "EVIDENCE.INDEPENDENT",
+            "status": "UNKNOWN",
+            "level": "L4",
+            "message": "external integration and acceptance evidence is not ingested",
+            "function": null,
+            "node": null,
+            "span": null,
+            "stage": "final",
+            "necessary": true,
+            "dependencies": {
+              "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "validator": "0.2.0",
+              "semantic-kernel": "python-v03",
+              "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+              "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+              "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3"
+            },
+            "validator": "0.2.0",
+            "expected": "PASS for this check's scope",
+            "observed": "UNKNOWN",
+            "obligation_id": "obligation:check:0ba92e4f249eba84491576db:1",
+            "evidence_id": null,
+            "strength": "static_subset",
+            "next_action": "supply facts or extend supported semantics"
+          }
+        ],
+        "seconds": 0.11949629103764892,
+        "domain": {
+          "domain_digest": "431b6beb5dc77b93b5ceef48d41b44d42ca5bea524ffbc5d124e4ced6e9f222c",
+          "source": {
+            "kind": "fixture",
+            "reference": "repository-owned required probe typed_parameter"
+          },
+          "review": {
+            "state": "approved",
+            "reviewer": "test fixture harness; not task admission",
+            "evidence_ref": "tests/test_semantic_kernel_v03.py and bounded independent worker"
+          },
+          "boundary": "exact-builtin-task-domain",
+          "environment": {
+            "implementation": "CPython",
+            "python": "3.12.3",
+            "optimize": 0
+          },
+          "reason": "explicitly approved task domain; restricted guarantee",
+          "status": "PASS",
+          "source_bound": true
+        },
+        "scope": "exact delivered canonical bundle",
+        "input_ref": "be2b48975acda9996cdcedc3e619bb1afe90bd61a2a3967e59732742fbaa5616"
+      },
+      "inventory": {
+        "units": [
+          {
+            "name": "f",
+            "line": 1,
+            "end_line": 2,
+            "column": 0,
+            "end_column": 16,
+            "decorators": [],
+            "signature": "x: int",
+            "boundary": "top-level-function",
+            "selected": true,
+            "selection_status": "selected"
+          }
+        ],
+        "scopes": {
+          "scope:module": {
+            "name": "top",
+            "kind": "module",
+            "line": 0,
+            "parent": null,
+            "symbols": {
+              "f": {
+                "role": "module",
+                "target": "scope:module/sym:f",
+                "identity_status": "PASS",
+                "value_status": "UNKNOWN",
+                "reads": false,
+                "assigns": true
+              },
+              "int": {
+                "role": "module",
+                "target": null,
+                "identity_status": "UNKNOWN",
+                "value_status": "UNKNOWN",
+                "reads": true,
+                "assigns": false
+              }
+            }
+          },
+          "scope:module/f:1:0": {
+            "name": "f",
+            "kind": "function",
+            "line": 1,
+            "parent": "scope:module",
+            "symbols": {
+              "x": {
+                "role": "parameter",
+                "target": "scope:module/f:1:0/sym:x",
+                "identity_status": "PASS",
+                "value_status": "UNKNOWN",
+                "reads": true,
+                "assigns": false
+              }
+            }
+          }
+        }
+      },
+      "translation": {
+        "scopes": {
+          "scope:module": {
+            "name": "top",
+            "kind": "module",
+            "line": 0,
+            "parent": null,
+            "symbols": {
+              "f": {
+                "role": "module",
+                "target": "scope:module/sym:f",
+                "identity_status": "PASS",
+                "value_status": "UNKNOWN",
+                "reads": false,
+                "assigns": true
+              },
+              "int": {
+                "role": "module",
+                "target": null,
+                "identity_status": "UNKNOWN",
+                "value_status": "UNKNOWN",
+                "reads": true,
+                "assigns": false
+              }
+            }
+          },
+          "scope:module/f:1:0": {
+            "name": "f",
+            "kind": "function",
+            "line": 1,
+            "parent": "scope:module",
+            "symbols": {
+              "x": {
+                "role": "parameter",
+                "target": "scope:module/f:1:0/sym:x",
+                "identity_status": "PASS",
+                "value_status": "UNKNOWN",
+                "reads": true,
+                "assigns": false
+              }
+            }
+          }
+        },
+        "calls": [],
+        "returns": {
+          "fn:f": {
+            "type": {
+              "builtin": "int"
+            },
+            "basis": "explicit_declaration",
+            "verification": "NOT_RUN",
+            "input_fact_basis": "supplied_task_domain",
+            "runtime_observation": "NOT_RUN",
+            "declaration": {
+              "source": "int",
+              "type": {
+                "builtin": "int"
+              },
+              "verified_runtime_contract": false
+            },
+            "normal_return_candidates": [
+              {
+                "type": {
+                  "builtin": "int"
+                },
+                "exact_normal_return_type": true,
+                "element_type": {
+                  "unknown": true
+                },
+                "relation": null
+              }
+            ],
+            "return_sites": [
+              {
+                "line": 2,
+                "column": 4,
+                "type": {
+                  "builtin": "int"
+                },
+                "exact_normal_return_type": true,
+                "element_type": {
+                  "unknown": true
+                },
+                "relation": null
+              }
+            ],
+            "implicit_none": false,
+            "generator_final_return_candidates": null,
+            "body_return_type": {
+              "builtin": "int"
+            },
+            "yielded_candidates": [],
+            "no_normal_return": false,
+            "inferred": {
+              "type": {
+                "builtin": "int"
+              },
+              "exact_normal_return_type": true,
+              "element_type": {
+                "unknown": true
+              },
+              "relation": null
+            },
+            "gap": null
+          }
+        },
+        "signatures": {
+          "fn:f": [
+            {
+              "parameter": "fn:f/sym:x",
+              "mode": "positional",
+              "required": true
+            }
+          ]
+        },
+        "unknowns": [],
+        "elaboration_trace": [
+          {
+            "span": [
+              2,
+              4,
+              2,
+              16
+            ],
+            "rule": "PY.KIND",
+            "canonical_id": "fn:f/op:2:4",
+            "function": "fn:f"
+          }
+        ],
+        "provenance": {
+          "functions": {
+            "fn:f": {
+              "atomic": {
+                "kind": "unknown",
+                "source": "profile",
+                "rule_id": "DEFAULT.UNKNOWN",
+                "profile_revision": 3
+              },
+              "evaluation": {
+                "kind": "profile_default",
+                "source": "profile",
+                "rule_id": "DEFAULT.PROFILE",
+                "profile_revision": 3
+              },
+              "idempotent": {
+                "kind": "unknown",
+                "source": "profile",
+                "rule_id": "DEFAULT.UNKNOWN",
+                "profile_revision": 3
+              },
+              "kind": {
+                "kind": "explicit",
+                "source": "bcs",
+                "rule_id": "PY.KIND",
+                "profile_revision": 3
+              },
+              "no_alias": {
+                "kind": "unknown",
+                "source": "profile",
+                "rule_id": "DEFAULT.UNKNOWN",
+                "profile_revision": 3
+              },
+              "pure": {
+                "kind": "unknown",
+                "source": "profile",
+                "rule_id": "DEFAULT.UNKNOWN",
+                "profile_revision": 3
+              },
+              "scope_model": {
+                "kind": "profile_rule",
+                "source": "profile",
+                "rule_id": "DEFAULT.INTRINSIC",
+                "profile_revision": 3
+              },
+              "short_circuit": {
+                "kind": "profile_rule",
+                "source": "profile",
+                "rule_id": "DEFAULT.INTRINSIC",
+                "profile_revision": 3
+              },
+              "thread_safe": {
+                "kind": "unknown",
+                "source": "profile",
+                "rule_id": "DEFAULT.UNKNOWN",
+                "profile_revision": 3
+              },
+              "type_paths": {
+                "return": {
+                  "kind": "explicit",
+                  "references": []
+                },
+                "fn:f/sym:x": {
+                  "kind": "explicit",
+                  "references": []
+                }
+              }
+            }
+          },
+          "environment": {
+            "kind": "observed",
+            "source": "interpreter",
+            "rule_id": "PY.ENV",
+            "profile_revision": 3
+          }
+        },
+        "normalization_diagnostics": [],
+        "source": "def f(x: int) -> int:\n    return x + 1\n",
+        "status": "STRUCTURED"
+      },
+      "analysis_ref": "55e6540027a3970627ee39de3cb017b5aa786b7c3a5b7d6e8681e36a6e91d842",
+      "source_ref": "1886898cb16d39b4aacb6126ae7010a5d22334f34214cf0fd21c102c8151c076",
+      "input_domain": {
+        "domain_digest": "431b6beb5dc77b93b5ceef48d41b44d42ca5bea524ffbc5d124e4ced6e9f222c",
+        "source": {
+          "kind": "fixture",
+          "reference": "repository-owned required probe typed_parameter"
+        },
+        "review": {
+          "state": "approved",
+          "reviewer": "test fixture harness; not task admission",
+          "evidence_ref": "tests/test_semantic_kernel_v03.py and bounded independent worker"
+        },
+        "boundary": "exact-builtin-task-domain",
+        "environment": {
+          "implementation": "CPython",
+          "python": "3.12.3",
+          "optimize": 0
+        },
+        "reason": "explicitly approved task domain; restricted guarantee",
+        "preparation_status": "PASS"
+      },
+      "coverage": {
+        "counts": {
+          "E": 4,
+          "P": 0,
+          "A": 0,
+          "H": 0,
+          "U0": 0
+        },
+        "total": 4,
+        "explicit": 1.0,
+        "mapped": 1.0
+      },
+      "syntax_coverage": {
+        "counts": {
+          "E": 4,
+          "P": 0,
+          "A": 0,
+          "H": 0,
+          "U0": 0
+        },
+        "total": 4,
+        "explicit": 1.0,
+        "mapped": 1.0,
+        "scope": "AST mapping only; not validated semantic coverage"
+      },
+      "context": "slice",
+      "requested_context": "slice",
+      "context_note": "dependency-safe slices selected: 1 component(s), 1 target(s)",
+      "slicing": {
+        "status": "sliced",
+        "filename": "selected-source.py",
+        "slices": [
+          {
+            "slice_id": "slice:6e57e9907913430d",
+            "targets": [
+              "fn:f"
+            ],
+            "ranges": [
+              {
+                "file": "selected-source.py",
+                "line": 1,
+                "column": 0,
+                "end_line": 2,
+                "end_column": 16
+              }
+            ],
+            "symbols": {
+              "fn:f": {
+                "parameters": [
+                  {
+                    "name": "x",
+                    "referenced": true,
+                    "assigned": false,
+                    "declared_global": false
+                  }
+                ],
+                "locals": [],
+                "free": [],
+                "globals": [],
+                "imports": [],
+                "other": []
+              }
+            },
+            "dependency_symbols": [],
+            "dependencies": [],
+            "source_sha256": "0bb09a1695dec608773dec9b5df61fb2ac2fd14e252e6bd75da87e07207b0d71"
+          }
+        ],
+        "units": [
+          {
+            "name": "f",
+            "qualified_name": "f",
+            "kind": "function",
+            "boundary": "top-level-function",
+            "signature": "x: int",
+            "decorators": [],
+            "range": {
+              "file": "selected-source.py",
+              "line": 1,
+              "column": 0,
+              "end_line": 2,
+              "end_column": 16
+            },
+            "translation": {
+              "status": "supported",
+              "reason": null
+            },
+            "symbols": {
+              "parameters": [
+                {
+                  "name": "x",
+                  "referenced": true,
+                  "assigned": false,
+                  "declared_global": false
+                }
+              ],
+              "locals": [],
+              "free": [],
+              "globals": [],
+              "imports": [],
+              "other": []
+            }
+          }
+        ],
+        "unsupported": [],
+        "fallback": {
+          "used": false,
+          "reason": null
+        }
+      },
+      "target_ids": [
+        "fn:f"
+      ],
+      "semantic": "NOT_RUN",
+      "revision": "be2b48975acda9996cdcedc3e619bb1afe90bd61a2a3967e59732742fbaa5616"
+    },
+    "bundle": {
+      "bcs": {
+        "functions": {
+          "fn:f": {
+            "kind": "sync",
+            "name": "f",
+            "params": [
+              "fn:f/sym:x"
+            ],
+            "returns": {
+              "builtin": "int"
+            },
+            "symbols": {
+              "fn:f/sym:x": {
+                "name": "x",
+                "type": {
+                  "builtin": "int"
+                }
+              }
+            }
+          }
+        }
+      },
+      "bir": {
+        "fn:f": [
+          {
+            "id": "fn:f/op:2:4",
+            "op": "return",
+            "value": {
+              "args": [
+                {
+                  "ref": "fn:f/sym:x"
+                },
+                {
+                  "const": 1
+                }
+              ],
+              "expr": "add"
+            }
+          }
+        ]
+      },
+      "profile": "python-3.12",
+      "source_map": {
+        "fn:f": {
+          "column": 0,
+          "end_column": 16,
+          "end_line": 2,
+          "file": "selected-source.py",
+          "line": 1
+        },
+        "fn:f/op:2:4": {
+          "column": 4,
+          "end_column": 16,
+          "end_line": 2,
+          "file": "selected-source.py",
+          "line": 2
+        },
+        "fn:f/sym:x": {
+          "column": 6,
+          "end_column": 12,
+          "end_line": 1,
+          "file": "selected-source.py",
+          "line": 1
+        }
+      },
+      "version": "prototype-0.2"
+    },
+    "validation": {
+      "checks": [
+        {
+          "dependencies": {
+            "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:a2fb9968e0df000829bc3a38:1",
+          "expected": "PASS for this check's scope",
+          "function": null,
+          "id": "check:a2fb9968e0df000829bc3a38:1",
+          "level": "L0",
+          "message": "prototype wire shape and global IDs",
+          "necessary": true,
+          "next_action": null,
+          "node": null,
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "SCHEMA",
+          "span": null,
+          "stage": "commit",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:e7ce45fb10d05658cfa4b791:1",
+          "expected": "PASS for this check's scope",
+          "function": null,
+          "id": "check:e7ce45fb10d05658cfa4b791:1",
+          "level": "L2",
+          "message": "explicitly approved task domain; restricted guarantee",
+          "necessary": true,
+          "next_action": null,
+          "node": null,
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "DOMAIN.AUTHORIZATION",
+          "span": null,
+          "stage": "commit",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "d28bb9a3f899bbb6dd48b7bfe7b18e5dddae19e35ab9e787472ac117b704560b",
+            "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:7c8fc69f759ef967a5aad256:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:7c8fc69f759ef967a5aad256:1",
+          "level": "L1",
+          "message": "BIR symbol IDs and declared primitive IDs resolve",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "REF.BODY",
+          "span": {
+            "column": 0,
+            "end_column": 16,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 1
+          },
+          "stage": "commit",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "d28bb9a3f899bbb6dd48b7bfe7b18e5dddae19e35ab9e787472ac117b704560b",
+            "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:00e4e92da6df737241424f32:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:00e4e92da6df737241424f32:1",
+          "level": "L2",
+          "message": "reviewed runtime domain versus source declaration",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "TYPE.DOMAIN",
+          "span": {
+            "column": 0,
+            "end_column": 16,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 1
+          },
+          "stage": "behavior",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "d28bb9a3f899bbb6dd48b7bfe7b18e5dddae19e35ab9e787472ac117b704560b",
+            "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:464536a1eb9218924c66f20c:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:464536a1eb9218924c66f20c:1",
+          "level": "L2",
+          "message": "expected {'builtin': 'int'}, observed {'builtin': 'int'}",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f/op:2:4",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "TYPE.RETURN",
+          "span": {
+            "column": 4,
+            "end_column": 16,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 2
+          },
+          "stage": "behavior",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "d28bb9a3f899bbb6dd48b7bfe7b18e5dddae19e35ab9e787472ac117b704560b",
+            "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:c11bb9186b47c250b6d3bfab:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:c11bb9186b47c250b6d3bfab:1",
+          "level": "L3",
+          "message": "no unresolved shared effects in the analyzed subset",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "EFFECT.BOUNDARY",
+          "span": {
+            "column": 0,
+            "end_column": 16,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 1
+          },
+          "stage": "behavior",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "d28bb9a3f899bbb6dd48b7bfe7b18e5dddae19e35ab9e787472ac117b704560b",
+            "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:df27757cb8a1c1a5e46636ad:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:df27757cb8a1c1a5e46636ad:1",
+          "level": "L2",
+          "message": "local binding, control, type, interface and effect checks",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "FUNCTION.LOCAL",
+          "span": {
+            "column": 0,
+            "end_column": 16,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 1
+          },
+          "stage": "behavior",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": null,
+          "expected": "PASS for this check's scope",
+          "function": null,
+          "id": "check:0ba92e4f249eba84491576db:1",
+          "level": "L4",
+          "message": "external integration and acceptance evidence is not ingested",
+          "necessary": true,
+          "next_action": "supply facts or extend supported semantics",
+          "node": null,
+          "obligation_id": "obligation:check:0ba92e4f249eba84491576db:1",
+          "observed": "UNKNOWN",
+          "rule_id": "EVIDENCE.INDEPENDENT",
+          "span": null,
+          "stage": "final",
+          "status": "UNKNOWN",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        }
+      ],
+      "diagnostics": [
+        {
+          "dependencies": {
+            "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": null,
+          "expected": "PASS for this check's scope",
+          "function": null,
+          "id": "check:0ba92e4f249eba84491576db:1",
+          "level": "L4",
+          "message": "external integration and acceptance evidence is not ingested",
+          "necessary": true,
+          "next_action": "supply facts or extend supported semantics",
+          "node": null,
+          "obligation_id": "obligation:check:0ba92e4f249eba84491576db:1",
+          "observed": "UNKNOWN",
+          "rule_id": "EVIDENCE.INDEPENDENT",
+          "span": null,
+          "stage": "final",
+          "status": "UNKNOWN",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        }
+      ],
+      "edges": [
+        [
+          "profile",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "environment",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "primitive-catalog",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "providers",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "input-domain",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "effect-policy",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "validator",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "semantic-kernel",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "semantic-expansions",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "semantic-implementation",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "bundle",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "profile",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "environment",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "primitive-catalog",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "providers",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "input-domain",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "effect-policy",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "validator",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "semantic-kernel",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "semantic-expansions",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "semantic-implementation",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "bundle",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "profile",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "environment",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "primitive-catalog",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "providers",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "input-domain",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "effect-policy",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "validator",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "semantic-kernel",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "semantic-expansions",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "semantic-implementation",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "bundle",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "function:fn:f",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "profile",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "environment",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "primitive-catalog",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "providers",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "input-domain",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "effect-policy",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "validator",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "semantic-kernel",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "semantic-expansions",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "semantic-implementation",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "bundle",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "function:fn:f",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "profile",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "environment",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "primitive-catalog",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "providers",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "input-domain",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "effect-policy",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "validator",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "semantic-kernel",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "semantic-expansions",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "semantic-implementation",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "bundle",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "function:fn:f",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "profile",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "environment",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "primitive-catalog",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "providers",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "input-domain",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "effect-policy",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "validator",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "semantic-kernel",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "semantic-expansions",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "semantic-implementation",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "bundle",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "function:fn:f",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "profile",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "environment",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "primitive-catalog",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "providers",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "input-domain",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "effect-policy",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "validator",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "semantic-kernel",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "semantic-expansions",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "semantic-implementation",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "bundle",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "function:fn:f",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "profile",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "environment",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "primitive-catalog",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "providers",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "input-domain",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "effect-policy",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "validator",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "semantic-kernel",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "semantic-expansions",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "semantic-implementation",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "bundle",
+          "check:0ba92e4f249eba84491576db:1"
+        ]
+      ],
+      "effective_view": {
+        "fn:f": {
+          "aliases": [],
+          "effects": [],
+          "primitive_bindings": {},
+          "properties": {
+            "atomic": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile",
+              "value": "UNKNOWN"
+            },
+            "evaluation": {
+              "kind": "profile_default",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.PROFILE",
+              "source": "profile",
+              "value": "ordered"
+            },
+            "idempotent": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile",
+              "value": "UNKNOWN"
+            },
+            "kind": {
+              "kind": "explicit",
+              "profile_revision": 3,
+              "rule_id": "PY.KIND",
+              "source": "bcs",
+              "value": "sync"
+            },
+            "no_alias": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile",
+              "value": "UNKNOWN"
+            },
+            "pure": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile",
+              "value": "UNKNOWN"
+            },
+            "scope_model": {
+              "kind": "profile_rule",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.INTRINSIC",
+              "source": "profile",
+              "value": "python-function-lexical"
+            },
+            "short_circuit": {
+              "kind": "profile_rule",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.INTRINSIC",
+              "source": "profile",
+              "value": "operand"
+            },
+            "thread_safe": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile",
+              "value": "UNKNOWN"
+            }
+          },
+          "read_locations": [],
+          "write_locations": []
+        }
+      },
+      "environment": {
+        "implementation": "CPython",
+        "optimize": 0,
+        "python": "3.12.3"
+      },
+      "evidence": [
+        {
+          "dependencies": {
+            "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:a2fb9968e0df000829bc3a38:1",
+          "expected": "PASS for this check's scope",
+          "function": null,
+          "id": "check:a2fb9968e0df000829bc3a38:1",
+          "level": "L0",
+          "message": "prototype wire shape and global IDs",
+          "necessary": true,
+          "next_action": null,
+          "node": null,
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "SCHEMA",
+          "span": null,
+          "stage": "commit",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:e7ce45fb10d05658cfa4b791:1",
+          "expected": "PASS for this check's scope",
+          "function": null,
+          "id": "check:e7ce45fb10d05658cfa4b791:1",
+          "level": "L2",
+          "message": "explicitly approved task domain; restricted guarantee",
+          "necessary": true,
+          "next_action": null,
+          "node": null,
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "DOMAIN.AUTHORIZATION",
+          "span": null,
+          "stage": "commit",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "d28bb9a3f899bbb6dd48b7bfe7b18e5dddae19e35ab9e787472ac117b704560b",
+            "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:7c8fc69f759ef967a5aad256:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:7c8fc69f759ef967a5aad256:1",
+          "level": "L1",
+          "message": "BIR symbol IDs and declared primitive IDs resolve",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "REF.BODY",
+          "span": {
+            "column": 0,
+            "end_column": 16,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 1
+          },
+          "stage": "commit",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "d28bb9a3f899bbb6dd48b7bfe7b18e5dddae19e35ab9e787472ac117b704560b",
+            "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:00e4e92da6df737241424f32:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:00e4e92da6df737241424f32:1",
+          "level": "L2",
+          "message": "reviewed runtime domain versus source declaration",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "TYPE.DOMAIN",
+          "span": {
+            "column": 0,
+            "end_column": 16,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 1
+          },
+          "stage": "behavior",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "d28bb9a3f899bbb6dd48b7bfe7b18e5dddae19e35ab9e787472ac117b704560b",
+            "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:464536a1eb9218924c66f20c:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:464536a1eb9218924c66f20c:1",
+          "level": "L2",
+          "message": "expected {'builtin': 'int'}, observed {'builtin': 'int'}",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f/op:2:4",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "TYPE.RETURN",
+          "span": {
+            "column": 4,
+            "end_column": 16,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 2
+          },
+          "stage": "behavior",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "d28bb9a3f899bbb6dd48b7bfe7b18e5dddae19e35ab9e787472ac117b704560b",
+            "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:c11bb9186b47c250b6d3bfab:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:c11bb9186b47c250b6d3bfab:1",
+          "level": "L3",
+          "message": "no unresolved shared effects in the analyzed subset",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "EFFECT.BOUNDARY",
+          "span": {
+            "column": 0,
+            "end_column": 16,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 1
+          },
+          "stage": "behavior",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "d28bb9a3f899bbb6dd48b7bfe7b18e5dddae19e35ab9e787472ac117b704560b",
+            "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:df27757cb8a1c1a5e46636ad:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:df27757cb8a1c1a5e46636ad:1",
+          "level": "L2",
+          "message": "local binding, control, type, interface and effect checks",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "FUNCTION.LOCAL",
+          "span": {
+            "column": 0,
+            "end_column": 16,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 1
+          },
+          "stage": "behavior",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        }
+      ],
+      "gates": {
+        "enter_behavior": "PASS",
+        "final_acceptance": "UNKNOWN",
+        "workspace_commit": "PASS"
+      },
+      "input_domain": {
+        "boundary": "exact-builtin-task-domain",
+        "domain_digest": "431b6beb5dc77b93b5ceef48d41b44d42ca5bea524ffbc5d124e4ced6e9f222c",
+        "environment": {
+          "implementation": "CPython",
+          "optimize": 0,
+          "python": "3.12.3"
+        },
+        "reason": "explicitly approved task domain; restricted guarantee",
+        "review": {
+          "evidence_ref": "tests/test_semantic_kernel_v03.py and bounded independent worker",
+          "reviewer": "test fixture harness; not task admission",
+          "state": "approved"
+        },
+        "source": {
+          "kind": "fixture",
+          "reference": "repository-owned required probe typed_parameter"
+        },
+        "source_bound": true,
+        "status": "PASS"
+      },
+      "levels": {
+        "L0": {
+          "count": 1,
+          "status": "PASS"
+        },
+        "L1": {
+          "count": 1,
+          "status": "PASS"
+        },
+        "L2": {
+          "count": 4,
+          "status": "PASS"
+        },
+        "L3": {
+          "count": 1,
+          "status": "PASS"
+        },
+        "L4": {
+          "count": 1,
+          "status": "UNKNOWN"
+        }
+      },
+      "normalized": {
+        "bir": {
+          "fn:f": [
+            {
+              "id": "fn:f/op:2:4",
+              "op": "return",
+              "value": {
+                "args": [
+                  {
+                    "ref": "fn:f/sym:x"
+                  },
+                  {
+                    "const": 1
+                  }
+                ],
+                "expr": "add"
+              }
+            }
+          ]
+        },
+        "environment": {
+          "implementation": "CPython",
+          "optimize": 0,
+          "python": "3.12.3"
+        },
+        "functions": {
+          "fn:f": {
+            "contracts": [],
+            "effects": [],
+            "kind": "sync",
+            "name": "f",
+            "params": [
+              "fn:f/sym:x"
+            ],
+            "properties": {
+              "atomic": "UNKNOWN",
+              "evaluation": "ordered",
+              "idempotent": "UNKNOWN",
+              "kind": "sync",
+              "no_alias": "UNKNOWN",
+              "pure": "UNKNOWN",
+              "scope_model": "python-function-lexical",
+              "short_circuit": "operand",
+              "thread_safe": "UNKNOWN"
+            },
+            "returns": {
+              "builtin": "int"
+            },
+            "symbols": {
+              "fn:f/sym:x": {
+                "name": "x",
+                "type": {
+                  "builtin": "int"
+                }
+              }
+            },
+            "writes": []
+          }
+        },
+        "profile": "python-3.12",
+        "resources": {}
+      },
+      "obligations": [
+        {
+          "check_id": "check:0ba92e4f249eba84491576db:1",
+          "evidence_id": null,
+          "function": null,
+          "id": "obligation:check:0ba92e4f249eba84491576db:1",
+          "necessary": true,
+          "node": null,
+          "phase": "EVIDENCE.INDEPENDENT",
+          "stage": "final",
+          "status": "UNKNOWN"
+        }
+      ],
+      "provenance": {
+        "environment": {
+          "kind": "observed",
+          "profile_revision": 3,
+          "rule_id": "PY.ENV",
+          "source": "interpreter"
+        },
+        "functions": {
+          "fn:f": {
+            "atomic": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile"
+            },
+            "evaluation": {
+              "kind": "profile_default",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.PROFILE",
+              "source": "profile"
+            },
+            "idempotent": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile"
+            },
+            "kind": {
+              "kind": "explicit",
+              "profile_revision": 3,
+              "rule_id": "PY.KIND",
+              "source": "bcs"
+            },
+            "no_alias": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile"
+            },
+            "pure": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile"
+            },
+            "scope_model": {
+              "kind": "profile_rule",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.INTRINSIC",
+              "source": "profile"
+            },
+            "short_circuit": {
+              "kind": "profile_rule",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.INTRINSIC",
+              "source": "profile"
+            },
+            "thread_safe": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile"
+            },
+            "type_paths": {
+              "fn:f/sym:x": {
+                "kind": "explicit",
+                "references": []
+              },
+              "return": {
+                "kind": "explicit",
+                "references": []
+              }
+            }
+          }
+        }
+      },
+      "versions": {
+        "bundle": "a18803957b9dde3a37b76e030f524406a3863a14378dafb865b7a035d01dc1f3",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+        "function:fn:f": "d28bb9a3f899bbb6dd48b7bfe7b18e5dddae19e35ab9e787472ac117b704560b",
+        "input-domain": "732ab63d0be49c8d3a41c02e2d59fa04c6c2f4aed0b35a1c5c60377eefdedfdc",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+        "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+        "semantic-kernel": "python-v03",
+        "validator": "0.2.0"
+      }
+    },
+    "scope": "exact fixture domain only; task admission remains zero"
+  },
+  "getitem": {
+    "source": "def f(x: list[int]) -> int:\n    return x[0]\n",
+    "domain": {
+      "version": 1,
+      "functions": {
+        "fn:f": {
+          "fn:f/sym:x": {
+            "type": {
+              "list": {
+                "builtin": "int"
+              }
+            },
+            "constraints": {}
+          }
+        }
+      },
+      "source": {
+        "kind": "fixture",
+        "reference": "repository-owned required probe getitem"
+      },
+      "environment": {
+        "implementation": "CPython",
+        "python": "3.12.3",
+        "optimize": 0
+      },
+      "review": {
+        "state": "approved",
+        "reviewer": "test fixture harness; not task admission",
+        "evidence_ref": "tests/test_semantic_kernel_v03.py and bounded independent worker"
+      },
+      "bundle_digest": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+      "source_hash": "1d1d922ed3f605a68434b11361bb045b1edf02c3979fc881b4ae0e076ea1ced7",
+      "boundary": "exact-builtin-task-domain"
+    },
+    "approved_domain_digest": "242cf93c78c426ec6cddeb1a2e3b981858bd6c77bba970ab99f6ffee090db39a",
+    "output": {
+      "mode": "static",
+      "bundle_ref": "fb5ae2dddcfdb34181a56d9ffa1bd9af5fe6fd180c7ab3ac9a3356741746db61",
+      "validation": {
+        "report_ref": "0d201cd066586b5812830e9fbc7761de49ce3bd8f1fba907b3e5b09e9f656722",
+        "gates": {
+          "workspace_commit": "PASS",
+          "enter_behavior": "PASS",
+          "final_acceptance": "UNKNOWN"
+        },
+        "versions": {
+          "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+          "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+          "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+          "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+          "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+          "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "validator": "0.2.0",
+          "semantic-kernel": "python-v03",
+          "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+          "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+          "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+          "function:fn:f": "376d1cb64a2a3a235a84d91d126abe9c92d0d6882245c511282eed2f946a1212"
+        },
+        "diagnostics": [
+          {
+            "id": "check:0ba92e4f249eba84491576db:1",
+            "rule_id": "EVIDENCE.INDEPENDENT",
+            "status": "UNKNOWN",
+            "level": "L4",
+            "message": "external integration and acceptance evidence is not ingested",
+            "function": null,
+            "node": null,
+            "span": null,
+            "stage": "final",
+            "necessary": true,
+            "dependencies": {
+              "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+              "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+              "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+              "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+              "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+              "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "validator": "0.2.0",
+              "semantic-kernel": "python-v03",
+              "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+              "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+              "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7"
+            },
+            "validator": "0.2.0",
+            "expected": "PASS for this check's scope",
+            "observed": "UNKNOWN",
+            "obligation_id": "obligation:check:0ba92e4f249eba84491576db:1",
+            "evidence_id": null,
+            "strength": "static_subset",
+            "next_action": "supply facts or extend supported semantics"
+          }
+        ],
+        "seconds": 0.1170056858099997,
+        "domain": {
+          "domain_digest": "242cf93c78c426ec6cddeb1a2e3b981858bd6c77bba970ab99f6ffee090db39a",
+          "source": {
+            "kind": "fixture",
+            "reference": "repository-owned required probe getitem"
+          },
+          "review": {
+            "state": "approved",
+            "reviewer": "test fixture harness; not task admission",
+            "evidence_ref": "tests/test_semantic_kernel_v03.py and bounded independent worker"
+          },
+          "boundary": "exact-builtin-task-domain",
+          "environment": {
+            "implementation": "CPython",
+            "python": "3.12.3",
+            "optimize": 0
+          },
+          "reason": "explicitly approved task domain; restricted guarantee",
+          "status": "PASS",
+          "source_bound": true
+        },
+        "scope": "exact delivered canonical bundle",
+        "input_ref": "fb5ae2dddcfdb34181a56d9ffa1bd9af5fe6fd180c7ab3ac9a3356741746db61"
+      },
+      "inventory": {
+        "units": [
+          {
+            "name": "f",
+            "line": 1,
+            "end_line": 2,
+            "column": 0,
+            "end_column": 15,
+            "decorators": [],
+            "signature": "x: list[int]",
+            "boundary": "top-level-function",
+            "selected": true,
+            "selection_status": "selected"
+          }
+        ],
+        "scopes": {
+          "scope:module": {
+            "name": "top",
+            "kind": "module",
+            "line": 0,
+            "parent": null,
+            "symbols": {
+              "f": {
+                "role": "module",
+                "target": "scope:module/sym:f",
+                "identity_status": "PASS",
+                "value_status": "UNKNOWN",
+                "reads": false,
+                "assigns": true
+              },
+              "int": {
+                "role": "module",
+                "target": null,
+                "identity_status": "UNKNOWN",
+                "value_status": "UNKNOWN",
+                "reads": true,
+                "assigns": false
+              },
+              "list": {
+                "role": "module",
+                "target": null,
+                "identity_status": "UNKNOWN",
+                "value_status": "UNKNOWN",
+                "reads": true,
+                "assigns": false
+              }
+            }
+          },
+          "scope:module/f:1:0": {
+            "name": "f",
+            "kind": "function",
+            "line": 1,
+            "parent": "scope:module",
+            "symbols": {
+              "x": {
+                "role": "parameter",
+                "target": "scope:module/f:1:0/sym:x",
+                "identity_status": "PASS",
+                "value_status": "UNKNOWN",
+                "reads": true,
+                "assigns": false
+              }
+            }
+          }
+        }
+      },
+      "translation": {
+        "scopes": {
+          "scope:module": {
+            "name": "top",
+            "kind": "module",
+            "line": 0,
+            "parent": null,
+            "symbols": {
+              "f": {
+                "role": "module",
+                "target": "scope:module/sym:f",
+                "identity_status": "PASS",
+                "value_status": "UNKNOWN",
+                "reads": false,
+                "assigns": true
+              },
+              "int": {
+                "role": "module",
+                "target": null,
+                "identity_status": "UNKNOWN",
+                "value_status": "UNKNOWN",
+                "reads": true,
+                "assigns": false
+              },
+              "list": {
+                "role": "module",
+                "target": null,
+                "identity_status": "UNKNOWN",
+                "value_status": "UNKNOWN",
+                "reads": true,
+                "assigns": false
+              }
+            }
+          },
+          "scope:module/f:1:0": {
+            "name": "f",
+            "kind": "function",
+            "line": 1,
+            "parent": "scope:module",
+            "symbols": {
+              "x": {
+                "role": "parameter",
+                "target": "scope:module/f:1:0/sym:x",
+                "identity_status": "PASS",
+                "value_status": "UNKNOWN",
+                "reads": true,
+                "assigns": false
+              }
+            }
+          }
+        },
+        "calls": [],
+        "returns": {
+          "fn:f": {
+            "type": {
+              "builtin": "int"
+            },
+            "basis": "explicit_declaration",
+            "verification": "NOT_RUN",
+            "input_fact_basis": "supplied_task_domain",
+            "runtime_observation": "NOT_RUN",
+            "declaration": {
+              "source": "int",
+              "type": {
+                "builtin": "int"
+              },
+              "verified_runtime_contract": false
+            },
+            "normal_return_candidates": [
+              {
+                "type": {
+                  "builtin": "int"
+                },
+                "exact_normal_return_type": true,
+                "element_type": {
+                  "unknown": true
+                },
+                "relation": null
+              }
+            ],
+            "return_sites": [
+              {
+                "line": 2,
+                "column": 4,
+                "type": {
+                  "builtin": "int"
+                },
+                "exact_normal_return_type": true,
+                "element_type": {
+                  "unknown": true
+                },
+                "relation": null
+              }
+            ],
+            "implicit_none": false,
+            "generator_final_return_candidates": null,
+            "body_return_type": {
+              "builtin": "int"
+            },
+            "yielded_candidates": [],
+            "no_normal_return": false,
+            "inferred": {
+              "type": {
+                "builtin": "int"
+              },
+              "exact_normal_return_type": true,
+              "element_type": {
+                "unknown": true
+              },
+              "relation": null
+            },
+            "gap": null
+          }
+        },
+        "signatures": {
+          "fn:f": [
+            {
+              "parameter": "fn:f/sym:x",
+              "mode": "positional",
+              "required": true
+            }
+          ]
+        },
+        "unknowns": [],
+        "elaboration_trace": [
+          {
+            "span": [
+              2,
+              11,
+              2,
+              15
+            ],
+            "rule": "PY.GET_ITEM: exact-domain checks deferred to kernel",
+            "canonical_id": null,
+            "function": "fn:f"
+          },
+          {
+            "span": [
+              2,
+              4,
+              2,
+              15
+            ],
+            "rule": "PY.KIND",
+            "canonical_id": "fn:f/op:2:4",
+            "function": "fn:f"
+          }
+        ],
+        "provenance": {
+          "functions": {
+            "fn:f": {
+              "atomic": {
+                "kind": "unknown",
+                "source": "profile",
+                "rule_id": "DEFAULT.UNKNOWN",
+                "profile_revision": 3
+              },
+              "evaluation": {
+                "kind": "profile_default",
+                "source": "profile",
+                "rule_id": "DEFAULT.PROFILE",
+                "profile_revision": 3
+              },
+              "idempotent": {
+                "kind": "unknown",
+                "source": "profile",
+                "rule_id": "DEFAULT.UNKNOWN",
+                "profile_revision": 3
+              },
+              "kind": {
+                "kind": "explicit",
+                "source": "bcs",
+                "rule_id": "PY.KIND",
+                "profile_revision": 3
+              },
+              "no_alias": {
+                "kind": "unknown",
+                "source": "profile",
+                "rule_id": "DEFAULT.UNKNOWN",
+                "profile_revision": 3
+              },
+              "pure": {
+                "kind": "unknown",
+                "source": "profile",
+                "rule_id": "DEFAULT.UNKNOWN",
+                "profile_revision": 3
+              },
+              "scope_model": {
+                "kind": "profile_rule",
+                "source": "profile",
+                "rule_id": "DEFAULT.INTRINSIC",
+                "profile_revision": 3
+              },
+              "short_circuit": {
+                "kind": "profile_rule",
+                "source": "profile",
+                "rule_id": "DEFAULT.INTRINSIC",
+                "profile_revision": 3
+              },
+              "thread_safe": {
+                "kind": "unknown",
+                "source": "profile",
+                "rule_id": "DEFAULT.UNKNOWN",
+                "profile_revision": 3
+              },
+              "type_paths": {
+                "return": {
+                  "kind": "explicit",
+                  "references": []
+                },
+                "fn:f/sym:x": {
+                  "kind": "explicit",
+                  "references": []
+                }
+              }
+            }
+          },
+          "environment": {
+            "kind": "observed",
+            "source": "interpreter",
+            "rule_id": "PY.ENV",
+            "profile_revision": 3
+          }
+        },
+        "normalization_diagnostics": [],
+        "source": "def f(x: list[int]) -> int:\n    return x[0]\n",
+        "status": "STRUCTURED"
+      },
+      "analysis_ref": "688b650f25e40dd969410e791092a4131f6507193cf998f90e537eef304abffe",
+      "source_ref": "1233cf104758164b96950822cf51b73afd573404b2993f9b6e716744f6480893",
+      "input_domain": {
+        "domain_digest": "242cf93c78c426ec6cddeb1a2e3b981858bd6c77bba970ab99f6ffee090db39a",
+        "source": {
+          "kind": "fixture",
+          "reference": "repository-owned required probe getitem"
+        },
+        "review": {
+          "state": "approved",
+          "reviewer": "test fixture harness; not task admission",
+          "evidence_ref": "tests/test_semantic_kernel_v03.py and bounded independent worker"
+        },
+        "boundary": "exact-builtin-task-domain",
+        "environment": {
+          "implementation": "CPython",
+          "python": "3.12.3",
+          "optimize": 0
+        },
+        "reason": "explicitly approved task domain; restricted guarantee",
+        "preparation_status": "PASS"
+      },
+      "coverage": {
+        "counts": {
+          "E": 4,
+          "P": 0,
+          "A": 0,
+          "H": 0,
+          "U0": 0
+        },
+        "total": 4,
+        "explicit": 1.0,
+        "mapped": 1.0
+      },
+      "syntax_coverage": {
+        "counts": {
+          "E": 4,
+          "P": 0,
+          "A": 0,
+          "H": 0,
+          "U0": 0
+        },
+        "total": 4,
+        "explicit": 1.0,
+        "mapped": 1.0,
+        "scope": "AST mapping only; not validated semantic coverage"
+      },
+      "context": "slice",
+      "requested_context": "slice",
+      "context_note": "dependency-safe slices selected: 1 component(s), 1 target(s)",
+      "slicing": {
+        "status": "sliced",
+        "filename": "selected-source.py",
+        "slices": [
+          {
+            "slice_id": "slice:3b36b3747a4e4485",
+            "targets": [
+              "fn:f"
+            ],
+            "ranges": [
+              {
+                "file": "selected-source.py",
+                "line": 1,
+                "column": 0,
+                "end_line": 2,
+                "end_column": 15
+              }
+            ],
+            "symbols": {
+              "fn:f": {
+                "parameters": [
+                  {
+                    "name": "x",
+                    "referenced": true,
+                    "assigned": false,
+                    "declared_global": false
+                  }
+                ],
+                "locals": [],
+                "free": [],
+                "globals": [],
+                "imports": [],
+                "other": []
+              }
+            },
+            "dependency_symbols": [],
+            "dependencies": [],
+            "source_sha256": "9a4026baa962aad8b2532281470f52ea59f1ce7529ef4e1de646d797b82798dd"
+          }
+        ],
+        "units": [
+          {
+            "name": "f",
+            "qualified_name": "f",
+            "kind": "function",
+            "boundary": "top-level-function",
+            "signature": "x: list[int]",
+            "decorators": [],
+            "range": {
+              "file": "selected-source.py",
+              "line": 1,
+              "column": 0,
+              "end_line": 2,
+              "end_column": 15
+            },
+            "translation": {
+              "status": "supported",
+              "reason": null
+            },
+            "symbols": {
+              "parameters": [
+                {
+                  "name": "x",
+                  "referenced": true,
+                  "assigned": false,
+                  "declared_global": false
+                }
+              ],
+              "locals": [],
+              "free": [],
+              "globals": [],
+              "imports": [],
+              "other": []
+            }
+          }
+        ],
+        "unsupported": [],
+        "fallback": {
+          "used": false,
+          "reason": null
+        }
+      },
+      "target_ids": [
+        "fn:f"
+      ],
+      "semantic": "NOT_RUN",
+      "revision": "fb5ae2dddcfdb34181a56d9ffa1bd9af5fe6fd180c7ab3ac9a3356741746db61"
+    },
+    "bundle": {
+      "bcs": {
+        "functions": {
+          "fn:f": {
+            "kind": "sync",
+            "name": "f",
+            "params": [
+              "fn:f/sym:x"
+            ],
+            "returns": {
+              "builtin": "int"
+            },
+            "symbols": {
+              "fn:f/sym:x": {
+                "name": "x",
+                "type": {
+                  "list": {
+                    "builtin": "int"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "bir": {
+        "fn:f": [
+          {
+            "id": "fn:f/op:2:4",
+            "op": "return",
+            "value": {
+              "args": [
+                {
+                  "ref": "fn:f/sym:x"
+                },
+                {
+                  "const": 0
+                }
+              ],
+              "expr": "get_item"
+            }
+          }
+        ]
+      },
+      "profile": "python-3.12",
+      "source_map": {
+        "fn:f": {
+          "column": 0,
+          "end_column": 15,
+          "end_line": 2,
+          "file": "selected-source.py",
+          "line": 1
+        },
+        "fn:f/op:2:4": {
+          "column": 4,
+          "end_column": 15,
+          "end_line": 2,
+          "file": "selected-source.py",
+          "line": 2
+        },
+        "fn:f/sym:x": {
+          "column": 6,
+          "end_column": 18,
+          "end_line": 1,
+          "file": "selected-source.py",
+          "line": 1
+        }
+      },
+      "version": "prototype-0.2"
+    },
+    "validation": {
+      "checks": [
+        {
+          "dependencies": {
+            "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:a2fb9968e0df000829bc3a38:1",
+          "expected": "PASS for this check's scope",
+          "function": null,
+          "id": "check:a2fb9968e0df000829bc3a38:1",
+          "level": "L0",
+          "message": "prototype wire shape and global IDs",
+          "necessary": true,
+          "next_action": null,
+          "node": null,
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "SCHEMA",
+          "span": null,
+          "stage": "commit",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:e7ce45fb10d05658cfa4b791:1",
+          "expected": "PASS for this check's scope",
+          "function": null,
+          "id": "check:e7ce45fb10d05658cfa4b791:1",
+          "level": "L2",
+          "message": "explicitly approved task domain; restricted guarantee",
+          "necessary": true,
+          "next_action": null,
+          "node": null,
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "DOMAIN.AUTHORIZATION",
+          "span": null,
+          "stage": "commit",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "376d1cb64a2a3a235a84d91d126abe9c92d0d6882245c511282eed2f946a1212",
+            "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:7c8fc69f759ef967a5aad256:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:7c8fc69f759ef967a5aad256:1",
+          "level": "L1",
+          "message": "BIR symbol IDs and declared primitive IDs resolve",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "REF.BODY",
+          "span": {
+            "column": 0,
+            "end_column": 15,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 1
+          },
+          "stage": "commit",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "376d1cb64a2a3a235a84d91d126abe9c92d0d6882245c511282eed2f946a1212",
+            "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:00e4e92da6df737241424f32:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:00e4e92da6df737241424f32:1",
+          "level": "L2",
+          "message": "reviewed runtime domain versus source declaration",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "TYPE.DOMAIN",
+          "span": {
+            "column": 0,
+            "end_column": 15,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 1
+          },
+          "stage": "behavior",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "376d1cb64a2a3a235a84d91d126abe9c92d0d6882245c511282eed2f946a1212",
+            "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:f37ef0d33e5b80f275ff6fa4:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:f37ef0d33e5b80f275ff6fa4:1",
+          "level": "L2",
+          "message": "exact sequence element propagation; IndexError retained",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f/op:2:4",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "TYPE.GET_ITEM",
+          "span": {
+            "column": 4,
+            "end_column": 15,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 2
+          },
+          "stage": "behavior",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "376d1cb64a2a3a235a84d91d126abe9c92d0d6882245c511282eed2f946a1212",
+            "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:464536a1eb9218924c66f20c:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:464536a1eb9218924c66f20c:1",
+          "level": "L2",
+          "message": "expected {'builtin': 'int'}, observed {'builtin': 'int'}",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f/op:2:4",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "TYPE.RETURN",
+          "span": {
+            "column": 4,
+            "end_column": 15,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 2
+          },
+          "stage": "behavior",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "376d1cb64a2a3a235a84d91d126abe9c92d0d6882245c511282eed2f946a1212",
+            "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:c11bb9186b47c250b6d3bfab:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:c11bb9186b47c250b6d3bfab:1",
+          "level": "L3",
+          "message": "no unresolved shared effects in the analyzed subset",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "EFFECT.BOUNDARY",
+          "span": {
+            "column": 0,
+            "end_column": 15,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 1
+          },
+          "stage": "behavior",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "376d1cb64a2a3a235a84d91d126abe9c92d0d6882245c511282eed2f946a1212",
+            "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:df27757cb8a1c1a5e46636ad:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:df27757cb8a1c1a5e46636ad:1",
+          "level": "L2",
+          "message": "local binding, control, type, interface and effect checks",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "FUNCTION.LOCAL",
+          "span": {
+            "column": 0,
+            "end_column": 15,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 1
+          },
+          "stage": "behavior",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": null,
+          "expected": "PASS for this check's scope",
+          "function": null,
+          "id": "check:0ba92e4f249eba84491576db:1",
+          "level": "L4",
+          "message": "external integration and acceptance evidence is not ingested",
+          "necessary": true,
+          "next_action": "supply facts or extend supported semantics",
+          "node": null,
+          "obligation_id": "obligation:check:0ba92e4f249eba84491576db:1",
+          "observed": "UNKNOWN",
+          "rule_id": "EVIDENCE.INDEPENDENT",
+          "span": null,
+          "stage": "final",
+          "status": "UNKNOWN",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        }
+      ],
+      "diagnostics": [
+        {
+          "dependencies": {
+            "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": null,
+          "expected": "PASS for this check's scope",
+          "function": null,
+          "id": "check:0ba92e4f249eba84491576db:1",
+          "level": "L4",
+          "message": "external integration and acceptance evidence is not ingested",
+          "necessary": true,
+          "next_action": "supply facts or extend supported semantics",
+          "node": null,
+          "obligation_id": "obligation:check:0ba92e4f249eba84491576db:1",
+          "observed": "UNKNOWN",
+          "rule_id": "EVIDENCE.INDEPENDENT",
+          "span": null,
+          "stage": "final",
+          "status": "UNKNOWN",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        }
+      ],
+      "edges": [
+        [
+          "profile",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "environment",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "primitive-catalog",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "providers",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "input-domain",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "effect-policy",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "validator",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "semantic-kernel",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "semantic-expansions",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "semantic-implementation",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "bundle",
+          "check:a2fb9968e0df000829bc3a38:1"
+        ],
+        [
+          "profile",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "environment",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "primitive-catalog",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "providers",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "input-domain",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "effect-policy",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "validator",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "semantic-kernel",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "semantic-expansions",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "semantic-implementation",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "bundle",
+          "check:e7ce45fb10d05658cfa4b791:1"
+        ],
+        [
+          "profile",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "environment",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "primitive-catalog",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "providers",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "input-domain",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "effect-policy",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "validator",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "semantic-kernel",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "semantic-expansions",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "semantic-implementation",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "bundle",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "function:fn:f",
+          "check:7c8fc69f759ef967a5aad256:1"
+        ],
+        [
+          "profile",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "environment",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "primitive-catalog",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "providers",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "input-domain",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "effect-policy",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "validator",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "semantic-kernel",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "semantic-expansions",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "semantic-implementation",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "bundle",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "function:fn:f",
+          "check:00e4e92da6df737241424f32:1"
+        ],
+        [
+          "profile",
+          "check:f37ef0d33e5b80f275ff6fa4:1"
+        ],
+        [
+          "environment",
+          "check:f37ef0d33e5b80f275ff6fa4:1"
+        ],
+        [
+          "primitive-catalog",
+          "check:f37ef0d33e5b80f275ff6fa4:1"
+        ],
+        [
+          "providers",
+          "check:f37ef0d33e5b80f275ff6fa4:1"
+        ],
+        [
+          "input-domain",
+          "check:f37ef0d33e5b80f275ff6fa4:1"
+        ],
+        [
+          "effect-policy",
+          "check:f37ef0d33e5b80f275ff6fa4:1"
+        ],
+        [
+          "validator",
+          "check:f37ef0d33e5b80f275ff6fa4:1"
+        ],
+        [
+          "semantic-kernel",
+          "check:f37ef0d33e5b80f275ff6fa4:1"
+        ],
+        [
+          "semantic-expansions",
+          "check:f37ef0d33e5b80f275ff6fa4:1"
+        ],
+        [
+          "semantic-implementation",
+          "check:f37ef0d33e5b80f275ff6fa4:1"
+        ],
+        [
+          "bundle",
+          "check:f37ef0d33e5b80f275ff6fa4:1"
+        ],
+        [
+          "function:fn:f",
+          "check:f37ef0d33e5b80f275ff6fa4:1"
+        ],
+        [
+          "profile",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "environment",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "primitive-catalog",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "providers",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "input-domain",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "effect-policy",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "validator",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "semantic-kernel",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "semantic-expansions",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "semantic-implementation",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "bundle",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "function:fn:f",
+          "check:464536a1eb9218924c66f20c:1"
+        ],
+        [
+          "profile",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "environment",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "primitive-catalog",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "providers",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "input-domain",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "effect-policy",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "validator",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "semantic-kernel",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "semantic-expansions",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "semantic-implementation",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "bundle",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "function:fn:f",
+          "check:c11bb9186b47c250b6d3bfab:1"
+        ],
+        [
+          "profile",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "environment",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "primitive-catalog",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "providers",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "input-domain",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "effect-policy",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "validator",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "semantic-kernel",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "semantic-expansions",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "semantic-implementation",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "bundle",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "function:fn:f",
+          "check:df27757cb8a1c1a5e46636ad:1"
+        ],
+        [
+          "profile",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "environment",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "primitive-catalog",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "providers",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "input-domain",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "effect-policy",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "validator",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "semantic-kernel",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "semantic-expansions",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "semantic-implementation",
+          "check:0ba92e4f249eba84491576db:1"
+        ],
+        [
+          "bundle",
+          "check:0ba92e4f249eba84491576db:1"
+        ]
+      ],
+      "effective_view": {
+        "fn:f": {
+          "aliases": [],
+          "effects": [
+            "raises:IndexError"
+          ],
+          "primitive_bindings": {},
+          "properties": {
+            "atomic": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile",
+              "value": "UNKNOWN"
+            },
+            "evaluation": {
+              "kind": "profile_default",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.PROFILE",
+              "source": "profile",
+              "value": "ordered"
+            },
+            "idempotent": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile",
+              "value": "UNKNOWN"
+            },
+            "kind": {
+              "kind": "explicit",
+              "profile_revision": 3,
+              "rule_id": "PY.KIND",
+              "source": "bcs",
+              "value": "sync"
+            },
+            "no_alias": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile",
+              "value": "UNKNOWN"
+            },
+            "pure": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile",
+              "value": "UNKNOWN"
+            },
+            "scope_model": {
+              "kind": "profile_rule",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.INTRINSIC",
+              "source": "profile",
+              "value": "python-function-lexical"
+            },
+            "short_circuit": {
+              "kind": "profile_rule",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.INTRINSIC",
+              "source": "profile",
+              "value": "operand"
+            },
+            "thread_safe": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile",
+              "value": "UNKNOWN"
+            }
+          },
+          "read_locations": [
+            "param:fn:f/sym:x"
+          ],
+          "write_locations": []
+        }
+      },
+      "environment": {
+        "implementation": "CPython",
+        "optimize": 0,
+        "python": "3.12.3"
+      },
+      "evidence": [
+        {
+          "dependencies": {
+            "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:a2fb9968e0df000829bc3a38:1",
+          "expected": "PASS for this check's scope",
+          "function": null,
+          "id": "check:a2fb9968e0df000829bc3a38:1",
+          "level": "L0",
+          "message": "prototype wire shape and global IDs",
+          "necessary": true,
+          "next_action": null,
+          "node": null,
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "SCHEMA",
+          "span": null,
+          "stage": "commit",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:e7ce45fb10d05658cfa4b791:1",
+          "expected": "PASS for this check's scope",
+          "function": null,
+          "id": "check:e7ce45fb10d05658cfa4b791:1",
+          "level": "L2",
+          "message": "explicitly approved task domain; restricted guarantee",
+          "necessary": true,
+          "next_action": null,
+          "node": null,
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "DOMAIN.AUTHORIZATION",
+          "span": null,
+          "stage": "commit",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "376d1cb64a2a3a235a84d91d126abe9c92d0d6882245c511282eed2f946a1212",
+            "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:7c8fc69f759ef967a5aad256:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:7c8fc69f759ef967a5aad256:1",
+          "level": "L1",
+          "message": "BIR symbol IDs and declared primitive IDs resolve",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "REF.BODY",
+          "span": {
+            "column": 0,
+            "end_column": 15,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 1
+          },
+          "stage": "commit",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "376d1cb64a2a3a235a84d91d126abe9c92d0d6882245c511282eed2f946a1212",
+            "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:00e4e92da6df737241424f32:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:00e4e92da6df737241424f32:1",
+          "level": "L2",
+          "message": "reviewed runtime domain versus source declaration",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "TYPE.DOMAIN",
+          "span": {
+            "column": 0,
+            "end_column": 15,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 1
+          },
+          "stage": "behavior",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "376d1cb64a2a3a235a84d91d126abe9c92d0d6882245c511282eed2f946a1212",
+            "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:f37ef0d33e5b80f275ff6fa4:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:f37ef0d33e5b80f275ff6fa4:1",
+          "level": "L2",
+          "message": "exact sequence element propagation; IndexError retained",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f/op:2:4",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "TYPE.GET_ITEM",
+          "span": {
+            "column": 4,
+            "end_column": 15,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 2
+          },
+          "stage": "behavior",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "376d1cb64a2a3a235a84d91d126abe9c92d0d6882245c511282eed2f946a1212",
+            "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:464536a1eb9218924c66f20c:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:464536a1eb9218924c66f20c:1",
+          "level": "L2",
+          "message": "expected {'builtin': 'int'}, observed {'builtin': 'int'}",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f/op:2:4",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "TYPE.RETURN",
+          "span": {
+            "column": 4,
+            "end_column": 15,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 2
+          },
+          "stage": "behavior",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "376d1cb64a2a3a235a84d91d126abe9c92d0d6882245c511282eed2f946a1212",
+            "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:c11bb9186b47c250b6d3bfab:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:c11bb9186b47c250b6d3bfab:1",
+          "level": "L3",
+          "message": "no unresolved shared effects in the analyzed subset",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "EFFECT.BOUNDARY",
+          "span": {
+            "column": 0,
+            "end_column": 15,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 1
+          },
+          "stage": "behavior",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        },
+        {
+          "dependencies": {
+            "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+            "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+            "function:fn:f": "376d1cb64a2a3a235a84d91d126abe9c92d0d6882245c511282eed2f946a1212",
+            "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+            "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+            "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+            "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+            "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+            "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+            "semantic-kernel": "python-v03",
+            "validator": "0.2.0"
+          },
+          "evidence_id": "evidence:check:df27757cb8a1c1a5e46636ad:1",
+          "expected": "PASS for this check's scope",
+          "function": "fn:f",
+          "id": "check:df27757cb8a1c1a5e46636ad:1",
+          "level": "L2",
+          "message": "local binding, control, type, interface and effect checks",
+          "necessary": true,
+          "next_action": null,
+          "node": "fn:f",
+          "obligation_id": null,
+          "observed": "PASS",
+          "rule_id": "FUNCTION.LOCAL",
+          "span": {
+            "column": 0,
+            "end_column": 15,
+            "end_line": 2,
+            "file": "selected-source.py",
+            "line": 1
+          },
+          "stage": "behavior",
+          "status": "PASS",
+          "strength": "static_subset",
+          "validator": "0.2.0"
+        }
+      ],
+      "gates": {
+        "enter_behavior": "PASS",
+        "final_acceptance": "UNKNOWN",
+        "workspace_commit": "PASS"
+      },
+      "input_domain": {
+        "boundary": "exact-builtin-task-domain",
+        "domain_digest": "242cf93c78c426ec6cddeb1a2e3b981858bd6c77bba970ab99f6ffee090db39a",
+        "environment": {
+          "implementation": "CPython",
+          "optimize": 0,
+          "python": "3.12.3"
+        },
+        "reason": "explicitly approved task domain; restricted guarantee",
+        "review": {
+          "evidence_ref": "tests/test_semantic_kernel_v03.py and bounded independent worker",
+          "reviewer": "test fixture harness; not task admission",
+          "state": "approved"
+        },
+        "source": {
+          "kind": "fixture",
+          "reference": "repository-owned required probe getitem"
+        },
+        "source_bound": true,
+        "status": "PASS"
+      },
+      "levels": {
+        "L0": {
+          "count": 1,
+          "status": "PASS"
+        },
+        "L1": {
+          "count": 1,
+          "status": "PASS"
+        },
+        "L2": {
+          "count": 5,
+          "status": "PASS"
+        },
+        "L3": {
+          "count": 1,
+          "status": "PASS"
+        },
+        "L4": {
+          "count": 1,
+          "status": "UNKNOWN"
+        }
+      },
+      "normalized": {
+        "bir": {
+          "fn:f": [
+            {
+              "id": "fn:f/op:2:4",
+              "op": "return",
+              "value": {
+                "args": [
+                  {
+                    "ref": "fn:f/sym:x"
+                  },
+                  {
+                    "const": 0
+                  }
+                ],
+                "expr": "get_item"
+              }
+            }
+          ]
+        },
+        "environment": {
+          "implementation": "CPython",
+          "optimize": 0,
+          "python": "3.12.3"
+        },
+        "functions": {
+          "fn:f": {
+            "contracts": [],
+            "effects": [],
+            "kind": "sync",
+            "name": "f",
+            "params": [
+              "fn:f/sym:x"
+            ],
+            "properties": {
+              "atomic": "UNKNOWN",
+              "evaluation": "ordered",
+              "idempotent": "UNKNOWN",
+              "kind": "sync",
+              "no_alias": "UNKNOWN",
+              "pure": "UNKNOWN",
+              "scope_model": "python-function-lexical",
+              "short_circuit": "operand",
+              "thread_safe": "UNKNOWN"
+            },
+            "returns": {
+              "builtin": "int"
+            },
+            "symbols": {
+              "fn:f/sym:x": {
+                "name": "x",
+                "type": {
+                  "list": {
+                    "builtin": "int"
+                  }
+                }
+              }
+            },
+            "writes": []
+          }
+        },
+        "profile": "python-3.12",
+        "resources": {}
+      },
+      "obligations": [
+        {
+          "check_id": "check:0ba92e4f249eba84491576db:1",
+          "evidence_id": null,
+          "function": null,
+          "id": "obligation:check:0ba92e4f249eba84491576db:1",
+          "necessary": true,
+          "node": null,
+          "phase": "EVIDENCE.INDEPENDENT",
+          "stage": "final",
+          "status": "UNKNOWN"
+        }
+      ],
+      "provenance": {
+        "environment": {
+          "kind": "observed",
+          "profile_revision": 3,
+          "rule_id": "PY.ENV",
+          "source": "interpreter"
+        },
+        "functions": {
+          "fn:f": {
+            "atomic": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile"
+            },
+            "evaluation": {
+              "kind": "profile_default",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.PROFILE",
+              "source": "profile"
+            },
+            "idempotent": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile"
+            },
+            "kind": {
+              "kind": "explicit",
+              "profile_revision": 3,
+              "rule_id": "PY.KIND",
+              "source": "bcs"
+            },
+            "no_alias": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile"
+            },
+            "pure": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile"
+            },
+            "scope_model": {
+              "kind": "profile_rule",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.INTRINSIC",
+              "source": "profile"
+            },
+            "short_circuit": {
+              "kind": "profile_rule",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.INTRINSIC",
+              "source": "profile"
+            },
+            "thread_safe": {
+              "kind": "unknown",
+              "profile_revision": 3,
+              "rule_id": "DEFAULT.UNKNOWN",
+              "source": "profile"
+            },
+            "type_paths": {
+              "fn:f/sym:x": {
+                "kind": "explicit",
+                "references": []
+              },
+              "return": {
+                "kind": "explicit",
+                "references": []
+              }
+            }
+          }
+        }
+      },
+      "versions": {
+        "bundle": "618709645e86f814b50eeacebf444dc0a15a2fd1a001e6ba78ac7ec6037a75d7",
+        "effect-policy": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "environment": "3b665ba58658a3faace3286b7eb860407441bfd5795e70d431691319477d7686",
+        "function:fn:f": "376d1cb64a2a3a235a84d91d126abe9c92d0d6882245c511282eed2f946a1212",
+        "input-domain": "97f99e2599b00a350b4093cafbc4cf09c48977ae3117974e5bdf23b84c68b9fd",
+        "primitive-catalog": "e1ec0d3723b3e837afd0d7584e386e0499a1159bfb500bf2d5b8c358ec5cbcd9",
+        "profile": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+        "providers": "ab89aa0950e4113168c7c8ba4dde202caf7825404ca64590d6197cd208a57cd9",
+        "semantic-expansions": "576c06c0f7507d7cb40dfa181a80bb747c3f86a38a53c3984958026884cb5907",
+        "semantic-implementation": "170080a6dbe92fc0ec97a208c9970b8a83dc7ca2d16a0f2638709248159768ff",
+        "semantic-kernel": "python-v03",
+        "validator": "0.2.0"
+      }
+    },
+    "scope": "exact fixture domain only; task admission remains zero"
+  }
+}

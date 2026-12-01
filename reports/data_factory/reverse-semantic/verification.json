@@ -1,0 +1,34 @@
+{
+  "base_commit": "5011b5edc530809741583eae4f647c3a889dbd2d",
+  "branch": "fix/reverse-translator-20261130",
+  "python": "3.12.3",
+  "final_translator_revision": "0e8019732c5888cf713d54b925fd6387d0d609a30ef7665d30952d60dbb1822b",
+  "full_test_scope": "335 tests before final default-contract/exact-str guards; final 61-test targeted regressions cover both guards",
+  "test_logs": {
+    "tests-stable.log": 335,
+    "tests-stable-opt.log": 335,
+    "tests-final-targeted.log": 61,
+    "tests-final-targeted-opt.log": 61,
+    "round1-scenarios-final.log": 10,
+    "round1-scenarios-final-opt.log": 10,
+    "d1-acceptance.log": 2,
+    "d1-d2-acceptance.log": 6,
+    "portable-oracle.log": 1,
+    "portable-oracle-opt.log": 1
+  },
+  "frozen_unchanged_files": 126,
+  "artifacts_sha256": {
+    "5011b5e.json.gz": "98188938521f1aac7a6feaef813c797fc2e8b535c07d2091aade145270a7004f",
+    "be3b568.json.gz": "57b7dd9bd4938dceb62d6c84f99dbe263059fa70109965aea9aa40d689d46313",
+    "behavior.json": "4711b146bc4873b1872ac5b288d8eadf87f7b3cf97f3b9959e483ab73c176c47",
+    "comparison.json": "c004c156385ad1023d9b47bcf96a0795a32eecd3cb4cf4eb175a38328d21e40b",
+    "current.json.gz": "049fe7146a4ea5842a9fee5307007be320df2a09948f2522caee00c7ca4244d6",
+    "evidence-levels.json": "cd906fe083b1592ad1c0a293f3086d19188c49691998840a4e153cd66c6ef924",
+    "frozen-surface.json": "1c49541d36debffc5c0eedd389034595393736c08494c2fe5edd20d09f469d01",
+    "manifest.json": "4c586ee77be9f55f3afd8a3ea65ef41601a42a41e5e89ef0ff5030005c44a1ff",
+    "pilots-5011b5e.json": "d9fa9cb66aca4de4ce9abe8e73402c82169cba224b7fc00653d614e1727173fd",
+    "pilots-be3b568.json": "d1175699b042f8367873e1a6915f2d23b858969ccab23cde06fd5591573b5c15",
+    "pilots-current.json": "1d7f8b7c6852ae11f7cd16ce81bce09fe52a8cb42ab8c94b2492fc58615427aa",
+    "spec-gaps.json": "19d27851f2c56c5098a9cf35921b38caaacd54e16dc44a346bd4c878d6ae89d8"
+  }
+}
