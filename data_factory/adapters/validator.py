@@ -40,7 +40,15 @@ class ValidatorAdapter:
             if mapping is None:
                 raise ValueError("patch requires original target source span and hash")
             source_artifact = self.store.read(mapping["sha256"])
-            original, _ = translate_source(source_artifact["source"], mapping["path"])
+            if "translator_revision" in source_artifact:
+                from ..reverse_translate import semantic_revision
+                from behavior_proto.reverse_ast import translate_reverse
+                if source_artifact["translator_revision"] != semantic_revision():
+                    raise ValueError("source translator revision is stale")
+                original, _ = translate_reverse(source_artifact["source"], mapping["path"])
+            else:
+                # Unversioned historical fixtures retain their original compiler.
+                original, _ = translate_source(source_artifact["source"], mapping["path"])
             if (original["bir"].get(fid) != base["bir"].get(fid)
                     or original["source_map"].get(fid) != span):
                 raise ValueError("source artifact does not match frozen baseline")

@@ -1,0 +1,50 @@
+{
+  "structure": {
+    "trusted_check_statuses": {
+      "PASS": 361
+    },
+    "function_statuses": {
+      "PASS": 361
+    },
+    "scope": "only existing checks in this family; not whole-function correctness"
+  },
+  "binding": {
+    "trusted_check_statuses": {
+      "PASS": 361
+    },
+    "function_statuses": {
+      "PASS": 361
+    },
+    "scope": "only existing checks in this family; not whole-function correctness"
+  },
+  "type": {
+    "trusted_check_statuses": {
+      "UNKNOWN": 1171,
+      "PASS": 70
+    },
+    "function_statuses": {
+      "UNKNOWN": 357,
+      "NOT_RUN": 4
+    },
+    "scope": "only existing checks in this family; not whole-function correctness"
+  },
+  "contract": {
+    "trusted_check_statuses": {
+      "UNKNOWN": 211
+    },
+    "function_statuses": {
+      "UNKNOWN": 211,
+      "NOT_RUN": 150
+    },
+    "scope": "only existing checks in this family; not whole-function correctness"
+  },
+  "independent_evidence": {
+    "trusted_check_statuses": {
+      "UNKNOWN": 361
+    },
+    "function_statuses": {
+      "UNKNOWN": 361
+    },
+    "scope": "only existing checks in this family; not whole-function correctness"
+  }
+}

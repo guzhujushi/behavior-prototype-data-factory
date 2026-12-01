@@ -1,0 +1,6 @@
+test_new_standard_providers_against_literal_independent_expectations (tests.test_runtime_frontier.IndependentPaths.test_new_standard_providers_against_literal_independent_expectations) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 63.081s
+
+OK

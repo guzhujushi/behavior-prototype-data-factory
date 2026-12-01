@@ -1,363 +1,369 @@
-"""Analysis-only Python AST dialect; never implies executable kernel support.
+"""Deterministic reverse elaboration to the existing frozen wire grammar.
 
-The frozen kernel consumes a conservative projection. Registered calls describe
-Python operations, not Primitive admissions or evidence of successful execution.
+AST/symtable are the internal sparse representation. Unsupported semantics are
+retained as explicit obligations, with full source diagnostics outside the wire
+bundle. The exact delivered bundle is sent to the existing ValidatorAdapter.
 """
 import ast
-from copy import deepcopy
+from copy import copy, deepcopy
+import symtable
 
-from .inventory import Translate, annotation, span, translate_source
+from .elaborate import normalize
+from .inventory import OP_NAMES, Translate, span, translate_source
 from .profile import UNKNOWN
-
-# Prioritized using all 361 source functions (not just the three pilot cases).
-BUILTIN_CALLS = set('len tuple range isinstance map list iter next zip type enumerate set getattr int callable sorted str reversed print max min all float filter hasattr id abs any sum bool dict frozenset divmod round repr object bytes slice'.split())
-BUILTIN_CALLS.update('ValueError TypeError StopIteration RuntimeError IndexError KeyError NotImplementedError AssertionError'.split())
-MODULE_CALLS = {
-    'itertools': set('islice repeat chain tee count compress groupby starmap zip_longest takewhile dropwhile accumulate cycle product permutations combinations combinations_with_replacement pairwise filterfalse batched'.split()) | {'chain.from_iterable'},
-    'functools': {'partial', 'reduce'},
-    'operator': {'itemgetter', 'attrgetter', 'methodcaller', 'index', 'add', 'mul'},
-    'collections': {'deque', 'Counter', 'defaultdict'},
-    'math': {'log', 'comb', 'ceil', 'floor', 'sqrt', 'factorial', 'exp', 'isfinite'},
-    'contextlib': {'suppress'},
-    'os.path': {'join', 'basename', 'dirname', 'splitext', 'abspath'},
-    'random': {'random', 'randrange', 'shuffle', 'choice', 'sample'},
-    'datetime': {'timedelta', 'datetime', 'date'},
-}
-CALL_REGISTRY = {name: 'builtins.' + name for name in BUILTIN_CALLS}
-for module, names in MODULE_CALLS.items():
-    CALL_REGISTRY.update({module + '.' + name: module + '.' + name for name in names})
-SHORT_CALLS = {name: module + '.' + name for module, names in MODULE_CALLS.items() for name in names}
+from .reverse_profile import PythonReverseProfile, ReturnInference
+from .shape import VERSION, shape
 
 
-def imports(tree):
-    result = {}
-    for node in tree.body:
-        if isinstance(node, ast.Import):
-            for alias in node.names:
-                result[alias.asname or alias.name.split('.')[0]] = alias.name if alias.asname else alias.name.split('.')[0]
-        elif isinstance(node, ast.ImportFrom) and not node.level:
-            for alias in node.names:
-                result[alias.asname or alias.name] = (node.module or '') + '.' + alias.name
-    return result
+def _position(node):
+    return [node.lineno, node.col_offset, node.end_lineno, node.end_col_offset]
 
 
-class ReverseTranslate(Translate):
-    def __init__(self, node, table, filename, bindings, module_names):
+class SemanticTranslate(Translate):
+    def __init__(self, node, table, filename, profile, spec):
         super().__init__(node, table, filename)
-        self.bindings = bindings
-        self.module_names = module_names
-        self.exact_receivers = {}
-        for statement in node.body:
-            if isinstance(statement, ast.Assign) and len(statement.targets) == 1 and isinstance(statement.targets[0], ast.Name):
-                name = statement.targets[0].id
-                stores = [x for x in ast.walk(node) if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Store) and x.id == name]
-                if len(stores) == 1 and isinstance(statement.value, (ast.List, ast.Dict, ast.Set)):
-                    self.exact_receivers[name] = (type(statement.value).__name__.lower(), statement.end_lineno, statement.end_col_offset)
+        self.spec = deepcopy(spec)
+        self.inference = ReturnInference(node, table, profile)
+        self.return_info = self.inference.run()
+        self.obligations, self.traces, self.defaults = [], [], []
+        self.emitted_calls = set()
+        self.temp_count = 0
 
-    def operation(self, operation_name, **fields):
-        return dict(python=operation_name, semantics='UNKNOWN', **fields)
+    def unknown(self, node, reason, kind='semantic_unsupported'):
+        self.mapped.discard(node)
+        self.obligations.append({'kind': kind, 'reason': reason, 'span': _position(node),
+                                 'syntax': ast.dump(node, include_attributes=False)})
+        return {'unsupported': kind + ': ' + reason}
+
+    def trace(self, node, rule, canonical=None):
+        self.traces.append({'span': _position(node), 'rule': rule, 'canonical_id': canonical})
 
     def expr(self, node):
         if node is None:
             return {'const': None}
-        # A literal docstring is metadata, whereas other string expressions remain expressions.
-        match node:
-            case ast.Call(func=func, args=args, keywords=keywords):
-                spelling = ast.unparse(func)
-                root = spelling.split('.')[0]
-                symbol = self.table.lookup(root) if root.isidentifier() and root in self.table.get_identifiers() else None
-                shadowed = symbol is not None and (symbol.is_local() or symbol.is_free() or symbol.is_assigned() or symbol.is_imported())
-                resolved = spelling
-                if root in self.bindings and not shadowed:
-                    resolved = self.bindings[root] + spelling[len(root):]
-                canonical = CALL_REGISTRY.get(resolved) if not shadowed else None
-                resolution = ('import' if root in self.bindings and canonical else
-                              'builtin' if spelling in BUILTIN_CALLS and '*' not in self.bindings else
-                              'UNKNOWN: module/builtin binding not established')
-                if root in self.module_names and root not in self.bindings:
-                    canonical = None
-                if not canonical and not shadowed and root not in self.module_names and root not in self.bindings and spelling in SHORT_CALLS:
-                    canonical = SHORT_CALLS[spelling]
-                    resolution = 'UNKNOWN: missing import; candidate based on spelling only'
+        if isinstance(node, ast.Call):
+            info = self.inference.calls.get(node)
+            if info is None:
+                info, _ = self.inference.profile.call(self.inference, node, {})
+                self.inference.calls[node] = info
+            if info.get('native'):
+                args = [self.expr(x) for x in node.args]
+                value = ({'const': False} if not args else {'expr': 'not', 'args': [{'expr': 'not', 'args': args}]}) if info['native'] == 'bool' else {'expr': info['native'], 'args': []}
+            elif info.get('primitive'):
+                args = [self.expr(node.func.value)] if info.get('receiver_argument') else [self.expr(x) for x in node.args]
+                value = {'expr': 'call', 'primitive': info['primitive'], 'args': args}
+            else:
+                return self.unknown(node, info['reason'], 'external_contract_missing' if info['target'] else 'name_unresolved')
+            self.emitted_calls.add(node)
+            self.mapped.add(node)
+            self.mapped.add(node.func)
+            # Only simple trusted callee paths are represented by the canonical
+            # target ID; receiver computations must be separately elaborated.
+            if not info.get('receiver_argument'):
+                self.mapped.update(x for x in ast.walk(node.func) if isinstance(x, ast.expr))
+            self.trace(node, info.get('rule', 'PRIMITIVE.LINK'))
+            return value
+        if isinstance(node, ast.BoolOp) and type(node.op) in OP_NAMES:
+            values = list(map(self.expr, node.values))
+            result = values[-1]
+            for value in reversed(values[:-1]):
+                result = {'expr': OP_NAMES[type(node.op)], 'args': [value, result]}
+            self.mapped.add(node)
+            self.trace(node, 'PY.SHORT')
+            return result
+        if isinstance(node, ast.Compare) and len(node.ops) > 1:
+            operands = [node.left, *node.comparators]
+            if (all(type(op) in OP_NAMES for op in node.ops)
+                    and all(isinstance(x, (ast.Name, ast.Constant)) for x in operands)
+                    and all(self.inference.facts.get(x) and self.inference.facts[x].exact for x in operands)):
+                values = [self.expr(x) for x in operands]
+                parts = [{'expr': OP_NAMES[type(op)], 'args': [values[i], values[i + 1]]} for i, op in enumerate(node.ops)]
+                result = parts[0]
+                for part in parts[1:]:
+                    result = {'expr': 'and', 'args': [result, part]}
                 self.mapped.add(node)
-                values = [self.expr(x) for x in args]
-                kws = [{'name': x.arg, 'value': self.expr(x.value)} for x in keywords]
-                if canonical:
-                    self.mapped.add(func)
-                    return self.operation('call', target=canonical, resolution=resolution, args=values, keywords=kws,
-                                          result_type=call_type(canonical) if not resolution.startswith('UNKNOWN') else UNKNOWN,
-                                          candidate_result_type=call_type(canonical))
-                if isinstance(func, ast.Attribute):
-                    receiver = func.value
-                    kind = type(receiver.value).__name__ if isinstance(receiver, ast.Constant) else None
-                    if isinstance(receiver, ast.Name) and receiver.id in self.exact_receivers:
-                        candidate, line, column = self.exact_receivers[receiver.id]
-                        if (node.lineno, node.col_offset) > (line, column):
-                            kind = candidate
-                    methods = {'str': {'join', 'startswith', 'endswith', 'split', 'strip', 'format', 'replace', 'isdigit', 'isidentifier'},
-                               'list': {'append', 'extend', 'pop', 'reverse', 'sort', 'insert'},
-                               'dict': {'get', 'pop', 'items', 'keys', 'values', 'setdefault', 'update'},
-                               'set': {'add', 'discard', 'remove', 'update'}}
-                    if func.attr in methods.get(kind, set()):
-                        self.mapped.add(func)
-                        return self.operation('method_call', receiver=self.expr(receiver), receiver_type=kind, method=func.attr, args=values, keywords=kws)
-                self.mapped.discard(node)
-                return {'unsupported': 'callable: dynamic __call__ or unresolved function: ' + spelling,
-                        'details': self.operation('call', callee=ast.unparse(func), args=values, keywords=kws)}
-            case ast.Subscript(value=value, slice=index):
-                self.mapped.add(node)
-                return self.operation('subscription', value=self.expr(value), index=self.expr(index))
-            case ast.Slice(lower=lo, upper=hi, step=step):
-                self.mapped.add(node)
-                return self.operation('slice', lower=self.expr(lo), upper=self.expr(hi), step=self.expr(step))
-            case ast.Compare(left=left, ops=ops, comparators=rest) if any(type(x).__name__ in {'Is', 'IsNot', 'In', 'NotIn'} for x in ops) or len(ops) > 1:
-                self.mapped.add(node)
-                return self.operation('compare', operands=[self.expr(left), *map(self.expr, rest)], operators=[type(x).__name__ for x in ops],
-                                      result_type={'builtin': 'bool'} if all(isinstance(x, (ast.Is, ast.IsNot, ast.In, ast.NotIn)) for x in ops) else UNKNOWN)
-            case ast.IfExp(test=test, body=body, orelse=other):
-                self.mapped.add(node)
-                return self.operation('conditional', cond=self.expr(test), then=self.expr(body), otherwise=self.expr(other))
-            case ast.Starred(value=value):
-                self.mapped.add(node)
-                return self.operation('starred', value=self.expr(value))
-            case ast.Yield(value=value) | ast.YieldFrom(value=value):
-                self.mapped.add(node)
-                return self.operation(type(node).__name__, value=self.expr(value))
-            case ast.Dict(keys=keys, values=values):
-                self.mapped.add(node)
-                return self.operation('dict', items=[{'key': self.expr(k), 'value': self.expr(v), 'unpack': k is None} for k, v in zip(keys, values)])
-            case ast.BoolOp(op=op, values=values) if len(values) > 2:
-                self.mapped.add(node)
-                return self.operation(type(op).__name__, values=list(map(self.expr, values)))
-            case ast.Name(id=name) if name not in self.symbol_ids:
-                self.mapped.add(node)
-                return self.operation('global', name=name, reason='binding/value not established; identity may matter')
-        return super().expr(node)
+                self.trace(node, 'PY.SHORT/PY.NUMERIC')
+                return result
+            return self.unknown(node, 'chained comparison needs single-evaluation temporaries and short circuit; no safe expansion established')
+        if isinstance(node, ast.Compare) and any(type(op) not in OP_NAMES for op in node.ops):
+            return self.unknown(node, 'identity/membership operators are absent from frozen OPS', 'frozen_wire_gap')
+        if isinstance(node, (ast.Subscript, ast.Slice)):
+            return self.unknown(node, 'get_item/slice protocols are absent from executable prototype grammar', 'frozen_wire_gap')
+        if isinstance(node, ast.Name) and node.id not in self.symbol_ids:
+            return self.unknown(node, 'global/free value is not established: ' + node.id, 'name_unresolved')
+        value = super().expr(node)
+        if 'unsupported' in value:
+            return self.unknown(node, value['unsupported'], 'syntax_unsupported')
+        return value
 
-    def stmt(self, node):
-        iid = f'{self.fid}/op:{node.lineno}:{node.col_offset}'
-        def extended(name, **fields):
+    def temp(self, node, value, suffix=''):
+        self.temp_count += 1
+        name = '_reverse_value_' + str(self.temp_count)
+        while name in {s['name'] for s in self.spec['symbols'].values()}:
+            name += '_'
+        sid = self.fid + '/temporary:' + str(self.temp_count)
+        self.spec['symbols'][sid] = {'name': name, 'type': UNKNOWN}
+        self.spans[sid] = span(node, self.filename)
+        iid = self.fid + '/temporary-op:' + str(self.temp_count) + suffix
+        self.spans[iid] = span(node, self.filename)
+        return sid, {'id': iid, 'op': 'assign', 'target': sid, 'value': value}
+
+    def suite(self, nodes):
+        rows = []
+        for node in nodes:
+            iid = f'{self.fid}/op:{node.lineno}:{node.col_offset}'
+            if isinstance(node, ast.Expr) and node is self.node.body[0] and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
+                self.spec.setdefault('properties', {})['description'] = node.value.value
+                self.mapped.update((node, node.value))
+                self.trace(node, 'PY.DOCSTRING: metadata retained in BCS.description')
+                continue
+            if isinstance(node, ast.Pass):
+                self.mapped.add(node)
+                self.trace(node, 'PY.PASS: no runtime operation')
+                continue
             self.spans[iid] = span(node, self.filename)
             self.mapped.add(node)
-            return dict(id=iid, op='python', **self.operation(name, **fields))
-        match node:
-            case ast.Expr(value=ast.Constant(value=str() as value)) if node is self.node.body[0]:
-                self.mapped.update((node, node.value))
-                return extended('docstring', text=value)
-            case ast.Expr(value=value):
-                return extended('expression', value=self.expr(value))
-            case ast.Assign(targets=targets, value=value) if len(targets) != 1 or not isinstance(targets[0], ast.Name):
-                return extended('assign', targets=[self.target(t) for t in targets], value=self.expr(value))
-            case ast.AnnAssign(target=target, value=value):
-                return extended('annotated_assign', target=self.target(target), value=self.expr(value), annotation=ast.unparse(node.annotation))
-            case ast.AugAssign(target=target, op=op, value=value):
-                return extended('augmented_assign', target=self.target(target), operator=type(op).__name__, value=self.expr(value))
-            case ast.Try(body=body, handlers=handlers, orelse=other, finalbody=final):
-                return extended('try', body=list(map(self.stmt, body)), handlers=[{'type': self.expr(h.type), 'name': h.name, 'body': list(map(self.stmt, h.body))} for h in handlers], otherwise=list(map(self.stmt, other)), final=list(map(self.stmt, final)))
-            case ast.Raise(exc=exc, cause=cause):
-                return extended('raise', exception=self.expr(exc), cause=self.expr(cause))
-            case ast.For(target=target, iter=items, body=body, orelse=other) if not isinstance(target, ast.Name) or other:
-                return extended('for', target=self.target(target), iterable=self.expr(items), body=list(map(self.stmt, body)), otherwise=list(map(self.stmt, other)))
-            case ast.Pass() | ast.Break() | ast.Continue():
-                return extended(type(node).__name__.lower())
-            case ast.FunctionDef() | ast.AsyncFunctionDef():
-                self.spans[iid] = span(node, self.filename)
-                return dict(id=iid, op='unsupported', reason='FunctionDef: nested function requires closure/cell and definition-time binding model', source=ast.unparse(node))
-        return super().stmt(node)
+            row = {'id': iid}
+            if isinstance(node, ast.Return):
+                row.update(op='return', value=self.expr(node.value))
+            elif isinstance(node, ast.Assign) and all(isinstance(x, ast.Name) and x.id in self.symbol_ids for x in node.targets):
+                value = self.expr(node.value)
+                if len(node.targets) == 1:
+                    row.update(op='assign', target=self.symbol_ids[node.targets[0].id], value=value)
+                else:
+                    sid, first = self.temp(node, value)
+                    rows.append(first)
+                    for index, target in enumerate(node.targets):
+                        identity = iid if index == 0 else iid + '/target:' + str(index)
+                        self.spans[identity] = span(node, self.filename)
+                        rows.append({'id': identity, 'op': 'assign', 'target': self.symbol_ids[target.id], 'value': {'ref': sid}})
+                    self.trace(node, 'PY.BIND: RHS once; chained assignments preserve sharing', iid)
+                    continue
+            elif (isinstance(node, ast.Assign) and len(node.targets) == 1
+                  and isinstance(node.targets[0], (ast.Tuple, ast.List)) and isinstance(node.value, (ast.Tuple, ast.List))
+                  and len(node.targets[0].elts) == len(node.value.elts)
+                  and all(isinstance(x, ast.Name) and x.id in self.symbol_ids for x in node.targets[0].elts)):
+                temporary = []
+                for value in node.value.elts:
+                    sid, first = self.temp(value, self.expr(value))
+                    rows.append(first)
+                    temporary.append(sid)
+                for index, (target, sid) in enumerate(zip(node.targets[0].elts, temporary)):
+                    identity = iid if index == 0 else iid + '/unpack:' + str(index)
+                    self.spans[identity] = span(node, self.filename)
+                    rows.append({'id': identity, 'op': 'assign', 'target': self.symbol_ids[target.id], 'value': {'ref': sid}})
+                self.mapped.add(node.value)
+                self.mapped.add(node.targets[0])
+                self.trace(node, 'PY.BIND: literal sequence evaluation precedes unpack writes', iid)
+                continue
+            elif (isinstance(node, ast.AugAssign) and isinstance(node.target, ast.Name) and node.target.id in self.symbol_ids
+                  and type(node.op) in OP_NAMES and self.inference.facts.get(node.target)
+                  and self.inference.facts[node.target].exact and self.inference.facts[node.target].type == {'builtin': 'int'}):
+                row.update(op='assign', target=self.symbol_ids[node.target.id],
+                           value={'expr': OP_NAMES[type(node.op)], 'args': [{'ref': self.symbol_ids[node.target.id]}, self.expr(node.value)]})
+            elif isinstance(node, ast.If):
+                row.update(op='branch', cond=self.expr(node.test), then=self.suite(node.body), **{'else': self.suite(node.orelse)})
+            elif isinstance(node, ast.For) and not node.orelse and isinstance(node.target, ast.Name) and node.target.id in self.symbol_ids:
+                row.update(op='foreach', target=self.symbol_ids[node.target.id], iter=self.expr(node.iter), body=self.suite(node.body))
+            elif isinstance(node, ast.Expr):
+                # Existing append semantics are retained, including UNKNOWN effects.
+                value = node.value
+                if (isinstance(value, ast.Call) and isinstance(value.func, ast.Attribute) and value.func.attr == 'append'
+                        and isinstance(value.func.value, ast.Name) and value.func.value.id in self.symbol_ids
+                        and len(value.args) == 1 and not value.keywords):
+                    row.update(op='append', target=self.symbol_ids[value.func.value.id], value=self.expr(value.args[0]))
+                    self.mapped.update((value, value.func, value.func.value))
+                    self.emitted_calls.add(value)
+                    info = self.inference.calls.get(value)
+                    if info:
+                        info.update(state='CALL_PARTIALLY_MODELED', reason='existing append protocol; receiver/effect domain still checked by kernel')
+                else:
+                    sid, first = self.temp(node, self.expr(value))
+                    first['id'] = iid
+                    self.spans.pop(self.fid + '/temporary-op:' + str(self.temp_count), None)
+                    row = first
+            else:
+                reason = {'Try': 'exception regions/handlers/finally absent from executable frozen statements',
+                          'Raise': 'raise/cause absent from executable frozen statements',
+                          'FunctionDef': 'nested FunctionDef requires closure/cell and definition-time binding model',
+                          'AsyncFunctionDef': 'nested FunctionDef requires closure/cell and definition-time binding model'}.get(type(node).__name__, type(node).__name__ + ' has no established canonical expansion')
+                self.unknown(node, reason, 'frozen_wire_gap')
+                row.update(op='unsupported', reason='frozen_wire_gap: ' + reason)
+            rows.append(row)
+            self.trace(node, 'PY.BIND' if row['op'] == 'assign' else 'PY.KIND' if row['op'] == 'return' else 'PY.DYNAMIC', iid)
+        return rows
 
-    def target(self, node):
-        if isinstance(node, ast.Name):
-            return {'ref': self.symbol_ids[node.id]} if node.id in self.symbol_ids else {'unsupported': 'nonlocal/global assignment: ' + node.id}
-        if isinstance(node, (ast.Tuple, ast.List)):
-            return self.operation('unpack', targets=list(map(self.target, node.elts)))
-        if isinstance(node, ast.Starred):
-            return self.operation('starred_target', target=self.target(node.value))
-        if isinstance(node, ast.Subscript):
-            return self.expr(node)
-        return {'unsupported': 'assignment target: ' + type(node).__name__, 'source': ast.unparse(node)}
+    def signature(self):
+        node = self.node
+        positional = node.args.posonlyargs + node.args.args
+        defaults = [None] * (len(positional) - len(node.args.defaults)) + list(node.args.defaults)
+        rows = []
+        pairs = [(a, d, 'posonly' if a in node.args.posonlyargs else 'positional') for a, d in zip(positional, defaults)]
+        pairs += [(a, d, 'kwonly') for a, d in zip(node.args.kwonlyargs, node.args.kw_defaults)]
+        pairs += [(a, None, mode) for a, mode in [(node.args.vararg, 'vararg'), (node.args.kwarg, 'kwarg')] if a]
+        for arg, default, mode in pairs:
+            row = {'parameter': self.symbol_ids[arg.arg], 'mode': mode, 'required': default is None and mode not in {'vararg', 'kwarg'}}
+            if default is not None:
+                row['default'] = {'source': ast.unparse(default), 'evaluation': 'definition-time module scope',
+                                  'span': _position(default), 'state': 'UNKNOWN',
+                                  'reason': 'frozen BCS grammar has no parameter default or omission-binding fields',
+                                  'shared_across_calls': True,
+                                  'mutable_literal_default': isinstance(default, (ast.List, ast.Dict, ast.Set)),
+                                  'identity': 'UNKNOWN'}
+                if isinstance(default, ast.Constant) and type(default.value) in (int, bool, str, type(None)):
+                    row['default']['literal'] = default.value
+                if isinstance(default, ast.Name):
+                    row['default']['binding'] = self.inference.profile.scopes['scope:module']['symbols'].get(default.id, {'target': None, 'value_status': 'UNKNOWN'})
+            rows.append(row)
+        return rows
 
     def translate(self):
-        # Reuse the legacy symbol and kind construction, without suppressing a body
-        # just because Python's signature has defaults or parameter modes.
-        spec, _ = super().translate()
-        node = self.node
-        defaults = [None] * (len(node.args.posonlyargs + node.args.args) - len(node.args.defaults)) + list(node.args.defaults)
-        rows = []
-        positional = node.args.posonlyargs + node.args.args
-        for arg, default in zip(positional, defaults):
-            rows.append(self.parameter(arg, 'posonly' if arg in node.args.posonlyargs else 'positional', default))
-        for arg, default in zip(node.args.kwonlyargs, node.args.kw_defaults):
-            rows.append(self.parameter(arg, 'kwonly', default))
-        for mode, arg in [('vararg', node.args.vararg), ('kwarg', node.args.kwarg)]:
-            if arg:
-                rows.append(self.parameter(arg, mode, None))
-        if node.args.defaults or node.args.posonlyargs or node.args.kwonlyargs or node.args.vararg or node.args.kwarg:
-            spec['signature'] = rows
-        if node.decorator_list or getattr(node, 'type_params', []):
-            return spec, [{'id': self.fid + '/unsupported-signature', 'op': 'unsupported', 'reason': 'decorators or type params require definition-time evaluation'}]
-        self.mapped.clear()
-        body = list(map(self.stmt, node.body))
-        # Infer return facts only from direct, unconditional expression evidence.
-        # Defaults do not constrain the types callers may supply.
-        facts = {}
-        for stmt in node.body:
-            if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1 and isinstance(stmt.targets[0], ast.Name):
-                name = stmt.targets[0].id
-                stores = [x for x in ast.walk(node) if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Store) and x.id == name]
-                if len(stores) == 1 and name in self.symbol_ids and name not in {p.arg for p in self.params}:
-                    fact = expression_type(self.expr(stmt.value), facts)
-                    # Mutable contents can change later through aliases/calls.
-                    facts[self.symbol_ids[name]] = {'list': UNKNOWN} if 'list' in fact else fact
-        for sid, fact in facts.items():
-            if symbols_type := spec['symbols'].get(sid):
-                if symbols_type['type'] == UNKNOWN:
-                    symbols_type['type'] = fact
-        returns = [expression_type(self.expr(x.value), facts) if x.value is not None else {'builtin': 'none'} for x in node.body if isinstance(x, ast.Return)]
-        if spec['returns'] == UNKNOWN and returns and all(t == returns[0] for t in returns) and isinstance(node.body[-1], ast.Return):
-            spec['returns'] = returns[0]
-        return spec, body
-
-    def parameter(self, arg, mode, default):
-        row = {'parameter': self.symbol_ids[arg.arg], 'mode': mode}
-        if default is not None:
-            # Defaults execute in the enclosing scope, never the function scope.
-            if isinstance(default, ast.Constant) and type(default.value) in (bool, int, str, type(None)):
-                row['default'] = {'const': default.value}
-                row['default_type'] = infer(default)
-            else:
-                row['default'] = {'unknown': True, 'source': ast.unparse(default), 'reason': 'definition-time value/identity not established'}
-        return row
-
-
-def call_type(target):
-    if target in {'builtins.len', 'builtins.int', 'builtins.id', 'operator.index', 'math.comb', 'math.factorial'}:
-        return {'builtin': 'int'}
-    if target in {'builtins.isinstance', 'builtins.callable', 'builtins.all', 'builtins.any', 'builtins.hasattr', 'builtins.bool', 'math.isfinite'}:
-        return {'builtin': 'bool'}
-    if target in {'builtins.str', 'builtins.repr'}:
-        return {'builtin': 'str'}
-    if target in {'builtins.list', 'builtins.sorted'}:
-        return {'list': UNKNOWN}
-    if target in {'builtins.iter', 'builtins.map', 'builtins.zip', 'builtins.enumerate', 'builtins.reversed', 'builtins.filter'} or target.startswith('itertools.') and target != 'itertools.tee':
-        return {'named': {'id': 'python.iterator', 'base': UNKNOWN}}
-    return UNKNOWN
-
-
-def expression_type(value, facts):
-    if 'const' in value:
-        return infer(ast.Constant(value=value['const']))
-    if 'ref' in value:
-        return facts.get(value['ref'], UNKNOWN)
-    if value.get('python') == 'call':
-        return value['result_type']
-    if value.get('python') == 'compare':
-        if all(op in {'Is', 'IsNot', 'In', 'NotIn'} for op in value['operators']):
-            return {'builtin': 'bool'}
-        return UNKNOWN
-    if value.get('expr') == 'list':
-        elements = [expression_type(x, facts) for x in value['args']]
-        return {'list': elements[0] if elements and all(t == elements[0] for t in elements) else UNKNOWN}
-    if value.get('python') == 'subscription':
-        base = expression_type(value['value'], facts)
-        if 'list' in base:
-            if value['index'].get('python') == 'slice':
-                return base
-            if expression_type(value['index'], facts) == {'builtin': 'int'}:
-                return base['list']
-    if value.get('expr') == 'not':
-        return {'builtin': 'bool'}
-    if value.get('expr') in {'eq', 'ne', 'lt', 'le', 'gt', 'ge'}:
-        types = [expression_type(x, facts) for x in value['args']]
-        return {'builtin': 'bool'} if all(t in ({'builtin': 'int'}, {'builtin': 'str'}, {'builtin': 'bool'}, {'builtin': 'none'}) for t in types) else UNKNOWN
-    if value.get('expr') in {'add', 'sub', 'mul', 'floor_div', 'mod', 'neg'}:
-        types = [expression_type(x, facts) for x in value['args']]
-        if all(t == {'builtin': 'int'} for t in types):
-            return {'builtin': 'int'}
-        if value['expr'] == 'add' and all(t == {'builtin': 'str'} for t in types):
-            return {'builtin': 'str'}
-    return UNKNOWN
+        self.defaults = self.signature()
+        # The frozen checker uses returns for body-level Return instructions,
+        # including a generator's final value. Invocation category is separately
+        # retained in return_info and must not be compared to an internal None.
+        self.spec['returns'] = self.return_info['body_return_type']
+        body = self.suite(self.node.body)
+        args = self.node.args
+        if args.defaults or args.posonlyargs or args.kwonlyargs or args.vararg or args.kwarg:
+            identity = self.fid + '/signature-obligation'
+            body.insert(0, {'id': identity, 'op': 'unsupported', 'reason': 'frozen_wire_gap: definition-time defaults, omission distinction, or parameter modes need binding support'})
+            self.spans[identity] = span(self.node, self.filename)
+            # A binding obligation is also an interface requirement, protected
+            # by the existing guarded-patch contract checks. Deleting a BIR
+            # placeholder must not erase unresolved default/omission semantics.
+            contract_id = self.fid + '/parameter-binding-contract'
+            self.spec.setdefault('contracts', []).append({'id': contract_id, 'phase': 'requires',
+                'text': 'Unresolved Python definition-time defaults and parameter binding: ' + ast.unparse(self.node.args)})
+            self.spans[contract_id] = span(self.node, self.filename)
+        if self.node.decorator_list or getattr(self.node, 'type_params', []):
+            identity = self.fid + '/decorator-obligation'
+            body.insert(0, {'id': identity, 'op': 'unsupported', 'reason': 'definition-time decorator/type parameter semantics are not established'})
+            self.spans[identity] = span(self.node, self.filename)
+        # Never infer source call repairs merely from their absence in BIR.
+        tables = {(self.node.name, self.node.lineno): self.table}
+        def visit_table(table):
+            for child in table.get_children():
+                tables[child.get_name(), child.get_lineno()] = child
+                visit_table(child)
+        visit_table(self.table)
+        def audit(node, table, inference):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node is not self.node:
+                table = tables.get((node.name, node.lineno), table)
+                inference = ReturnInference(node, table, self.inference.profile)
+            if isinstance(node, ast.Call) and node not in self.inference.calls:
+                info, _ = self.inference.profile.call(inference, node, {})
+                self.inference.calls[node] = info
+            for child in ast.iter_child_nodes(node):
+                audit(child, table, inference)
+        audit(self.node, self.table, self.inference)
+        prelude = {}
+        parents = {child: parent for parent in ast.walk(self.node) for child in ast.iter_child_nodes(parent)}
+        for definition in ast.walk(self.node):
+            if not isinstance(definition, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+                continue
+            expressions = list(definition.args.defaults) + [value for value in definition.args.kw_defaults if value is not None]
+            expressions += list(getattr(definition, 'decorator_list', []))
+            for expression in expressions:
+                for child in ast.walk(expression):
+                    if isinstance(child, ast.Call):
+                        parent = parents.get(definition)
+                        while parent is not None and not isinstance(parent, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                            parent = parents.get(parent)
+                        prelude[child] = parent
+        for node, info in list(self.inference.calls.items()):
+            if node in prelude:
+                parent = prelude[node]
+                context = copy(self.inference)
+                context.calls, context.facts = {}, {}
+                context.table = tables.get((parent.name, parent.lineno), self.table) if parent is not None else self.inference.profile.module_table
+                context.node = parent if parent is not None else self.node
+                corrected, _ = self.inference.profile.call(context, node, {})
+                info.update(corrected)
+                candidate = info.get('target')
+                info.update(candidate_target=candidate, target=None, evaluation_scope='enclosing lexical definition-time' if parent is not None else 'module definition-time',
+                            state='CALL_IDENTIFIED' if candidate or info.get('binding_ref') else 'CALL_UNKNOWN',
+                            semantically_modeled=False,
+                            reason='environment_missing: definition-time binding/value not executed or established',
+                            unknowns=[{'kind':'environment_missing','detail':'definition-time values remain unresolved'}])
+            info['emitted'] = node in self.emitted_calls
+            if not info['emitted'] and info.get('semantically_modeled'):
+                info.update(state='CALL_PARTIALLY_MODELED', semantically_modeled=False,
+                            reason='canonical expansion is blocked by its enclosing signature/control region')
+        # These lexical regions are not lowered. Never assign a target by
+        # accidentally analyzing their locals with the enclosing function table.
+        opaque_calls = {call for region in ast.walk(self.node)
+                        if isinstance(region, (ast.Lambda, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp, ast.ClassDef))
+                        for call in ast.walk(region) if isinstance(call, ast.Call)}
+        for call in opaque_calls:
+            info = self.inference.calls.get(call)
+            if info is not None and not info.get('emitted'):
+                info.update(candidate_target=info.get('target'), target=None, state='CALL_UNKNOWN',
+                            semantically_modeled=False,
+                            reason='name_unresolved: unsupported lambda/comprehension/class lexical region',
+                            unknowns=[{'kind':'name_unresolved','detail':'lexical region is not lowered'}])
+        return self.spec, body
 
 
-def infer(node):
-    if isinstance(node, ast.Constant):
-        name = {bool: 'bool', int: 'int', str: 'str', type(None): 'none'}.get(type(node.value))
-        return {'builtin': name} if name else UNKNOWN
-    if isinstance(node, ast.List):
-        values = list(map(infer, node.elts))
-        return {'list': values[0] if values and all(t == values[0] for t in values) else UNKNOWN}
-    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
-        return {'builtin': 'bool'}
-    if isinstance(node, ast.BinOp):
-        left, right = infer(node.left), infer(node.right)
-        if left == right == {'builtin': 'int'} and isinstance(node.op, (ast.Add, ast.Sub, ast.Mult, ast.FloorDiv, ast.Mod)):
-            return left
-        if left == right == {'builtin': 'str'} and isinstance(node.op, ast.Add):
-            return left
-    return UNKNOWN
-
-
-def translate_reverse(source, filename):
-    # The legacy path and all frozen consumers remain byte-for-byte unchanged.
-    bundle, legacy_units = translate_source(source, filename)
-    tree = ast.parse(source, filename)
-    import symtable
-    tables = {(t.get_name(), t.get_lineno()): t for t in symtable.symtable(source, filename, 'exec').get_children()}
-    bindings = imports(tree)
-    module_names = {n.name for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))}
-    module_names.update(t.id for n in tree.body if isinstance(n, (ast.Assign, ast.AnnAssign)) for t in ast.walk(n) if isinstance(t, ast.Name) and isinstance(t.ctx, ast.Store))
-    units = []
+def elaborate_reverse(source, filename='<source>'):
+    legacy, legacy_units = translate_source(source, filename)
+    tree = ast.parse(source, filename, feature_version=(3, 12))
+    table = symtable.symtable(source, filename, 'exec')
+    profile = PythonReverseProfile(source, tree, filename)
+    profile.module_table = table
+    tables = {(t.get_name(), t.get_lineno()): t for t in table.get_children()}
+    units, calls, returns, signatures, obligations, traces = [], [], {}, {}, [], []
+    bundle = deepcopy(legacy)
+    bundle['version'] = VERSION
     for node in tree.body:
         if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             continue
-        table = tables.get((node.name, node.lineno))
-        if table is None:  # PEP 695 type-parameter scope: preserve legacy unsupported marker.
-            units.extend(item for item in legacy_units if item['function'] == f'fn:{node.name}')
+        fid = 'fn:' + node.name
+        scope = tables.get((node.name, node.lineno))
+        if scope is None:
+            units.extend(row for row in legacy_units if row['function'] == fid)
             continue
-        unit = ReverseTranslate(node, table, filename, {k: v for k, v in bindings.items() if k not in module_names}, module_names)
+        unit = SemanticTranslate(node, scope, filename, profile, bundle['bcs']['functions'][fid])
         spec, body = unit.translate()
-        bundle['bcs']['functions'][unit.fid] = spec
-        bundle['bir'][unit.fid] = body
+        bundle['bcs']['functions'][fid], bundle['bir'][fid] = spec, body
+        # Preserve stable legacy symbol/source identities; add generated ones.
         bundle['source_map'].update(unit.spans)
-        units.extend(dict(span(item, filename), function=unit.fid, node=type(item).__name__, category='E' if item in unit.mapped else 'U0') for item in unit.units)
-    bundle['version'] = 'reverse-ast-1'
+        units.extend(dict(span(item, filename), function=fid, node=type(item).__name__, category='E' if item in unit.mapped else 'U0') for item in unit.units)
+        calls.extend(dict(info, owner_function=fid) for info in unit.inference.calls.values())
+        returns[fid], signatures[fid] = unit.return_info, unit.defaults
+        obligations.extend(dict(item, function=fid) for item in unit.obligations)
+        traces.extend(dict(item, function=fid) for item in unit.traces)
+    # Legacy statement IDs removed during metadata/no-op elaboration are not
+    # identities of canonical operations. Original spans remain in the trace.
+    used = set(bundle['bcs']['functions'])
+    for spec in bundle['bcs']['functions'].values():
+        used.update(spec['symbols'])
+        used.update(contract['id'] for contract in spec.get('contracts', []))
+    def identities(rows):
+        for row in rows:
+            used.add(row['id'])
+            for key in ('then', 'else', 'body'):
+                identities(row.get(key, []))
+    for rows in bundle['bir'].values():
+        identities(rows)
+    bundle['source_map'] = {k: v for k, v in bundle['source_map'].items() if k in used}
+    shape(bundle)
+    expanded = normalize(bundle)
+    diagnostic = {'scopes': profile.scopes, 'calls': sorted(calls, key=lambda x: x['span']),
+                  'returns': returns, 'signatures': signatures, 'unknowns': obligations,
+                  'elaboration_trace': traces, 'provenance': expanded.provenance,
+                  'normalization_diagnostics': expanded.diagnostics,
+                  'source': source, 'status': 'PARTIAL' if obligations else 'STRUCTURED'}
+    return bundle, units, diagnostic
+
+
+def translate_reverse(source, filename='<source>'):
+    """Compatibility entry: now returns canonical wire, never an analysis dialect."""
+    bundle, units, _ = elaborate_reverse(source, filename)
     return bundle, units
 
 
 def kernel_projection(bundle):
-    """Erase analysis-only structures to explicit UNKNOWN, never to no-ops."""
-    result = deepcopy(bundle)
-    result['version'] = 'prototype-0.2'
-    def expression(value):
-        if 'python' in value:
-            return {'unsupported': 'analysis-only Python operation: ' + value['python']}
-        if 'unsupported' in value:
-            return {'unsupported': value['unsupported']}
-        return {k: [expression(x) for x in v] if k == 'args' else v for k, v in value.items()}
-    def statements(rows):
-        out = []
-        for row in rows:
-            if row['op'] == 'python':
-                out.append({'id': row['id'], 'op': 'unsupported', 'reason': 'analysis-only Python statement: ' + row['python']})
-                continue
-            if row['op'] == 'unsupported':
-                out.append({k: row[k] for k in ('id', 'op', 'reason')})
-                continue
-            out.append({k: statements(v) if k in {'then', 'else', 'body'} else expression(v) if k in {'value', 'cond', 'iter'} else v for k, v in row.items()})
-        return out
-    for fid, spec in result['bcs']['functions'].items():
-        rows = statements(result['bir'][fid])
-        if spec.pop('signature', None):
-            rows.insert(0, {'id': fid + '/signature-analysis', 'op': 'unsupported', 'reason': 'definition-time defaults and parameter modes require semantic support'})
-        result['bir'][fid] = rows
-    # Extended nested statements have spans but no kernel identities.
-    ids = set(result['bcs']['functions'])
-    def collect(rows):
-        for row in rows:
-            ids.add(row['id'])
-            for key in ('then', 'else', 'body'):
-                collect(row.get(key, []))
-    for fid, spec in result['bcs']['functions'].items():
-        ids.update(spec['symbols'])
-        collect(result['bir'][fid])
-    result['source_map'] = {k: v for k, v in result['source_map'].items() if k in ids}
-    return result
+    """Deprecated identity-only compatibility; refuses obsolete analysis dialects."""
+    shape(bundle)
+    return deepcopy(bundle)

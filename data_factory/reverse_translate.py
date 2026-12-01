@@ -5,7 +5,7 @@ import hashlib
 import symtable
 from copy import deepcopy
 
-from behavior_proto.reverse_ast import translate_reverse, kernel_projection
+from behavior_proto.reverse_ast import elaborate_reverse
 from behavior_proto.inventory import coverage
 from behavior_proto.profile import identifier
 
@@ -342,7 +342,7 @@ def reverse(source, store, *, context="full", trusted_fixture=False):
     if context not in {"full", "slice"}:
         raise ValueError("context must be full or slice")
     filename = "selected-source.py"
-    full_bundle, full_units = translate_reverse(source, filename)
+    full_bundle, full_units, translation = elaborate_reverse(source, filename)
     plan = analyze_slices(source, filename)
     target_ids = sorted({target for item in plan["slices"] for target in item["targets"]})
     sliced = context == "slice" and plan["status"] == "sliced" and bool(target_ids)
@@ -350,11 +350,18 @@ def reverse(source, store, *, context="full", trusted_fixture=False):
     selected_units = ([item for item in full_units if item["function"] in set(target_ids)]
                       if sliced else full_units)
 
+    if sliced:
+        translation = deepcopy(translation)
+        for section in ("returns", "signatures"):
+            translation[section] = {fid: entry for fid, entry in translation[section].items() if fid in target_ids}
+        translation["calls"] = [row for row in translation["calls"] if row["owner_function"] in target_ids]
+        for section in ("unknowns", "elaboration_trace"):
+            translation[section] = [row for row in translation[section] if row["function"] in target_ids]
+
     adapter = ValidatorAdapter(store, exact_fixture_domain=trusted_fixture)
-    projection = kernel_projection(bundle)
-    result = adapter.check(projection)
-    result["scope"] = "conservative kernel projection; analysis-only operations remain UNKNOWN"
-    result["projection_ref"] = store.artifact(projection)
+    result = adapter.check(bundle)
+    result["scope"] = "exact delivered canonical bundle"
+    result["input_ref"] = store.artifact(bundle)
     frozen = inventory(source)
     selected_names = {target[3:] for target in target_ids} if sliced else None
     for unit in frozen["units"]:
@@ -371,12 +378,30 @@ def reverse(source, store, *, context="full", trusted_fixture=False):
         context_note = None
     return {"mode": "synthetic-fixture" if trusted_fixture else "static",
             "bundle_ref": store.artifact(bundle), "validation": result, "inventory": frozen,
+            "translation": translation, "analysis_ref": store.artifact(translation),
+            "source_ref": store.artifact({"source": source, "filename": filename,
+                                           "translator_revision": semantic_revision()}),
             "coverage": coverage(selected_units, report),
             "syntax_coverage": dict(coverage(selected_units, {"checks": []}),
                                     scope="AST mapping only; not validated semantic coverage"),
             "context": context if sliced else "full", "requested_context": context,
             "context_note": context_note, "slicing": plan, "target_ids": target_ids,
             "semantic": "NOT_RUN", "revision": digest(bundle)}
+
+
+def semantic_revision():
+    """Invalidate static CLI replay when its actual semantic dependencies change."""
+    from pathlib import Path
+    from behavior_proto import reverse_ast, reverse_profile, elaborate, resolve, profile, shape, validator
+    from behavior_proto import inventory as source_inventory
+    from behavior_proto import primitive, providers
+    modules = [reverse_ast, reverse_profile, elaborate, resolve, profile, shape,
+               validator, source_inventory, primitive, providers]
+    files = [Path(__file__), Path(__file__).parent / "adapters" / "validator.py",
+             *[Path(module.__file__) for module in modules]]
+    files += [profile.DATA / name for name in ('python-3.12.json', 'primitives.json', 'providers.json')]
+    return digest({'files': {'/'.join(path.parts[-2:]): hashlib.sha256(path.read_bytes()).hexdigest() for path in files},
+                   'environment': profile.environment()})
 
 
 def main():

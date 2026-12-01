@@ -49,6 +49,9 @@ def _run(command):
         if command == "teacher":
             validate_live_teacher_input(visible)
         signature_input.extend([prompt(TASKS[command]), schema(TASKS[command])])
+    if command == "reverse" and not args.live:
+        from .reverse_translate import semantic_revision
+        signature_input.append({"reverse_semantics": semantic_revision()})
     signature = digest(signature_input)
     if args.dry_run:
         print(canonical({"mode": "DRY_RUN", "job_id": args.resume, "signature": signature,
