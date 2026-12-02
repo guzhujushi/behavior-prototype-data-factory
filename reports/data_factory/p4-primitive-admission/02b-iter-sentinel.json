@@ -1,0 +1,89 @@
+{
+  "status": "BLOCKED_BY_APPROVAL",
+  "admitted": false,
+  "formal_library_modified": false,
+  "catalog": {
+    "id": "builtins.iter.sentinel",
+    "revision": "p4-proposal-1",
+    "description": "Check callable without invoking; on next call until value == sentinel (Equality, not Identity); after exhaustion do not call again. Unlike ordinary iter, invokes callable during consumption, not iterable protocol at construction.",
+    "inputs": [
+      {
+        "unknown": true
+      },
+      {
+        "unknown": true
+      }
+    ],
+    "output": {
+      "unknown": true
+    },
+    "tags": [
+      "P4",
+      "pending"
+    ],
+    "errors": [
+      "TypeError",
+      "user_protocol_exception"
+    ],
+    "effects": [
+      "possible_call",
+      "possible_exception",
+      "unknown_shared_effect"
+    ],
+    "contracts": {
+      "requires": [
+        "reviewed_binding",
+        "exact_input_domain"
+      ],
+      "ensures": [
+        "Check callable without invoking; on next call until value == sentinel (Equality, not Identity); after exhaustion do not call again. Unlike ordinary iter, invokes callable during consumption, not iterable protocol at construction."
+      ]
+    },
+    "obligations": [
+      "P1 state; P2 references; Equality callback effects",
+      "individual user approval"
+    ],
+    "expandable": false,
+    "provenance": {
+      "source": "builtins.iter",
+      "license": "PSF-2.0"
+    }
+  },
+  "provider": {
+    "id": "cpython:builtins.iter.sentinel",
+    "revision": "p4-proposal-1",
+    "semantic_revision": "p4-proposal-1",
+    "implementation": "CPython",
+    "python": "3.12.*",
+    "dependencies": [],
+    "entry": "behavior_proto.providers:IMPLEMENTATIONS['builtins.iter.sentinel']",
+    "evidence": {
+      "kind": "fixture_tests",
+      "reference": "reports/data_factory/p4-primitive-admission/other_oracle.py#02b-iter-sentinel"
+    }
+  },
+  "pins": {
+    "builtins.iter.sentinel": {
+      "semantic_digest": "90276bea76080fd80f05129a3bae973ac0b639336d3f118eee3b3fe64701b9c8",
+      "provider_digest": "69ce2e941a97e4251c2591a60730c64d2e1ace1cef46730afd3830d05732fd9a",
+      "independent_fixture_digest": "309272b8a7668ef2d455f3054f6caed5645268983140194e128c011449541a2b",
+      "backend": "cpython-builtin-contract"
+    }
+  },
+  "non_installable_reasons": [
+    "UNKNOWN type placeholders pending P1",
+    "IMPLEMENTATIONS entry deliberately absent",
+    "fixed arity cannot represent all proposed signature modes",
+    "effectful native contract extension needs review"
+  ],
+  "evidence_manifest": [
+    {
+      "path": "reports/data_factory/p4-primitive-admission/other_oracle.py",
+      "sha256": "309272b8a7668ef2d455f3054f6caed5645268983140194e128c011449541a2b"
+    },
+    {
+      "path": "tests/test_p4_primitive_admission.py",
+      "sha256": "6415bc577aa098acbb1d5a888b1f207c60692bc1decf2985379ee53be5703d38"
+    }
+  ]
+}

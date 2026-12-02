@@ -127,6 +127,16 @@
         "reuse_decision": "DECOMPOSE",
         "ir_equivalence": "NOT_RUN",
         "oracle": "../p4-primitive-admission/other-oracle.json"
+      },
+      {
+        "id": "02b-iter-sentinel",
+        "dossier": "../p4-primitive-admission/02b-iter-sentinel.md",
+        "proposal": "../p4-primitive-admission/02b-iter-sentinel.json",
+        "status": "PARTIAL_BLOCKED_BY_APPROVAL",
+        "test": "tests/test_p4_primitive_admission.py",
+        "reuse_decision": "DECOMPOSE",
+        "ir_equivalence": "NOT_RUN",
+        "oracle": "../p4-primitive-admission/other-oracle.json"
       }
     ]
   },
