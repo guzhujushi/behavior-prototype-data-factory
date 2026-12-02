@@ -53,7 +53,8 @@ class ValidatorAdapter:
                 if source_artifact["translator_revision"] != semantic_revision():
                     raise ValueError("source translator revision is stale")
                 original, _ = translate_reverse(source_artifact["source"], mapping["path"],
-                                                parameter_types=source_artifact.get('parameter_types'))
+                                                parameter_types=source_artifact.get('parameter_types'),
+                                                semantic_kernel=source_artifact.get('semantic_kernel', False))
             else:
                 # Unversioned historical fixtures retain their original compiler.
                 original, _ = translate_source(source_artifact["source"], mapping["path"])

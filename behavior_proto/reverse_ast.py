@@ -10,6 +10,7 @@ import symtable
 
 from .elaborate import normalize
 from .inventory import OP_NAMES, Translate, span, translate_source
+from .identity_membership import membership_expansion
 from .profile import UNKNOWN
 from .reverse_profile import PythonReverseProfile, ReturnInference
 from .shape import VERSION, shape
@@ -31,6 +32,8 @@ class SemanticTranslate(Translate):
         self.emitted_calls = set()
         self.call_wires = {}
         self.temp_count = 0
+        self.semantic_kernel = getattr(profile, "semantic_kernel", False)
+        self.membership_proofs = []
 
     def unknown(self, node, reason, kind='semantic_unsupported'):
         self.mapped.discard(node)
@@ -75,6 +78,22 @@ class SemanticTranslate(Translate):
             self.mapped.add(node)
             self.trace(node, 'PY.SHORT')
             return result
+        if self.semantic_kernel and isinstance(node, ast.Compare) and len(node.ops) == 1:
+            if isinstance(node.ops[0], (ast.Is, ast.IsNot)):
+                self.mapped.add(node)
+                self.trace(node, 'P3.IDENTITY: pure relation; P2 evidence checked separately')
+                return {'expr': 'identity' if isinstance(node.ops[0], ast.Is) else 'not_identity',
+                        'args': [self.expr(node.left), self.expr(node.comparators[0])]}
+            if isinstance(node.ops[0], (ast.In, ast.NotIn)):
+                proved = membership_expansion(node)
+                if proved is None:
+                    return self.unknown(node, 'P3.2 exact closed literal domain/effect proof absent; general membership and shared iterator state require P3.3 review', 'membership_domain_missing')
+                value, proof = proved
+                proof['span'] = _position(node)
+                self.membership_proofs.append(proof)
+                self.mapped.update(x for x in ast.walk(node) if isinstance(x, ast.expr))
+                self.trace(node, proof['rule'])
+                return value
         if isinstance(node, ast.Compare) and len(node.ops) > 1:
             operands = [node.left, *node.comparators]
             if (all(type(op) in OP_NAMES for op in node.ops)
@@ -380,16 +399,18 @@ class SemanticTranslate(Translate):
         return self.spec, body
 
 
-def elaborate_reverse(source, filename='<source>', *, parameter_types=None):
+def elaborate_reverse(source, filename='<source>', *, parameter_types=None, semantic_kernel=False):
     legacy, legacy_units = translate_source(source, filename)
     tree = ast.parse(source, filename, feature_version=(3, 12))
     table = symtable.symtable(source, filename, 'exec')
     profile = PythonReverseProfile(source, tree, filename)
     profile.module_table = table
     profile.parameter_types = parameter_types or {}
+    profile.semantic_kernel = semantic_kernel
     profile.environment_obligations = profile.prelude_obligations()
     tables = {(t.get_name(), t.get_lineno()): t for t in table.get_children()}
     units, calls, returns, signatures, obligations, traces = [], [], {}, {}, [], []
+    membership_proofs = []
     bundle = deepcopy(legacy)
     bundle['version'] = VERSION
     for node in tree.body:
@@ -410,6 +431,7 @@ def elaborate_reverse(source, filename='<source>', *, parameter_types=None):
         returns[fid], signatures[fid] = unit.return_info, unit.defaults
         obligations.extend(dict(item, function=fid) for item in unit.obligations)
         traces.extend(dict(item, function=fid) for item in unit.traces)
+        membership_proofs.extend(dict(item, function=fid) for item in unit.membership_proofs)
     # Legacy statement IDs removed during metadata/no-op elaboration are not
     # identities of canonical operations. Original spans remain in the trace.
     used = set(bundle['bcs']['functions'])
@@ -427,7 +449,7 @@ def elaborate_reverse(source, filename='<source>', *, parameter_types=None):
     bundle['source_map'] = {k: v for k, v in bundle['source_map'].items() if k in used}
     shape(bundle)
     expanded = normalize(bundle)
-    diagnostic = {'scopes': profile.scopes, 'calls': sorted(calls, key=lambda x: x['span']),
+    diagnostic = {'membership_proofs': membership_proofs, 'semantic_kernel': semantic_kernel, 'scopes': profile.scopes, 'calls': sorted(calls, key=lambda x: x['span']),
                   'returns': returns, 'signatures': signatures, 'unknowns': obligations,
                   'elaboration_trace': traces, 'provenance': expanded.provenance,
                   'normalization_diagnostics': expanded.diagnostics,
@@ -435,9 +457,9 @@ def elaborate_reverse(source, filename='<source>', *, parameter_types=None):
     return bundle, units, diagnostic
 
 
-def translate_reverse(source, filename='<source>', *, parameter_types=None):
+def translate_reverse(source, filename='<source>', *, parameter_types=None, semantic_kernel=False):
     """Compatibility entry: now returns canonical wire, never an analysis dialect."""
-    bundle, units, _ = elaborate_reverse(source, filename, parameter_types=parameter_types)
+    bundle, units, _ = elaborate_reverse(source, filename, parameter_types=parameter_types, semantic_kernel=semantic_kernel)
     return bundle, units
 
 
