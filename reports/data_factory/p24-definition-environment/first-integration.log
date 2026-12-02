@@ -1,0 +1,50 @@
+{
+  "p2-no-environment": {
+    "coverage": {
+      "counts": {
+        "E": 0,
+        "P": 0,
+        "A": 0,
+        "H": 0,
+        "U0": 16
+      },
+      "total": 16,
+      "explicit": 0.0,
+      "mapped": 0.0
+    },
+    "context_obligation": true,
+    "valueerror_constructor": false
+  },
+  "real-source-pending": {
+    "coverage": {
+      "counts": {
+        "E": 0,
+        "P": 0,
+        "A": 0,
+        "H": 0,
+        "U0": 16
+      },
+      "total": 16,
+      "explicit": 0.0,
+      "mapped": 0.0
+    },
+    "context_obligation": true,
+    "valueerror_constructor": false
+  },
+  "owned-minimum-program": {
+    "coverage": {
+      "counts": {
+        "E": 0,
+        "P": 0,
+        "A": 0,
+        "H": 0,
+        "U0": 16
+      },
+      "total": 16,
+      "explicit": 0.0,
+      "mapped": 0.0
+    },
+    "context_obligation": false,
+    "valueerror_constructor": true
+  }
+}

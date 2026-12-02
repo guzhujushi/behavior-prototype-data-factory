@@ -1,0 +1,1174 @@
+{
+  "scope": "untrusted syntax inventory only; no source approval or semantic PASS",
+  "package": {
+    "name": "more-itertools",
+    "version": "11.2.1"
+  },
+  "review": {
+    "state": "pending",
+    "reviewer": "pending",
+    "evidence_ref": "pending"
+  },
+  "modules": {
+    "more_itertools.more": {
+      "sha256": "a350948d63416fe461e6e9ead6ed304406e8c49b73f7eeddee23910e33412526",
+      "imports": [
+        {
+          "line": 3,
+          "end_line": 3,
+          "source": "import math",
+          "names": [
+            "math"
+          ]
+        },
+        {
+          "line": 4,
+          "end_line": 4,
+          "source": "import types",
+          "names": [
+            "types"
+          ]
+        },
+        {
+          "line": 6,
+          "end_line": 6,
+          "source": "from collections import Counter, defaultdict, deque",
+          "names": [
+            "Counter",
+            "defaultdict",
+            "deque"
+          ]
+        },
+        {
+          "line": 7,
+          "end_line": 7,
+          "source": "from collections.abc import Sequence",
+          "names": [
+            "Sequence"
+          ]
+        },
+        {
+          "line": 8,
+          "end_line": 8,
+          "source": "from contextlib import suppress",
+          "names": [
+            "suppress"
+          ]
+        },
+        {
+          "line": 9,
+          "end_line": 9,
+          "source": "from functools import cached_property, partial, wraps",
+          "names": [
+            "cached_property",
+            "partial",
+            "wraps"
+          ]
+        },
+        {
+          "line": 10,
+          "end_line": 10,
+          "source": "from heapq import heapify, heapreplace",
+          "names": [
+            "heapify",
+            "heapreplace"
+          ]
+        },
+        {
+          "line": 11,
+          "end_line": 27,
+          "source": "from itertools import chain, combinations, compress, count, cycle, dropwhile, groupby, islice, permutations, repeat, starmap, takewhile, tee, zip_longest, product",
+          "names": [
+            "chain",
+            "combinations",
+            "compress",
+            "count",
+            "cycle",
+            "dropwhile",
+            "groupby",
+            "islice",
+            "permutations",
+            "repeat",
+            "starmap",
+            "takewhile",
+            "tee",
+            "zip_longest",
+            "product"
+          ]
+        },
+        {
+          "line": 28,
+          "end_line": 28,
+          "source": "from math import comb, e, exp, floor, fsum, log, log1p, perm, tau",
+          "names": [
+            "comb",
+            "e",
+            "exp",
+            "floor",
+            "fsum",
+            "log",
+            "log1p",
+            "perm",
+            "tau"
+          ]
+        },
+        {
+          "line": 29,
+          "end_line": 29,
+          "source": "from math import ceil, prod",
+          "names": [
+            "ceil",
+            "prod"
+          ]
+        },
+        {
+          "line": 30,
+          "end_line": 30,
+          "source": "from queue import Empty, Queue",
+          "names": [
+            "Empty",
+            "Queue"
+          ]
+        },
+        {
+          "line": 31,
+          "end_line": 31,
+          "source": "from random import random, randrange, shuffle, uniform",
+          "names": [
+            "random",
+            "randrange",
+            "shuffle",
+            "uniform"
+          ]
+        },
+        {
+          "line": 32,
+          "end_line": 41,
+          "source": "from operator import attrgetter, getitem, is_not, itemgetter, lt, neg, sub, gt",
+          "names": [
+            "attrgetter",
+            "getitem",
+            "is_not",
+            "itemgetter",
+            "lt",
+            "neg",
+            "sub",
+            "gt"
+          ]
+        },
+        {
+          "line": 42,
+          "end_line": 42,
+          "source": "from sys import maxsize",
+          "names": [
+            "maxsize"
+          ]
+        },
+        {
+          "line": 43,
+          "end_line": 43,
+          "source": "from time import monotonic",
+          "names": [
+            "monotonic"
+          ]
+        },
+        {
+          "line": 44,
+          "end_line": 44,
+          "source": "from threading import Lock",
+          "names": [
+            "Lock"
+          ]
+        },
+        {
+          "line": 46,
+          "end_line": 59,
+          "source": "from .recipes import _marker, consume, first_true, flatten, is_prime, nth, powerset, sieve, take, unique_everseen, all_equal, batched",
+          "names": [
+            "_marker",
+            "consume",
+            "first_true",
+            "flatten",
+            "is_prime",
+            "nth",
+            "powerset",
+            "sieve",
+            "take",
+            "unique_everseen",
+            "all_equal",
+            "batched"
+          ]
+        }
+      ],
+      "initialization_paths": [
+        {
+          "line": 1,
+          "end_line": 1,
+          "kind": "Assign",
+          "source": "__lazy_modules__ = frozenset({'queue', 'threading'})"
+        },
+        {
+          "line": 61,
+          "end_line": 182,
+          "kind": "Assign",
+          "source": "__all__ = ['AbortThread', 'SequenceView', 'adjacent', 'all_unique', 'always_iterable', 'always_reversible', 'argmax', 'argmin', 'bucket', 'callback_iter', 'chunked', 'chunked_even', 'circular_shifts', 'classify_unique', 'collapse', 'combination_index', 'combination_with_replacement_index', 'concurrent_tee', 'consecutive_groups', 'constrained_batches', 'consumer', 'count_cycle', 'countable', 'derangements', 'dft', 'difference', 'distinct_combinations', 'distinct_permutations', 'distribute', 'divide', 'doublestarmap', 'duplicates_everseen', 'duplicates_justseen', 'exactly_n', 'extract', 'filter_except', 'filter_map', 'first', 'gray_product', 'groupby_transform', 'ichunked', 'idft', 'iequals', 'ilen', 'interleave', 'interleave_evenly', 'interleave_longest', 'interleave_randomly', 'intersperse', 'is_sorted', 'islice_extended', 'iter_suppress', 'iterate', 'join_mappings', 'last', 'locate', 'longest_common_prefix', 'lstrip', 'make_decorator', 'map_except', 'map_if', 'map_reduce', 'mark_ends'"
+        },
+        {
+          "line": 185,
+          "end_line": 212,
+          "kind": "Try",
+          "source": "try:\n    from math import sumprod as _fsumprod\nexcept ImportError:\n\n    def dl_split(x: float):\n        \"\"\"Split a float into two half-precision components.\"\"\"\n        t = x * 134217729.0\n        hi = t - (t - x)\n        lo = x - hi\n        return (hi, lo)\n\n    def dl_mul(x, y):\n        \"\"\"Lossless multiplication.\"\"\"\n        xx_hi, xx_lo = dl_split(x)\n        yy_hi, yy_lo = dl_split(y)\n        p = xx_hi * yy_hi\n        q = xx_hi * yy_lo + xx_lo * yy_hi\n        z = p + q\n        zz = p - z + q + xx_lo * yy_lo\n        return (z, zz)\n\n    def _fsumprod(p, q):\n        return fsum(chain.from_iterable(map(dl_mul, p, q)))"
+        },
+        {
+          "line": 215,
+          "function": "chunked",
+          "definition_expressions": [
+            "False"
+          ]
+        },
+        {
+          "line": 253,
+          "function": "first",
+          "definition_expressions": [
+            "_marker"
+          ]
+        },
+        {
+          "line": 280,
+          "function": "last",
+          "definition_expressions": [
+            "_marker"
+          ]
+        },
+        {
+          "line": 305,
+          "function": "nth_or_last",
+          "definition_expressions": [
+            "_marker"
+          ]
+        },
+        {
+          "line": 322,
+          "end_line": 498,
+          "kind": "ClassDef",
+          "source": "class peekable:\n    \"\"\"Wrap an iterator to allow lookahead and prepending elements.\n\n    Call :meth:`peek` on the result to get the value that will be returned\n    by :func:`next`. This won't advance the iterator:\n\n        >>> p = peekable(['a', 'b'])\n        >>> p.peek()\n        'a'\n        >>> next(p)\n        'a'\n\n    Pass :meth:`peek` a default value to return that instead of raising\n    ``StopIteration`` when the iterator is exhausted.\n\n        >>> p = peekable([])\n        >>> p.peek('hi')\n        'hi'\n\n    peekables also offer a :meth:`prepend` method, which \"inserts\" items\n    at the head of the iterable:\n\n        >>> p = peekable([1, 2, 3])\n        >>> p.prepend(10, 11, 12)\n        >>> next(p)\n        10\n        >>> p.peek()\n        11\n        >>> list(p)\n        [11, 12, 1, 2, 3]\n\n    peekables can be indexed. Index 0 is the item that will be returned by\n    :func:`next`, index 1 is the item after that, and so on:\n    The values up to the given index will be cached.\n\n        >>"
+        },
+        {
+          "line": 595,
+          "end_line": 623,
+          "kind": "ClassDef",
+          "source": "class sized_iterator:\n    \"\"\"Wrapper for *iterable* that implements ``__len__``.\n\n    >>> it = map(str, range(5))\n    >>> sized_it = sized_iterator(it, 5)\n    >>> len(sized_it)\n    5\n    >>> list(sized_it)\n    ['0', '1', '2', '3', '4']\n\n    This is useful for tools that use :func:`len`, like\n    `tqdm <https://pypi.org/project/tqdm/>`__ .\n\n    The wrapper doesn't validate the provided *length*, so be sure to choose\n    a value that reflects reality.\n    \"\"\"\n\n    def __init__(self, iterable, length):\n        self._iterator = iter(iterable)\n        self._length = length\n\n    def __next__(self):\n        return next(self._iterator)\n\n    def __iter__(self):\n        return self\n\n    def __len__(self):\n        return self._length"
+        },
+        {
+          "line": 626,
+          "function": "one",
+          "definition_expressions": [
+            "None",
+            "None"
+          ]
+        },
+        {
+          "line": 689,
+          "function": "strictly_n",
+          "definition_expressions": [
+            "None",
+            "None"
+          ]
+        },
+        {
+          "line": 764,
+          "function": "distinct_permutations",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 917,
+          "function": "derangements",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 980,
+          "function": "intersperse",
+          "definition_expressions": [
+            "1"
+          ]
+        },
+        {
+          "line": 1039,
+          "function": "windowed",
+          "definition_expressions": [
+            "None",
+            "1"
+          ]
+        },
+        {
+          "line": 1116,
+          "function": "substrings_indexes",
+          "definition_expressions": [
+            "False"
+          ]
+        },
+        {
+          "line": 1150,
+          "end_line": 1255,
+          "kind": "ClassDef",
+          "source": "class bucket:\n    \"\"\"Wrap *iterable* and return an object that buckets the iterable into\n    child iterables based on a *key* function.\n\n        >>> iterable = ['a1', 'b1', 'c1', 'a2', 'b2', 'c2', 'b3']\n        >>> s = bucket(iterable, key=lambda x: x[0])  # Bucket by 1st character\n        >>> sorted(list(s))  # Get the keys\n        ['a', 'b', 'c']\n        >>> a_iterable = s['a']\n        >>> next(a_iterable)\n        'a1'\n        >>> next(a_iterable)\n        'a2'\n        >>> list(s['b'])\n        ['b1', 'b2', 'b3']\n\n    The original iterable will be advanced and its items will be cached until\n    they are used by the child iterables. This may require significant storage.\n\n    By default, attempting to select a bucket to which no items belong  will\n    exhaust the iterable and cache all values.\n    If you specify a *validator* function, selected buckets will instead be\n    checked against it.\n\n        >>> from itertools import count\n        >>> it = count(1, 2)  # Infinite sequence of odd"
+        },
+        {
+          "line": 1258,
+          "function": "spy",
+          "definition_expressions": [
+            "1"
+          ]
+        },
+        {
+          "line": 1329,
+          "function": "interleave_evenly",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 1421,
+          "function": "collapse",
+          "definition_expressions": [
+            "None",
+            "None"
+          ]
+        },
+        {
+          "line": 1481,
+          "function": "side_effect",
+          "definition_expressions": [
+            "None",
+            "None",
+            "None"
+          ]
+        },
+        {
+          "line": 1542,
+          "function": "sliced",
+          "definition_expressions": [
+            "False"
+          ]
+        },
+        {
+          "line": 1579,
+          "function": "split_at",
+          "definition_expressions": [
+            "-1",
+            "False"
+          ]
+        },
+        {
+          "line": 1623,
+          "function": "split_before",
+          "definition_expressions": [
+            "-1"
+          ]
+        },
+        {
+          "line": 1660,
+          "function": "split_after",
+          "definition_expressions": [
+            "-1"
+          ]
+        },
+        {
+          "line": 1700,
+          "function": "split_when",
+          "definition_expressions": [
+            "-1"
+          ]
+        },
+        {
+          "line": 1792,
+          "function": "padded",
+          "definition_expressions": [
+            "None",
+            "None",
+            "False"
+          ]
+        },
+        {
+          "line": 1837,
+          "function": "repeat_each",
+          "definition_expressions": [
+            "2"
+          ]
+        },
+        {
+          "line": 1846,
+          "function": "repeat_last",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 1902,
+          "function": "stagger",
+          "definition_expressions": [
+            "(-1, 0, 1)",
+            "False",
+            "None"
+          ]
+        },
+        {
+          "line": 1930,
+          "function": "zip_offset",
+          "definition_expressions": [
+            "False",
+            "None"
+          ]
+        },
+        {
+          "line": 1969,
+          "function": "sort_together",
+          "definition_expressions": [
+            "(0,)",
+            "None",
+            "False",
+            "False"
+          ]
+        },
+        {
+          "line": 2134,
+          "function": "always_iterable",
+          "definition_expressions": [
+            "(str, bytes)"
+          ]
+        },
+        {
+          "line": 2187,
+          "function": "adjacent",
+          "definition_expressions": [
+            "1"
+          ]
+        },
+        {
+          "line": 2226,
+          "function": "groupby_transform",
+          "definition_expressions": [
+            "None",
+            "None",
+            "None"
+          ]
+        },
+        {
+          "line": 2276,
+          "end_line": 2512,
+          "kind": "ClassDef",
+          "source": "class numeric_range(Sequence):\n    \"\"\"An extension of the built-in ``range()`` function whose arguments can\n    be any orderable numeric type.\n\n    With only *stop* specified, *start* defaults to ``0`` and *step*\n    defaults to ``1``. The output items will match the type of *stop*:\n\n        >>> list(numeric_range(3.5))\n        [0.0, 1.0, 2.0, 3.0]\n\n    With only *start* and *stop* specified, *step* defaults to ``1``, typed\n    to match *stop* - *start*. The output items will match the type of\n    ``start + step``:\n\n        >>> from decimal import Decimal\n        >>> start = Decimal('2.1')\n        >>> stop = Decimal('5.1')\n        >>> list(numeric_range(start, stop))\n        [Decimal('2.1'), Decimal('3.1'), Decimal('4.1')]\n\n    With *start*, *stop*, and *step*  specified the output items will match\n    the type of ``start + step``:\n\n        >>> from fractions import Fraction\n        >>> start = Fraction(1, 2)  # Start at 1/2\n        >>> stop = Fraction(5, 2)  # End at 5/2\n        >>> s"
+        },
+        {
+          "line": 2515,
+          "function": "count_cycle",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 2562,
+          "function": "locate",
+          "definition_expressions": [
+            "bool",
+            "None"
+          ]
+        },
+        {
+          "line": 2686,
+          "end_line": 2729,
+          "kind": "ClassDef",
+          "source": "class islice_extended:\n    \"\"\"An extension of :func:`itertools.islice` that supports negative values\n    for *stop*, *start*, and *step*.\n\n        >>> iterator = iter('abcdefgh')\n        >>> list(islice_extended(iterator, -4, -1))\n        ['e', 'f', 'g']\n\n    Slices with negative values require some caching of *iterable*, but this\n    function takes care to minimize the amount of memory required.\n\n    For example, you can use a negative step with an infinite iterator:\n\n        >>> from itertools import count\n        >>> list(islice_extended(count(), 110, 99, -2))\n        [110, 108, 106, 104, 102, 100]\n\n    You can also use slice notation directly:\n\n        >>> iterator = map(str, count())\n        >>> it = islice_extended(iterator)[10:20:2]\n        >>> list(it)\n        ['10', '12', '14', '16', '18']\n\n    \"\"\"\n\n    def __init__(self, iterable, *args):\n        it = iter(iterable)\n        if args:\n            self._iterator = _islice_helper(it, slice(*args))\n        else:\n            self._"
+        },
+        {
+          "line": 2861,
+          "function": "consecutive_groups",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 2911,
+          "function": "difference",
+          "definition_expressions": [
+            "sub",
+            "None"
+          ]
+        },
+        {
+          "line": 2953,
+          "end_line": 2995,
+          "kind": "ClassDef",
+          "source": "class SequenceView(Sequence):\n    \"\"\"Return a read-only view of the sequence object *target*.\n\n    :class:`SequenceView` objects are analogous to Python's built-in\n    \"dictionary view\" types. They provide a dynamic view of a sequence's items,\n    meaning that when the sequence updates, so does the view.\n\n        >>> seq = ['0', '1', '2']\n        >>> view = SequenceView(seq)\n        >>> view\n        SequenceView(['0', '1', '2'])\n        >>> seq.append('3')\n        >>> view\n        SequenceView(['0', '1', '2', '3'])\n\n    Sequence views support indexing, slicing, and length queries. They act\n    like the underlying sequence, except they don't allow assignment:\n\n        >>> view[1]\n        '1'\n        >>> view[1:-1]\n        ['1', '2']\n        >>> len(view)\n        4\n\n    Sequence views are useful as an alternative to copying, as they don't\n    require (much) extra storage.\n\n    \"\"\"\n\n    def __init__(self, target):\n        if not isinstance(target, Sequence):\n            raise TypeError\n  "
+        },
+        {
+          "line": 2998,
+          "end_line": 3174,
+          "kind": "ClassDef",
+          "source": "class seekable:\n    \"\"\"Wrap an iterator to allow for seeking backward and forward. This\n    progressively caches the items in the source iterable so they can be\n    re-visited.\n\n    Call :meth:`seek` with an index to seek to that position in the source\n    iterable.\n\n    To \"reset\" an iterator, seek to ``0``:\n\n        >>> from itertools import count\n        >>> it = seekable((str(n) for n in count()))\n        >>> next(it), next(it), next(it)\n        ('0', '1', '2')\n        >>> it.seek(0)\n        >>> next(it), next(it), next(it)\n        ('0', '1', '2')\n\n    You can also seek forward:\n\n        >>> it = seekable((str(n) for n in range(20)))\n        >>> it.seek(10)\n        >>> next(it)\n        '10'\n        >>> it.seek(20)  # Seeking past the end of the source isn't a problem\n        >>> list(it)\n        []\n        >>> it.seek(0)  # Resetting works even after hitting the end\n        >>> next(it)\n        '0'\n\n    Call :meth:`relative_seek` to seek relative to the source iterator's\n    curren"
+        },
+        {
+          "line": 3177,
+          "end_line": 3203,
+          "kind": "ClassDef",
+          "source": "class run_length:\n    \"\"\"\n    :func:`run_length.encode` compresses an iterable with run-length encoding.\n    It yields groups of repeated items with the count of how many times they\n    were repeated:\n\n        >>> uncompressed = 'abbcccdddd'\n        >>> list(run_length.encode(uncompressed))\n        [('a', 1), ('b', 2), ('c', 3), ('d', 4)]\n\n    :func:`run_length.decode` decompresses an iterable that was previously\n    compressed with run-length encoding. It yields the items of the\n    decompressed iterable:\n\n        >>> compressed = [('a', 1), ('b', 2), ('c', 3), ('d', 4)]\n        >>> list(run_length.decode(compressed))\n        ['a', 'b', 'b', 'c', 'c', 'c', 'd', 'd', 'd', 'd']\n\n    \"\"\"\n\n    @staticmethod\n    def encode(iterable):\n        return ((k, ilen(g)) for k, g in groupby(iterable))\n\n    @staticmethod\n    def decode(iterable):\n        return chain.from_iterable(starmap(repeat, iterable))"
+        },
+        {
+          "line": 3206,
+          "function": "exactly_n",
+          "definition_expressions": [
+            "bool"
+          ]
+        },
+        {
+          "line": 3237,
+          "function": "circular_shifts",
+          "definition_expressions": [
+            "1"
+          ]
+        },
+        {
+          "line": 3267,
+          "function": "make_decorator",
+          "definition_expressions": [
+            "0"
+          ]
+        },
+        {
+          "line": 3333,
+          "function": "map_reduce",
+          "definition_expressions": [
+            "None",
+            "None"
+          ]
+        },
+        {
+          "line": 3413,
+          "function": "rlocate",
+          "definition_expressions": [
+            "bool",
+            "None"
+          ]
+        },
+        {
+          "line": 3456,
+          "function": "replace",
+          "definition_expressions": [
+            "None",
+            "1"
+          ]
+        },
+        {
+          "line": 3544,
+          "function": "set_partitions",
+          "definition_expressions": [
+            "None",
+            "None",
+            "None"
+          ]
+        },
+        {
+          "line": 3630,
+          "end_line": 3677,
+          "kind": "ClassDef",
+          "source": "class time_limited:\n    \"\"\"\n    Yield items from *iterable* until *limit_seconds* have passed.\n    If the time limit expires before all items have been yielded, the\n    ``timed_out`` parameter will be set to ``True``.\n\n    >>> from time import sleep\n    >>> def generator():\n    ...     yield 1\n    ...     yield 2\n    ...     sleep(0.2)\n    ...     yield 3\n    >>> iterable = time_limited(0.1, generator())\n    >>> list(iterable)\n    [1, 2]\n    >>> iterable.timed_out\n    True\n\n    Note that the time is checked before each item is yielded, and iteration\n    stops if  the time elapsed is greater than *limit_seconds*. If your time\n    limit is 1 second, but it takes 2 seconds to generate the first item from\n    the iterable, the function will run for 2 seconds and not yield anything.\n    As a special case, when *limit_seconds* is zero, the iterator never\n    returns anything.\n\n    \"\"\"\n\n    def __init__(self, limit_seconds, iterable):\n        if limit_seconds < 0:\n            raise ValueError"
+        },
+        {
+          "line": 3680,
+          "function": "only",
+          "definition_expressions": [
+            "None",
+            "None"
+          ]
+        },
+        {
+          "line": 3860,
+          "function": "map_if",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 3982,
+          "function": "sample",
+          "definition_expressions": [
+            "None",
+            "None",
+            "False"
+          ]
+        },
+        {
+          "line": 4066,
+          "function": "is_sorted",
+          "definition_expressions": [
+            "None",
+            "False",
+            "False"
+          ]
+        },
+        {
+          "line": 4098,
+          "end_line": 4099,
+          "kind": "ClassDef",
+          "source": "class AbortThread(BaseException):\n    pass"
+        },
+        {
+          "line": 4102,
+          "end_line": 4232,
+          "kind": "ClassDef",
+          "source": "class callback_iter:\n    \"\"\"Convert a function that uses callbacks to an iterator.\n\n    .. deprecated:: 11.0.0\n       Will be removed in a future major release.\n\n    Let *func* be a function that takes a `callback` keyword argument.\n    For example:\n\n    >>> def func(callback=None):\n    ...     for i, c in [(1, 'a'), (2, 'b'), (3, 'c')]:\n    ...         if callback:\n    ...             callback(i, c)\n    ...     return 4\n\n\n    Use ``with callback_iter(func)`` to get an iterator over the parameters\n    that are delivered to the callback.\n\n    >>> with callback_iter(func) as it:\n    ...     for args, kwargs in it:\n    ...         print(args)\n    (1, 'a')\n    (2, 'b')\n    (3, 'c')\n\n    The function will be called in a background thread. The ``done`` property\n    indicates whether it has completed execution.\n\n    >>> it.done\n    True\n\n    If it completes successfully, its return value will be available\n    in the ``result`` property.\n\n    >>> it.result\n    4\n\n    Notes:\n\n    * If the funct"
+        },
+        {
+          "line": 4275,
+          "function": "all_unique",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 4310,
+          "function": "nth_product",
+          "definition_expressions": [
+            "1"
+          ]
+        },
+        {
+          "line": 4462,
+          "function": "product_index",
+          "definition_expressions": [
+            "1"
+          ]
+        },
+        {
+          "line": 4601,
+          "end_line": 4630,
+          "kind": "ClassDef",
+          "source": "class countable:\n    \"\"\"Wrap *iterable* and keep a count of how many items have been consumed.\n\n    The ``items_seen`` attribute starts at ``0`` and increments as the iterable\n    is consumed:\n\n        >>> iterable = map(str, range(10))\n        >>> it = countable(iterable)\n        >>> it.items_seen\n        0\n        >>> next(it), next(it)\n        ('0', '1')\n        >>> list(it)\n        ['2', '3', '4', '5', '6', '7', '8', '9']\n        >>> it.items_seen\n        10\n    \"\"\"\n\n    def __init__(self, iterable):\n        self._iterator = iter(iterable)\n        self.items_seen = 0\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        item = next(self._iterator)\n        self.items_seen += 1\n        return item"
+        },
+        {
+          "line": 4688,
+          "function": "zip_broadcast",
+          "definition_expressions": [
+            "(str, bytes)",
+            "False"
+          ]
+        },
+        {
+          "line": 4742,
+          "function": "unique_in_window",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 4789,
+          "function": "duplicates_everseen",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 4824,
+          "function": "duplicates_justseen",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 4838,
+          "function": "classify_unique",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 4880,
+          "function": "minmax",
+          "definition_expressions": [
+            "None",
+            "_marker"
+          ]
+        },
+        {
+          "line": 4965,
+          "function": "constrained_batches",
+          "definition_expressions": [
+            "None",
+            "len",
+            "True"
+          ]
+        },
+        {
+          "line": 5017,
+          "function": "gray_product",
+          "definition_expressions": [
+            "1"
+          ]
+        },
+        {
+          "line": 5063,
+          "function": "partial_product",
+          "definition_expressions": [
+            "1"
+          ]
+        },
+        {
+          "line": 5180,
+          "function": "powerset_of_sets",
+          "definition_expressions": [
+            "set"
+          ]
+        },
+        {
+          "line": 5318,
+          "function": "nth_prime",
+          "definition_expressions": [
+            "False"
+          ]
+        },
+        {
+          "line": 5344,
+          "function": "argmin",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 5377,
+          "function": "argmax",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 5444,
+          "function": "extract",
+          "definition_expressions": [
+            "False"
+          ]
+        },
+        {
+          "line": 5476,
+          "end_line": 5519,
+          "kind": "ClassDef",
+          "source": "class serialize:\n    \"\"\"Wrap a non-concurrent iterator with a lock to enforce sequential access.\n\n    Applies a non-reentrant lock around calls to ``__next__``, allowing\n    iterator and generator instances to be shared by multiple consumer\n    threads.\n    \"\"\"\n    __slots__ = ('_iterator', '_lock')\n\n    def __init__(self, iterable):\n        self._iterator = iter(iterable)\n        self._lock = Lock()\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        with self._lock:\n            return next(self._iterator)\n\n    def send(self, value, /):\n        \"\"\"Send a value to a generator.\n\n        Raises AttributeError if not a generator.\n        \"\"\"\n        with self._lock:\n            return self._iterator.send(value)\n\n    def throw(self, *args):\n        \"\"\"Call throw() on a generator.\n\n        Raises AttributeError if not a generator.\n        \"\"\"\n        with self._lock:\n            return self._iterator.throw(*args)\n\n    def close(self):\n        \"\"\"Call close() on a g"
+        },
+        {
+          "line": 5551,
+          "function": "concurrent_tee",
+          "definition_expressions": [
+            "2"
+          ]
+        },
+        {
+          "line": 5574,
+          "end_line": 5598,
+          "kind": "ClassDef",
+          "source": "class _concurrent_tee:\n    __slots__ = ('iterator', 'link', 'lock')\n\n    def __init__(self, iterable):\n        if isinstance(iterable, _concurrent_tee):\n            self.iterator = iterable.iterator\n            self.link = iterable.link\n            self.lock = iterable.lock\n        else:\n            self.iterator = iter(iterable)\n            self.link = [None, None]\n            self.lock = Lock()\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        link = self.link\n        if link[1] is None:\n            with self.lock:\n                if link[1] is None:\n                    link[0] = next(self.iterator)\n                    link[1] = [None, None]\n        value, self.link = link\n        return value"
+        }
+      ]
+    },
+    "more_itertools.recipes": {
+      "sha256": "227cd3fdd5ea569e92f3db25e427d11d5597713daa1ea8f778f60555ea421f0e",
+      "imports": [
+        {
+          "line": 11,
+          "end_line": 11,
+          "source": "import random",
+          "names": [
+            "random"
+          ]
+        },
+        {
+          "line": 13,
+          "end_line": 13,
+          "source": "from bisect import bisect_left, insort",
+          "names": [
+            "bisect_left",
+            "insort"
+          ]
+        },
+        {
+          "line": 14,
+          "end_line": 14,
+          "source": "from collections import deque",
+          "names": [
+            "deque"
+          ]
+        },
+        {
+          "line": 15,
+          "end_line": 15,
+          "source": "from contextlib import suppress",
+          "names": [
+            "suppress"
+          ]
+        },
+        {
+          "line": 16,
+          "end_line": 16,
+          "source": "from dataclasses import dataclass",
+          "names": [
+            "dataclass"
+          ]
+        },
+        {
+          "line": 17,
+          "end_line": 17,
+          "source": "from functools import lru_cache, reduce",
+          "names": [
+            "lru_cache",
+            "reduce"
+          ]
+        },
+        {
+          "line": 18,
+          "end_line": 18,
+          "source": "from heapq import heappush, heappushpop",
+          "names": [
+            "heappush",
+            "heappushpop"
+          ]
+        },
+        {
+          "line": 19,
+          "end_line": 36,
+          "source": "from itertools import accumulate, chain, combinations, compress, count, cycle, filterfalse, groupby, islice, pairwise as itertools_pairwise, product, repeat, starmap, takewhile, tee, zip_longest",
+          "names": [
+            "accumulate",
+            "chain",
+            "combinations",
+            "compress",
+            "count",
+            "cycle",
+            "filterfalse",
+            "groupby",
+            "islice",
+            "pairwise",
+            "product",
+            "repeat",
+            "starmap",
+            "takewhile",
+            "tee",
+            "zip_longest"
+          ]
+        },
+        {
+          "line": 37,
+          "end_line": 37,
+          "source": "from math import prod, comb, isqrt, gcd",
+          "names": [
+            "prod",
+            "comb",
+            "isqrt",
+            "gcd"
+          ]
+        },
+        {
+          "line": 38,
+          "end_line": 38,
+          "source": "from operator import mul, getitem, index as _index, is_, itemgetter, truediv",
+          "names": [
+            "mul",
+            "getitem",
+            "index",
+            "is_",
+            "itemgetter",
+            "truediv"
+          ]
+        },
+        {
+          "line": 39,
+          "end_line": 39,
+          "source": "from random import randrange, sample, choice, shuffle",
+          "names": [
+            "randrange",
+            "sample",
+            "choice",
+            "shuffle"
+          ]
+        },
+        {
+          "line": 40,
+          "end_line": 40,
+          "source": "from sys import hexversion",
+          "names": [
+            "hexversion"
+          ]
+        }
+      ],
+      "initialization_paths": [
+        {
+          "line": 1,
+          "end_line": 9,
+          "kind": "Expr",
+          "source": "'Imported from the recipes section of the itertools documentation.\\n\\nAll functions taken from the recipes section of the itertools library docs\\n[1]_.\\nSome backward-compatible usability improvements have been made.\\n\\n.. [1] http://docs.python.org/library/itertools.html#recipes\\n\\n'"
+        },
+        {
+          "line": 42,
+          "end_line": 99,
+          "kind": "Assign",
+          "source": "__all__ = ['Stats', 'all_equal', 'batched', 'before_and_after', 'consume', 'convolve', 'dotproduct', 'factor', 'first_true', 'flatten', 'grouper', 'is_prime', 'iter_except', 'iter_index', 'loops', 'matmul', 'multinomial', 'ncycles', 'nth', 'nth_combination', 'pad_none', 'padnone', 'pairwise', 'partition', 'polynomial_derivative', 'polynomial_eval', 'polynomial_from_roots', 'powerset', 'prepend', 'quantify', 'random_combination', 'random_combination_with_replacement', 'random_derangement', 'random_permutation', 'random_product', 'repeatfunc', 'reshape', 'roundrobin', 'running_max', 'running_mean', 'running_median', 'running_min', 'running_statistics', 'sieve', 'sliding_window', 'subslices', 'sum_of_squares', 'tabulate', 'tail', 'take', 'totient', 'transpose', 'triplewise', 'unique', 'unique_everseen', 'unique_justseen']"
+        },
+        {
+          "line": 101,
+          "end_line": 101,
+          "kind": "Assign",
+          "source": "_marker = object()"
+        },
+        {
+          "line": 105,
+          "end_line": 110,
+          "kind": "Try",
+          "source": "try:\n    from heapq import heappush_max, heappushpop_max\nexcept ImportError:\n    _max_heap_available = False\nelse:\n    _max_heap_available = True"
+        },
+        {
+          "line": 129,
+          "function": "tabulate",
+          "definition_expressions": [
+            "0"
+          ]
+        },
+        {
+          "line": 163,
+          "function": "consume",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 203,
+          "function": "nth",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 216,
+          "function": "all_equal",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 242,
+          "function": "quantify",
+          "definition_expressions": [
+            "bool"
+          ]
+        },
+        {
+          "line": 268,
+          "end_line": 268,
+          "kind": "Assign",
+          "source": "padnone = pad_none"
+        },
+        {
+          "line": 295,
+          "end_line": 298,
+          "kind": "Try",
+          "source": "try:\n    from math import sumprod as _sumprod\nexcept ImportError:\n    _sumprod = dotproduct"
+        },
+        {
+          "line": 313,
+          "function": "repeatfunc",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 350,
+          "function": "grouper",
+          "definition_expressions": [
+            "'fill'",
+            "None"
+          ]
+        },
+        {
+          "line": 472,
+          "function": "unique_everseen",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 508,
+          "function": "unique_justseen",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 523,
+          "function": "unique",
+          "definition_expressions": [
+            "None",
+            "False"
+          ]
+        },
+        {
+          "line": 543,
+          "function": "iter_except",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 568,
+          "function": "first_true",
+          "definition_expressions": [
+            "None",
+            "None"
+          ]
+        },
+        {
+          "line": 588,
+          "function": "random_product",
+          "definition_expressions": [
+            "1"
+          ]
+        },
+        {
+          "line": 608,
+          "function": "random_permutation",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 865,
+          "function": "iter_index",
+          "definition_expressions": [
+            "0",
+            "None"
+          ]
+        },
+        {
+          "line": 932,
+          "function": "_batched",
+          "definition_expressions": [
+            "False"
+          ]
+        },
+        {
+          "line": 952,
+          "end_line": 960,
+          "kind": "If",
+          "source": "if hexversion >= 51183778:\n    from itertools import batched as itertools_batched\n\n    def batched(iterable, n, *, strict=False):\n        return itertools_batched(iterable, n, strict=strict)\n    batched.__doc__ = _batched.__doc__\nelse:\n    batched = _batched"
+        },
+        {
+          "line": 975,
+          "function": "_is_scalar",
+          "definition_expressions": [
+            "(str, bytes)"
+          ]
+        },
+        {
+          "line": 1070,
+          "end_line": 1070,
+          "kind": "Assign",
+          "source": "_primes_below_211 = tuple(sieve(211))"
+        },
+        {
+          "line": 1184,
+          "end_line": 1196,
+          "kind": "Assign",
+          "source": "_perfect_tests = [(2047, (2,)), (9080191, (31, 73)), (4759123141, (2, 7, 61)), (1122004669633, (2, 13, 23, 1662803)), (2152302898747, (2, 3, 5, 7, 11)), (3474749660383, (2, 3, 5, 7, 11, 13)), (18446744073709551616, (2, 325, 9375, 28178, 450775, 9780504, 1795265022)), (3317044064679887385961981, (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41))]"
+        },
+        {
+          "line": 1200,
+          "function": "_shift_to_odd",
+          "definition_expressions": [
+            "lru_cache"
+          ]
+        },
+        {
+          "line": 1227,
+          "end_line": 1227,
+          "kind": "Assign",
+          "source": "_private_randrange = random.Random().randrange"
+        },
+        {
+          "line": 1388,
+          "function": "running_median",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 1436,
+          "function": "running_mean",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 1485,
+          "function": "running_min",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 1531,
+          "function": "running_max",
+          "definition_expressions": [
+            "None"
+          ]
+        },
+        {
+          "line": 1563,
+          "end_line": 1568,
+          "kind": "ClassDef",
+          "source": "@dataclass(frozen=True, slots=True)\nclass Stats:\n    size: int\n    minimum: float\n    median: float\n    maximum: float\n    mean: float"
+        },
+        {
+          "line": 1571,
+          "function": "running_statistics",
+          "definition_expressions": [
+            "None"
+          ]
+        }
+      ]
+    },
+    "more_itertools.__init__": {
+      "sha256": "e7988a22d707340f59eb4cc01a4a534994fdcfb8420c01f768b42fd5e9caeccc",
+      "imports": [
+        {
+          "line": 3,
+          "end_line": 3,
+          "source": "from .more import *",
+          "names": [
+            "*"
+          ]
+        },
+        {
+          "line": 4,
+          "end_line": 4,
+          "source": "from .recipes import *",
+          "names": [
+            "*"
+          ]
+        }
+      ],
+      "initialization_paths": [
+        {
+          "line": 1,
+          "end_line": 1,
+          "kind": "Expr",
+          "source": "'More routines for operating on iterables, beyond itertools'"
+        },
+        {
+          "line": 6,
+          "end_line": 6,
+          "kind": "Assign",
+          "source": "__version__ = '11.2.1'"
+        }
+      ]
+    }
+  }
+}
