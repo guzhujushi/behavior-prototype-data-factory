@@ -71,7 +71,8 @@
     "UNKNOWN type placeholders pending P1",
     "IMPLEMENTATIONS entry deliberately absent",
     "fixed arity cannot represent all proposed signature modes",
-    "effectful native contract extension needs review"
+    "effectful native contract extension needs review",
+    "Evidence covers CPython 3.12.3 only; the 3.12.* provider declaration is not a cross-patch certification"
   ],
   "evidence_manifest": [
     {

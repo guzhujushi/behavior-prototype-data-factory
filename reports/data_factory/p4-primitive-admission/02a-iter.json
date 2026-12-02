@@ -20,7 +20,8 @@
     ],
     "errors": [
       "TypeError",
-      "user_protocol_exception"
+      "user_protocol_exception",
+      "StopIteration"
     ],
     "effects": [
       "possible_call",
@@ -61,7 +62,7 @@
   },
   "pins": {
     "builtins.iter": {
-      "semantic_digest": "353b9dd3b764fa760f2584f695e90c3e30a5257bcc284bc6815e14d712843681",
+      "semantic_digest": "15fbd19da5f6d3247f6b69b72afd430be8cf24d2924d980d958ff58616c7f410",
       "provider_digest": "6dcc5b99f73384477961ae3027ef76a0ad2f57c573b1c3e60af782d77ffca689",
       "independent_fixture_digest": "309272b8a7668ef2d455f3054f6caed5645268983140194e128c011449541a2b",
       "backend": "cpython-builtin-contract"
@@ -71,7 +72,8 @@
     "UNKNOWN type placeholders pending P1",
     "IMPLEMENTATIONS entry deliberately absent",
     "fixed arity cannot represent all proposed signature modes",
-    "effectful native contract extension needs review"
+    "effectful native contract extension needs review",
+    "Evidence covers CPython 3.12.3 only; the 3.12.* provider declaration is not a cross-patch certification"
   ],
   "evidence_manifest": [
     {

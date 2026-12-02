@@ -1,0 +1,17 @@
+test_chain_user_exception_timing_and_identity (test_p4_primitive_admission.AdmissionEvidence.test_chain_user_exception_timing_and_identity) ... ok
+test_existing_chain_oracle_and_traces (test_p4_primitive_admission.AdmissionEvidence.test_existing_chain_oracle_and_traces) ... ok
+test_finite_plain_value_differential (test_p4_primitive_admission.AdmissionEvidence.test_finite_plain_value_differential) ... ok
+test_islice_lazy_skip_shared_and_validation (test_p4_primitive_admission.AdmissionEvidence.test_islice_lazy_skip_shared_and_validation) ... ok
+test_iter_one_shared_state_and_negative (test_p4_primitive_admission.AdmissionEvidence.test_iter_one_shared_state_and_negative) ... ok
+test_iter_sentinel_equality_laziness_and_exhaustion (test_p4_primitive_admission.AdmissionEvidence.test_iter_sentinel_equality_laziness_and_exhaustion) ... ok
+test_next_one_and_default_independent_contracts (test_p4_primitive_admission.AdmissionEvidence.test_next_one_and_default_independent_contracts) ... ok
+test_no_candidate_is_registered_or_admitted (test_p4_primitive_admission.AdmissionEvidence.test_no_candidate_is_registered_or_admitted) ... ok
+test_other_independent_oracles (test_p4_primitive_admission.AdmissionEvidence.test_other_independent_oracles) ... ok
+test_partial_identity_binding_and_deferred_call (test_p4_primitive_admission.AdmissionEvidence.test_partial_identity_binding_and_deferred_call) ... ok
+test_pending_chain_reaches_lower_only_with_explicit_context (test_p4_primitive_admission.AdmissionEvidence.test_pending_chain_reaches_lower_only_with_explicit_context) ... ok
+test_take_locked_target_and_source_doctests (test_p4_primitive_admission.AdmissionEvidence.test_take_locked_target_and_source_doctests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.624s
+
+OK

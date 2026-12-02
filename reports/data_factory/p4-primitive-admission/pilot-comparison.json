@@ -1,0 +1,1154 @@
+{
+  "flatten:isolated": {
+    "before": [
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:flatten",
+        "message": "no supported exact runtime domain for fn:flatten/sym:list_of_lists"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:flatten/op:10:4",
+        "message": "name_unresolved: name_unresolved: no import/module/builtin binding: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:flatten/op:10:4",
+        "message": "expected {'unknown': True}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "EFFECT.BOUNDARY",
+        "status": "UNKNOWN",
+        "node": "fn:flatten",
+        "message": "shared-effect upper bound could not be established"
+      },
+      {
+        "rule_id": "FUNCTION.LOCAL",
+        "status": "UNKNOWN",
+        "node": "fn:flatten",
+        "message": "local binding, control, type, interface and effect checks"
+      },
+      {
+        "rule_id": "EVIDENCE.INDEPENDENT",
+        "status": "UNKNOWN",
+        "node": null,
+        "message": "external integration and acceptance evidence is not ingested"
+      }
+    ],
+    "after": [
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:flatten",
+        "message": "no supported exact runtime domain for fn:flatten/sym:list_of_lists"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:flatten/op:10:4",
+        "message": "name_unresolved: name_unresolved: no import/module/builtin binding: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:flatten/op:10:4",
+        "message": "expected {'unknown': True}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "EFFECT.BOUNDARY",
+        "status": "UNKNOWN",
+        "node": "fn:flatten",
+        "message": "shared-effect upper bound could not be established"
+      },
+      {
+        "rule_id": "FUNCTION.LOCAL",
+        "status": "UNKNOWN",
+        "node": "fn:flatten",
+        "message": "local binding, control, type, interface and effect checks"
+      },
+      {
+        "rule_id": "EVIDENCE.INDEPENDENT",
+        "status": "UNKNOWN",
+        "node": null,
+        "message": "external integration and acceptance evidence is not ingested"
+      }
+    ],
+    "unchanged": true,
+    "coverage": {
+      "counts": {
+        "E": 0,
+        "P": 0,
+        "A": 0,
+        "H": 0,
+        "U0": 7
+      },
+      "total": 7,
+      "explicit": 0.0,
+      "mapped": 0.0
+    }
+  },
+  "flatten:dependency_imports": {
+    "before": [
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:flatten",
+        "message": "no supported exact runtime domain for fn:flatten/sym:list_of_lists"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:flatten/op:11:4",
+        "message": "external_contract_missing: external_contract_missing or frozen_semantics_unsupported; normal-return category known: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:flatten/op:11:4",
+        "message": "expected {'named': {'id': 'python.Iterator', 'base': {'unknown': True}}}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "EFFECT.BOUNDARY",
+        "status": "UNKNOWN",
+        "node": "fn:flatten",
+        "message": "shared-effect upper bound could not be established"
+      },
+      {
+        "rule_id": "FUNCTION.LOCAL",
+        "status": "UNKNOWN",
+        "node": "fn:flatten",
+        "message": "local binding, control, type, interface and effect checks"
+      },
+      {
+        "rule_id": "EVIDENCE.INDEPENDENT",
+        "status": "UNKNOWN",
+        "node": null,
+        "message": "external integration and acceptance evidence is not ingested"
+      }
+    ],
+    "after": [
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:flatten",
+        "message": "no supported exact runtime domain for fn:flatten/sym:list_of_lists"
+      },
+      {
+        "rule_id": "PRIMITIVE.LOWER",
+        "status": "UNKNOWN",
+        "node": "fn:flatten/op:11:4",
+        "message": "itertools.chain.from_iterable: admission pending; no reviewed semantic expansion"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:flatten/op:11:4",
+        "message": "primitive_admission_pending: pending primitive: itertools.chain.from_iterable: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:flatten/op:11:4",
+        "message": "expected {'named': {'id': 'python.Iterator', 'base': {'unknown': True}}}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "EFFECT.BOUNDARY",
+        "status": "UNKNOWN",
+        "node": "fn:flatten",
+        "message": "shared-effect upper bound could not be established"
+      },
+      {
+        "rule_id": "FUNCTION.LOCAL",
+        "status": "UNKNOWN",
+        "node": "fn:flatten",
+        "message": "local binding, control, type, interface and effect checks"
+      },
+      {
+        "rule_id": "EVIDENCE.INDEPENDENT",
+        "status": "UNKNOWN",
+        "node": null,
+        "message": "external integration and acceptance evidence is not ingested"
+      }
+    ],
+    "unchanged": false,
+    "coverage": {
+      "counts": {
+        "E": 0,
+        "P": 0,
+        "A": 0,
+        "H": 0,
+        "U0": 7
+      },
+      "total": 7,
+      "explicit": 0.0,
+      "mapped": 0.0
+    }
+  },
+  "chunked:isolated": {
+    "before": [
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "no supported exact runtime domain for fn:chunked/sym:iterable"
+      },
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "no supported exact runtime domain for fn:chunked/sym:n"
+      },
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "no supported exact runtime domain for fn:chunked/sym:strict"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/signature-obligation",
+        "message": "frozen_wire_gap: definition-time defaults, omission distinction, or parameter modes need binding support: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:20:4",
+        "message": "frozen_wire_gap: identity/membership operators are absent from frozen OPS: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:20:4",
+        "message": "lt: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:20:4",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:20:4",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:23:4",
+        "message": "external_contract_missing: external_contract_missing or frozen_semantics_unsupported; normal-return category known: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:24:4",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:25:8",
+        "message": "frozen_wire_gap: identity/membership operators are absent from frozen OPS: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:25:8",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:28:8",
+        "message": "binding_protocol_gap: nested FunctionDef requires closure/cell and definition-time binding model: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:34:8",
+        "message": "external_contract_missing: external_contract_missing: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:34:8",
+        "message": "expected {'named': {'id': 'python.Iterator', 'base': {'unknown': True}}}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:36:8",
+        "message": "expected {'named': {'id': 'python.Iterator', 'base': {'unknown': True}}}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "EFFECT.BOUNDARY",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "shared-effect upper bound could not be established"
+      },
+      {
+        "rule_id": "CONTRACT.REQUIRES",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/parameter-binding-contract",
+        "message": "requires independent review or evidence"
+      },
+      {
+        "rule_id": "FUNCTION.LOCAL",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "local binding, control, type, interface and effect checks"
+      },
+      {
+        "rule_id": "EVIDENCE.INDEPENDENT",
+        "status": "UNKNOWN",
+        "node": null,
+        "message": "external integration and acceptance evidence is not ingested"
+      }
+    ],
+    "after": [
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "no supported exact runtime domain for fn:chunked/sym:iterable"
+      },
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "no supported exact runtime domain for fn:chunked/sym:n"
+      },
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "no supported exact runtime domain for fn:chunked/sym:strict"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/signature-obligation",
+        "message": "frozen_wire_gap: definition-time defaults, omission distinction, or parameter modes need binding support: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:20:4",
+        "message": "frozen_wire_gap: identity/membership operators are absent from frozen OPS: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:20:4",
+        "message": "lt: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:20:4",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:20:4",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:23:4",
+        "message": "external_contract_missing: external_contract_missing or frozen_semantics_unsupported; normal-return category known: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:24:4",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:25:8",
+        "message": "frozen_wire_gap: identity/membership operators are absent from frozen OPS: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:25:8",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:28:8",
+        "message": "binding_protocol_gap: nested FunctionDef requires closure/cell and definition-time binding model: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:34:8",
+        "message": "external_contract_missing: external_contract_missing: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:34:8",
+        "message": "expected {'named': {'id': 'python.Iterator', 'base': {'unknown': True}}}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:36:8",
+        "message": "expected {'named': {'id': 'python.Iterator', 'base': {'unknown': True}}}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "EFFECT.BOUNDARY",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "shared-effect upper bound could not be established"
+      },
+      {
+        "rule_id": "CONTRACT.REQUIRES",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/parameter-binding-contract",
+        "message": "requires independent review or evidence"
+      },
+      {
+        "rule_id": "FUNCTION.LOCAL",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "local binding, control, type, interface and effect checks"
+      },
+      {
+        "rule_id": "EVIDENCE.INDEPENDENT",
+        "status": "UNKNOWN",
+        "node": null,
+        "message": "external integration and acceptance evidence is not ingested"
+      }
+    ],
+    "unchanged": true,
+    "coverage": {
+      "counts": {
+        "E": 0,
+        "P": 0,
+        "A": 0,
+        "H": 0,
+        "U0": 56
+      },
+      "total": 56,
+      "explicit": 0.0,
+      "mapped": 0.0
+    }
+  },
+  "chunked:dependency_imports": {
+    "before": [
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "no supported exact runtime domain for fn:chunked/sym:iterable"
+      },
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "no supported exact runtime domain for fn:chunked/sym:n"
+      },
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "no supported exact runtime domain for fn:chunked/sym:strict"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/context-obligation",
+        "message": "environment_or_type_information_missing: unreviewed module initialization/import bindings: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/signature-obligation",
+        "message": "frozen_wire_gap: definition-time defaults, omission distinction, or parameter modes need binding support: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:22:4",
+        "message": "frozen_wire_gap: identity/membership operators are absent from frozen OPS: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:22:4",
+        "message": "lt: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:22:4",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:22:4",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:23:8",
+        "message": "exception constructor binding is not established: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:25:4",
+        "message": "name_unresolved: environment_missing: source prelude or imported-object writes unresolved: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:26:4",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:27:8",
+        "message": "frozen_wire_gap: identity/membership operators are absent from frozen OPS: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:27:8",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:28:12",
+        "message": "exception constructor binding is not established: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:30:8",
+        "message": "binding_protocol_gap: nested FunctionDef requires closure/cell and definition-time binding model: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:36:8",
+        "message": "external_contract_missing: external_contract_missing: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:36:8",
+        "message": "expected {'unknown': True}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:38:8",
+        "message": "expected {'unknown': True}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "EFFECT.BOUNDARY",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "shared-effect upper bound could not be established"
+      },
+      {
+        "rule_id": "CONTRACT.REQUIRES",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/context-contract",
+        "message": "requires independent review or evidence"
+      },
+      {
+        "rule_id": "CONTRACT.REQUIRES",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/parameter-binding-contract",
+        "message": "requires independent review or evidence"
+      },
+      {
+        "rule_id": "FUNCTION.LOCAL",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "local binding, control, type, interface and effect checks"
+      },
+      {
+        "rule_id": "EVIDENCE.INDEPENDENT",
+        "status": "UNKNOWN",
+        "node": null,
+        "message": "external integration and acceptance evidence is not ingested"
+      }
+    ],
+    "after": [
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "no supported exact runtime domain for fn:chunked/sym:iterable"
+      },
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "no supported exact runtime domain for fn:chunked/sym:n"
+      },
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "no supported exact runtime domain for fn:chunked/sym:strict"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/context-obligation",
+        "message": "environment_or_type_information_missing: unreviewed module initialization/import bindings: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/signature-obligation",
+        "message": "frozen_wire_gap: definition-time defaults, omission distinction, or parameter modes need binding support: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:22:4",
+        "message": "frozen_wire_gap: identity/membership operators are absent from frozen OPS: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:22:4",
+        "message": "lt: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:22:4",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:22:4",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:23:8",
+        "message": "exception constructor binding is not established: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:25:4",
+        "message": "name_unresolved: environment_missing: source prelude or imported-object writes unresolved: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:26:4",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:27:8",
+        "message": "frozen_wire_gap: identity/membership operators are absent from frozen OPS: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:27:8",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:28:12",
+        "message": "exception constructor binding is not established: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:30:8",
+        "message": "binding_protocol_gap: nested FunctionDef requires closure/cell and definition-time binding model: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:36:8",
+        "message": "external_contract_missing: external_contract_missing: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:36:8",
+        "message": "expected {'unknown': True}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/op:38:8",
+        "message": "expected {'unknown': True}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "EFFECT.BOUNDARY",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "shared-effect upper bound could not be established"
+      },
+      {
+        "rule_id": "CONTRACT.REQUIRES",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/context-contract",
+        "message": "requires independent review or evidence"
+      },
+      {
+        "rule_id": "CONTRACT.REQUIRES",
+        "status": "UNKNOWN",
+        "node": "fn:chunked/parameter-binding-contract",
+        "message": "requires independent review or evidence"
+      },
+      {
+        "rule_id": "FUNCTION.LOCAL",
+        "status": "UNKNOWN",
+        "node": "fn:chunked",
+        "message": "local binding, control, type, interface and effect checks"
+      },
+      {
+        "rule_id": "EVIDENCE.INDEPENDENT",
+        "status": "UNKNOWN",
+        "node": null,
+        "message": "external integration and acceptance evidence is not ingested"
+      }
+    ],
+    "unchanged": true,
+    "coverage": {
+      "counts": {
+        "E": 0,
+        "P": 0,
+        "A": 0,
+        "H": 0,
+        "U0": 56
+      },
+      "total": 56,
+      "explicit": 0.0,
+      "mapped": 0.0
+    }
+  },
+  "first:isolated": {
+    "before": [
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:first",
+        "message": "no supported exact runtime domain for fn:first/sym:iterable"
+      },
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:first",
+        "message": "no supported exact runtime domain for fn:first/sym:default"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/context-obligation",
+        "message": "environment_or_type_information_missing: definition-time evaluation/environment is not established: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/signature-obligation",
+        "message": "frozen_wire_gap: definition-time defaults, omission distinction, or parameter modes need binding support: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:18:4",
+        "message": "iteration outside homogeneous exact-int sequence: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:19:8",
+        "message": "expected {'unknown': True}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:20:4",
+        "message": "frozen_wire_gap: identity/membership operators are absent from frozen OPS: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:20:4",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:21:8",
+        "message": "exception constructor binding is not established: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:25:4",
+        "message": "expected {'unknown': True}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "EFFECT.BOUNDARY",
+        "status": "UNKNOWN",
+        "node": "fn:first",
+        "message": "shared-effect upper bound could not be established"
+      },
+      {
+        "rule_id": "CONTRACT.REQUIRES",
+        "status": "UNKNOWN",
+        "node": "fn:first/context-contract",
+        "message": "requires independent review or evidence"
+      },
+      {
+        "rule_id": "CONTRACT.REQUIRES",
+        "status": "UNKNOWN",
+        "node": "fn:first/parameter-binding-contract",
+        "message": "requires independent review or evidence"
+      },
+      {
+        "rule_id": "FUNCTION.LOCAL",
+        "status": "UNKNOWN",
+        "node": "fn:first",
+        "message": "local binding, control, type, interface and effect checks"
+      },
+      {
+        "rule_id": "EVIDENCE.INDEPENDENT",
+        "status": "UNKNOWN",
+        "node": null,
+        "message": "external integration and acceptance evidence is not ingested"
+      }
+    ],
+    "after": [
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:first",
+        "message": "no supported exact runtime domain for fn:first/sym:iterable"
+      },
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:first",
+        "message": "no supported exact runtime domain for fn:first/sym:default"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/context-obligation",
+        "message": "environment_or_type_information_missing: definition-time evaluation/environment is not established: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/signature-obligation",
+        "message": "frozen_wire_gap: definition-time defaults, omission distinction, or parameter modes need binding support: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:18:4",
+        "message": "iteration outside homogeneous exact-int sequence: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:19:8",
+        "message": "expected {'unknown': True}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:20:4",
+        "message": "frozen_wire_gap: identity/membership operators are absent from frozen OPS: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:20:4",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:21:8",
+        "message": "exception constructor binding is not established: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:25:4",
+        "message": "expected {'unknown': True}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "EFFECT.BOUNDARY",
+        "status": "UNKNOWN",
+        "node": "fn:first",
+        "message": "shared-effect upper bound could not be established"
+      },
+      {
+        "rule_id": "CONTRACT.REQUIRES",
+        "status": "UNKNOWN",
+        "node": "fn:first/context-contract",
+        "message": "requires independent review or evidence"
+      },
+      {
+        "rule_id": "CONTRACT.REQUIRES",
+        "status": "UNKNOWN",
+        "node": "fn:first/parameter-binding-contract",
+        "message": "requires independent review or evidence"
+      },
+      {
+        "rule_id": "FUNCTION.LOCAL",
+        "status": "UNKNOWN",
+        "node": "fn:first",
+        "message": "local binding, control, type, interface and effect checks"
+      },
+      {
+        "rule_id": "EVIDENCE.INDEPENDENT",
+        "status": "UNKNOWN",
+        "node": null,
+        "message": "external integration and acceptance evidence is not ingested"
+      }
+    ],
+    "unchanged": true,
+    "coverage": {
+      "counts": {
+        "E": 0,
+        "P": 0,
+        "A": 0,
+        "H": 0,
+        "U0": 16
+      },
+      "total": 16,
+      "explicit": 0.0,
+      "mapped": 0.0
+    }
+  },
+  "first:dependency_imports": {
+    "before": [
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:first",
+        "message": "no supported exact runtime domain for fn:first/sym:iterable"
+      },
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:first",
+        "message": "no supported exact runtime domain for fn:first/sym:default"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/context-obligation",
+        "message": "environment_or_type_information_missing: unreviewed module initialization/import bindings: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/signature-obligation",
+        "message": "frozen_wire_gap: definition-time defaults, omission distinction, or parameter modes need binding support: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:19:4",
+        "message": "iteration outside homogeneous exact-int sequence: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:20:8",
+        "message": "expected {'unknown': True}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:21:4",
+        "message": "frozen_wire_gap: identity/membership operators are absent from frozen OPS: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:21:4",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:22:8",
+        "message": "exception constructor binding is not established: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:26:4",
+        "message": "expected {'unknown': True}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "EFFECT.BOUNDARY",
+        "status": "UNKNOWN",
+        "node": "fn:first",
+        "message": "shared-effect upper bound could not be established"
+      },
+      {
+        "rule_id": "CONTRACT.REQUIRES",
+        "status": "UNKNOWN",
+        "node": "fn:first/context-contract",
+        "message": "requires independent review or evidence"
+      },
+      {
+        "rule_id": "CONTRACT.REQUIRES",
+        "status": "UNKNOWN",
+        "node": "fn:first/parameter-binding-contract",
+        "message": "requires independent review or evidence"
+      },
+      {
+        "rule_id": "FUNCTION.LOCAL",
+        "status": "UNKNOWN",
+        "node": "fn:first",
+        "message": "local binding, control, type, interface and effect checks"
+      },
+      {
+        "rule_id": "EVIDENCE.INDEPENDENT",
+        "status": "UNKNOWN",
+        "node": null,
+        "message": "external integration and acceptance evidence is not ingested"
+      }
+    ],
+    "after": [
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:first",
+        "message": "no supported exact runtime domain for fn:first/sym:iterable"
+      },
+      {
+        "rule_id": "TYPE.INPUT",
+        "status": "UNKNOWN",
+        "node": "fn:first",
+        "message": "no supported exact runtime domain for fn:first/sym:default"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/context-obligation",
+        "message": "environment_or_type_information_missing: unreviewed module initialization/import bindings: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/signature-obligation",
+        "message": "frozen_wire_gap: definition-time defaults, omission distinction, or parameter modes need binding support: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:19:4",
+        "message": "iteration outside homogeneous exact-int sequence: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:20:8",
+        "message": "expected {'unknown': True}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:21:4",
+        "message": "frozen_wire_gap: identity/membership operators are absent from frozen OPS: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:21:4",
+        "message": "truth test: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "PY.DYNAMIC",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:22:8",
+        "message": "exception constructor binding is not established: dynamic protocol may call, raise or affect shared state"
+      },
+      {
+        "rule_id": "TYPE.RETURN",
+        "status": "UNKNOWN",
+        "node": "fn:first/op:26:4",
+        "message": "expected {'unknown': True}, observed {'unknown': True}"
+      },
+      {
+        "rule_id": "EFFECT.BOUNDARY",
+        "status": "UNKNOWN",
+        "node": "fn:first",
+        "message": "shared-effect upper bound could not be established"
+      },
+      {
+        "rule_id": "CONTRACT.REQUIRES",
+        "status": "UNKNOWN",
+        "node": "fn:first/context-contract",
+        "message": "requires independent review or evidence"
+      },
+      {
+        "rule_id": "CONTRACT.REQUIRES",
+        "status": "UNKNOWN",
+        "node": "fn:first/parameter-binding-contract",
+        "message": "requires independent review or evidence"
+      },
+      {
+        "rule_id": "FUNCTION.LOCAL",
+        "status": "UNKNOWN",
+        "node": "fn:first",
+        "message": "local binding, control, type, interface and effect checks"
+      },
+      {
+        "rule_id": "EVIDENCE.INDEPENDENT",
+        "status": "UNKNOWN",
+        "node": null,
+        "message": "external integration and acceptance evidence is not ingested"
+      }
+    ],
+    "unchanged": true,
+    "coverage": {
+      "counts": {
+        "E": 0,
+        "P": 0,
+        "A": 0,
+        "H": 0,
+        "U0": 16
+      },
+      "total": 16,
+      "explicit": 0.0,
+      "mapped": 0.0
+    }
+  }
+}

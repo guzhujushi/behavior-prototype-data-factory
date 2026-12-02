@@ -26,20 +26,14 @@
 
 [catalog/provider/pins 提案](05-islice.json) 保留字段形状；类型 UNKNOWN 是占位，IMPLEMENTATIONS 不存在，当前原型不加载本提案。变长接口须独立修订，不冒充当前合法绑定。ir_equivalence=NOT_RUN；有限观察不能填补 IR 等价缺口。
 
-## 分级证据及缺口
+## 独立证据与缺口
 
-- 上游逐字示例：已核对 CPython v3.12.3 对应章节，详见下节；不存在直接 doctest 的形态明确记录为 MISSING。
-- 正反 Oracle：PARTIAL：有固定契约测试，独立可执行 Oracle 与机械变异结果已补在下节。
-- 状态轨迹/有限差分：PARTIAL：固定共享/惰性/耗尽用例，固定状态轨迹与纯值有限差分见下节；动态协议全称等价未证明。
+独立 Oracle 5/5；构造取迭代器、跳过/选中元素的固定协议轨迹、共享输入推进、耗尽、step=0 拒绝及普通列表切片有限差分。 常规与 -O 均通过。
 
-证据只能证明这些固定输入；不能证明跨实现、并发、重入、全部用户协议或 IR 等价。no universal Python dynamic-protocol proof。当前材料尚非完整可准入卷。
+CPython itertools.rst:493-497 的四条例子是注释形状，不是 doctest；期望按原文字符序列固定。
 
-## 本分支补齐的独立证据
+[独立 Oracle](other_oracle.py)、[常规结果](other-oracle.json)、[-O 结果](other-oracle-opt.json)。每个形态单独记录，不继承别卷批准。
 
-[独立 Oracle](other_oracle.py) 和 [常规结果](other-oracle.json) / [-O 结果](other-oracle-opt.json) 为每种绑定形态分别记录正例与机械错误期望，逐条区分；不是候选准入。首卷使用现有 chain Oracle，不重复收集。
+[测试](../../../tests/test_p4_primitive_admission.py)；[上游逐字片段及摘要](upstream-excerpts.json)。示例证明固定值，机械反例证明对这些错误期望的区分，状态轨迹/有限差分证明所列输入的公开行为；均不能证明全称动态协议、IR 等价或准入。
 
-[上游逐字片段及摘要](upstream-excerpts.json) 来自 CPython v3.12.3 tag。partial 的 basetwo('10010') → 18 是逐字 doctest；islice 四个示例是注释，不冒称 doctest；iter 两形态与 next 两形态对应章节是契约文字，不伪造直接 doctest。take 的两个原始 doctest 在锁定真实目标执行通过，提交号及切片摘要均核对。
-
-[单元测试](../../../tests/test_p4_primitive_admission.py) 另含有限纯值差分（list 索引/切片、整数运算参考）与共享状态、耗尽、消费时点测试。共享状态观察不是 P2 对象身份模型的批准，固定差分不是全等证明。take 真实目标已执行，不再是 NOT_RUN；islice 准入依赖仍未解除。
-
-上游无直接 doctest处按 MISSING 记录。ir_equivalence 仍 NOT_RUN，当前机制不足，不宣称首卷已满足全部验收。
+剩余：构造参数多重错误的优先顺序、任意 __index__/迭代协议异常矩阵未覆盖；不能将 chain 契约直接复用到跳过规则。 ir_equivalence=NOT_RUN；no universal Python dynamic-protocol proof。
