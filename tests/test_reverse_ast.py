@@ -38,8 +38,9 @@ class ReverseASTTests(unittest.TestCase):
         self.assertIsNone(signature[2]['default']['literal'])
         self.assertEqual(signature[0]['default']['state'], 'UNKNOWN')
         self.assertIn('definition-time', signature[0]['default']['evaluation'])
-        self.assertNotIn('signature', bundle['bcs']['functions']['fn:f'])
-        self.assertTrue(any(row['op'] == 'unsupported' and 'defaults' in row['reason'] for row in bundle['bir']['fn:f']))
+        self.assertIn('signature', bundle['bcs']['functions']['fn:f'])
+        self.assertFalse(any('signature-obligation' in row['id'] for row in bundle['bir']['fn:f']))
+        self.assertEqual(bundle['bcs']['functions']['fn:f']['signature']['definition']['environment'],'UNKNOWN')
         shape(bundle)
         plan = analyze_slices(source)
         self.assertEqual(plan['status'], 'sliced')
@@ -97,8 +98,9 @@ class ReverseASTTests(unittest.TestCase):
 
     def test_nested_function_has_explicit_closure_reason(self):
         bundle, _, diagnostic = translate('def f(x=False):\n def inner(): return x\n return inner()')
-        self.assertTrue(any(row['op'] == 'unsupported' and 'closure' in row['reason'] for row in bundle['bir']['fn:f']))
-        self.assertTrue(any('FunctionDef' in row['syntax'] for row in diagnostic['unknowns']))
+        self.assertTrue(any(row['op']=='define_function' for row in bundle['bir']['fn:f']))
+        self.assertTrue(any('closure' in f for f in bundle['bcs']['functions'].values()))
+        self.assertEqual(validate(bundle)['gates']['enter_behavior'],'UNKNOWN')
 
     def test_types_are_evidence_based_not_default_constraints(self):
         bundle, _, _ = translate('def f(x=False):\n y = 2 + 3\n return y\ndef g(): return [1, 2]\ndef h(x): return x == x')

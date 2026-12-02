@@ -13,6 +13,7 @@ from .inventory import OP_NAMES, Translate, span, translate_source
 from .profile import UNKNOWN
 from .reverse_profile import PythonReverseProfile, ReturnInference
 from .shape import VERSION, shape
+from .binding_state import signature_rows  # Preload before fixture I/O audits.
 
 
 def _position(node):
@@ -20,9 +21,35 @@ def _position(node):
 
 
 class SemanticTranslate(Translate):
-    def __init__(self, node, table, filename, profile, spec):
+    def __init__(self, node, table, filename, profile, spec, *, fid=None, parent=None):
         super().__init__(node, table, filename)
+        if fid is not None:
+            old=self.fid
+            self.fid=fid
+            self.symbol_ids={k:v.replace(old,fid,1) for k,v in self.symbol_ids.items()}
+            self.spans={k.replace(old,fid,1):v for k,v in self.spans.items()}
+            def remap(value):
+                if isinstance(value,str): return value.replace(old,fid,1) if value.startswith(old) else value
+                if isinstance(value,dict): return {remap(k):remap(v) for k,v in value.items()}
+                if isinstance(value,list): return [remap(v) for v in value]
+                return value
+            spec=remap(spec)
+        self.parent=parent
         self.spec = deepcopy(spec)
+        if parent is not None:
+            captures=[]
+            for symbol in table.get_symbols():
+                if symbol.is_free():
+                    outer=parent.symbol_ids.get(symbol.get_name())
+                    if outer is None: continue
+                    local=self.fid+'/free:'+symbol.get_name()
+                    self.symbol_ids[symbol.get_name()]=local
+                    self.spec['symbols'][local]={'name':symbol.get_name(),'type':UNKNOWN}
+                    captures.append({'local':local,'outer':outer})
+            self.spec['closure']={'parent':parent.fid,'captures':captures,
+                'nonlocals':[self.symbol_ids[x.get_name()] for x in table.get_symbols() if x.is_nonlocal() and x.get_name() in self.symbol_ids]}
+        self.nested={}
+
         for parameter in self.params:
             self.spec['symbols'][self.symbol_ids[parameter.arg]]['type']=profile.annotation_type(parameter.annotation)
         self.inference = ReturnInference(node, table, profile)
@@ -55,6 +82,11 @@ class SemanticTranslate(Translate):
             elif info.get('primitive'):
                 args = [self.expr(node.func.value)] if info.get('receiver_argument') else [self.expr(x) for x in node.args]
                 value = {'expr': 'call', 'primitive': info['primitive'], 'args': args}
+            elif str(info.get('target','')).startswith('local:') and isinstance(node.func,ast.Name) and node.func.id in self.symbol_ids and not any(isinstance(a,ast.Starred) for a in node.args) and all(k.arg is not None for k in node.keywords):
+                value={'expr':'invoke','callee':{'ref':self.symbol_ids[node.func.id]},
+                       'args':[self.expr(a) for a in node.args],
+                       'keywords':[{'name':k.arg,'value':self.expr(k.value)} for k in node.keywords]}
+                info.update(state='CALL_PARTIALLY_MODELED',reason='lexical composition; binding and captured environment checked separately',binding_protocol='P2',argument_binding='UNKNOWN')
             else:
                 return self.unknown(node, info['reason'], 'external_contract_missing' if info['target'] else 'name_unresolved')
             self.emitted_calls.add(node)
@@ -125,6 +157,9 @@ class SemanticTranslate(Translate):
                 self.mapped.update((node, node.value))
                 self.trace(node, 'PY.DOCSTRING: metadata retained in BCS.description')
                 continue
+            if isinstance(node,ast.Nonlocal):
+                self.mapped.add(node)
+                continue
             if isinstance(node, ast.Pass):
                 self.mapped.add(node)
                 self.trace(node, 'PY.PASS: no runtime operation')
@@ -132,7 +167,23 @@ class SemanticTranslate(Translate):
             self.spans[iid] = span(node, self.filename)
             self.mapped.add(node)
             row = {'id': iid}
-            if isinstance(node, ast.Return):
+            if isinstance(node,ast.FunctionDef) and not node.decorator_list and not getattr(node,'type_params',[]):
+                child_table=next((t for t in self.table.get_children() if t.get_name()==node.name and t.get_lineno()==node.lineno),None)
+                if child_table is not None and node.name in self.symbol_ids:
+                    legacy=Translate(node,child_table,self.filename)
+                    child_spec,_=legacy.translate()
+                    child=SemanticTranslate(node,child_table,self.filename,self.inference.profile,child_spec,
+                        fid=self.fid+'/function:'+node.name+':'+str(node.lineno),parent=self)
+                    child_spec,child_body=child.translate()
+                    self.inference.profile.nested[child.fid]=(child_spec,child_body,child)
+                    self.nested[node.name]=child.fid
+                    self.spans.update(child.spans)
+                    self.mapped.update(child.mapped)
+                    row.update(op='define_function',target=self.symbol_ids[node.name],function=child.fid)
+                else:
+                    self.unknown(node,'lexical child table is unavailable','binding_protocol_gap')
+                    row.update(op='unsupported',reason='lexical child table is unavailable')
+            elif isinstance(node, ast.Return):
                 row.update(op='return', value=self.expr(node.value))
             elif isinstance(node, ast.Assign) and all(isinstance(x, ast.Name) and x.id in self.symbol_ids for x in node.targets):
                 value = self.expr(node.value)
@@ -273,19 +324,19 @@ class SemanticTranslate(Translate):
         # including a generator's final value. Invocation category is separately
         # retained in return_info and must not be compared to an internal None.
         self.spec['returns'] = self.return_info['body_return_type']
+        from .binding_state import signature_rows
+        signature=signature_rows(self.node,self.symbol_ids,self.parent.fid if self.parent else 'scope:module')
+        needs_signature=bool(self.parent or self.node.args.defaults or self.node.args.posonlyargs or self.node.args.kwonlyargs or self.node.args.vararg or self.node.args.kwarg or any(t.get_type()=='function' for t in self.table.get_children()))
+        if needs_signature: self.spec['signature']=signature
+        for row in self.defaults:
+            if 'default' not in row: continue
+            oid=row['parameter']+'/default'
+            descriptor=signature['objects'][oid]
+            row['default'].update(object_reference=oid,state='LITERAL_DESCRIPTOR' if descriptor['status']=='literal' else 'UNKNOWN',
+                reason='definition-instance literal descriptor; no static runtime identity' if descriptor['status']=='literal' else 'definition environment/default identity remains unresolved')
+        self.spec['params']=[row['parameter'] for row in signature['parameters']]
         body = self.suite(self.node.body)
         args = self.node.args
-        if args.defaults or args.posonlyargs or args.kwonlyargs or args.vararg or args.kwarg:
-            identity = self.fid + '/signature-obligation'
-            body.insert(0, {'id': identity, 'op': 'unsupported', 'reason': 'frozen_wire_gap: definition-time defaults, omission distinction, or parameter modes need binding support'})
-            self.spans[identity] = span(self.node, self.filename)
-            # A binding obligation is also an interface requirement, protected
-            # by the existing guarded-patch contract checks. Deleting a BIR
-            # placeholder must not erase unresolved default/omission semantics.
-            contract_id = self.fid + '/parameter-binding-contract'
-            self.spec.setdefault('contracts', []).append({'id': contract_id, 'phase': 'requires',
-                'text': 'Unresolved Python definition-time defaults and parameter binding: ' + ast.unparse(self.node.args)})
-            self.spans[contract_id] = span(self.node, self.filename)
         contexts=list(getattr(self.inference.profile,'environment_obligations',[]))
         annotations=[p.annotation for p in self.params]+[self.node.returns]
         if any(a is not None and self.inference.profile.annotation_type(a)==UNKNOWN for a in annotations):
@@ -386,6 +437,7 @@ def elaborate_reverse(source, filename='<source>', *, parameter_types=None):
     table = symtable.symtable(source, filename, 'exec')
     profile = PythonReverseProfile(source, tree, filename)
     profile.module_table = table
+    profile.nested = {}
     profile.parameter_types = parameter_types or {}
     profile.environment_obligations = profile.prelude_obligations()
     tables = {(t.get_name(), t.get_lineno()): t for t in table.get_children()}
@@ -410,6 +462,14 @@ def elaborate_reverse(source, filename='<source>', *, parameter_types=None):
         returns[fid], signatures[fid] = unit.return_info, unit.defaults
         obligations.extend(dict(item, function=fid) for item in unit.obligations)
         traces.extend(dict(item, function=fid) for item in unit.traces)
+    for fid,(spec,body,unit) in profile.nested.items():
+        bundle['bcs']['functions'][fid]=spec
+        bundle['bir'][fid]=body
+        bundle['source_map'].update(unit.spans)
+        calls.extend(dict(info,owner_function=fid) for info in unit.inference.calls.values())
+        returns[fid],signatures[fid]=unit.return_info,unit.defaults
+        obligations.extend(dict(item,function=fid) for item in unit.obligations)
+        traces.extend(dict(item,function=fid) for item in unit.traces)
     # Legacy statement IDs removed during metadata/no-op elaboration are not
     # identities of canonical operations. Original spans remain in the trace.
     used = set(bundle['bcs']['functions'])

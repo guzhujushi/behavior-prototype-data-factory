@@ -48,7 +48,7 @@ def digest(value):
 # Fingerprint the code loaded by this interpreter, before any fixture I/O audit
 # is installed. Validation never re-opens files or executes input/provider code.
 _IMPLEMENTATION_FILES=('validator.py','profile.py','resolve.py','shape.py','lowering.py',
-                       'primitive_semantics.py','kernel_control.py','input_domain.py','inventory.py','primitive.py','providers.py','elaborate.py')
+                       'binding_state.py','primitive_semantics.py','kernel_control.py','input_domain.py','inventory.py','primitive.py','providers.py','elaborate.py')
 SEMANTIC_IMPLEMENTATION=digest({name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
                                 for name in _IMPLEMENTATION_FILES})
 
@@ -101,6 +101,10 @@ class FunctionCheck:
         self.effects = set()
         self.scalar_types = SCALARS
         self.exception_regions = []
+        self.function_index = {}
+        self.function_bodies = {}
+        self.call_depth = 0
+        self.closure_locations = {}
         self.return_frames = []
         self.completion_scopes = []
         self.raise_events = []
@@ -146,6 +150,72 @@ class FunctionCheck:
             return value
         if "unsupported" in expr:
             return self.unknown_protocol(report, expr["unsupported"])
+        if expr.get('expr')=='invoke':
+            callee=self.expression(expr['callee'],state,report,site+'/callee',repeated)
+            arguments=[self.expression(a,state,report,site+'/arg:'+str(i),repeated) for i,a in enumerate(expr['args'])]
+            keywords={k['name']:self.expression(k['value'],state,report,site+'/kw:'+k['name'],repeated) for k in expr['keywords']}
+            target=self.closure_locations.get(next(iter(callee.locations))) if len(callee.locations)==1 else None
+            if not self.semantic_kernel or target not in self.function_index or self.call_depth>=4:
+                report('PY.BIND','UNKNOWN','callable instance/signature or bounded call context is not established')
+                return self.unknown_protocol(report,'composition effects and captured state need evidence')
+            from .binding_state import bind, literal_kind
+            spec=self.function_index[target]
+            defaults={oid:Value(literal_kind(o['expression']),frozenset({'unknown:default:'+oid})) for oid,o in spec['signature']['objects'].items()}
+            try:
+                bindings,sources=bind(spec,arguments,keywords,defaults)
+            except TypeError as error:
+                report('PY.BIND','FAIL',str(error))
+                self.note_error('TypeError',state)
+                return Value()
+            report('PY.BIND','PASS','lexical call arguments bind to declared parameters')
+            self.bindings[site]={'function':target,'parameters':{k:{'type':v.type if isinstance(v,Value) else UNKNOWN,'source':sources[k]} for k,v in bindings.items()},'definition_state':'native-lexical-instance'}
+            if spec['kind']!='sync':
+                return self.unknown_protocol(report,'generator/async invocation lifecycle requires P1')
+            child=FunctionCheck(target,spec,self.report,self.env,self.assume_annotations,self.resources,self.allowed_writes,
+                semantic_kernel=True)
+            child.function_index=self.function_index;child.function_bodies=self.function_bodies
+            child.call_depth=self.call_depth+1
+            child_state={k:v if isinstance(v,Value) else Value() for k,v in bindings.items()}
+            for capture in spec.get('closure',{}).get('captures',[]):
+                child_state[capture['local']]=state.get(capture['outer'],Value())
+            for sid,value in child_state.items():
+                if sid in spec['params'] and spec['symbols'][sid]['type']!=UNKNOWN:
+                    report('TYPE.CALL',compatible(value.type,spec['symbols'][sid]['type']),'actual binding versus declared parameter domain')
+            child.return_frames=[[]]
+            # A source allocation site may run in several activations. Do not
+            # turn that shared source ID into a MUST_ALIAS claim across calls.
+            after=child.flow(self.function_bodies[target],child_state,repeated=True)
+            completions=child.return_frames[0]
+            values=[];exits=[]
+            for event in completions:
+                if event['kind']=='return':
+                    report('TYPE.RETURN',compatible(event['value'].type,spec['returns']),'nested invocation terminal value')
+                    values.append(event['value']);exits.append(event['state'])
+                else:
+                    child.unknown_protocol(report,'unmodeled nested completion')
+            if after is not None:
+                report('FLOW.FALLTHROUGH',compatible(NONE,spec['returns']),'nested implicit return None')
+                values.append(Value(NONE));exits.append(after)
+            for capture in spec.get('closure',{}).get('captures',[]):
+                if capture['local'] in spec['closure']['nonlocals'] and exits:
+                    alternatives=[{capture['outer']:e.get(capture['local'],Value())} for e in exits]
+                    merged=alternatives[0]
+                    for alternative in alternatives[1:]: merged=join(merged,alternative,semantic_kernel=True)
+                    state.update(merged)
+            for event in child.raise_events:
+                if event['handled']: continue
+                caller_state=state.copy()
+                for capture in spec.get('closure',{}).get('captures',[]):
+                    if capture['local'] in spec['closure']['nonlocals']:
+                        caller_state[capture['outer']]=event['state'].get(capture['local'],Value())
+                self.note_error(event['exception'],caller_state)
+            child.contracts()
+            self.effects.update(child.effects);self.reads.update(child.reads);self.writes.update(child.writes)
+            self.bindings.update(child.bindings)
+            if not values: return Value()
+            merged={'result':values[0]}
+            for value in values[1:]: merged=join(merged,{'result':value},semantic_kernel=True)
+            return merged['result']
         op = expr["expr"]
         args = [self.expression(arg, state, report, f"{site}/{index}", repeated)
                 for index, arg in enumerate(expr["args"])]
@@ -219,10 +289,13 @@ class FunctionCheck:
         def refs(expr, report):
             if "ref" in expr:
                 self.resolve(expr["ref"], {}, report, read=False)
-            if "expr" in expr and expr["expr"] not in EXPRESSION_OPS:
+            if "expr" in expr and expr["expr"] not in EXPRESSION_OPS and expr["expr"] != "invoke":
                 report("EXPR.OP", "FAIL", f"unknown operator: {expr['expr']}")
             if expr.get("expr") == "call" and expr["primitive"] not in CATALOG:
                 report("REF.PRIMITIVE", "FAIL", f"undefined primitive ID: {expr['primitive']}")
+            if expr.get('expr')=='invoke':
+                refs(expr['callee'],report)
+                for item in expr['keywords']: refs(item['value'],report)
             for child in expr.get("args", []):
                 refs(child, report)
 
@@ -270,6 +343,20 @@ class FunctionCheck:
             if self.semantic_kernel and op in {'while','break','continue','raise','try_catch'}:
                 from .kernel_control import flow_statement
                 state=flow_statement(self,stmt,state,report,repeated,loop_context)
+            elif op == 'define_function':
+                spec=self.function_index.get(stmt['function'])
+                if not self.semantic_kernel:
+                    self.unknown_protocol(report,'closure definition requires semantic kernel')
+                    self.assign(stmt['target'],Value(),state,report)
+                elif spec is None:
+                    report('REF.SCOPE','FAIL','undefined nested function')
+                else:
+                    location='unknown:closure:'+stmt['id']
+                    self.closure_locations[location]=stmt['function']
+                    self.assign(stmt['target'],Value(UNKNOWN,frozenset({location})),state,report)
+                    report('PY.BIND','PASS','function definition remains at its lexical execution site')
+                    if any(o['status']=='UNKNOWN' for o in spec['signature']['objects'].values()):
+                        self.unknown_protocol(report,'nested default definition environment is unknown')
             elif op == "assign":
                 self.assign(stmt["target"], expr("value"), state, report)
                 for left, right in itertools.combinations(sorted(state), 2):
@@ -405,10 +492,39 @@ class FunctionCheck:
         if self.spec["kind"] != "sync":
             self.report("PY.KIND", "UNKNOWN", f"{self.spec['kind']} lowering unsupported")
         state = {}
+        if 'signature' in self.spec:
+            if not self.semantic_kernel:
+                self.report('PY.BIND','UNKNOWN','P2 signature/default instance semantics require semantic kernel')
+            else:
+                self.report('PY.BIND','PASS','validated parameter modes and omission/default references')
+                for oid,row in self.spec['signature']['objects'].items():
+                    self.report('BIND.DEFAULT','PASS' if row['status']=='literal' else 'UNKNOWN',
+                        'definition-time literal structure; no narrowing of call inputs' if row['status']=='literal' else 'default binding/environment identity remains unresolved: '+oid)
+        if self.semantic_kernel and 'signature' in self.spec:
+            from .binding_state import literal_kind
+            for parameter in self.spec['signature']['parameters']:
+                if 'default' not in parameter: continue
+                expected=self.symbols[parameter['parameter']]['type']
+                descriptor=self.spec['signature']['objects'][parameter['default']]
+                if expected!=UNKNOWN:
+                    actual=literal_kind(descriptor['expression'])
+                    status=compatible(actual,expected)
+                    if descriptor['expression']=={'list':[]} and 'list' in expected and exact_domain_type(expected):
+                        status='PASS'  # Exact empty literal has no counterexample element.
+                    self.report('TYPE.DEFAULT',status,'literal definition default versus declared input; no parameter narrowing')
+        if 'closure' in self.spec:
+            for capture in self.spec['closure']['captures']:
+                state[capture['local']]=Value()
+            self.report('PY.CELL','UNKNOWN','lexical captures declared; activation/cell contents and lifetime require instance evidence')
         for ref in self.spec["params"]:
             declared = self.symbols[ref]["type"]
             supplied = self.input_types.get(ref)
             value_type = supplied['type'] if supplied else declared if self.assume_annotations else UNKNOWN
+            parameter=next((r for r in self.spec.get('signature',{}).get('parameters',[]) if r['parameter']==ref),None)
+            if parameter and parameter['mode'] in {'vararg','kwarg'}:
+                # Python binds a tuple/dict pack, not a scalar carrying the
+                # element annotation. No exact pack domain is approved in P2.
+                value_type=UNKNOWN
             if supplied and declared != UNKNOWN:
                 self.report('TYPE.DOMAIN', self.type_compatible(value_type, declared), 'reviewed runtime domain versus source declaration')
             loc = frozenset({"param:" + ref}) if "list" in value_type or "unknown" in value_type else frozenset()
@@ -519,6 +635,12 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_ke
     else:
         source_map = normalized.sparse.get("source_map", {})
         view = normalized.semantic
+        # The frozen generic normalizer retains extensions in sparse only.
+        # Attach checked P2 context before any per-function hashing/validation.
+        for fid,fn in view['functions'].items():
+            for key in ('signature','closure'):
+                if key in normalized.sparse['bcs']['functions'][fid]:
+                    fn[key]=deepcopy(normalized.sparse['bcs']['functions'][fid][key])
         emit("SCHEMA", "PASS", "prototype wire shape and global IDs", stage="commit")
         if input_domain is not None:
             emit('DOMAIN.AUTHORIZATION', domain_status, domain_evidence['reason'], stage='commit')
@@ -534,7 +656,16 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_ke
 
             checker = FunctionCheck(fid, fn, report, env, assume_annotations, view["resources"], allowed_writes,
                                     semantic_kernel=semantic_kernel, input_types=domain_types.get(fid,{}))
-            analysis = checker.run(view["bir"][fid])
+            checker.function_index=view['functions']
+            checker.function_bodies=view['bir']
+            if 'closure' in fn:
+                checker.scan_references(view['bir'][fid])
+                report('PY.BIND','PASS' if semantic_kernel else 'UNKNOWN','nested lexical declaration; body is checked in its invocation context')
+                report('CLOSURE.INSTANCE','UNKNOWN','runtime cell/state evidence is per definition and activation',stage='final')
+                analysis={'effects':[],'read_locations':[],'write_locations':[],'aliases':[],
+                    'primitive_bindings':{},'execution_context':'DEFERRED_TO_INVOCATION'}
+            else:
+                analysis = checker.run(view['bir'][fid])
             status = gate_status(c for c in checks if c["function"] in (fid, None) and c["stage"] != "final")
             report("FUNCTION.LOCAL", status, "local binding, control, type, interface and effect checks")
             props = {key: dict(normalized.provenance["functions"][fid][key], value=value)

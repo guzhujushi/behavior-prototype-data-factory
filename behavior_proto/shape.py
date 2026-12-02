@@ -52,6 +52,16 @@ def expression(value):
     if value.keys() in ({"ref"}, {"unsupported"}):
         string(next(iter(value.values())))
         return
+    if value.get('expr')=='invoke':
+        record(value,('expr','callee','args','keywords'))
+        expression(value['callee'])
+        for arg in sequence(value['args']): expression(arg)
+        names=set()
+        for item in sequence(value['keywords']):
+            record(item,('name','value'))
+            if not identifier(item['name']) or item['name'] in names: raise ShapeError('invalid/duplicate call keyword')
+            names.add(item['name']);expression(item['value'])
+        return
     record(value, ("expr", "args"), ("primitive",))
     string(value["expr"])
     args = sequence(value["args"])
@@ -77,6 +87,10 @@ STATEMENTS = {
 }
 
 
+# Experimental composition stays outside the default teacher capability table.
+BINDING_STATEMENTS={'define_function':('target','function')}
+
+
 @located
 def statements(body, used):
     for row in sequence(body):
@@ -89,13 +103,14 @@ def statements(body, used):
 
 
 def statement(row, used):
-    record(row, ("id", "op"), ("target", "value", "cond", "then", "else", "iter", "body", "reason", "exception", "args", "handlers", "finally", "cause"))
+    record(row, ("id", "op"), ("target", "value", "cond", "then", "else", "iter", "body", "reason", "exception", "args", "handlers", "finally", "cause", "function"))
     string(row["id"])
     string(row["op"])
     unique(row["id"], used)
-    if row["op"] not in STATEMENTS:
+    if row["op"] not in STATEMENTS | BINDING_STATEMENTS:
         raise ShapeError(f"unknown statement {row['op']}")
-    record(row, ("id", "op", *STATEMENTS[row["op"]]),("cause",) if row["op"] == "raise" else ())
+    record(row, ("id", "op", *(STATEMENTS | BINDING_STATEMENTS)[row["op"]]),("cause",) if row["op"] == "raise" else ())
+    if row['op']=='define_function': string(row['function'])
     if row['op'] == 'raise':
         from .kernel_control import EXCEPTIONS
         if row['exception'] is not None and row['exception'] not in EXCEPTIONS:
@@ -180,10 +195,10 @@ def shape(bundle):
         string(fid)
         unique(fid, used)
         record(f, ("name", "kind", "params", "symbols", "returns"),
-               ("properties", "classes", "traits", "module", "contracts", "contract_refs", "effects", "writes"))
+               ("properties", "classes", "traits", "module", "contracts", "contract_refs", "effects", "writes", "signature", "closure"))
         if not identifier(f["name"]):
             raise ShapeError("invalid function name")
-        unique(f["name"], names)
+        unique((f.get("closure",{}).get("parent"),f["name"],fid if "closure" in f else None), names)
         if f["kind"] not in ("sync", "async", "generator", "async_generator"):
             raise ShapeError("invalid function kind")
         if not valid_type(f["returns"], references=True):
@@ -204,6 +219,14 @@ def shape(bundle):
             string(param)
         if len(set(params)) != len(params) or not set(params) <= f["symbols"].keys():
             raise IdentityError("duplicate or undefined parameter IDs")
+        if 'signature' in f:
+            from .binding_state import signature_shape
+            signature_shape(f['signature'],f['symbols'],params)
+            for oid in f['signature']['objects']: unique(oid,used)
+        if 'closure' in f:
+            from .binding_state import closure_shape
+            closure_shape(f['closure'],f['symbols'])
+            if set(params) & {r['local'] for r in f['closure']['captures']}: raise ShapeError('free symbol cannot be parameter')
         for key in ("classes", "traits", "contract_refs", "effects", "writes"):
             refs(f.get(key, []))
         if "module" in f:
@@ -212,6 +235,26 @@ def shape(bundle):
             contract_shape(contract, inline=True)
             unique(contract["id"], used)
         statements(bundle["bir"][fid], used)
+    for fid,f in functions.items():
+        if 'closure' in f:
+            parent=f['closure']['parent']
+            if parent not in functions or parent==fid: raise ShapeError('invalid closure parent')
+            if any(r['outer'] not in functions[parent]['symbols'] for r in f['closure']['captures']): raise ShapeError('undefined outer capture')
+            if 'signature' not in f or f['signature']['definition']['scope']!=parent: raise ShapeError('closure signature scope mismatch')
+            if any(f['symbols'][r['local']]['name']!=functions[parent]['symbols'][r['outer']]['name'] for r in f['closure']['captures']): raise ShapeError('capture name does not match lexical binding')
+            seen={fid};cursor=parent
+            while cursor in functions and 'closure' in functions[cursor]:
+                if cursor in seen: raise ShapeError('closure parent cycle')
+                seen.add(cursor);cursor=functions[cursor]['closure']['parent']
+        def definitions(rows):
+            for row in rows:
+                if row['op']=='define_function':
+                    child=functions.get(row['function'])
+                    if child is None or child.get('closure',{}).get('parent')!=fid: raise ShapeError('definition outside lexical parent')
+                    if row['target'] not in f['symbols'] or f['symbols'][row['target']]['name']!=child['name']: raise ShapeError('definition target mismatch')
+                for key in ('then','else','body','finally'): definitions(row.get(key,[]))
+                for handler in row.get('handlers',[]): definitions(handler['body'])
+        definitions(bundle['bir'][fid])
     source_map = bundle.get("source_map", {})
     if not isinstance(source_map, dict) or not source_map.keys() <= used:
         raise ShapeError("invalid source map IDs")

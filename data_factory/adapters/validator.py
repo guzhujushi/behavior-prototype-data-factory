@@ -57,6 +57,10 @@ class ValidatorAdapter:
             else:
                 # Unversioned historical fixtures retain their original compiler.
                 original, _ = translate_source(source_artifact["source"], mapping["path"])
+            if 'translator_revision' in source_artifact:
+                for field in ('signature','closure'):
+                    if original['bcs']['functions'][fid].get(field)!=base['bcs']['functions'][fid].get(field):
+                        raise ValueError('source artifact does not match frozen baseline '+field)
             if (original["bir"].get(fid) != base["bir"].get(fid)
                     or original["source_map"].get(fid) != span):
                 raise ValueError("source artifact does not match frozen baseline")
@@ -67,7 +71,7 @@ class ValidatorAdapter:
             if old is None:
                 raise ValueError("new function requires separately reviewed interface")
             # Existing interface, contracts, effects and resource obligations are immutable here.
-            for field in ("name", "kind", "params", "symbols", "returns", "contracts", "contract_refs", "effects", "writes"):
+            for field in ("name", "kind", "params", "symbols", "returns", "contracts", "contract_refs", "effects", "writes", "signature", "closure"):
                 if new.get(field) != old.get(field):
                     raise ValueError(f"protected interface or obligation changed: {field}")
             candidate["bcs"]["functions"][fid] = copy.deepcopy(new)
