@@ -17,7 +17,7 @@ P3.2：仅闭合 int/str 常量 needle + 同类型常量元素的精确 list/tup
 
 P3.3：仅材料。特别保留 iter(callable,sentinel) 以 Equality 终止、与 P4 单独审查的边界。
 
-默认反向翻译开关 False，identity 验证默认 UNKNOWN，默认教师 OPS/schema 不扩展。Data Factory 的既有实验语义路径显式开启。实验成员展开本身已经是合法旧 eq/or/not wire，既有验证器对该明确交付的展开按原规则验证；其源 artifact 另行钉死翻译开关。没有修改 coverage、gate_status、gates，也没有拿 syntax_coverage 当验收指标。
+默认反向翻译开关 False，identity 验证默认 UNKNOWN，默认教师 OPS/schema 不扩展。Data Factory 的实验语义路径由 P3 新加显式开启（reverse() 向 elaborate_reverse 传 semantic_kernel=True 为 P3 新增，非既有行为）。实验成员展开本身已经是合法旧 eq/or/not wire，既有验证器对该明确交付的展开按原规则验证；其源 artifact 另行钉死翻译开关。没有修改 coverage、gate_status、gates，也没有拿 syntax_coverage 当验收指标。
 
 ## 三试点：全新 Store 与同一源切片
 
