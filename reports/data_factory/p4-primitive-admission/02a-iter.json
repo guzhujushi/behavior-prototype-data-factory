@@ -1,0 +1,86 @@
+{
+  "status": "BLOCKED_BY_APPROVAL",
+  "admitted": false,
+  "formal_library_modified": false,
+  "catalog": {
+    "id": "builtins.iter",
+    "revision": "p4-proposal-1",
+    "description": "Invoke iteration protocol now, including sequence fallback; iterator input can share identity and advancement.",
+    "inputs": [
+      {
+        "unknown": true
+      }
+    ],
+    "output": {
+      "unknown": true
+    },
+    "tags": [
+      "P4",
+      "pending"
+    ],
+    "errors": [
+      "TypeError",
+      "user_protocol_exception"
+    ],
+    "effects": [
+      "possible_call",
+      "possible_exception",
+      "unknown_shared_effect"
+    ],
+    "contracts": {
+      "requires": [
+        "reviewed_binding",
+        "exact_input_domain"
+      ],
+      "ensures": [
+        "Invoke iteration protocol now, including sequence fallback; iterator input can share identity and advancement."
+      ]
+    },
+    "obligations": [
+      "P1 shared state; P2.0/P3.1 identity",
+      "individual user approval"
+    ],
+    "expandable": false,
+    "provenance": {
+      "source": "builtins.iter",
+      "license": "PSF-2.0"
+    }
+  },
+  "provider": {
+    "id": "cpython:builtins.iter",
+    "revision": "p4-proposal-1",
+    "semantic_revision": "p4-proposal-1",
+    "implementation": "CPython",
+    "python": "3.12.*",
+    "dependencies": [],
+    "entry": "behavior_proto.providers:IMPLEMENTATIONS['builtins.iter']",
+    "evidence": {
+      "kind": "fixture_tests",
+      "reference": "reports/data_factory/p4-primitive-admission/other_oracle.py#02a-iter"
+    }
+  },
+  "pins": {
+    "builtins.iter": {
+      "semantic_digest": "353b9dd3b764fa760f2584f695e90c3e30a5257bcc284bc6815e14d712843681",
+      "provider_digest": "6dcc5b99f73384477961ae3027ef76a0ad2f57c573b1c3e60af782d77ffca689",
+      "independent_fixture_digest": "309272b8a7668ef2d455f3054f6caed5645268983140194e128c011449541a2b",
+      "backend": "cpython-builtin-contract"
+    }
+  },
+  "non_installable_reasons": [
+    "UNKNOWN type placeholders pending P1",
+    "IMPLEMENTATIONS entry deliberately absent",
+    "fixed arity cannot represent all proposed signature modes",
+    "effectful native contract extension needs review"
+  ],
+  "evidence_manifest": [
+    {
+      "path": "reports/data_factory/p4-primitive-admission/other_oracle.py",
+      "sha256": "309272b8a7668ef2d455f3054f6caed5645268983140194e128c011449541a2b"
+    },
+    {
+      "path": "tests/test_p4_primitive_admission.py",
+      "sha256": "6415bc577aa098acbb1d5a888b1f207c60692bc1decf2985379ee53be5703d38"
+    }
+  ]
+}
