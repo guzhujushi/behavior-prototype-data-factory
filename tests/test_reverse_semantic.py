@@ -173,7 +173,8 @@ class SemanticElaborationTests(unittest.TestCase):
     def test_iterator_and_generator_path_merge_uses_normal_python_protocol(self):
         b, _, d = elaborate('def f(flag,xs):\n if flag:\n  def local(): yield 1\n  return local()\n return iter(xs)')
         self.assertEqual(b['bcs']['functions']['fn:f']['returns']['named']['id'], 'python.Iterator')
-        self.assertTrue(any(row.get('op') == 'unsupported' for row in rows(b['bir'])))
+        self.assertTrue(any(row.get('op') == 'define_function' for row in rows(b['bir'])))
+        self.assertNotEqual(validate(b,semantic_kernel=True)['gates']['enter_behavior'],'PASS')
 
     def test_defaults_never_narrow_parameters_and_keep_omission_shared_identity(self):
         for expression in ['1','None','False','_marker','[]']:
@@ -183,8 +184,9 @@ class SemanticElaborationTests(unittest.TestCase):
                 default = d['signatures']['fn:f'][0]['default']
                 self.assertTrue(default['shared_across_calls'])
                 self.assertEqual(default['mutable_literal_default'], expression == '[]')
-                self.assertEqual(default['state'], 'UNKNOWN')
-                self.assertTrue(any('omission' in x.get('reason','') for x in b['bir']['fn:f']))
+                self.assertEqual(default['state'], 'UNKNOWN' if expression=='_marker' else 'LITERAL_DESCRIPTOR')
+                self.assertIn('signature',b['bcs']['functions']['fn:f'])
+                self.assertNotEqual(validate(b,semantic_kernel=True)['gates']['enter_behavior'],'PASS')
         _, _, diagnostic = elaborate('def f(bool, x=bool(1)): return x')
         self.assertEqual(diagnostic['calls'][0]['evaluation_scope'], 'module definition-time')
         self.assertIsNone(diagnostic['calls'][0]['binding_ref'])
@@ -271,9 +273,9 @@ class SemanticElaborationTests(unittest.TestCase):
             self.assertNotEqual(default_checked['gates']['enter_behavior'],'PASS')
             cleaned = deepcopy(default_base)
             cleaned['bir'] = deepcopy(default_patch['bir_patch'])
-            del cleaned['source_map']['fn:f/signature-obligation']
+            self.assertNotIn('fn:f/signature-obligation',cleaned['source_map'])
             self.assertEqual(validate(cleaned, assume_annotations=True)['gates']['enter_behavior'], 'UNKNOWN')
-            default_patch['bcs_patch']['fn:f']['contracts'] = []
+            del default_patch['bcs_patch']['fn:f']['signature']
             with self.assertRaisesRegex(ValueError,'protected interface'):
                 ValidatorAdapter(store,exact_fixture_domain=True).apply_patch(default_base,default_patch,['fn:f'])
             tampered = store.read(result['source_ref'])

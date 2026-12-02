@@ -1,0 +1,84 @@
+[scan] 361 top-level functions enumerated (184 more-itertools, 177 boltons)
+[scan] 50/361 done, fully lowerable so far: 0, elapsed 18.3s
+[scan] 100/361 done, fully lowerable so far: 0, elapsed 37.1s
+[scan] 150/361 done, fully lowerable so far: 0, elapsed 55.2s
+[scan] 200/361 done, fully lowerable so far: 0, elapsed 74.9s
+[scan] 250/361 done, fully lowerable so far: 1, elapsed 94.4s
+[scan] 300/361 done, fully lowerable so far: 2, elapsed 115.5s
+[scan] 350/361 done, fully lowerable so far: 3, elapsed 134.9s
+[scan] 361/361 done, fully lowerable so far: 3, elapsed 139.0s
+[done] results -> /home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/p2-binding-state/yield_results_p2.json
+{
+  "total": 361,
+  "by_library": {
+    "more-itertools": {
+      "total": 184,
+      "fully_lowerable": 0,
+      "fully_lowerable_pct": 0.0,
+      "sliced": 183,
+      "rejected": 184,
+      "error": 0
+    },
+    "boltons": {
+      "total": 177,
+      "fully_lowerable": 3,
+      "fully_lowerable_pct": 1.7,
+      "sliced": 177,
+      "rejected": 174,
+      "error": 0
+    }
+  },
+  "combined": {
+    "total": 361,
+    "fully_lowerable": 3,
+    "fully_lowerable_pct": 0.8,
+    "sliced": 360,
+    "rejected": 358,
+    "error": 0
+  },
+  "rejection_categories": {
+    "defaults": 0,
+    "decorators": 0,
+    "nested function": 0,
+    "unmodelable call": 97,
+    "other": 261
+  },
+  "rejection_categories_by_library": {
+    "more-itertools": {
+      "defaults": 0,
+      "decorators": 0,
+      "nested function": 0,
+      "unmodelable call": 24,
+      "other": 160
+    },
+    "boltons": {
+      "defaults": 0,
+      "decorators": 0,
+      "nested function": 0,
+      "unmodelable call": 73,
+      "other": 101
+    }
+  },
+  "docstring_only_failures": 0,
+  "pilot_functions": {
+    "chunked": {
+      "verdict": "rejected",
+      "category": "other",
+      "sliced": true,
+      "bir_unsupported_count": 4
+    },
+    "first": {
+      "verdict": "rejected",
+      "category": "other",
+      "sliced": true,
+      "bir_unsupported_count": 1
+    },
+    "flatten": {
+      "verdict": "rejected",
+      "category": "other",
+      "sliced": true,
+      "bir_unsupported_count": 1
+    }
+  },
+  "elapsed_seconds": 139.0
+}

@@ -29,7 +29,7 @@ def lower(bundle, *, assume_annotations=False, semantic_kernel=False, input_doma
     native_used=False
     builtins_name=fresh('__bir_builtins')
 
-    def function(spec, statements, fid=None):
+    def function(spec, statements, fid=None, outer_names=None):
         names = {sid: entry["name"] for sid, entry in spec["symbols"].items()}
 
         def name(ref, context=ast.Load):
@@ -41,6 +41,9 @@ def lower(bundle, *, assume_annotations=False, semantic_kernel=False, input_doma
                 return ast.Constant(value=entry["const"])
             if "ref" in entry:
                 return name(entry["ref"])
+            if entry.get('expr')=='invoke':
+                return ast.Call(func=expr(entry['callee']),args=[expr(a) for a in entry['args']],
+                    keywords=[ast.keyword(arg=k['name'],value=expr(k['value'])) for k in entry['keywords']])
             op = entry["expr"]
             args = list(map(expr, entry["args"]))
             if op == 'get_item':
@@ -75,6 +78,11 @@ def lower(bundle, *, assume_annotations=False, semantic_kernel=False, input_doma
             items = []
             for row in rows:
                 match row["op"]:
+                    case 'define_function':
+                        child=bundle['bcs']['functions'][row['function']]
+                        items.append(function(child,bundle['bir'][row['function']],row['function'],names))
+                    case 'append':
+                        items.append(ast.Expr(value=ast.Call(func=ast.Attribute(value=name(row['target']),attr='append',ctx=ast.Load()),args=[expr(row['value'])],keywords=[])))
                     case "assign":
                         items.append(ast.Assign(targets=[name(row["target"], ast.Store)],
                                                 value=expr(row["value"])))
@@ -103,9 +111,32 @@ def lower(bundle, *, assume_annotations=False, semantic_kernel=False, input_doma
                         raise ValueError(f"no lowering for {row['op']}")
             return items or ([ast.Pass()] if fill else [])
 
-        args = ast.arguments(posonlyargs=[], args=[ast.arg(arg=names[sid]) for sid in spec["params"]],
-                             kwonlyargs=[], kw_defaults=[], defaults=[])
+        if 'signature' in spec:
+            if not semantic_kernel: raise ValueError('P2 lowering requires semantic kernel')
+            from .binding_state import literal_ast
+            signature=spec['signature']; groups={mode:[] for mode in ('posonly','positional','kwonly')}
+            defaults=[];kw_defaults=[];vararg=None;kwarg=None
+            for row in signature['parameters']:
+                argument=ast.arg(arg=names[row['parameter']]);mode=row['mode']
+                default=None
+                if 'default' in row:
+                    descriptor=signature['objects'][row['default']]
+                    # Only an actual outer lexical binding may be emitted as a name.
+                    lexical={bundle['bcs']['functions'][spec['closure']['parent']]['symbols'][sid]['name']:n for sid,n in (outer_names or {}).items()} if 'closure' in spec else None
+                    default=literal_ast(descriptor['expression'],lexical)
+                if mode=='vararg': vararg=argument
+                elif mode=='kwarg': kwarg=argument
+                else: groups[mode].append(argument)
+                if mode=='kwonly': kw_defaults.append(default)
+                elif mode in {'posonly','positional'} and default is not None: defaults.append(default)
+            args=ast.arguments(posonlyargs=groups['posonly'],args=groups['positional'],
+                vararg=vararg,kwonlyargs=groups['kwonly'],kw_defaults=kw_defaults,kwarg=kwarg,defaults=defaults)
+        else:
+            args = ast.arguments(posonlyargs=[], args=[ast.arg(arg=names[sid]) for sid in spec['params']],
+                                 kwonlyargs=[], kw_defaults=[], defaults=[])
         body = suite(statements, True)
+        if spec.get('closure',{}).get('nonlocals'):
+            body.insert(0,ast.Nonlocal(names=[names[sid] for sid in spec['closure']['nonlocals']]))
         if input_domain is not None and fid in input_domain['functions']:
             values = ast.Dict(keys=[ast.Constant(value=sid) for sid in spec['params']],
                               values=[name(sid) for sid in spec['params']])
@@ -114,7 +145,7 @@ def lower(bundle, *, assume_annotations=False, semantic_kernel=False, input_doma
         return ast.FunctionDef(name=spec["name"], args=args, body=body,
                                decorator_list=[], type_params=[])
 
-    functions = [function(fn, bundle['bir'][fid],fid) for fid,fn in bundle['bcs']['functions'].items()]
+    functions = [function(fn, bundle['bir'][fid],fid) for fid,fn in bundle['bcs']['functions'].items() if 'closure' not in fn]
     imports = [ast.ImportFrom(module='behavior_proto.input_domain',
                names=[ast.alias(name='enforce_arguments',asname=guard_name)],level=0)] if input_domain is not None else []
     def needs_builtins(value):

@@ -349,6 +349,16 @@ def reverse(source, store, *, context="full", trusted_fixture=False, input_domai
     full_bundle, full_units, translation = elaborate_reverse(source, filename,parameter_types=parameter_types)
     plan = analyze_slices(source, filename)
     target_ids = sorted({target for item in plan["slices"] for target in item["targets"]})
+    # Lexical definitions belong to the selected outer function, never independent
+    # hoisted module definitions. Keep their BCS/BIR contexts in every slice.
+    selected=set(target_ids)
+    changed=True
+    while changed:
+        before=len(selected)
+        selected.update(fid for fid,fn in full_bundle['bcs']['functions'].items()
+                        if fn.get('closure',{}).get('parent') in selected)
+        changed=len(selected)!=before
+    target_ids=sorted(selected)
     sliced = context == "slice" and plan["status"] == "sliced" and bool(target_ids)
     bundle = _restrict_bundle(full_bundle, target_ids) if sliced else full_bundle
     selected_units = ([item for item in full_units if item["function"] in set(target_ids)]
@@ -400,9 +410,9 @@ def semantic_revision():
     from pathlib import Path
     from behavior_proto import reverse_ast, reverse_profile, elaborate, resolve, profile, shape, validator
     from behavior_proto import inventory as source_inventory
-    from behavior_proto import primitive, providers, primitive_semantics, input_domain, kernel_control
+    from behavior_proto import primitive, providers, primitive_semantics, input_domain, kernel_control, binding_state
     modules = [reverse_ast, reverse_profile, elaborate, resolve, profile, shape,
-               validator, source_inventory, primitive, providers, primitive_semantics, input_domain, kernel_control]
+               validator, source_inventory, primitive, providers, primitive_semantics, input_domain, kernel_control, binding_state]
     files = [Path(__file__), Path(__file__).parent / "adapters" / "validator.py",
              *[Path(module.__file__) for module in modules]]
     files += [profile.DATA / name for name in ('python-3.12.json', 'primitives.json', 'providers.json', 'semantic-lowering-pins.json')]

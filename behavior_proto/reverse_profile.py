@@ -151,6 +151,8 @@ class PythonReverseProfile:
             if isinstance(expr,ast.Name):return expr.id in bound
             if isinstance(expr,(ast.List,ast.Tuple,ast.Set)):return all(pure(x) for x in expr.elts)
             if isinstance(expr,ast.Dict):return all(k is not None and pure(k) and pure(v) for k,v in zip(expr.keys,expr.values))
+            if isinstance(expr,ast.Call) and isinstance(expr.func,ast.Name) and expr.func.id=='object' and not expr.args and not expr.keywords:
+                return 'object' not in self.module_names and not self.star_import and 'object' not in self.global_writes
             if isinstance(expr,ast.Subscript):
                 if isinstance(expr.value,ast.Name):
                     name=expr.value.id
