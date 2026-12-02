@@ -1,0 +1,152 @@
+{
+  "baseline_sha256": "f910fe460767736e25a44d13eda928b829cd20c14669829b45b2fa8f117d9a96",
+  "baseline_summary": {
+    "total": 361,
+    "by_library": {
+      "more-itertools": {
+        "total": 184,
+        "fully_lowerable": 0,
+        "fully_lowerable_pct": 0.0,
+        "sliced": 84,
+        "rejected": 184,
+        "error": 0
+      },
+      "boltons": {
+        "total": 177,
+        "fully_lowerable": 2,
+        "fully_lowerable_pct": 1.1,
+        "sliced": 65,
+        "rejected": 175,
+        "error": 0
+      }
+    },
+    "combined": {
+      "total": 361,
+      "fully_lowerable": 2,
+      "fully_lowerable_pct": 0.6,
+      "sliced": 149,
+      "rejected": 359,
+      "error": 0
+    },
+    "rejection_categories": {
+      "defaults": 211,
+      "decorators": 1,
+      "nested function": 0,
+      "unmodelable call": 115,
+      "other": 32
+    },
+    "rejection_categories_by_library": {
+      "more-itertools": {
+        "defaults": 99,
+        "decorators": 1,
+        "nested function": 0,
+        "unmodelable call": 72,
+        "other": 12
+      },
+      "boltons": {
+        "defaults": 112,
+        "decorators": 0,
+        "nested function": 0,
+        "unmodelable call": 43,
+        "other": 20
+      }
+    },
+    "docstring_only_failures": 1,
+    "pilot_functions": {
+      "chunked": {
+        "verdict": "rejected",
+        "category": "defaults",
+        "sliced": false,
+        "bir_unsupported_count": 1
+      },
+      "first": {
+        "verdict": "rejected",
+        "category": "defaults",
+        "sliced": false,
+        "bir_unsupported_count": 1
+      },
+      "flatten": {
+        "verdict": "rejected",
+        "category": "unmodelable call",
+        "sliced": true,
+        "bir_unsupported_count": 2
+      }
+    },
+    "elapsed_seconds": 72.2
+  },
+  "p4_summary": {
+    "total": 361,
+    "by_library": {
+      "more-itertools": {
+        "total": 184,
+        "fully_lowerable": 0,
+        "fully_lowerable_pct": 0.0,
+        "sliced": 183,
+        "rejected": 184,
+        "error": 0
+      },
+      "boltons": {
+        "total": 177,
+        "fully_lowerable": 2,
+        "fully_lowerable_pct": 1.1,
+        "sliced": 177,
+        "rejected": 175,
+        "error": 0
+      }
+    },
+    "combined": {
+      "total": 361,
+      "fully_lowerable": 2,
+      "fully_lowerable_pct": 0.6,
+      "sliced": 360,
+      "rejected": 359,
+      "error": 0
+    },
+    "rejection_categories": {
+      "defaults": 0,
+      "decorators": 0,
+      "nested function": 0,
+      "unmodelable call": 92,
+      "other": 267
+    },
+    "rejection_categories_by_library": {
+      "more-itertools": {
+        "defaults": 0,
+        "decorators": 0,
+        "nested function": 0,
+        "unmodelable call": 22,
+        "other": 162
+      },
+      "boltons": {
+        "defaults": 0,
+        "decorators": 0,
+        "nested function": 0,
+        "unmodelable call": 70,
+        "other": 105
+      }
+    },
+    "docstring_only_failures": 0,
+    "pilot_functions": {
+      "chunked": {
+        "verdict": "rejected",
+        "category": "other",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      },
+      "first": {
+        "verdict": "rejected",
+        "category": "other",
+        "sliced": true,
+        "bir_unsupported_count": 2
+      },
+      "flatten": {
+        "verdict": "rejected",
+        "category": "other",
+        "sliced": true,
+        "bir_unsupported_count": 1
+      }
+    },
+    "elapsed_seconds": 65.9
+  },
+  "note": "Historical 20261130 baseline, not a P4-only causal comparison; fully_lowerable metric is not validator coverage"
+}

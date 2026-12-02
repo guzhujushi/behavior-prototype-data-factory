@@ -1,0 +1,88 @@
+{
+  "status": "BLOCKED_BY_APPROVAL",
+  "admitted": false,
+  "formal_library_modified": false,
+  "catalog": {
+    "id": "builtins.next",
+    "revision": "p4-proposal-1",
+    "description": "Invoke __next__ once now; return T or propagate StopIteration and user exceptions.",
+    "inputs": [
+      {
+        "unknown": true
+      }
+    ],
+    "output": {
+      "unknown": true
+    },
+    "tags": [
+      "P4",
+      "pending"
+    ],
+    "errors": [
+      "TypeError",
+      "user_protocol_exception",
+      "StopIteration"
+    ],
+    "effects": [
+      "possible_call",
+      "possible_exception",
+      "unknown_shared_effect"
+    ],
+    "contracts": {
+      "requires": [
+        "reviewed_binding",
+        "exact_input_domain"
+      ],
+      "ensures": [
+        "Invoke __next__ once now; return T or propagate StopIteration and user exceptions."
+      ]
+    },
+    "obligations": [
+      "P1 element relation; P2 shared state",
+      "individual user approval"
+    ],
+    "expandable": false,
+    "provenance": {
+      "source": "builtins.next",
+      "license": "PSF-2.0"
+    }
+  },
+  "provider": {
+    "id": "cpython:builtins.next",
+    "revision": "p4-proposal-1",
+    "semantic_revision": "p4-proposal-1",
+    "implementation": "CPython",
+    "python": "3.12.*",
+    "dependencies": [],
+    "entry": "behavior_proto.providers:IMPLEMENTATIONS['builtins.next']",
+    "evidence": {
+      "kind": "fixture_tests",
+      "reference": "reports/data_factory/p4-primitive-admission/other_oracle.py#03a-next"
+    }
+  },
+  "pins": {
+    "builtins.next": {
+      "semantic_digest": "b2a574d532ac0d302e9d2310873ee22b48a12e917df88339c7799af2a86c079f",
+      "provider_digest": "a0dd7fb6d7dbe83401213326cbb520001a4921a79179e58cee73a8d02b725735",
+      "independent_fixture_digest": "309272b8a7668ef2d455f3054f6caed5645268983140194e128c011449541a2b",
+      "backend": "cpython-builtin-contract"
+    }
+  },
+  "non_installable_reasons": [
+    "UNKNOWN type placeholders pending P1",
+    "IMPLEMENTATIONS entry deliberately absent",
+    "fixed arity cannot represent all proposed signature modes",
+    "effectful native contract extension needs review",
+    "Evidence covers CPython 3.12.3 only; the 3.12.* provider declaration is not a cross-patch certification"
+  ],
+  "evidence_manifest": [
+    {
+      "path": "reports/data_factory/p4-primitive-admission/other_oracle.py",
+      "sha256": "309272b8a7668ef2d455f3054f6caed5645268983140194e128c011449541a2b"
+    },
+    {
+      "path": "tests/test_p4_primitive_admission.py",
+      "sha256": "6415bc577aa098acbb1d5a888b1f207c60692bc1decf2985379ee53be5703d38"
+    }
+  ]
+}

@@ -1,0 +1,441 @@
+{
+  "runtime": "3.12.3",
+  "volumes": {
+    "02a-iter": [
+      {
+        "id": 1,
+        "expected": {
+          "value": [
+            1,
+            2
+          ]
+        },
+        "actual": {
+          "value": [
+            1,
+            2
+          ]
+        },
+        "positive_pass": true,
+        "mutation": {
+          "value": [
+            "MUTATED"
+          ]
+        },
+        "mutation_rejected": true
+      },
+      {
+        "id": 2,
+        "expected": {
+          "value": []
+        },
+        "actual": {
+          "value": []
+        },
+        "positive_pass": true,
+        "mutation": {
+          "value": [
+            "MUTATED"
+          ]
+        },
+        "mutation_rejected": true
+      },
+      {
+        "id": 3,
+        "expected": {
+          "error": "TypeError"
+        },
+        "actual": {
+          "error": "TypeError"
+        },
+        "positive_pass": true,
+        "mutation": {
+          "error": "RuntimeError"
+        },
+        "mutation_rejected": true
+      }
+    ],
+    "02b-iter-sentinel": [
+      {
+        "id": 1,
+        "expected": {
+          "value": [
+            1,
+            2
+          ]
+        },
+        "actual": {
+          "value": [
+            1,
+            2
+          ]
+        },
+        "positive_pass": true,
+        "mutation": {
+          "value": [
+            "MUTATED"
+          ]
+        },
+        "mutation_rejected": true
+      },
+      {
+        "id": 2,
+        "expected": {
+          "value": [
+            [
+              1
+            ]
+          ]
+        },
+        "actual": {
+          "value": [
+            [
+              1
+            ]
+          ]
+        },
+        "positive_pass": true,
+        "mutation": {
+          "value": [
+            "MUTATED"
+          ]
+        },
+        "mutation_rejected": true
+      },
+      {
+        "id": 3,
+        "expected": {
+          "error": "TypeError"
+        },
+        "actual": {
+          "error": "TypeError"
+        },
+        "positive_pass": true,
+        "mutation": {
+          "error": "RuntimeError"
+        },
+        "mutation_rejected": true
+      }
+    ],
+    "03a-next": [
+      {
+        "id": 1,
+        "expected": {
+          "value": 7
+        },
+        "actual": {
+          "value": 7
+        },
+        "positive_pass": true,
+        "mutation": {
+          "value": [
+            "MUTATED"
+          ]
+        },
+        "mutation_rejected": true
+      },
+      {
+        "id": 2,
+        "expected": {
+          "error": "StopIteration"
+        },
+        "actual": {
+          "error": "StopIteration"
+        },
+        "positive_pass": true,
+        "mutation": {
+          "error": "RuntimeError"
+        },
+        "mutation_rejected": true
+      },
+      {
+        "id": 3,
+        "expected": {
+          "error": "TypeError"
+        },
+        "actual": {
+          "error": "TypeError"
+        },
+        "positive_pass": true,
+        "mutation": {
+          "error": "RuntimeError"
+        },
+        "mutation_rejected": true
+      }
+    ],
+    "03b-next-default": [
+      {
+        "id": 1,
+        "expected": {
+          "value": 7
+        },
+        "actual": {
+          "value": 7
+        },
+        "positive_pass": true,
+        "mutation": {
+          "value": [
+            "MUTATED"
+          ]
+        },
+        "mutation_rejected": true
+      },
+      {
+        "id": 2,
+        "expected": {
+          "value": 9
+        },
+        "actual": {
+          "value": 9
+        },
+        "positive_pass": true,
+        "mutation": {
+          "value": [
+            "MUTATED"
+          ]
+        },
+        "mutation_rejected": true
+      },
+      {
+        "id": 3,
+        "expected": {
+          "error": "TypeError"
+        },
+        "actual": {
+          "error": "TypeError"
+        },
+        "positive_pass": true,
+        "mutation": {
+          "error": "RuntimeError"
+        },
+        "mutation_rejected": true
+      }
+    ],
+    "04-partial": [
+      {
+        "id": 1,
+        "expected": {
+          "value": 18
+        },
+        "actual": {
+          "value": 18
+        },
+        "positive_pass": true,
+        "mutation": {
+          "value": [
+            "MUTATED"
+          ]
+        },
+        "mutation_rejected": true
+      },
+      {
+        "id": 2,
+        "expected": {
+          "value": 8
+        },
+        "actual": {
+          "value": 8
+        },
+        "positive_pass": true,
+        "mutation": {
+          "value": [
+            "MUTATED"
+          ]
+        },
+        "mutation_rejected": true
+      },
+      {
+        "id": 3,
+        "expected": {
+          "error": "TypeError"
+        },
+        "actual": {
+          "error": "TypeError"
+        },
+        "positive_pass": true,
+        "mutation": {
+          "error": "RuntimeError"
+        },
+        "mutation_rejected": true
+      }
+    ],
+    "05-islice": [
+      {
+        "id": 1,
+        "expected": {
+          "value": [
+            "A",
+            "B"
+          ]
+        },
+        "actual": {
+          "value": [
+            "A",
+            "B"
+          ]
+        },
+        "positive_pass": true,
+        "mutation": {
+          "value": [
+            "MUTATED"
+          ]
+        },
+        "mutation_rejected": true
+      },
+      {
+        "id": 2,
+        "expected": {
+          "value": [
+            "C",
+            "D"
+          ]
+        },
+        "actual": {
+          "value": [
+            "C",
+            "D"
+          ]
+        },
+        "positive_pass": true,
+        "mutation": {
+          "value": [
+            "MUTATED"
+          ]
+        },
+        "mutation_rejected": true
+      },
+      {
+        "id": 3,
+        "expected": {
+          "value": [
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        "actual": {
+          "value": [
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        "positive_pass": true,
+        "mutation": {
+          "value": [
+            "MUTATED"
+          ]
+        },
+        "mutation_rejected": true
+      },
+      {
+        "id": 4,
+        "expected": {
+          "value": [
+            "A",
+            "C",
+            "E",
+            "G"
+          ]
+        },
+        "actual": {
+          "value": [
+            "A",
+            "C",
+            "E",
+            "G"
+          ]
+        },
+        "positive_pass": true,
+        "mutation": {
+          "value": [
+            "MUTATED"
+          ]
+        },
+        "mutation_rejected": true
+      },
+      {
+        "id": 5,
+        "expected": {
+          "error": "ValueError"
+        },
+        "actual": {
+          "error": "ValueError"
+        },
+        "positive_pass": true,
+        "mutation": {
+          "error": "RuntimeError"
+        },
+        "mutation_rejected": true
+      }
+    ],
+    "06-take": [
+      {
+        "id": 1,
+        "expected": {
+          "value": [
+            0,
+            1,
+            2
+          ]
+        },
+        "actual": {
+          "value": [
+            0,
+            1,
+            2
+          ]
+        },
+        "positive_pass": true,
+        "mutation": {
+          "value": [
+            "MUTATED"
+          ]
+        },
+        "mutation_rejected": true
+      },
+      {
+        "id": 2,
+        "expected": {
+          "value": [
+            0,
+            1,
+            2
+          ]
+        },
+        "actual": {
+          "value": [
+            0,
+            1,
+            2
+          ]
+        },
+        "positive_pass": true,
+        "mutation": {
+          "value": [
+            "MUTATED"
+          ]
+        },
+        "mutation_rejected": true
+      },
+      {
+        "id": 3,
+        "expected": {
+          "error": "ValueError"
+        },
+        "actual": {
+          "error": "ValueError"
+        },
+        "positive_pass": true,
+        "mutation": {
+          "error": "RuntimeError"
+        },
+        "mutation_rejected": true
+      }
+    ]
+  }
+}

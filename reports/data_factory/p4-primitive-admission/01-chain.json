@@ -1,0 +1,92 @@
+{
+  "status": "BLOCKED_BY_APPROVAL",
+  "admitted": false,
+  "formal_library_modified": false,
+  "catalog": {
+    "id": "itertools.chain.from_iterable",
+    "revision": "p4-proposal-1",
+    "description": "Acquire outer iterator now; inner acquisition and consumption are lazy; preserve ordering and exception timing.",
+    "inputs": [
+      {
+        "unknown": true
+      }
+    ],
+    "output": {
+      "unknown": true
+    },
+    "tags": [
+      "P4",
+      "pending"
+    ],
+    "errors": [
+      "TypeError",
+      "user_protocol_exception",
+      "StopIteration"
+    ],
+    "effects": [
+      "possible_call",
+      "possible_exception",
+      "unknown_shared_effect"
+    ],
+    "contracts": {
+      "requires": [
+        "reviewed_binding",
+        "exact_input_domain"
+      ],
+      "ensures": [
+        "Acquire outer iterator now; inner acquisition and consumption are lazy; preserve ordering and exception timing."
+      ]
+    },
+    "obligations": [
+      "P1 Iterator; P2.0/P3.1 references",
+      "individual user approval"
+    ],
+    "expandable": false,
+    "provenance": {
+      "source": "itertools.chain.from_iterable",
+      "license": "PSF-2.0"
+    }
+  },
+  "provider": {
+    "id": "cpython:itertools.chain.from_iterable",
+    "revision": "p4-proposal-1",
+    "semantic_revision": "p4-proposal-1",
+    "implementation": "CPython",
+    "python": "3.12.*",
+    "dependencies": [],
+    "entry": "behavior_proto.providers:IMPLEMENTATIONS['itertools.chain.from_iterable']",
+    "evidence": {
+      "kind": "fixture_tests",
+      "reference": "tests/test_p4_primitive_admission.py::test_existing_chain_oracle_and_traces"
+    }
+  },
+  "pins": {
+    "itertools.chain.from_iterable": {
+      "semantic_digest": "aa5b446ff2932c368002b74e013b7179f2fde29bbdd36a82077bf07b8a941b3e",
+      "provider_digest": "49c4301bb9e6857776a0ab3d4dfa67330962da0ac757fabb4e93c6dfa78ef15f",
+      "independent_fixture_digest": "00a67c17c683d2b36a2c46971550338019bbc8f92e255048471ca153a3f05112",
+      "backend": "cpython-builtin-contract"
+    }
+  },
+  "non_installable_reasons": [
+    "UNKNOWN type placeholders pending P1",
+    "IMPLEMENTATIONS entry deliberately absent",
+    "fixed arity cannot represent all proposed signature modes",
+    "effectful native contract extension needs review",
+    "Evidence covers CPython 3.12.3 only; the 3.12.* provider declaration is not a cross-patch certification"
+  ],
+  "evidence_manifest": [
+    {
+      "path": "reports/data_factory/P4_CHAIN_ORACLE_20261202.py",
+      "sha256": "00a67c17c683d2b36a2c46971550338019bbc8f92e255048471ca153a3f05112"
+    },
+    {
+      "path": "tests/test_p4_primitive_admission.py",
+      "sha256": "6415bc577aa098acbb1d5a888b1f207c60692bc1decf2985379ee53be5703d38"
+    },
+    {
+      "path": "reports/data_factory/P4_CHAIN_TRACE_20261202.py",
+      "sha256": "23aff71e7e2296233102b47e2ba7bbd69ac9c8a0cd57acefadca874fc5d86b91"
+    }
+  ]
+}

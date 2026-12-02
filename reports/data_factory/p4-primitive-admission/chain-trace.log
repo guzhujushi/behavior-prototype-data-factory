@@ -1,0 +1,54 @@
+runtime = CPython 3.12.3
+version = 3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]
+
+T-01 PASS construction acquires only the outer iterator
+  contract=No inner iterator is acquired or consumed at construction.
+  expected={'events': ['outer.__iter__'], 'outer_index': 0, 'inner1_index': 0, 'inner2_index': 0}
+  actual={'events': ['outer.__iter__'], 'outer_index': 0, 'inner1_index': 0, 'inner2_index': 0}
+
+T-02 PASS first next starts the first inner iterator
+  contract=The outer is advanced before the inner is acquired and consumed.
+  expected={'result': ['value', 10], 'events': ['outer.__iter__', 'outer.__next__', 'inner1.__iter__', 'inner1.__next__'], 'outer_index': 1, 'inner1_index': 1, 'inner2_index': 0}
+  actual={'result': ['value', 10], 'events': ['outer.__iter__', 'outer.__next__', 'inner1.__iter__', 'inner1.__next__'], 'outer_index': 1, 'inner1_index': 1, 'inner2_index': 0}
+
+T-03 PASS repeated next preserves inner-to-outer transition order
+  contract=Consume one inner to exhaustion before advancing the outer.
+  expected={'values': [10, 11, 20], 'events': ['outer.__iter__', 'outer.__next__', 'inner1.__iter__', 'inner1.__next__', 'inner1.__next__', 'inner1.__next__', 'outer.__next__', 'inner2.__iter__', 'inner2.__next__'], 'outer_index': 2, 'inner1_index': 2, 'inner2_index': 1}
+  actual={'values': [10, 11, 20], 'events': ['outer.__iter__', 'outer.__next__', 'inner1.__iter__', 'inner1.__next__', 'inner1.__next__', 'inner1.__next__', 'outer.__next__', 'inner2.__iter__', 'inner2.__next__'], 'outer_index': 2, 'inner1_index': 2, 'inner2_index': 1}
+
+T-04 PASS exhaustion is sticky; repeated next raises StopIteration
+  contract=After exhaustion, later calls do not replay earlier inputs.
+  expected={'values': [10, 11, 20], 'ends': [['error', 'StopIteration'], ['error', 'StopIteration']], 'events': ['outer.__iter__', 'outer.__next__', 'inner1.__iter__', 'inner1.__next__', 'inner1.__next__', 'inner1.__next__', 'outer.__next__', 'inner2.__iter__', 'inner2.__next__', 'inner2.__next__', 'outer.__next__'], 'outer_index': 2, 'inner1_index': 2, 'inner2_index': 1}
+  actual={'values': [10, 11, 20], 'ends': [['error', 'StopIteration'], ['error', 'StopIteration']], 'events': ['outer.__iter__', 'outer.__next__', 'inner1.__iter__', 'inner1.__next__', 'inner1.__next__', 'inner1.__next__', 'outer.__next__', 'inner2.__iter__', 'inner2.__next__', 'inner2.__next__', 'outer.__next__'], 'outer_index': 2, 'inner1_index': 2, 'inner2_index': 1}
+
+T-05 PASS empty outer yields StopIteration after one outer probe
+  contract=Construction succeeds; the failed outer probe is not retried.
+  expected={'ends': [['error', 'StopIteration'], ['error', 'StopIteration']], 'events': ['outer.__iter__', 'outer.__next__'], 'outer_index': 0}
+  actual={'ends': [['error', 'StopIteration'], ['error', 'StopIteration']], 'events': ['outer.__iter__', 'outer.__next__'], 'outer_index': 0}
+
+T-06 PASS empty inner is skipped without losing the remaining outer items
+  contract=An empty inner consumes one next and then advances the outer.
+  expected={'first': ['value', 7], 'end': ['error', 'StopIteration'], 'events': ['outer.__iter__', 'outer.__next__', 'inner0.__iter__', 'inner0.__next__', 'outer.__next__', 'inner1.__iter__', 'inner1.__next__', 'inner1.__next__', 'outer.__next__'], 'outer_index': 2, 'empty_inner_index': 0, 'nonempty_inner_index': 1}
+  actual={'first': ['value', 7], 'end': ['error', 'StopIteration'], 'events': ['outer.__iter__', 'outer.__next__', 'inner0.__iter__', 'inner0.__next__', 'outer.__next__', 'inner1.__iter__', 'inner1.__next__', 'inner1.__next__', 'outer.__next__'], 'outer_index': 2, 'empty_inner_index': 0, 'nonempty_inner_index': 1}
+
+T-07 PASS a shared partially consumed inner is not rewound
+  contract=chain observes the input iterator state and emits only remaining items.
+  expected={'preconsumed': ['value', 1], 'second': ['value', 2], 'remaining': [3], 'end': ['error', 'StopIteration'], 'events': ['inner.__next__', 'inner.__iter__', 'inner.__next__', 'inner.__next__', 'inner.__next__'], 'inner_index': 3}
+  actual={'preconsumed': ['value', 1], 'second': ['value', 2], 'remaining': [3], 'end': ['error', 'StopIteration'], 'events': ['inner.__next__', 'inner.__iter__', 'inner.__next__', 'inner.__next__', 'inner.__next__'], 'inner_index': 3}
+
+T-08 PASS a shared partially consumed outer is not replayed
+  contract=A previously advanced outer item is not revisited by chain.
+  expected={'preconsumed_is_first_inner': True, 'first': ['value', 7], 'remaining': [], 'events': ['outer.__next__', 'outer.__iter__', 'outer.__next__', 'second.__iter__', 'second.__next__', 'second.__next__', 'outer.__next__'], 'outer_index': 2, 'first_inner_index': 0, 'second_inner_index': 1}
+  actual={'preconsumed_is_first_inner': True, 'first': ['value', 7], 'remaining': [], 'events': ['outer.__next__', 'outer.__iter__', 'outer.__next__', 'second.__iter__', 'second.__next__', 'second.__next__', 'outer.__next__'], 'outer_index': 2, 'first_inner_index': 0, 'second_inner_index': 1}
+
+T-09 PASS non-iterable outer fails during construction
+  contract=The outer acquisition point is visible before any next call.
+  expected={'construction': ['error', 'TypeError'], 'next_reached': False}
+  actual={'construction': ['error', 'TypeError'], 'next_reached': False}
+
+T-10 PASS non-iterable inner fails on the first next
+  contract=The inner value is not checked during construction.
+  expected={'construction': ['value', 'constructed'], 'next': ['error', 'TypeError'], 'events': ['outer.__iter__', 'outer.__next__'], 'outer_index': 1}
+  actual={'construction': ['value', 'constructed'], 'next': ['error', 'TypeError'], 'events': ['outer.__iter__', 'outer.__next__'], 'outer_index': 1}
+
+summary: trace=10 failures=0

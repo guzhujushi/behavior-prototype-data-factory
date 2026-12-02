@@ -1,7 +1,7 @@
 [
   {
     "target": "itertools.chain.from_iterable",
-    "target_module": null,
+    "target_module": "itertools",
     "target_qualname": "chain.from_iterable",
     "environment": {
       "implementation": "CPython",
@@ -12,12 +12,12 @@
     "type_notation_is_formal": false,
     "contract": "Acquire outer iterator at construction; consume outer and inner lazily; preserve order and exception timing",
     "effects": "Input protocols and callbacks may read/write/raise; no purity assumption",
-    "exceptions": "TypeError and exceptions from user protocols/callbacks; next may raise StopIteration",
+    "exceptions": "TypeError acquiring a bad outer during construction; bad inner on consumption; user protocol exceptions; StopIteration on exhaustion",
     "state": "BLOCKED_BY_APPROVAL",
     "admitted": false,
     "formal_library_modified": false,
     "binding_modes": [
-      "fixed/variadic modes must be reviewed"
+      "one positional iterable argument; keyword/starred forms not statically admitted"
     ],
     "dependencies": {
       "CPython": "3.12.3",
@@ -48,12 +48,30 @@
         2,
         3
       ],
-      "invalid_inner_exception": "TypeError"
+      "invalid_inner_exception": "TypeError",
+      "rerun": {
+        "runtime": "CPython 3.12.3",
+        "oracle": "10 positive / 5 mutations passed, normal and -O",
+        "trace": "10 passed, normal and -O",
+        "logs": "../p4-primitive-admission/chain-*.log"
+      }
     },
     "limitations": [
       "generic iterator type relation needs approval",
       "no universal Python dynamic-protocol proof",
       "no provider binding or task admission"
+    ],
+    "admission_volumes": [
+      {
+        "id": "01-chain",
+        "dossier": "../p4-primitive-admission/01-chain.md",
+        "proposal": "../p4-primitive-admission/01-chain.json",
+        "status": "PARTIAL_BLOCKED_BY_APPROVAL",
+        "test": "tests/test_p4_primitive_admission.py",
+        "reuse_decision": "DECOMPOSE",
+        "ir_equivalence": "NOT_RUN",
+        "oracle": "../p4-primitive-admission/chain-oracle.log"
+      }
     ]
   },
   {
@@ -69,23 +87,57 @@
     "type_notation_is_formal": false,
     "contract": "Calls iteration protocol; returned iterator may share input identity/state",
     "effects": "Input protocols and callbacks may read/write/raise; no purity assumption",
-    "exceptions": "TypeError and exceptions from user protocols/callbacks; next may raise StopIteration",
+    "exceptions": "TypeError for invalid iterable/callable; protocol, callback or Equality exceptions at the relevant phase; StopIteration on exhaustion",
     "state": "BLOCKED_BY_APPROVAL",
     "admitted": false,
     "formal_library_modified": false,
     "binding_modes": [
-      "one iterable argument",
-      "callable plus sentinel (separate contract review)"
+      "one iterable argument (volume 02a)",
+      "callable plus sentinel using Equality (volume 02b)"
     ],
     "dependencies": {
       "CPython": "3.12.3",
       "libraries": "stdlib only"
     },
-    "independent_evidence": "NOT_RUN: dossier only",
+    "independent_evidence": {
+      "runtime": "CPython 3.12.3",
+      "oracle": "../p4-primitive-admission/other-oracle.json",
+      "optimized_oracle": "../p4-primitive-admission/other-oracle-opt.json",
+      "tests": "tests/test_p4_primitive_admission.py",
+      "ir_equivalence": "NOT_RUN: stateful contract certification extension pending",
+      "upstream": "../p4-primitive-admission/upstream-excerpts.json",
+      "limitations": [
+        "finite observations only",
+        "no universal Python dynamic-protocol proof",
+        "no direct doctest claimed where source only has prose/comments"
+      ]
+    },
     "limitations": [
       "generic iterator type relation needs approval",
       "no universal Python dynamic-protocol proof",
       "no provider binding or task admission"
+    ],
+    "admission_volumes": [
+      {
+        "id": "02a-iter",
+        "dossier": "../p4-primitive-admission/02a-iter.md",
+        "proposal": "../p4-primitive-admission/02a-iter.json",
+        "status": "PARTIAL_BLOCKED_BY_APPROVAL",
+        "test": "tests/test_p4_primitive_admission.py",
+        "reuse_decision": "DECOMPOSE",
+        "ir_equivalence": "NOT_RUN",
+        "oracle": "../p4-primitive-admission/other-oracle.json"
+      },
+      {
+        "id": "02b-iter-sentinel",
+        "dossier": "../p4-primitive-admission/02b-iter-sentinel.md",
+        "proposal": "../p4-primitive-admission/02b-iter-sentinel.json",
+        "status": "PARTIAL_BLOCKED_BY_APPROVAL",
+        "test": "tests/test_p4_primitive_admission.py",
+        "reuse_decision": "DECOMPOSE",
+        "ir_equivalence": "NOT_RUN",
+        "oracle": "../p4-primitive-admission/other-oracle.json"
+      }
     ]
   },
   {
@@ -101,23 +153,57 @@
     "type_notation_is_formal": false,
     "contract": "Consumes one element; absent default raises StopIteration",
     "effects": "Input protocols and callbacks may read/write/raise; no purity assumption",
-    "exceptions": "TypeError and exceptions from user protocols/callbacks; next may raise StopIteration",
+    "exceptions": "TypeError for a non-iterator; StopIteration without default; default replaces only exhaustion, other exceptions propagate",
     "state": "BLOCKED_BY_APPROVAL",
     "admitted": false,
     "formal_library_modified": false,
     "binding_modes": [
-      "one iterator argument",
-      "iterator plus explicit default"
+      "one iterator argument without default (volume 03a)",
+      "iterator plus explicit default object (volume 03b)"
     ],
     "dependencies": {
       "CPython": "3.12.3",
       "libraries": "stdlib only"
     },
-    "independent_evidence": "NOT_RUN: dossier only",
+    "independent_evidence": {
+      "runtime": "CPython 3.12.3",
+      "oracle": "../p4-primitive-admission/other-oracle.json",
+      "optimized_oracle": "../p4-primitive-admission/other-oracle-opt.json",
+      "tests": "tests/test_p4_primitive_admission.py",
+      "ir_equivalence": "NOT_RUN: stateful contract certification extension pending",
+      "upstream": "../p4-primitive-admission/upstream-excerpts.json",
+      "limitations": [
+        "finite observations only",
+        "no universal Python dynamic-protocol proof",
+        "no direct doctest claimed where source only has prose/comments"
+      ]
+    },
     "limitations": [
       "generic iterator type relation needs approval",
       "no universal Python dynamic-protocol proof",
       "no provider binding or task admission"
+    ],
+    "admission_volumes": [
+      {
+        "id": "03a-next",
+        "dossier": "../p4-primitive-admission/03a-next.md",
+        "proposal": "../p4-primitive-admission/03a-next.json",
+        "status": "PARTIAL_BLOCKED_BY_APPROVAL",
+        "test": "tests/test_p4_primitive_admission.py",
+        "reuse_decision": "DECOMPOSE",
+        "ir_equivalence": "NOT_RUN",
+        "oracle": "../p4-primitive-admission/other-oracle.json"
+      },
+      {
+        "id": "03b-next-default",
+        "dossier": "../p4-primitive-admission/03b-next-default.md",
+        "proposal": "../p4-primitive-admission/03b-next-default.json",
+        "status": "PARTIAL_BLOCKED_BY_APPROVAL",
+        "test": "tests/test_p4_primitive_admission.py",
+        "reuse_decision": "DECOMPOSE",
+        "ir_equivalence": "NOT_RUN",
+        "oracle": "../p4-primitive-admission/other-oracle.json"
+      }
     ]
   },
   {
@@ -133,22 +219,46 @@
     "type_notation_is_formal": false,
     "contract": "Captures argument object identities; invocation performs ordinary Python binding; no eager target invocation",
     "effects": "Input protocols and callbacks may read/write/raise; no purity assumption",
-    "exceptions": "TypeError and exceptions from user protocols/callbacks; next may raise StopIteration",
+    "exceptions": "TypeError for non-callable at construction or invalid invocation binding; target exceptions at invocation",
     "state": "BLOCKED_BY_APPROVAL",
     "admitted": false,
     "formal_library_modified": false,
     "binding_modes": [
-      "fixed/variadic modes must be reviewed"
+      "positional-only func, captured positional/keyword arguments; call-time binding depends on P2"
     ],
     "dependencies": {
       "CPython": "3.12.3",
       "libraries": "stdlib only"
     },
-    "independent_evidence": "NOT_RUN: dossier only",
+    "independent_evidence": {
+      "runtime": "CPython 3.12.3",
+      "oracle": "../p4-primitive-admission/other-oracle.json",
+      "optimized_oracle": "../p4-primitive-admission/other-oracle-opt.json",
+      "tests": "tests/test_p4_primitive_admission.py",
+      "ir_equivalence": "NOT_RUN: stateful contract certification extension pending",
+      "upstream": "../p4-primitive-admission/upstream-excerpts.json",
+      "limitations": [
+        "finite observations only",
+        "no universal Python dynamic-protocol proof",
+        "no direct doctest claimed where source only has prose/comments"
+      ]
+    },
     "limitations": [
       "generic iterator type relation needs approval",
       "no universal Python dynamic-protocol proof",
       "no provider binding or task admission"
+    ],
+    "admission_volumes": [
+      {
+        "id": "04-partial",
+        "dossier": "../p4-primitive-admission/04-partial.md",
+        "proposal": "../p4-primitive-admission/04-partial.json",
+        "status": "PARTIAL_BLOCKED_BY_APPROVAL",
+        "test": "tests/test_p4_primitive_admission.py",
+        "reuse_decision": "DECOMPOSE",
+        "ir_equivalence": "NOT_RUN",
+        "oracle": "../p4-primitive-admission/other-oracle.json"
+      }
     ]
   },
   {
@@ -164,22 +274,47 @@
     "type_notation_is_formal": false,
     "contract": "Acquire iterator at construction; consume skipped and selected elements lazily; validate slice parameters",
     "effects": "Input protocols and callbacks may read/write/raise; no purity assumption",
-    "exceptions": "TypeError and exceptions from user protocols/callbacks; next may raise StopIteration",
+    "exceptions": "TypeError/ValueError for invalid slice parameters; iterator acquisition errors at construction; protocol errors during consumption",
     "state": "BLOCKED_BY_APPROVAL",
     "admitted": false,
     "formal_library_modified": false,
     "binding_modes": [
-      "fixed/variadic modes must be reviewed"
+      "iterable plus stop",
+      "iterable plus start, stop and optional step"
     ],
     "dependencies": {
       "CPython": "3.12.3",
       "libraries": "stdlib only"
     },
-    "independent_evidence": "NOT_RUN: dossier only",
+    "independent_evidence": {
+      "runtime": "CPython 3.12.3",
+      "oracle": "../p4-primitive-admission/other-oracle.json",
+      "optimized_oracle": "../p4-primitive-admission/other-oracle-opt.json",
+      "tests": "tests/test_p4_primitive_admission.py",
+      "ir_equivalence": "NOT_RUN: stateful contract certification extension pending",
+      "upstream": "../p4-primitive-admission/upstream-excerpts.json",
+      "limitations": [
+        "finite observations only",
+        "no universal Python dynamic-protocol proof",
+        "no direct doctest claimed where source only has prose/comments"
+      ]
+    },
     "limitations": [
       "generic iterator type relation needs approval",
       "no universal Python dynamic-protocol proof",
       "no provider binding or task admission"
+    ],
+    "admission_volumes": [
+      {
+        "id": "05-islice",
+        "dossier": "../p4-primitive-admission/05-islice.md",
+        "proposal": "../p4-primitive-admission/05-islice.json",
+        "status": "PARTIAL_BLOCKED_BY_APPROVAL",
+        "test": "tests/test_p4_primitive_admission.py",
+        "reuse_decision": "DECOMPOSE",
+        "ir_equivalence": "NOT_RUN",
+        "oracle": "../p4-primitive-admission/other-oracle.json"
+      }
     ]
   },
   {
@@ -195,23 +330,47 @@
     "type_notation_is_formal": false,
     "contract": "Locked corpus implementation returns list(islice(iterable,n)); consumes at most n elements eagerly",
     "effects": "Input protocols and callbacks may read/write/raise; no purity assumption",
-    "exceptions": "TypeError and exceptions from user protocols/callbacks; next may raise StopIteration",
+    "exceptions": "TypeError/ValueError delegated from islice; protocol exceptions during eager consumption",
     "state": "BLOCKED_BY_APPROVAL",
     "admitted": false,
     "formal_library_modified": false,
     "binding_modes": [
-      "fixed/variadic modes must be reviewed"
+      "n and iterable; positional or named according to locked source signature"
     ],
     "dependencies": {
       "CPython": "3.12.3",
       "libraries": "more-itertools aa9977698a5e6ae15d3fdfac08a5fc5621c4e179"
     },
-    "independent_evidence": "NOT_RUN: source-pinned dossier; no target execution, admission or IR equivalence claim",
+    "independent_evidence": {
+      "runtime": "CPython 3.12.3",
+      "oracle": "../p4-primitive-admission/other-oracle.json",
+      "optimized_oracle": "../p4-primitive-admission/other-oracle-opt.json",
+      "tests": "tests/test_p4_primitive_admission.py",
+      "ir_equivalence": "NOT_RUN: stateful contract certification extension pending",
+      "upstream": "../p4-primitive-admission/upstream-excerpts.json",
+      "limitations": [
+        "finite observations only",
+        "no universal Python dynamic-protocol proof",
+        "no direct doctest claimed where source only has prose/comments"
+      ]
+    },
     "limitations": [
       "generic iterator type relation needs approval",
       "no universal Python dynamic-protocol proof",
       "no provider binding or task admission"
     ],
-    "source_sha256": "b570dd814cdab8bf0a669c22c3d0998ac74c05b03fd43216c454144fcf792b91"
+    "source_sha256": "b570dd814cdab8bf0a669c22c3d0998ac74c05b03fd43216c454144fcf792b91",
+    "admission_volumes": [
+      {
+        "id": "06-take",
+        "dossier": "../p4-primitive-admission/06-take.md",
+        "proposal": "../p4-primitive-admission/06-take.json",
+        "status": "PARTIAL_BLOCKED_BY_APPROVAL",
+        "test": "tests/test_p4_primitive_admission.py",
+        "reuse_decision": "DECOMPOSE",
+        "ir_equivalence": "NOT_RUN",
+        "oracle": "../p4-primitive-admission/other-oracle.json"
+      }
+    ]
   }
 ]

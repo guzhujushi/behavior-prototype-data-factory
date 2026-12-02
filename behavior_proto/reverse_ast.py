@@ -91,6 +91,9 @@ class SemanticTranslate(Translate):
                        'args':[self.expr(a) for a in node.args],
                        'keywords':[{'name':k.arg,'value':self.expr(k.value)} for k in node.keywords]}
                 info.update(state='CALL_PARTIALLY_MODELED',reason='lexical composition; binding and captured environment checked separately',binding_protocol='P2',argument_binding='UNKNOWN')
+            elif info.get('pending_primitive') and getattr(self.inference.profile, 'semantic_kernel', False):
+                # Retain a non-executable obligation, never a catalog call.
+                return self.unknown(node, 'pending primitive: ' + info['pending_primitive'], 'primitive_admission_pending')
             else:
                 return self.unknown(node, info['reason'], 'external_contract_missing' if info['target'] else 'name_unresolved')
             self.emitted_calls.add(node)
@@ -452,10 +455,13 @@ class SemanticTranslate(Translate):
 
 
 def elaborate_reverse(source, filename='<source>', *, parameter_types=None, semantic_kernel=False, definition_environment=None, environment_approvals=()):
+    if type(semantic_kernel) is not bool:
+        raise TypeError('semantic_kernel must be Boolean')
     legacy, legacy_units = translate_source(source, filename)
     tree = ast.parse(source, filename, feature_version=(3, 12))
     table = symtable.symtable(source, filename, 'exec')
     profile = PythonReverseProfile(source, tree, filename)
+    profile.semantic_kernel = semantic_kernel
     profile.module_table = table
     profile.nested = {}
     profile.parameter_types = parameter_types or {}

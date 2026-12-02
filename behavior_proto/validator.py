@@ -151,6 +151,13 @@ class FunctionCheck:
             self.reads.update(value.locations)
             return value
         if "unsupported" in expr:
+            prefix = 'primitive_admission_pending: pending primitive: '
+            if self.semantic_kernel and expr['unsupported'].startswith(prefix):
+                from .primitive_semantics import certify
+                ref = expr['unsupported'][len(prefix):]
+                verdict, proof = certify(ref, observed=self.env)
+                # An unsupported wire obligation cannot become executable or PASS.
+                report('PRIMITIVE.LOWER', 'UNKNOWN', ref + ': admission pending; ' + proof['reason'])
             return self.unknown_protocol(report, expr["unsupported"])
         if expr.get('expr')=='invoke':
             callee=self.expression(expr['callee'],state,report,site+'/callee',repeated)
