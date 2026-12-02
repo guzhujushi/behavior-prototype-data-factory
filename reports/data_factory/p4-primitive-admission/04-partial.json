@@ -1,0 +1,86 @@
+{
+  "status": "BLOCKED_BY_APPROVAL",
+  "admitted": false,
+  "formal_library_modified": false,
+  "catalog": {
+    "id": "functools.partial",
+    "revision": "p4-proposal-1",
+    "description": "Capture argument object identities, do not eagerly invoke target; append positional arguments and override keywords at invocation; ordinary Python binding errors then occur.",
+    "inputs": [
+      {
+        "unknown": true
+      }
+    ],
+    "output": {
+      "unknown": true
+    },
+    "tags": [
+      "P4",
+      "pending"
+    ],
+    "errors": [
+      "TypeError",
+      "user_protocol_exception"
+    ],
+    "effects": [
+      "possible_call",
+      "possible_exception",
+      "unknown_shared_effect"
+    ],
+    "contracts": {
+      "requires": [
+        "reviewed_binding",
+        "exact_input_domain"
+      ],
+      "ensures": [
+        "Capture argument object identities, do not eagerly invoke target; append positional arguments and override keywords at invocation; ordinary Python binding errors then occur."
+      ]
+    },
+    "obligations": [
+      "P2 signature model and references",
+      "individual user approval"
+    ],
+    "expandable": false,
+    "provenance": {
+      "source": "functools.partial",
+      "license": "PSF-2.0"
+    }
+  },
+  "provider": {
+    "id": "cpython:functools.partial",
+    "revision": "p4-proposal-1",
+    "semantic_revision": "p4-proposal-1",
+    "implementation": "CPython",
+    "python": "3.12.*",
+    "dependencies": [],
+    "entry": "behavior_proto.providers:IMPLEMENTATIONS['functools.partial']",
+    "evidence": {
+      "kind": "fixture_tests",
+      "reference": "reports/data_factory/p4-primitive-admission/other_oracle.py#04-partial"
+    }
+  },
+  "pins": {
+    "functools.partial": {
+      "semantic_digest": "1a817958e12c6a34478c86310656f0f7290fa5ac843e701769cea86bc82ecbea",
+      "provider_digest": "699a3c92d8a82f742352033cf87238aad5301928c4d3eb5532ed5f196ad7974b",
+      "independent_fixture_digest": "309272b8a7668ef2d455f3054f6caed5645268983140194e128c011449541a2b",
+      "backend": "cpython-builtin-contract"
+    }
+  },
+  "non_installable_reasons": [
+    "UNKNOWN type placeholders pending P1",
+    "IMPLEMENTATIONS entry deliberately absent",
+    "fixed arity cannot represent all proposed signature modes",
+    "effectful native contract extension needs review"
+  ],
+  "evidence_manifest": [
+    {
+      "path": "reports/data_factory/p4-primitive-admission/other_oracle.py",
+      "sha256": "309272b8a7668ef2d455f3054f6caed5645268983140194e128c011449541a2b"
+    },
+    {
+      "path": "tests/test_p4_primitive_admission.py",
+      "sha256": "6415bc577aa098acbb1d5a888b1f207c60692bc1decf2985379ee53be5703d38"
+    }
+  ]
+}

@@ -230,11 +230,35 @@
       "CPython": "3.12.3",
       "libraries": "stdlib only"
     },
-    "independent_evidence": "NOT_RUN: dossier only",
+    "independent_evidence": {
+      "runtime": "CPython 3.12.3",
+      "oracle": "../p4-primitive-admission/other-oracle.json",
+      "optimized_oracle": "../p4-primitive-admission/other-oracle-opt.json",
+      "tests": "tests/test_p4_primitive_admission.py",
+      "ir_equivalence": "NOT_RUN: stateful contract certification extension pending",
+      "upstream": "../p4-primitive-admission/upstream-excerpts.json",
+      "limitations": [
+        "finite observations only",
+        "no universal Python dynamic-protocol proof",
+        "no direct doctest claimed where source only has prose/comments"
+      ]
+    },
     "limitations": [
       "generic iterator type relation needs approval",
       "no universal Python dynamic-protocol proof",
       "no provider binding or task admission"
+    ],
+    "admission_volumes": [
+      {
+        "id": "04-partial",
+        "dossier": "../p4-primitive-admission/04-partial.md",
+        "proposal": "../p4-primitive-admission/04-partial.json",
+        "status": "PARTIAL_BLOCKED_BY_APPROVAL",
+        "test": "tests/test_p4_primitive_admission.py",
+        "reuse_decision": "DECOMPOSE",
+        "ir_equivalence": "NOT_RUN",
+        "oracle": "../p4-primitive-admission/other-oracle.json"
+      }
     ]
   },
   {
