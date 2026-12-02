@@ -1,0 +1,92 @@
+{
+  "status": "BLOCKED_BY_APPROVAL",
+  "admitted": false,
+  "formal_library_modified": false,
+  "catalog": {
+    "id": "more_itertools.recipes.take",
+    "revision": "p4-proposal-1",
+    "description": "Pinned source returns list(islice(iterable, n)); eagerly consumes at most n for nonnegative n; retains element references.",
+    "inputs": [
+      {
+        "unknown": true
+      },
+      {
+        "unknown": true
+      }
+    ],
+    "output": {
+      "unknown": true
+    },
+    "tags": [
+      "P4",
+      "pending"
+    ],
+    "errors": [
+      "TypeError",
+      "user_protocol_exception"
+    ],
+    "effects": [
+      "possible_call",
+      "possible_exception",
+      "unknown_shared_effect"
+    ],
+    "contracts": {
+      "requires": [
+        "reviewed_binding",
+        "exact_input_domain"
+      ],
+      "ensures": [
+        "Pinned source returns list(islice(iterable, n)); eagerly consumes at most n for nonnegative n; retains element references."
+      ]
+    },
+    "obligations": [
+      "islice admission pending; P1 element type",
+      "individual user approval"
+    ],
+    "expandable": false,
+    "provenance": {
+      "source": "more_itertools.recipes.take",
+      "license": "MIT"
+    }
+  },
+  "provider": {
+    "id": "cpython:more_itertools.recipes.take",
+    "revision": "p4-proposal-1",
+    "semantic_revision": "p4-proposal-1",
+    "implementation": "CPython",
+    "python": "3.12.*",
+    "dependencies": [
+      "more-itertools@aa9977698a5e6ae15d3fdfac08a5fc5621c4e179"
+    ],
+    "entry": "behavior_proto.providers:IMPLEMENTATIONS['more_itertools.recipes.take']",
+    "evidence": {
+      "kind": "fixture_tests",
+      "reference": "reports/data_factory/p4-primitive-admission/other_oracle.py#06-take"
+    }
+  },
+  "pins": {
+    "more_itertools.recipes.take": {
+      "semantic_digest": "76b1f6944636eb0a43f9f2fc1cd16230a1a1d41852c2b060635919050f2c09bc",
+      "provider_digest": "3b6803ecf845dc0840373ad58641c82a1cc20e601ab2eb6734e124c898089293",
+      "independent_fixture_digest": "309272b8a7668ef2d455f3054f6caed5645268983140194e128c011449541a2b",
+      "backend": "cpython-builtin-contract"
+    }
+  },
+  "non_installable_reasons": [
+    "UNKNOWN type placeholders pending P1",
+    "IMPLEMENTATIONS entry deliberately absent",
+    "fixed arity cannot represent all proposed signature modes",
+    "effectful native contract extension needs review"
+  ],
+  "source_sha256": "b570dd814cdab8bf0a669c22c3d0998ac74c05b03fd43216c454144fcf792b91",
+  "evidence_manifest": [
+    {
+      "path": "reports/data_factory/p4-primitive-admission/other_oracle.py",
+      "sha256": "309272b8a7668ef2d455f3054f6caed5645268983140194e128c011449541a2b"
+    },
+    {
+      "path": "tests/test_p4_primitive_admission.py",
+      "sha256": "6415bc577aa098acbb1d5a888b1f207c60692bc1decf2985379ee53be5703d38"
+    }
+  ]
+}

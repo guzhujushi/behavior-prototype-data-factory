@@ -340,12 +340,36 @@
       "CPython": "3.12.3",
       "libraries": "more-itertools aa9977698a5e6ae15d3fdfac08a5fc5621c4e179"
     },
-    "independent_evidence": "NOT_RUN: source-pinned dossier; no target execution, admission or IR equivalence claim",
+    "independent_evidence": {
+      "runtime": "CPython 3.12.3",
+      "oracle": "../p4-primitive-admission/other-oracle.json",
+      "optimized_oracle": "../p4-primitive-admission/other-oracle-opt.json",
+      "tests": "tests/test_p4_primitive_admission.py",
+      "ir_equivalence": "NOT_RUN: stateful contract certification extension pending",
+      "upstream": "../p4-primitive-admission/upstream-excerpts.json",
+      "limitations": [
+        "finite observations only",
+        "no universal Python dynamic-protocol proof",
+        "no direct doctest claimed where source only has prose/comments"
+      ]
+    },
     "limitations": [
       "generic iterator type relation needs approval",
       "no universal Python dynamic-protocol proof",
       "no provider binding or task admission"
     ],
-    "source_sha256": "b570dd814cdab8bf0a669c22c3d0998ac74c05b03fd43216c454144fcf792b91"
+    "source_sha256": "b570dd814cdab8bf0a669c22c3d0998ac74c05b03fd43216c454144fcf792b91",
+    "admission_volumes": [
+      {
+        "id": "06-take",
+        "dossier": "../p4-primitive-admission/06-take.md",
+        "proposal": "../p4-primitive-admission/06-take.json",
+        "status": "PARTIAL_BLOCKED_BY_APPROVAL",
+        "test": "tests/test_p4_primitive_admission.py",
+        "reuse_decision": "DECOMPOSE",
+        "ir_equivalence": "NOT_RUN",
+        "oracle": "../p4-primitive-admission/other-oracle.json"
+      }
+    ]
   }
 ]
