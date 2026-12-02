@@ -346,7 +346,7 @@ def reverse(source, store, *, context="full", trusted_fixture=False, input_domai
     input_domain = deepcopy(input_domain)
     domain_approvals = tuple(domain_approvals)
     domain_status, parameter_types, domain_evidence = authorize(input_domain, domain_approvals, source=source)
-    full_bundle, full_units, translation = elaborate_reverse(source, filename,parameter_types=parameter_types)
+    full_bundle, full_units, translation = elaborate_reverse(source, filename,parameter_types=parameter_types, semantic_kernel=True)
     plan = analyze_slices(source, filename)
     target_ids = sorted({target for item in plan["slices"] for target in item["targets"]})
     sliced = context == "slice" and plan["status"] == "sliced" and bool(target_ids)

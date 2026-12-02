@@ -55,6 +55,9 @@ class SemanticTranslate(Translate):
             elif info.get('primitive'):
                 args = [self.expr(node.func.value)] if info.get('receiver_argument') else [self.expr(x) for x in node.args]
                 value = {'expr': 'call', 'primitive': info['primitive'], 'args': args}
+            elif info.get('pending_primitive') and getattr(self.inference.profile, 'semantic_kernel', False):
+                # Retain a non-executable obligation, never a catalog call.
+                return self.unknown(node, 'pending primitive: ' + info['pending_primitive'], 'primitive_admission_pending')
             else:
                 return self.unknown(node, info['reason'], 'external_contract_missing' if info['target'] else 'name_unresolved')
             self.emitted_calls.add(node)
@@ -380,11 +383,14 @@ class SemanticTranslate(Translate):
         return self.spec, body
 
 
-def elaborate_reverse(source, filename='<source>', *, parameter_types=None):
+def elaborate_reverse(source, filename='<source>', *, parameter_types=None, semantic_kernel=False):
+    if type(semantic_kernel) is not bool:
+        raise TypeError('semantic_kernel must be Boolean')
     legacy, legacy_units = translate_source(source, filename)
     tree = ast.parse(source, filename, feature_version=(3, 12))
     table = symtable.symtable(source, filename, 'exec')
     profile = PythonReverseProfile(source, tree, filename)
+    profile.semantic_kernel = semantic_kernel
     profile.module_table = table
     profile.parameter_types = parameter_types or {}
     profile.environment_obligations = profile.prelude_obligations()

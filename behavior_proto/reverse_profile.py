@@ -33,6 +33,7 @@ TRUSTED_MODULES = {m.__name__: m for m in (builtins, collections, contextlib, da
                   functools, itertools, math, operator, os, random, typing, __future__)}
 PINNED_BUILTINS={name:getattr(builtins,name) for name in dir(builtins)}
 PINNED_PARTIAL=functools.partial
+PINNED_CHAIN_DESCRIPTOR = inspect.getattr_static(itertools.chain, 'from_iterable')
 ITERATOR_FACTORIES = tuple(getattr(itertools, name) for name in dir(itertools)
                            if not name.startswith('_') and name != 'tee' and callable(getattr(itertools, name))) + (itertools.chain.from_iterable,)
 
@@ -325,6 +326,17 @@ class PythonReverseProfile:
             info['unknowns'].append({'kind': 'frozen_wire_gap', 'detail': 'no applicable admitted call contract or executable canonical rule'})
         if info['argument_binding'] == 'UNKNOWN':
             info['unknowns'].append({'kind': 'binding_unknown', 'detail': info.get('binding_reason', 'starred/dynamic argument binding')})
+        # Identity is checked on a fixed stdlib descriptor, never by suffix.
+        if (getattr(self, 'semantic_kernel', False) and target is not None
+                and getattr(value, '__self__', None) is itertools.chain
+                and inspect.isbuiltin(value)
+                and inspect.getattr_static(itertools.chain, 'from_iterable') is PINNED_CHAIN_DESCRIPTOR
+                and getattr(value, '__name__', None) == 'from_iterable'
+                and len(node.args) == 1 and not node.keywords
+                and not isinstance(node.args[0], ast.Starred)):
+            info['unknowns'] = [row for row in info['unknowns'] if row['kind'] != 'binding_unknown']
+            info['pending_primitive'] = 'itertools.chain.from_iterable'
+            info['argument_binding'] = 'BOUND'
         info['return_fact'] = fact.wire()
         return info, fact
 

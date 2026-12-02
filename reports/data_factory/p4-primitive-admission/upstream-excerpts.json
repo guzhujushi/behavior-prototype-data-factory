@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://github.com/python/cpython/blob/v3.12.3/Doc/library/functions.rst",
+    "document_sha256": "66a77050620d2d8a375966dc99b7999c0923459d7e28588c77d33758955da2de",
+    "start_line": 982,
+    "end_line": 1008,
+    "verbatim": ".. function:: iter(object)\n              iter(object, sentinel)\n\n   Return an :term:`iterator` object.  The first argument is interpreted very\n   differently depending on the presence of the second argument. Without a\n   second argument, *object* must be a collection object which supports the\n   :term:`iterable` protocol (the :meth:`~object.__iter__` method),\n   or it must support\n   the sequence protocol (the :meth:`~object.__getitem__` method with integer arguments\n   starting at ``0``).  If it does not support either of those protocols,\n   :exc:`TypeError` is raised. If the second argument, *sentinel*, is given,\n   then *object* must be a callable object.  The iterator created in this case\n   will call *object* with no arguments for each call to its\n   :meth:`~iterator.__next__` method; if the value returned is equal to\n   *sentinel*, :exc:`StopIteration` will be raised, otherwise the value will\n   be returned.\n\n   See also :ref:`typeiter`.\n\n   One useful application of the second form of :func:`iter` is to build a\n   block-reader. For example, reading fixed-width blocks from a binary\n   database file until the end of file is reached::\n\n      from functools import partial\n      with open('mydata.db', 'rb') as f:\n          for block in iter(partial(f.read, 64), b''):\n              process_block(block)"
+  },
+  {
+    "url": "https://github.com/python/cpython/blob/v3.12.3/Doc/library/functions.rst",
+    "document_sha256": "66a77050620d2d8a375966dc99b7999c0923459d7e28588c77d33758955da2de",
+    "start_line": 1121,
+    "end_line": 1126,
+    "verbatim": ".. function:: next(iterator)\n              next(iterator, default)\n\n   Retrieve the next item from the :term:`iterator` by calling its\n   :meth:`~iterator.__next__` method.  If *default* is given, it is returned\n   if the iterator is exhausted, otherwise :exc:`StopIteration` is raised."
+  },
+  {
+    "url": "https://github.com/python/cpython/blob/v3.12.3/Doc/library/functools.rst",
+    "document_sha256": "cd17e0d0f07363474d6a66877acc4410567eaa49bf238d744d5f902fb55503ca",
+    "start_line": 331,
+    "end_line": 359,
+    "verbatim": ".. function:: partial(func, /, *args, **keywords)\n\n   Return a new :ref:`partial object<partial-objects>` which when called\n   will behave like *func* called with the positional arguments *args*\n   and keyword arguments *keywords*. If more arguments are supplied to the\n   call, they are appended to *args*. If additional keyword arguments are\n   supplied, they extend and override *keywords*.\n   Roughly equivalent to::\n\n      def partial(func, /, *args, **keywords):\n          def newfunc(*fargs, **fkeywords):\n              newkeywords = {**keywords, **fkeywords}\n              return func(*args, *fargs, **newkeywords)\n          newfunc.func = func\n          newfunc.args = args\n          newfunc.keywords = keywords\n          return newfunc\n\n   The :func:`partial` is used for partial function application which \"freezes\"\n   some portion of a function's arguments and/or keywords resulting in a new object\n   with a simplified signature.  For example, :func:`partial` can be used to create\n   a callable that behaves like the :func:`int` function where the *base* argument\n   defaults to two:\n\n      >>> from functools import partial\n      >>> basetwo = partial(int, base=2)\n      >>> basetwo.__doc__ = 'Convert base 2 string to an int.'\n      >>> basetwo('10010')\n      18"
+  },
+  {
+    "url": "https://github.com/python/cpython/blob/v3.12.3/Doc/library/itertools.rst",
+    "document_sha256": "e69ef2f8505a0c24c72b09c64f4b041eb3619af73cf6e59fa0d392d52b45077f",
+    "start_line": 473,
+    "end_line": 505,
+    "verbatim": ".. function:: islice(iterable, stop)\n              islice(iterable, start, stop[, step])\n\n   Make an iterator that returns selected elements from the iterable. If *start* is\n   non-zero, then elements from the iterable are skipped until start is reached.\n   Afterward, elements are returned consecutively unless *step* is set higher than\n   one which results in items being skipped.  If *stop* is ``None``, then iteration\n   continues until the iterator is exhausted, if at all; otherwise, it stops at the\n   specified position.\n\n   If *start* is ``None``, then iteration starts at zero. If *step* is ``None``,\n   then the step defaults to one.\n\n   Unlike regular slicing, :func:`islice` does not support negative values for\n   *start*, *stop*, or *step*.  Can be used to extract related fields from\n   data where the internal structure has been flattened (for example, a\n   multi-line report may list a name field on every third line).\n\n   Roughly equivalent to::\n\n      def islice(iterable, *args):\n          # islice('ABCDEFG', 2) \u2192 A B\n          # islice('ABCDEFG', 2, 4) \u2192 C D\n          # islice('ABCDEFG', 2, None) \u2192 C D E F G\n          # islice('ABCDEFG', 0, None, 2) \u2192 A C E G\n          s = slice(*args)\n          start, stop, step = s.start or 0, s.stop or sys.maxsize, s.step or 1\n          it = iter(range(start, stop, step))\n          try:\n              nexti = next(it)\n          except StopIteration:\n              # Consume *iterable* up to the *start* position.\n              for i, element in zip(range(start), iterable):"
+  }
+]
