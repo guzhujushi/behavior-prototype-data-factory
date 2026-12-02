@@ -48,12 +48,30 @@
         2,
         3
       ],
-      "invalid_inner_exception": "TypeError"
+      "invalid_inner_exception": "TypeError",
+      "rerun": {
+        "runtime": "CPython 3.12.3",
+        "oracle": "10 positive / 5 mutations passed, normal and -O",
+        "trace": "10 passed, normal and -O",
+        "logs": "../p4-primitive-admission/chain-*.log"
+      }
     },
     "limitations": [
       "generic iterator type relation needs approval",
       "no universal Python dynamic-protocol proof",
       "no provider binding or task admission"
+    ],
+    "admission_volumes": [
+      {
+        "id": "01-chain",
+        "dossier": "../p4-primitive-admission/01-chain.md",
+        "proposal": "../p4-primitive-admission/01-chain.json",
+        "status": "PARTIAL_BLOCKED_BY_APPROVAL",
+        "test": "tests/test_p4_primitive_admission.py",
+        "reuse_decision": "DECOMPOSE",
+        "ir_equivalence": "NOT_RUN",
+        "oracle": "../p4-primitive-admission/chain-oracle.log"
+      }
     ]
   },
   {
