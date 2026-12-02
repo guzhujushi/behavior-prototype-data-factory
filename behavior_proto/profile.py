@@ -6,6 +6,7 @@ import platform
 import sys
 import builtins
 import typing
+import collections.abc
 from pathlib import Path
 
 DATA = Path(__file__).with_name("data")
@@ -27,7 +28,7 @@ _TYPE_OBJECTS={'int':int,'bool':bool,'str':str,'none':type(None)}
 
 
 def annotation_type(node, resolver=None):
-    """Existing type grammar; T | None is Optional, never a general Union."""
+    """Parse known annotations without executing source expressions."""
     if node is None:return UNKNOWN
     if isinstance(node,ast.Constant):
         if node.value is None:return {'builtin':'none'}
@@ -47,12 +48,22 @@ def annotation_type(node, resolver=None):
         target=resolve(node.value)
         if target is list:return {'list':annotation_type(node.slice,resolver)}
         if target is typing.Optional:return {'optional':annotation_type(node.slice,resolver)}
+        parts = node.slice.elts if isinstance(node.slice, ast.Tuple) else [node.slice]
+        for key in ('iterator', 'iterable', 'generator'):
+            name = key.capitalize()
+            if target is getattr(typing, name) or target is getattr(collections.abc, name):
+                fields = ('yield', 'send', 'return') if key == 'generator' else ('element',)
+                if len(parts) == len(fields):
+                    return {key:dict(zip(fields, (annotation_type(p,resolver) for p in parts)))}
+        if target is typing.Union:
+            return union_type(*(annotation_type(p,resolver) for p in parts))
     if isinstance(node,ast.BinOp) and isinstance(node.op,ast.BitOr):
         left,right=annotation_type(node.left,resolver),annotation_type(node.right,resolver)
         none={'builtin':'none'}
         if left==none or right==none:
             other=right if left==none else left
             return other if other==none or 'optional' in other else {'optional':other}
+        return union_type(left, right)
     return UNKNOWN
 
 
@@ -88,6 +99,16 @@ def valid_type(value, *, references=False):
         return references and isinstance(arg, str) and bool(arg)
     if key in {"list", "optional"}:
         return valid_type(arg, references=references)
+    if key == 'type_var':
+        return identifier(arg)
+    if key in {'iterator','iterable','generator'}:
+        fields = {'yield','send','return'} if key == 'generator' else {'element'}
+        return (isinstance(arg,dict) and arg.keys() == fields and
+                all(valid_type(t,references=references) for t in arg.values()))
+    if key == 'union':
+        return (isinstance(arg,list) and 2 <= len(arg) <= 16 and
+                all(valid_type(t,references=references) and finite_member(t) for t in arg)
+                and union_type(*arg) == value)
     if key == "named":
         return (isinstance(arg, dict) and arg.keys() == {"id", "base"}
                 and isinstance(arg["id"], str) and bool(arg["id"])
@@ -95,14 +116,83 @@ def valid_type(value, *, references=False):
     return False
 
 
+def finite_member(value):
+    if not isinstance(value,dict) or len(value) != 1: return False
+    key,arg = next(iter(value.items()))
+    if key in {'list','optional'}: return finite_member(arg)
+    if key in {'iterator','iterable','generator'}:
+        return isinstance(arg,dict) and all(finite_member(t) for t in arg.values())
+    if key == 'union': return isinstance(arg,list) and all(finite_member(t) for t in arg)
+    return key in {'builtin','type_var'}
+
+
+def union_type(*members):
+    """Normalize a finite known set; missing facts never become Any."""
+    flat=[]
+    def add(t):
+        if not finite_member(t): raise ValueError('unknown member')
+        if 'union' in t:
+            for child in t['union']: add(child)
+        elif 'optional' in t:
+            add(t['optional']); add({'builtin':'none'})
+        else:
+            if not valid_type(t): raise ValueError('invalid member')
+            flat.append(t)
+    try:
+        for member in members: add(member)
+    except (ValueError,TypeError): return UNKNOWN
+    unique={json.dumps(t,sort_keys=True,separators=(',',':')):t for t in flat}
+    if not unique or len(unique)>16: return UNKNOWN
+    rows=[unique[k] for k in sorted(unique)]
+    if len(rows)==1: return rows[0]
+    none={'builtin':'none'}
+    if none in rows: return {'optional':union_type(*(t for t in rows if t != none))}
+    return {'union':rows}
+
+
+def element_type(kind):
+    if 'generator' in kind: return kind['generator']['yield']
+    for key in ('iterator','iterable'):
+        if key in kind: return kind[key]['element']
+    return kind.get('list',kind.get('tuple',UNKNOWN))
+
+
+def instantiate_type(kind, declarations, bindings):
+    """Substitute explicit function-local bindings satisfying declared constraints."""
+    if 'type_var' in kind:
+        name=kind['type_var']
+        actual,constraint=bindings.get(name,UNKNOWN),declarations.get(name,UNKNOWN)
+        if not valid_type(actual) or not valid_type(constraint): return UNKNOWN
+        return actual if compatible(actual,constraint)=='PASS' else UNKNOWN
+    key,arg=next(iter(kind.items()))
+    if key in {'list','optional'}: return {key:instantiate_type(arg,declarations,bindings)}
+    if key in {'iterator','iterable','generator'}:
+        return {key:{k:instantiate_type(v,declarations,bindings) for k,v in arg.items()}}
+    if key=='union': return union_type(*(instantiate_type(v,declarations,bindings) for v in arg))
+    return kind
+
+
 def compatible(actual, expected):
-    if "unknown" in actual or "unknown" in expected:
+    if any(k in t for k in ('unknown','type_var') for t in (actual,expected)):
         return "UNKNOWN"
     if "named" in actual and "named" in expected:
         a, b = actual["named"], expected["named"]
         return compatible(a["base"], b["base"]) if a["id"] == b["id"] else "UNKNOWN" if a["base"] == UNKNOWN or b["base"] == UNKNOWN else "FAIL"
     if "named" in actual or "named" in expected:
         return "UNKNOWN"
+    if 'union' in actual:
+        cases=[compatible(t,expected) for t in actual['union']]
+        return 'FAIL' if 'FAIL' in cases else 'UNKNOWN' if 'UNKNOWN' in cases else 'PASS'
+    if 'union' in expected:
+        cases=[compatible(actual,t) for t in expected['union']]
+        return 'PASS' if 'PASS' in cases else 'UNKNOWN' if 'UNKNOWN' in cases else 'FAIL'
+    if 'generator' in actual and 'generator' in expected:
+        a,b=actual['generator'],expected['generator']
+        cases=[compatible(a['yield'],b['yield']),compatible(b['send'],a['send']),compatible(a['return'],b['return'])]
+        return 'FAIL' if 'FAIL' in cases else 'UNKNOWN' if 'UNKNOWN' in cases else 'PASS'
+    for key,sources in [('iterator',('iterator','generator')),('iterable',('iterator','iterable','generator','list'))]:
+        if key in expected and any(k in actual for k in sources):
+            return compatible(element_type(actual),element_type(expected))
     if "optional" in expected:
         if actual == {"builtin": "none"}:
             return "PASS"
@@ -131,6 +221,15 @@ def join_type(left, right):
         return {'list':join_type(left['list'],right['list'])}
     if 'named' in left and 'named' in right and left['named']['id'] == right['named']['id']:
         return {'named':{'id':left['named']['id'],'base':join_type(left['named']['base'],right['named']['base'])}}
+    for key in ('iterator','iterable'):
+        if key in left and key in right:
+            return {key:{'element':join_type(element_type(left),element_type(right))}}
+    if 'generator' in left and 'generator' in right:
+        a,b=left['generator'],right['generator']
+        if a['send'] != b['send']: return UNKNOWN
+        return {'generator':{'yield':join_type(a['yield'],b['yield']), 'send':a['send'],
+                             'return':join_type(a['return'],b['return'])}}
+
     return UNKNOWN
 
 
@@ -148,3 +247,9 @@ def load_bundle(path):
 
     return json.loads(Path(path).read_text(encoding="utf-8"),
                       object_pairs_hook=pairs, parse_constant=reject)
+
+
+def extended_type(kind):
+    if not isinstance(kind,dict): return False
+    if kind.keys() & {'iterator','iterable','generator','union','type_var'}: return True
+    return any(extended_type(v) for v in kind.values())

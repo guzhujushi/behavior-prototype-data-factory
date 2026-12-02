@@ -86,6 +86,12 @@ def refresh_evidence(checks, current_versions):
 
 
 class FunctionCheck:
+    def type_compatible(self, actual, expected):
+        from .profile import extended_type
+        if not self.semantic_kernel and (extended_type(actual) or extended_type(expected)):
+            return 'UNKNOWN'
+        return compatible(actual,expected)
+
     def __init__(self, fid, spec, report, env, assume_annotations, resources, allowed_writes, *, semantic_kernel=False, input_types=None):
         self.fid, self.spec, self.report, self.env = fid, spec, report, env
         self.symbols = spec["symbols"]
@@ -170,7 +176,7 @@ class FunctionCheck:
         if self.semantic_kernel and op == "get_item":
             collection, index = args
             if types[1] != INT:
-                report("TYPE.INDEX", compatible(types[1], INT), "index requires exact int")
+                report("TYPE.INDEX", self.type_compatible(types[1], INT), "index requires exact int")
                 return self.unknown_protocol(report, "index domain unknown")
             item = types[0].get('list', types[0].get('tuple',
                    {"builtin":"str"} if types[0] == {"builtin":"str"} else UNKNOWN))
@@ -242,7 +248,7 @@ class FunctionCheck:
         expected = self.symbols.get(target, {}).get("type", UNKNOWN)
         # An annotation describes an interface, while bindings track values independently.
         if "unknown" not in expected:
-            report("TYPE.ASSIGN", compatible(value.type, expected), f"binding {target}")
+            report("TYPE.ASSIGN", self.type_compatible(value.type, expected), f"binding {target}")
         state[target] = value
 
     def flow(self, body, state, repeated=False, *, loop_context=None):
@@ -275,7 +281,7 @@ class FunctionCheck:
                 if self.semantic_kernel and self.return_frames:
                     self.return_frames[-1].append({'kind':'return','value':value,'state':state.copy(),'node':node})
                 else:
-                    report("TYPE.RETURN", compatible(value.type, self.spec["returns"]),
+                    report("TYPE.RETURN", self.type_compatible(value.type, self.spec["returns"]),
                            f"expected {self.spec['returns']}, observed {value.type}")
                 state = None
             elif op == "branch":
@@ -291,11 +297,16 @@ class FunctionCheck:
                 collection = expr("iter")
                 element = collection.type.get("list", collection.type.get("tuple",
                           {"builtin":"str"} if self.semantic_kernel and collection.type == {"builtin":"str"} else UNKNOWN))
+                protocol = any(k in collection.type for k in ('iterator','iterable','generator'))
+                if self.semantic_kernel and protocol:
+                    from .profile import element_type
+                    element = element_type(collection.type)
+                    self.unknown_protocol(report, 'iterator capability does not prove exact implementation, callbacks or state')
                 supported = (element == INT or self.semantic_kernel and
                              ('list' in collection.type or 'tuple' in collection.type or collection.type == {"builtin":"str"}))
                 if not supported:
                     self.unknown_protocol(report, "iteration outside homogeneous exact-int sequence")
-                if self.semantic_kernel and supported:
+                if self.semantic_kernel and supported and not protocol and exact_domain_type(element):
                     report('TYPE.ITERATOR','PASS','exact builtin sequence iteration; element domain propagated')
                 entry = state.copy()
                 self.assign(stmt["target"], Value(element, collection.locations if "list" in element else frozenset()), entry, report)
@@ -320,7 +331,7 @@ class FunctionCheck:
                 if "list" in base.type:
                     self.record_write(base.locations, report, repeated)
                     expected = base.type["list"]
-                    verdict = compatible(item.type, expected)
+                    verdict = self.type_compatible(item.type, expected)
                     if verdict == "FAIL" and any(loc.startswith("param:") for loc in base.locations):
                         report("TYPE.MUTATION", "FAIL", "write violates an exact parameter element domain")
                     if verdict != "PASS":
@@ -399,7 +410,7 @@ class FunctionCheck:
             supplied = self.input_types.get(ref)
             value_type = supplied['type'] if supplied else declared if self.assume_annotations else UNKNOWN
             if supplied and declared != UNKNOWN:
-                self.report('TYPE.DOMAIN', compatible(value_type, declared), 'reviewed runtime domain versus source declaration')
+                self.report('TYPE.DOMAIN', self.type_compatible(value_type, declared), 'reviewed runtime domain versus source declaration')
             loc = frozenset({"param:" + ref}) if "list" in value_type or "unknown" in value_type else frozenset()
             state[ref] = Value(value_type, loc)
             self.param_locations.update(loc)
@@ -414,7 +425,7 @@ class FunctionCheck:
                 self.aliases.append({"node": self.fid, "symbols": [left, right], "relation": relation})
         fallthrough = self.flow(body, state)
         if fallthrough is not None:
-            self.report("FLOW.FALLTHROUGH", compatible(NONE, self.spec["returns"]), "implicit return None")
+            self.report("FLOW.FALLTHROUGH", self.type_compatible(NONE, self.spec["returns"]), "implicit return None")
         for effect in self.spec.get("effects", []):
             if effect.startswith(("io:", "file:", "network:", "db:")):
                 self.report("EFFECT.POLICY", "FAIL", f"external effect denied: {effect}")
