@@ -108,14 +108,14 @@ class SemanticElaborationTests(unittest.TestCase):
                 bundle, _, diagnostic = elaborate(prefix + '\ndef f(xs): return ' + call + '(xs)')
                 self.assertEqual(diagnostic['calls'][0]['target'], 'itertools.chain.from_iterable')
                 self.assertFalse(diagnostic['calls'][0]['semantically_modeled'])
-                self.assertEqual(bundle['bcs']['functions']['fn:f']['returns']['named']['id'], 'python.Iterator')
+                self.assertEqual(bundle['bcs']['functions']['fn:f']['returns'], {'iterator':{'element':{'unknown':True}}})
 
     def test_iterator_facts_use_actual_factory_identity_not_module_prefix(self):
         for expression in ['itertools.tee(xs)', 'itertools.chain.__init__(xs)']:
             b, _, d = elaborate('import itertools\ndef f(xs): return ' + expression)
             self.assertEqual(b['bcs']['functions']['fn:f']['returns'], {'unknown': True})
         b, _, d = elaborate('from itertools import chain as c\ndef f(xs): return c.from_iterable(xs)')
-        self.assertEqual(b['bcs']['functions']['fn:f']['returns']['named']['id'], 'python.Iterator')
+        self.assertEqual(b['bcs']['functions']['fn:f']['returns'], {'iterator':{'element':{'unknown':True}}})
 
     def test_same_suffix_foreign_api_and_unrelated_local_shadow(self):
         _, _, d = elaborate('from itertools import chain as ch\ndef other():\n ch = 1\n return ch\ndef f(xs): return ch.from_iterable(xs)')
@@ -165,6 +165,7 @@ class SemanticElaborationTests(unittest.TestCase):
         b, _, d = elaborate('def f():\n yield 1\n return "finished"')
         info = d['returns']['fn:f']
         self.assertEqual(info['type']['named']['id'], 'python.Generator')
+        self.assertEqual(info['capability_type'], {'generator':{'yield':{'builtin':'int'},'send':{'unknown':True},'return':{'builtin':'str'}}})
         self.assertEqual(b['bcs']['functions']['fn:f']['kind'], 'generator')
         self.assertEqual(b['bcs']['functions']['fn:f']['returns'], {'builtin': 'str'})
         self.assertEqual(info['yielded_candidates'][0]['type'], {'builtin': 'int'})
@@ -172,7 +173,7 @@ class SemanticElaborationTests(unittest.TestCase):
 
     def test_iterator_and_generator_path_merge_uses_normal_python_protocol(self):
         b, _, d = elaborate('def f(flag,xs):\n if flag:\n  def local(): yield 1\n  return local()\n return iter(xs)')
-        self.assertEqual(b['bcs']['functions']['fn:f']['returns']['named']['id'], 'python.Iterator')
+        self.assertEqual(b['bcs']['functions']['fn:f']['returns'], {'iterator':{'element':{'unknown':True}}})
         self.assertTrue(any(row.get('op') == 'unsupported' for row in rows(b['bir'])))
 
     def test_defaults_never_narrow_parameters_and_keep_omission_shared_identity(self):

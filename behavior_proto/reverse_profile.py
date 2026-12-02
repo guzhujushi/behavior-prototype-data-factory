@@ -12,7 +12,7 @@ from types import ModuleType, SimpleNamespace
 
 from .inventory import annotation, contains_yield
 from .primitive import CATALOG, link_primitives
-from .profile import UNKNOWN, environment, valid_type, annotation_type, truth_refinement
+from .profile import UNKNOWN, environment, valid_type, annotation_type, truth_refinement, element_type, union_type
 from .resolve import Value, join, scope_inventory
 from .validator import FunctionCheck, literal_type
 
@@ -43,7 +43,7 @@ def nominal(name):
 
 
 def category(value):
-    return value.get('named', {}).get('id', '').removeprefix('python.')
+    return next((k.capitalize() for k in ('iterator','iterable','generator') if k in value), value.get('named', {}).get('id', '').removeprefix('python.'))
 
 
 @dataclass
@@ -73,7 +73,8 @@ def combine(facts):
         if merged.type != UNKNOWN:
             return Fact({'optional': merged.type}, exact)
     if all(category(t) in {'Iterator', 'Generator'} for t in types):
-        return Fact(nominal('Iterator'), exact)
+        element = combine([Fact(f.element) for f in facts]).type
+        return Fact({'iterator':{'element':element}}, exact, element)
     if all('list' in t for t in types):
         return Fact({'list': UNKNOWN}, exact)
     return Fact()
@@ -257,7 +258,7 @@ class PythonReverseProfile:
                 info['binding_reason'] = type(error).__name__ + ': ' + str(error)
         if isinstance(value, (ast.FunctionDef, ast.AsyncFunctionDef)) and not value.decorator_list:
             if contains_yield(value):
-                fact = Fact(nominal('Generator'), True)
+                fact = Fact({'generator':{'yield':UNKNOWN,'send':UNKNOWN,'return':UNKNOWN}}, True)
             else:
                 info['reason'] = 'semantic_unsupported: direct/closure calls have no frozen wire operation'
         elif target:
@@ -325,6 +326,21 @@ class PythonReverseProfile:
             info['unknowns'].append({'kind': 'frozen_wire_gap', 'detail': 'no applicable admitted call contract or executable canonical rule'})
         if info['argument_binding'] == 'UNKNOWN':
             info['unknowns'].append({'kind': 'binding_unknown', 'detail': info.get('binding_reason', 'starred/dynamic argument binding')})
+        # Conditional normal-return facts do not admit a call contract or effects.
+        if not node.keywords and not any(isinstance(x,ast.Starred) for x in node.args):
+            if value in (PINNED_BUILTINS['iter'], PINNED_BUILTINS['reversed']) and len(args)==1:
+                fact = Fact({'iterator':{'element':args[0].element}},
+                    args[0].exact and ('list' in args[0].type or args[0].type == {'builtin':'str'}), args[0].element)
+            elif value == itertools.chain.from_iterable and len(args)==1:
+                element = element_type(args[0].element)
+                fact = Fact({'iterator':{'element':element}}, True, element)
+            elif value is PINNED_BUILTINS['next'] and len(args) in (1,2):
+                element = element_type(args[0].type) if category(args[0].type) in {'Iterator','Generator'} else UNKNOWN
+                result = element if len(args)==1 else union_type(element,args[1].type)
+                fact = Fact(result, False, relation={'iterator_element':element,
+                    'default_type':args[1].type if len(args)==2 else None})
+        if category(fact.type)=='Iterator' and 'iterator' not in fact.type:
+            fact = Fact({'iterator':{'element':fact.element}}, fact.exact, fact.element)
         info['return_fact'] = fact.wire()
         return info, fact
 
@@ -524,7 +540,7 @@ class ReturnInference:
         for p in self.parameters:
             domain = supplied.get('fn:' + self.node.name + '/sym:' + p.arg)
             kind = domain['type'] if domain else self.profile.annotation_type(p.annotation)
-            env[p.arg] = Fact(kind, bool(domain), kind.get('list',UNKNOWN), relation={'parameter':p.arg, 'basis':'supplied_task_domain' if domain else 'declaration'})
+            env[p.arg] = Fact(kind, bool(domain), element_type(kind), relation={'parameter':p.arg, 'basis':'supplied_task_domain' if domain else 'declaration'})
         _, values, falls = self.suite(self.node.body, env)
         if falls:
             values.append(Fact({'builtin': 'none'}, True))
@@ -533,11 +549,14 @@ class ReturnInference:
         internal_returns = [v.wire() for v in values]
         generator = contains_yield(self.node)
         if generator:
-            inferred = Fact(nominal('Generator'), True, combine(self.yield_rows).type)
+            inferred = Fact({'generator':{'yield':combine(self.yield_rows).type, 'send':UNKNOWN, 'return':body_return_type}}, True, combine(self.yield_rows).type)
             values = [inferred]
         declared = self.profile.annotation_type(self.node.returns)
         result = declared if declared != UNKNOWN else inferred.type
-        return {'type': result, 'basis': 'explicit_declaration' if declared != UNKNOWN else 'static_inference',
+        # Preserve the public diagnostic category consumed by historical Oracles.
+        # The capability wire is authoritative for new type consumers.
+        diagnostic_type = nominal(category(result)) if category(result) in {'Iterator','Generator'} else result
+        return {'type': diagnostic_type, 'capability_type': result, 'basis': 'explicit_declaration' if declared != UNKNOWN else 'static_inference',
                 'verification': 'NOT_RUN',
                 'input_fact_basis': 'supplied_task_domain' if supplied else 'source_only',
                 'runtime_observation': 'NOT_RUN',
@@ -549,4 +568,4 @@ class ReturnInference:
                 'body_return_type': body_return_type if generator else result,
                 'yielded_candidates': [v.wire() for v in self.yield_rows],
                 'no_normal_return': not values, 'inferred': inferred.wire(),
-                'gap': 'frozen type grammar has no union/type-variable/iterator protocol' if result == UNKNOWN or category(result) else None}
+                'gap': 'execution/effect contract for protocol remains unresolved' if result == UNKNOWN or category(result) else None}

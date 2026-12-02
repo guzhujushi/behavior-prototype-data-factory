@@ -60,7 +60,7 @@ class ReverseASTTests(unittest.TestCase):
         self.assertEqual(call['target'], 'itertools.chain.from_iterable')
         self.assertFalse(call['semantically_modeled'])
         self.assertEqual(call['state'], 'CALL_PARTIALLY_MODELED')
-        self.assertEqual(bundle['bcs']['functions']['fn:f']['returns']['named']['id'], 'python.Iterator')
+        self.assertEqual(bundle['bcs']['functions']['fn:f']['returns'], {'iterator':{'element':{'unknown':True}}})
         for source in ['def f(xs): return chain.from_iterable(xs)', 'def f(xs): return itertools.chain.from_iterable(xs)']:
             missing, _, diagnostic = translate(source)
             self.assertIsNone(diagnostic['calls'][0]['target'])
