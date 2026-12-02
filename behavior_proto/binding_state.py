@@ -219,14 +219,14 @@ class Heap:
         record.value.append(value)
         record.events.append({'event':'append','length':len(record.value)})
 
-    def define(self,spec,*,evidence=None,captures=None,parent=None):
+    def define(self,spec,*,evidence=None,captures=None,parent=None,default_references=None):
         if not isinstance(evidence,str) or not evidence: raise ValueError('explicit definition-stage authorization required')
         if 'signature' not in spec:
             spec=deepcopy(spec)
             spec['signature']={'parameters':[{'parameter':sid,'mode':'positional','required':True} for sid in spec['params']],
                 'definition':{'scope':'legacy:explicit-definition','environment':'literal-only'},'objects':{}}
         signature_shape(spec['signature'],spec['symbols'],spec['params'])
-        definition=Definition(self,spec,evidence,captures or {},parent)
+        definition=Definition(self,spec,evidence,captures or {},parent,default_references)
         self.definitions.append(definition)
         return definition
 
@@ -238,7 +238,7 @@ class Heap:
 
 
 class Definition:
-    def __init__(self,heap,spec,evidence,captures,parent):
+    def __init__(self,heap,spec,evidence,captures,parent,default_references=None):
         self.heap,self.spec,self.evidence=heap,spec,evidence
         self.lifecycle='live';self.defaults={};self.captures=dict(captures)
         self.parent=parent
@@ -253,15 +253,19 @@ class Definition:
         for cell in captures.values():
             if not isinstance(cell,Cell) or cell.owner.heap is not heap or cell.lifecycle!='live':
                 raise ValueError('captured cell has unknown/foreign lifetime')
-        if spec['signature']['definition']['environment'] not in {'literal-only','lexical'}:
-            raise ValueError('unknown definition environment')
-        for oid,row in spec['signature']['objects'].items():
-            if row['status']!='literal' or not literal_known(row['expression']):
-                raise ValueError('unknown default must retain its evidence obligation')
-        # Validate every descriptor before any allocation.
-        values={oid:materialize(row['expression']) for oid,row in spec['signature']['objects'].items()}
-        for oid,value in values.items():
-            self.defaults[oid]=heap.adopt(value,origin=oid,evidence=evidence)
+        references=dict(default_references or {})
+        if references and set(references)!=set(spec['signature']['objects']):
+            raise ValueError('trusted default references must cover exactly the declared defaults')
+        for ref in references.values():heap.record(ref)
+        if not references:
+            if spec['signature']['definition']['environment'] not in {'literal-only','lexical'}:
+                raise ValueError('unknown definition environment')
+            for oid,row in spec['signature']['objects'].items():
+                if row['status']!='literal' or not literal_known(row['expression']):
+                    raise ValueError('unknown default must retain its evidence obligation')
+            values={oid:materialize(row['expression']) for oid,row in spec['signature']['objects'].items()}
+            references={oid:heap.adopt(value,origin=oid,evidence=evidence) for oid,value in values.items()}
+        self.defaults.update(references)
         heap.events.append({'event':'define','instance':len(heap.definitions)+1,'scope':spec['signature']['definition']['scope']})
 
     def activate(self,args=(),keywords=None):

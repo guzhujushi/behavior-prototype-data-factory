@@ -338,15 +338,17 @@ def _restrict_bundle(bundle, target_ids):
             "source_map": {key: deepcopy(value) for key, value in bundle["source_map"].items() if belongs(key)}}
 
 
-def reverse(source, store, *, context="full", trusted_fixture=False, input_domain=None, domain_approvals=()):
+def reverse(source, store, *, context="full", trusted_fixture=False, input_domain=None, domain_approvals=(), definition_environment=None, environment_approvals=()):
     if context not in {"full", "slice"}:
         raise ValueError("context must be full or slice")
+    definition_environment=deepcopy(definition_environment)
+    environment_approvals=tuple(environment_approvals)
     filename = "selected-source.py"
     from behavior_proto.input_domain import authorize
     input_domain = deepcopy(input_domain)
     domain_approvals = tuple(domain_approvals)
     domain_status, parameter_types, domain_evidence = authorize(input_domain, domain_approvals, source=source)
-    full_bundle, full_units, translation = elaborate_reverse(source, filename,parameter_types=parameter_types)
+    full_bundle, full_units, translation = elaborate_reverse(source, filename,parameter_types=parameter_types, definition_environment=definition_environment, environment_approvals=environment_approvals)
     plan = analyze_slices(source, filename)
     target_ids = sorted({target for item in plan["slices"] for target in item["targets"]})
     # Lexical definitions belong to the selected outer function, never independent
@@ -373,7 +375,7 @@ def reverse(source, store, *, context="full", trusted_fixture=False, input_domai
             translation[section] = [row for row in translation[section] if row["function"] in target_ids]
 
     adapter = ValidatorAdapter(store, exact_fixture_domain=trusted_fixture, semantic_kernel=True,
-                               input_domain=input_domain,domain_approvals=domain_approvals, source_context=source)
+                               input_domain=input_domain,domain_approvals=domain_approvals, source_context=source, definition_environment=definition_environment, environment_approvals=environment_approvals)
     result = adapter.check(bundle)
     result["scope"] = "exact delivered canonical bundle"
     result["input_ref"] = store.artifact(bundle)
@@ -395,7 +397,7 @@ def reverse(source, store, *, context="full", trusted_fixture=False, input_domai
             "bundle_ref": store.artifact(bundle), "validation": result, "inventory": frozen,
             "translation": translation, "analysis_ref": store.artifact(translation),
             "source_ref": store.artifact({"source": source, "filename": filename,
-                                           "translator_revision": semantic_revision(), 'parameter_types':parameter_types}),
+                                           "translator_revision": semantic_revision(), 'parameter_types':parameter_types, 'definition_environment':definition_environment}),
             'input_domain':dict(domain_evidence, preparation_status=domain_status),
             "coverage": coverage(selected_units, report),
             "syntax_coverage": dict(coverage(selected_units, {"checks": []}),
@@ -410,9 +412,9 @@ def semantic_revision():
     from pathlib import Path
     from behavior_proto import reverse_ast, reverse_profile, elaborate, resolve, profile, shape, validator
     from behavior_proto import inventory as source_inventory
-    from behavior_proto import primitive, providers, primitive_semantics, input_domain, kernel_control, binding_state
+    from behavior_proto import primitive, providers, primitive_semantics, input_domain, kernel_control, binding_state, definition_environment
     modules = [reverse_ast, reverse_profile, elaborate, resolve, profile, shape,
-               validator, source_inventory, primitive, providers, primitive_semantics, input_domain, kernel_control, binding_state]
+               validator, source_inventory, primitive, providers, primitive_semantics, input_domain, kernel_control, binding_state, definition_environment]
     files = [Path(__file__), Path(__file__).parent / "adapters" / "validator.py",
              *[Path(module.__file__) for module in modules]]
     files += [profile.DATA / name for name in ('python-3.12.json', 'primitives.json', 'providers.json', 'semantic-lowering-pins.json')]

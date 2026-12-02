@@ -12,6 +12,7 @@ from .primitive import CATALOG, PROVIDERS, link_primitives
 from .profile import OPS, SPECIAL_ARITIES, PROFILE, UNKNOWN, compatible, environment, truth_domain, truth_refinement
 from .resolve import Value, alias, join, resolve_symbols
 from .shape import IdentityError
+from .definition_environment import analyze as analyze_definition_environment
 from .input_domain import exact_domain_type
 from . import kernel_control  # Preload before independent fixture I/O audits.
 
@@ -48,7 +49,7 @@ def digest(value):
 # Fingerprint the code loaded by this interpreter, before any fixture I/O audit
 # is installed. Validation never re-opens files or executes input/provider code.
 _IMPLEMENTATION_FILES=('validator.py','profile.py','resolve.py','shape.py','lowering.py',
-                       'binding_state.py','primitive_semantics.py','kernel_control.py','input_domain.py','inventory.py','primitive.py','providers.py','elaborate.py')
+                       'definition_environment.py','binding_state.py','primitive_semantics.py','kernel_control.py','input_domain.py','inventory.py','primitive.py','providers.py','elaborate.py')
 SEMANTIC_IMPLEMENTATION=digest({name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
                                 for name in _IMPLEMENTATION_FILES})
 
@@ -497,7 +498,12 @@ class FunctionCheck:
                 self.report('PY.BIND','UNKNOWN','P2 signature/default instance semantics require semantic kernel')
             else:
                 self.report('PY.BIND','PASS','validated parameter modes and omission/default references')
+                environment_context=getattr(self,'definition_environment',None)
+                definition=environment_context.definition_for_spec(self.spec) if environment_context else None
                 for oid,row in self.spec['signature']['objects'].items():
+                    if definition is not None and oid in definition.defaults:
+                        self.report('BIND.DEFAULT','PASS','definition-stage reference independently derived from approved source: '+oid)
+                        continue
                     self.report('BIND.DEFAULT','PASS' if row['status']=='literal' else 'UNKNOWN',
                         'definition-time literal structure; no narrowing of call inputs' if row['status']=='literal' else 'default binding/environment identity remains unresolved: '+oid)
         if self.semantic_kernel and 'signature' in self.spec:
@@ -507,7 +513,7 @@ class FunctionCheck:
                 expected=self.symbols[parameter['parameter']]['type']
                 descriptor=self.spec['signature']['objects'][parameter['default']]
                 if expected!=UNKNOWN:
-                    actual=literal_kind(descriptor['expression'])
+                    actual=environment_context.default_kind(definition,parameter['default']) if definition is not None else literal_kind(descriptor['expression'])
                     status=compatible(actual,expected)
                     if descriptor['expression']=={'list':[]} and 'list' in expected and exact_domain_type(expected):
                         status='PASS'  # Exact empty literal has no counterexample element.
@@ -561,10 +567,16 @@ class FunctionCheck:
                 "aliases": self.aliases, "primitive_bindings": self.bindings}
 
 
-def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_kernel=False, input_domain=None, domain_approvals=(), source_context=None):
+def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_kernel=False, input_domain=None, domain_approvals=(), source_context=None, definition_environment=None, environment_approvals=()):
     checks, effective, obligations, normalized = [], {}, {}, None
     env = environment()
     input_domain = deepcopy(input_domain)
+    definition_environment=deepcopy(definition_environment)
+    environment_approvals=tuple(environment_approvals)
+    definition_analysis,definition_evidence=analyze_definition_environment(definition_environment,environment_approvals,source=source_context,observed=env)
+    if not semantic_kernel:
+        definition_analysis=None
+        if definition_environment is not None:definition_evidence={'status':'UNKNOWN','reason':'definition environment requires semantic kernel'}
     if isinstance(domain_approvals,(str,bytes)):
         raise TypeError('domain approvals must be a digest allowlist')
     domain_approvals = tuple(domain_approvals)
@@ -593,6 +605,8 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_ke
         versions['semantic-implementation'] = SEMANTIC_IMPLEMENTATION
     if input_domain is not None:
         versions['input-domain'] = digest([assume_annotations, input_domain, sorted(domain_approvals)])
+    if definition_environment is not None:
+        versions['definition-environment']=digest([definition_environment,sorted(environment_approvals)])
     occurrences = Counter()
 
     def emit(rule, status, message, fid=None, node=None, stage="behavior"):
@@ -642,6 +656,8 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_ke
                 if key in normalized.sparse['bcs']['functions'][fid]:
                     fn[key]=deepcopy(normalized.sparse['bcs']['functions'][fid][key])
         emit("SCHEMA", "PASS", "prototype wire shape and global IDs", stage="commit")
+        if definition_environment is not None:
+            emit('DEFENV.ANALYSIS',definition_evidence['status'],definition_evidence['reason'],stage='commit')
         if input_domain is not None:
             emit('DOMAIN.AUTHORIZATION', domain_status, domain_evidence['reason'], stage='commit')
         if env["implementation"] != "CPython" or env["python"].split(".")[:2] != ["3", "12"]:
@@ -656,6 +672,7 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_ke
 
             checker = FunctionCheck(fid, fn, report, env, assume_annotations, view["resources"], allowed_writes,
                                     semantic_kernel=semantic_kernel, input_types=domain_types.get(fid,{}))
+            checker.definition_environment=definition_analysis
             checker.function_index=view['functions']
             checker.function_bodies=view['bir']
             if 'closure' in fn:
@@ -682,4 +699,4 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_ke
             "obligations": list(obligations.values()),
             "evidence": [c for c in checks if c["evidence_id"]],
             "edges": [[dep, c["id"]] for c in checks for dep in c["dependencies"]],
-            "versions": versions, "environment": env, "input_domain": dict(domain_evidence,status=domain_status,source_bound=source_context is not None), "gates": gates(checks)}
+            "versions": versions, "environment": env, "definition_environment":definition_evidence, "input_domain": dict(domain_evidence,status=domain_status,source_bound=source_context is not None), "gates": gates(checks)}

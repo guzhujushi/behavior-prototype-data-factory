@@ -11,8 +11,9 @@ import symtable
 from .elaborate import normalize
 from .inventory import OP_NAMES, Translate, span, translate_source
 from .profile import UNKNOWN
-from .reverse_profile import PythonReverseProfile, ReturnInference
+from .reverse_profile import PythonReverseProfile, ReturnInference, PINNED_BUILTINS
 from .shape import VERSION, shape
+from .definition_environment import analyze as analyze_definition_environment
 from .binding_state import signature_rows  # Preload before fixture I/O audits.
 
 
@@ -431,7 +432,7 @@ class SemanticTranslate(Translate):
         return self.spec, body
 
 
-def elaborate_reverse(source, filename='<source>', *, parameter_types=None):
+def elaborate_reverse(source, filename='<source>', *, parameter_types=None, definition_environment=None, environment_approvals=()):
     legacy, legacy_units = translate_source(source, filename)
     tree = ast.parse(source, filename, feature_version=(3, 12))
     table = symtable.symtable(source, filename, 'exec')
@@ -440,6 +441,17 @@ def elaborate_reverse(source, filename='<source>', *, parameter_types=None):
     profile.nested = {}
     profile.parameter_types = parameter_types or {}
     profile.environment_obligations = profile.prelude_obligations()
+    definition_analysis, definition_evidence = analyze_definition_environment(definition_environment,environment_approvals,source=source)
+    if definition_analysis is not None:
+        profile.module_names.update(getattr(definition_analysis,'module_bound_names',{}).get(definition_analysis.document['module'],set()))
+        profile.global_writes.update(definition_analysis.global_writes.get(definition_analysis.document['module'],set()))
+        profile.global_writes.update(name for name in profile.functions if definition_analysis.definition(name) is None)
+        if definition_analysis.unknowns:
+            profile.environment_obligations.append('related definition/initialization path is not established')
+        if not definition_analysis.unsafe_initialization:
+            profile.independent_builtins=set(PINNED_BUILTINS)-profile.module_names-profile.global_writes
+        if not definition_analysis.unknowns:
+            profile.environment_obligations=[]
     tables = {(t.get_name(), t.get_lineno()): t for t in table.get_children()}
     units, calls, returns, signatures, obligations, traces = [], [], {}, {}, [], []
     bundle = deepcopy(legacy)
@@ -487,7 +499,7 @@ def elaborate_reverse(source, filename='<source>', *, parameter_types=None):
     bundle['source_map'] = {k: v for k, v in bundle['source_map'].items() if k in used}
     shape(bundle)
     expanded = normalize(bundle)
-    diagnostic = {'scopes': profile.scopes, 'calls': sorted(calls, key=lambda x: x['span']),
+    diagnostic = {'definition_environment':definition_evidence, 'scopes': profile.scopes, 'calls': sorted(calls, key=lambda x: x['span']),
                   'returns': returns, 'signatures': signatures, 'unknowns': obligations,
                   'elaboration_trace': traces, 'provenance': expanded.provenance,
                   'normalization_diagnostics': expanded.diagnostics,
@@ -495,9 +507,9 @@ def elaborate_reverse(source, filename='<source>', *, parameter_types=None):
     return bundle, units, diagnostic
 
 
-def translate_reverse(source, filename='<source>', *, parameter_types=None):
+def translate_reverse(source, filename='<source>', *, parameter_types=None, definition_environment=None, environment_approvals=()):
     """Compatibility entry: now returns canonical wire, never an analysis dialect."""
-    bundle, units, _ = elaborate_reverse(source, filename, parameter_types=parameter_types)
+    bundle, units, _ = elaborate_reverse(source, filename, parameter_types=parameter_types, definition_environment=definition_environment, environment_approvals=environment_approvals)
     return bundle, units
 
 

@@ -200,7 +200,7 @@ class PythonReverseProfile:
                 if value.callable_node is not None:
                     return 'local:' + value.callable_node.name, value.callable_node, None
                 return None, None, 'name_unresolved: local/free binding has no static callable value'
-            if getattr(self,'environment_obligations',[]):
+            if getattr(self,'environment_obligations',[]) and name not in getattr(self,'independent_builtins',set()):
                 return None,None,'environment_missing: source prelude or imported-object writes unresolved'
             if name in self.imports:
                 target, value = self.imports[name]

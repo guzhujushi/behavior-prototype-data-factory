@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "package": {
+    "name": "owned-first-integration-fixture",
+    "version": "1"
+  },
+  "module": "fixture.module",
+  "slice_hash": "3f0f831ee19aa135d8072f96ab6aa02a2f0f641edff3182bca59801b00358238",
+  "modules": {
+    "fixture.module": {
+      "source": "_marker=object()\ndef first(iterable, default=_marker):\n    \"\"\"Return the first item of *iterable*, or *default* if *iterable* is\n    empty.\n\n        >>> first([0, 1, 2, 3])\n        0\n        >>> first([], 'some default')\n        'some default'\n\n    If *default* is not provided and there are no items in the iterable,\n    raise ``ValueError``.\n\n    :func:`first` is useful when you have a generator of expensive-to-retrieve\n    values and want any arbitrary one. It is marginally shorter than\n    ``next(iter(iterable), default)``.\n\n    \"\"\"\n    for item in iterable:\n        return item\n    if default is _marker:\n        raise ValueError(\n            'first() was called on an empty iterable, '\n            'and no default value was provided.'\n        )\n    return default",
+      "sha256": "54eff5773055a16fad41e8f0f9bae4d4856a00be302bd517c8f3aecb52be6784",
+      "statements": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          26
+        ]
+      ],
+      "initialization_path": "module-body-in-source-order"
+    }
+  },
+  "dependencies": [],
+  "environment": {
+    "implementation": "CPython",
+    "python": "3.12.3",
+    "optimize": 0
+  },
+  "profile_hash": "be73349abe44dcec47e4de554285c7352f7b91d819c5da0a605daf6bc05aa926",
+  "constraints": {
+    "builtins": "pinned-profile",
+    "external_modification": "excluded",
+    "module_bindings": "source-order-with-rebinding",
+    "package_initialization": "namespace-package"
+  },
+  "review": {
+    "state": "approved",
+    "reviewer": "owned-fixture-runner",
+    "evidence_ref": "this-script-owned-minimum-program"
+  },
+  "invalidation": [
+    "source",
+    "dependencies",
+    "constraints",
+    "profile",
+    "runtime",
+    "analyzer"
+  ]
+}

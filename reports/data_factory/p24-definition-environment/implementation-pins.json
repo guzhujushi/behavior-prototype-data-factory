@@ -1,0 +1,24 @@
+{
+  "base_commit": "fcf2fb9466a03affc72ef6aa48dee9f39592e24c",
+  "branch": "fix/p24-trusted-definition-environment-20261202",
+  "semantic_kernel": true,
+  "formal_protocol_changes": false,
+  "environment": {
+    "implementation": "CPython",
+    "python": "3.12.3",
+    "optimize": 0
+  },
+  "semantic_implementation": "18b6374f3f8d287c4d0a29cc92a429b1392ce7905cbd4287f5196512aaa7a02b",
+  "translator_revision": "fbeac4b9e64edc8d659a858698abbb0d7b8ace9938c8db7c060752e62b249d16",
+  "sha256": {
+    "behavior_proto/definition_environment.py": "c0e62b6338f347cfe89e3fddd419c3d5fa601fa49d7fba821c04458bf265614e",
+    "behavior_proto/binding_state.py": "7ce458eaa08b767f4c952412ed05b63478a8d3e5e8cd3c06772922ca4dcab326",
+    "behavior_proto/reverse_ast.py": "725e0927d1d5cf827805202a882e725caea711a8f1b9395f90c9d65ec2defdbe",
+    "behavior_proto/reverse_profile.py": "0ccc8a67135048b6e1e2c2af8ad906f9cb5a764b8a4c8e8c733f0fe88a80949e",
+    "behavior_proto/validator.py": "954f567b573617603eab0ed728855151602d9d9b8af48637a6fed00824e1d632",
+    "data_factory/adapters/validator.py": "d27a99d936e611539f3960054dedfc14aa8d79c8c0368c781c87c9f4a86addc5",
+    "data_factory/reverse_translate.py": "e914a9d55dad7a38adec2ff5cf35277f3bae9803147196a4ae32258834f859e8",
+    "tests/test_p24_definition_environment.py": "187d7c67bd4d9fb15c7361393001e76917d74a8b788d60bcdefa2b1051d27cd5",
+    "reports/data_factory/P24_DEFINITION_ENV_SPEC_20261202.md": "136e156874cff0ff1d2a976ac2957c79bd0503377334c075658f5df644197045"
+  }
+}
