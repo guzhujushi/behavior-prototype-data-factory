@@ -1,0 +1,89 @@
+{
+  "status": "BLOCKED_BY_APPROVAL",
+  "admitted": false,
+  "formal_library_modified": false,
+  "catalog": {
+    "id": "itertools.islice",
+    "revision": "p4-proposal-1",
+    "description": "Acquire iterator and validate slicing parameters at construction; nonnegative indices, positive step; lazily consume skipped and selected elements; finite full consumption advances max(start, stop).",
+    "inputs": [
+      {
+        "unknown": true
+      },
+      {
+        "unknown": true
+      }
+    ],
+    "output": {
+      "unknown": true
+    },
+    "tags": [
+      "P4",
+      "pending"
+    ],
+    "errors": [
+      "TypeError",
+      "user_protocol_exception"
+    ],
+    "effects": [
+      "possible_call",
+      "possible_exception",
+      "unknown_shared_effect"
+    ],
+    "contracts": {
+      "requires": [
+        "reviewed_binding",
+        "exact_input_domain"
+      ],
+      "ensures": [
+        "Acquire iterator and validate slicing parameters at construction; nonnegative indices, positive step; lazily consume skipped and selected elements; finite full consumption advances max(start, stop)."
+      ]
+    },
+    "obligations": [
+      "P1 Iterator; P2 shared advancement",
+      "individual user approval"
+    ],
+    "expandable": false,
+    "provenance": {
+      "source": "itertools.islice",
+      "license": "PSF-2.0"
+    }
+  },
+  "provider": {
+    "id": "cpython:itertools.islice",
+    "revision": "p4-proposal-1",
+    "semantic_revision": "p4-proposal-1",
+    "implementation": "CPython",
+    "python": "3.12.*",
+    "dependencies": [],
+    "entry": "behavior_proto.providers:IMPLEMENTATIONS['itertools.islice']",
+    "evidence": {
+      "kind": "fixture_tests",
+      "reference": "reports/data_factory/p4-primitive-admission/other_oracle.py#05-islice"
+    }
+  },
+  "pins": {
+    "itertools.islice": {
+      "semantic_digest": "2b980cbe2bb45234ccb9f33b0568e5dc7be87bf2f403fc7f8bbdcdc992f7836d",
+      "provider_digest": "62d93b34b35d2fb54bdc2904be6a0feef698e6ad8190fd0702b153300f89ab19",
+      "independent_fixture_digest": "309272b8a7668ef2d455f3054f6caed5645268983140194e128c011449541a2b",
+      "backend": "cpython-builtin-contract"
+    }
+  },
+  "non_installable_reasons": [
+    "UNKNOWN type placeholders pending P1",
+    "IMPLEMENTATIONS entry deliberately absent",
+    "fixed arity cannot represent all proposed signature modes",
+    "effectful native contract extension needs review"
+  ],
+  "evidence_manifest": [
+    {
+      "path": "reports/data_factory/p4-primitive-admission/other_oracle.py",
+      "sha256": "309272b8a7668ef2d455f3054f6caed5645268983140194e128c011449541a2b"
+    },
+    {
+      "path": "tests/test_p4_primitive_admission.py",
+      "sha256": "6415bc577aa098acbb1d5a888b1f207c60692bc1decf2985379ee53be5703d38"
+    }
+  ]
+}
