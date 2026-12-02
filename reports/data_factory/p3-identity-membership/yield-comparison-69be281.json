@@ -1,0 +1,1648 @@
+{
+  "baseline_commit": "69be281",
+  "baseline_summary": {
+    "total": 361,
+    "by_library": {
+      "more-itertools": {
+        "total": 184,
+        "fully_lowerable": 0,
+        "fully_lowerable_pct": 0.0,
+        "sliced": 183,
+        "rejected": 184,
+        "error": 0
+      },
+      "boltons": {
+        "total": 177,
+        "fully_lowerable": 2,
+        "fully_lowerable_pct": 1.1,
+        "sliced": 177,
+        "rejected": 175,
+        "error": 0
+      }
+    },
+    "combined": {
+      "total": 361,
+      "fully_lowerable": 2,
+      "fully_lowerable_pct": 0.6,
+      "sliced": 360,
+      "rejected": 359,
+      "error": 0
+    },
+    "rejection_categories": {
+      "defaults": 0,
+      "decorators": 0,
+      "nested function": 0,
+      "unmodelable call": 92,
+      "other": 267
+    },
+    "rejection_categories_by_library": {
+      "more-itertools": {
+        "defaults": 0,
+        "decorators": 0,
+        "nested function": 0,
+        "unmodelable call": 22,
+        "other": 162
+      },
+      "boltons": {
+        "defaults": 0,
+        "decorators": 0,
+        "nested function": 0,
+        "unmodelable call": 70,
+        "other": 105
+      }
+    },
+    "docstring_only_failures": 0,
+    "pilot_functions": {
+      "chunked": {
+        "verdict": "rejected",
+        "category": "other",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      },
+      "first": {
+        "verdict": "rejected",
+        "category": "other",
+        "sliced": true,
+        "bir_unsupported_count": 2
+      },
+      "flatten": {
+        "verdict": "rejected",
+        "category": "other",
+        "sliced": true,
+        "bir_unsupported_count": 1
+      }
+    },
+    "elapsed_seconds": 144.0
+  },
+  "p3_summary": {
+    "total": 361,
+    "by_library": {
+      "more-itertools": {
+        "total": 184,
+        "fully_lowerable": 0,
+        "fully_lowerable_pct": 0.0,
+        "sliced": 183,
+        "rejected": 184,
+        "error": 0
+      },
+      "boltons": {
+        "total": 177,
+        "fully_lowerable": 2,
+        "fully_lowerable_pct": 1.1,
+        "sliced": 177,
+        "rejected": 175,
+        "error": 0
+      }
+    },
+    "combined": {
+      "total": 361,
+      "fully_lowerable": 2,
+      "fully_lowerable_pct": 0.6,
+      "sliced": 360,
+      "rejected": 359,
+      "error": 0
+    },
+    "rejection_categories": {
+      "defaults": 0,
+      "decorators": 0,
+      "nested function": 0,
+      "unmodelable call": 92,
+      "other": 267
+    },
+    "rejection_categories_by_library": {
+      "more-itertools": {
+        "defaults": 0,
+        "decorators": 0,
+        "nested function": 0,
+        "unmodelable call": 22,
+        "other": 162
+      },
+      "boltons": {
+        "defaults": 0,
+        "decorators": 0,
+        "nested function": 0,
+        "unmodelable call": 70,
+        "other": 105
+      }
+    },
+    "docstring_only_failures": 0,
+    "pilot_functions": {
+      "chunked": {
+        "verdict": "rejected",
+        "category": "other",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      },
+      "first": {
+        "verdict": "rejected",
+        "category": "other",
+        "sliced": true,
+        "bir_unsupported_count": 2
+      },
+      "flatten": {
+        "verdict": "rejected",
+        "category": "other",
+        "sliced": true,
+        "bir_unsupported_count": 1
+      }
+    },
+    "elapsed_seconds": 158.7
+  },
+  "changes": [
+    {
+      "key": [
+        "boltons",
+        "debugutils.py",
+        "wrap_trace",
+        141
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 39
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 38
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "dictutils.py",
+        "subdict",
+        1034
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 7
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "excutils.py",
+        "_extract_from_frame",
+        215
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 14
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 11
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "excutils.py",
+        "_extract_from_tb",
+        236
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 11
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 9
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "excutils.py",
+        "_format_exc",
+        160
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 3
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "fileutils.py",
+        "copy_tree",
+        557
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 12
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 11
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "formatutils.py",
+        "construct_format_field_str",
+        82
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 3
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "funcutils.py",
+        "_parse_wraps_expected",
+        626
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 13
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 12
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "funcutils.py",
+        "format_exp_repr",
+        344
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 12
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 11
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "funcutils.py",
+        "format_nonexp_repr",
+        405
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 12
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 11
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "funcutils.py",
+        "inspect_formatargspec",
+        56
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 16
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 14
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "funcutils.py",
+        "update_wrapper",
+        499
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 25
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 24
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "iterutils.py",
+        "backoff_iter",
+        624
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 17
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 16
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "iterutils.py",
+        "bucketize",
+        724
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 23
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 21
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "iterutils.py",
+        "chunked",
+        288
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "iterutils.py",
+        "chunked_filter",
+        363
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 10
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 9
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "iterutils.py",
+        "frange",
+        576
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 10
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 9
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "iterutils.py",
+        "redundant",
+        915
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 15
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 14
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "iterutils.py",
+        "remap",
+        1153
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 48
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 43
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "iterutils.py",
+        "split_iter",
+        121
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 17
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 13
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "iterutils.py",
+        "unique_iter",
+        879
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 13
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 12
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "iterutils.py",
+        "untyped_sorted",
+        1653
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "iterutils.py",
+        "xfrange",
+        553
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 10
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 9
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "mathutils.py",
+        "ceil",
+        72
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 6
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "mathutils.py",
+        "floor",
+        97
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "pathutils.py",
+        "augpath",
+        53
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 10
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 7
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "setutils.py",
+        "_norm_args_notimplemented",
+        608
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 6
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "setutils.py",
+        "_norm_args_typeerror",
+        597
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "setutils.py",
+        "complement",
+        510
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 7
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "strutils.py",
+        "complement_int_list",
+        1013
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 7
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 6
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "strutils.py",
+        "unwrap_text",
+        1273
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 7
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 6
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "tbutils.py",
+        "_format_final_exc_line",
+        626
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 3
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 2
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "tbutils.py",
+        "format_exception_only",
+        568
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 20
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 17
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "tbutils.py",
+        "print_exception",
+        635
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 7
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 6
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "timeutils.py",
+        "daterange",
+        343
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 23
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 20
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "timeutils.py",
+        "decimal_relative_time",
+        235
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 12
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 11
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "urlutils.py",
+        "register_scheme",
+        333
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 12
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 7
+      }
+    },
+    {
+      "key": [
+        "boltons",
+        "urlutils.py",
+        "unquote",
+        279
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 11
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 9
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "_islice_helper",
+        2732
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 34
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 29
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "always_iterable",
+        2134
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 8
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 6
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "argmax",
+        5377
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 3
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "argmin",
+        5344
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 3
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "chunked",
+        215
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 6
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "classify_unique",
+        4838
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 3
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "collapse",
+        1421
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 15
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 13
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "combination_index",
+        4492
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 8
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 7
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "consecutive_groups",
+        2861
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "constrained_batches",
+        4965
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 6
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "count_cycle",
+        2515
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 6
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "difference",
+        2911
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 7
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 6
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "distinct_permutations",
+        764
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 18
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 17
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "duplicates_everseen",
+        4789
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 9
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 8
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "filter_map",
+        5166
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 3
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 2
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "ichunked",
+        3718
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 6
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "interleave_evenly",
+        1329
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 17
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 16
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "locate",
+        2562
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "map_if",
+        3860
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 3
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "map_reduce",
+        3333
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 11
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 9
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "minmax",
+        4880
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 9
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 8
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "nth_permutation",
+        4346
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 11
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 10
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "one",
+        626
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 7
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "only",
+        3680
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "padded",
+        1792
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 7
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 6
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "replace",
+        3456
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 10
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 9
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "rlocate",
+        3413
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "sample",
+        3982
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 11
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 7
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "set_partitions",
+        3544
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 11
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 9
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "side_effect",
+        1481
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 11
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 8
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "sort_together",
+        1969
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 12
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 11
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "split_into",
+        1747
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 3
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "strictly_n",
+        689
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 10
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 8
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "more.py",
+        "unique_in_window",
+        4742
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 11
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 10
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "recipes.py",
+        "consume",
+        163
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 3
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "recipes.py",
+        "iter_index",
+        865
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 7
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 6
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "recipes.py",
+        "partition",
+        409
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 8
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 7
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "recipes.py",
+        "repeatfunc",
+        313
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 3
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "recipes.py",
+        "running_max",
+        1531
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 6
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "recipes.py",
+        "running_mean",
+        1436
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 6
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "recipes.py",
+        "running_median",
+        1388
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 8
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 7
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "recipes.py",
+        "running_min",
+        1485
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 6
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "recipes.py",
+        "running_statistics",
+        1571
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 5
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "recipes.py",
+        "unique_everseen",
+        472
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 10
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 9
+      }
+    },
+    {
+      "key": [
+        "more-itertools",
+        "recipes.py",
+        "unique_justseen",
+        508
+      ],
+      "baseline": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 4
+      },
+      "p3": {
+        "verdict": "rejected",
+        "sliced": true,
+        "bir_unsupported_count": 3
+      }
+    }
+  ],
+  "same_function_keys": true
+}

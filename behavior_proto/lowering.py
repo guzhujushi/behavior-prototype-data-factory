@@ -1,6 +1,7 @@
 """Emit source from validated structured operations using Python's own AST."""
 import ast
 
+from .identity_membership import IDENTITY_OPS
 from .profile import OPS
 from .validator import validate
 from .primitive_semantics import expansion, NATIVE_TARGETS
@@ -65,7 +66,7 @@ def lower(bundle, *, assume_annotations=False, semantic_kernel=False, input_doma
             if op in ("list", "tuple"):
                 kind = ast.List if op == "list" else ast.Tuple
                 return kind(elts=args, ctx=ast.Load())
-            node = OPS[op][0]()
+            node = IDENTITY_OPS[op]() if op in IDENTITY_OPS else OPS[op][0]()
             if isinstance(node, ast.boolop):
                 return ast.BoolOp(op=node, values=args)
             if isinstance(node, ast.cmpop):

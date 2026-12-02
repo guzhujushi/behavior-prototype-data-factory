@@ -1,4 +1,5 @@
 """Closed wire grammar. Cross-reference and semantic checks live elsewhere."""
+from .identity_membership import IDENTITY_OPS
 from .profile import OPS, SPECIAL_ARITIES, identifier, valid_type
 
 VERSION = "prototype-0.2"
@@ -66,6 +67,8 @@ def expression(value):
     string(value["expr"])
     args = sequence(value["args"])
     op = value["expr"]
+    if op in IDENTITY_OPS and len(args) != 2:
+        raise ShapeError('identity requires exactly two operands')
     if op in OPS and len(args) != OPS[op][1]:
         raise ShapeError(f"invalid arity for {op}", operator=op, expected=OPS[op][1], actual=len(args))
     if op in SPECIAL_ARITIES and SPECIAL_ARITIES[op] is not None and len(args) != SPECIAL_ARITIES[op]:

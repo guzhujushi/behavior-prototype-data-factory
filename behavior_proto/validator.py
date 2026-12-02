@@ -10,6 +10,7 @@ from pathlib import Path
 from .elaborate import normalize
 from .primitive import CATALOG, PROVIDERS, link_primitives
 from .profile import OPS, SPECIAL_ARITIES, PROFILE, UNKNOWN, compatible, environment, truth_domain, truth_refinement
+from .identity_membership import IDENTITY_OPS, identity_relation
 from .resolve import Value, alias, join, resolve_symbols
 from .shape import IdentityError
 from .definition_environment import analyze as analyze_definition_environment
@@ -49,7 +50,7 @@ def digest(value):
 # Fingerprint the code loaded by this interpreter, before any fixture I/O audit
 # is installed. Validation never re-opens files or executes input/provider code.
 _IMPLEMENTATION_FILES=('validator.py','profile.py','resolve.py','shape.py','lowering.py',
-                       'definition_environment.py','binding_state.py','primitive_semantics.py','kernel_control.py','input_domain.py','inventory.py','primitive.py','providers.py','elaborate.py')
+                       'definition_environment.py','binding_state.py','identity_membership.py','primitive_semantics.py','kernel_control.py','input_domain.py','inventory.py','primitive.py','providers.py','elaborate.py')
 SEMANTIC_IMPLEMENTATION=digest({name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
                                 for name in _IMPLEMENTATION_FILES})
 
@@ -221,6 +222,13 @@ class FunctionCheck:
         args = [self.expression(arg, state, report, f"{site}/{index}", repeated)
                 for index, arg in enumerate(expr["args"])]
         types = [arg.type for arg in args]
+        if op in IDENTITY_OPS:
+            if not self.semantic_kernel:
+                report('P3.IDENTITY', 'UNKNOWN', 'experimental identity requires semantic_kernel=True')
+                return Value()
+            relation, reason = identity_relation(expr['args'], args)
+            report('P3.IDENTITY', 'UNKNOWN' if relation == 'UNKNOWN' else 'PASS', relation + ': ' + reason)
+            return Value(BOOL)
         if op in ("list", "tuple"):
             item = types[0] if types and all(t == types[0] for t in types) else UNKNOWN
             prefix = "repeat:" if repeated else "alloc:"
@@ -290,7 +298,7 @@ class FunctionCheck:
         def refs(expr, report):
             if "ref" in expr:
                 self.resolve(expr["ref"], {}, report, read=False)
-            if "expr" in expr and expr["expr"] not in EXPRESSION_OPS and expr["expr"] != "invoke":
+            if "expr" in expr and expr["expr"] not in EXPRESSION_OPS | IDENTITY_OPS.keys() and expr["expr"] != "invoke":
                 report("EXPR.OP", "FAIL", f"unknown operator: {expr['expr']}")
             if expr.get("expr") == "call" and expr["primitive"] not in CATALOG:
                 report("REF.PRIMITIVE", "FAIL", f"undefined primitive ID: {expr['primitive']}")
@@ -475,7 +483,7 @@ class FunctionCheck:
                     if "ref" in item:
                         self.resolve(item["ref"], {}, lambda r, s, m: self.report(
                             r, s, m, contract["id"], "commit"), read=False)
-                    if item.get("expr") and item["expr"] not in EXPRESSION_OPS:
+                    if item.get("expr") and item["expr"] not in EXPRESSION_OPS | IDENTITY_OPS.keys():
                         self.report("CONTRACT.OP", "FAIL", f"unknown predicate operator {item['expr']}",
                                     contract["id"], "commit")
                     if item.get("expr") == "call" and item["primitive"] not in CATALOG:

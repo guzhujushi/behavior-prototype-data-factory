@@ -348,7 +348,7 @@ def reverse(source, store, *, context="full", trusted_fixture=False, input_domai
     input_domain = deepcopy(input_domain)
     domain_approvals = tuple(domain_approvals)
     domain_status, parameter_types, domain_evidence = authorize(input_domain, domain_approvals, source=source)
-    full_bundle, full_units, translation = elaborate_reverse(source, filename,parameter_types=parameter_types, definition_environment=definition_environment, environment_approvals=environment_approvals)
+    full_bundle, full_units, translation = elaborate_reverse(source, filename,parameter_types=parameter_types, semantic_kernel=True, definition_environment=definition_environment, environment_approvals=environment_approvals)
     plan = analyze_slices(source, filename)
     target_ids = sorted({target for item in plan["slices"] for target in item["targets"]})
     # Lexical definitions belong to the selected outer function, never independent
@@ -371,7 +371,7 @@ def reverse(source, store, *, context="full", trusted_fixture=False, input_domai
         for section in ("returns", "signatures"):
             translation[section] = {fid: entry for fid, entry in translation[section].items() if fid in target_ids}
         translation["calls"] = [row for row in translation["calls"] if row["owner_function"] in target_ids]
-        for section in ("unknowns", "elaboration_trace"):
+        for section in ("unknowns", "elaboration_trace", "membership_proofs"):
             translation[section] = [row for row in translation[section] if row["function"] in target_ids]
 
     adapter = ValidatorAdapter(store, exact_fixture_domain=trusted_fixture, semantic_kernel=True,
@@ -397,7 +397,7 @@ def reverse(source, store, *, context="full", trusted_fixture=False, input_domai
             "bundle_ref": store.artifact(bundle), "validation": result, "inventory": frozen,
             "translation": translation, "analysis_ref": store.artifact(translation),
             "source_ref": store.artifact({"source": source, "filename": filename,
-                                           "translator_revision": semantic_revision(), 'parameter_types':parameter_types, 'definition_environment':definition_environment}),
+                                           "translator_revision": semantic_revision(), 'parameter_types':parameter_types, 'definition_environment':definition_environment, 'semantic_kernel': True}),
             'input_domain':dict(domain_evidence, preparation_status=domain_status),
             "coverage": coverage(selected_units, report),
             "syntax_coverage": dict(coverage(selected_units, {"checks": []}),
@@ -412,9 +412,9 @@ def semantic_revision():
     from pathlib import Path
     from behavior_proto import reverse_ast, reverse_profile, elaborate, resolve, profile, shape, validator
     from behavior_proto import inventory as source_inventory
-    from behavior_proto import primitive, providers, primitive_semantics, input_domain, kernel_control, binding_state, definition_environment
+    from behavior_proto import primitive, providers, primitive_semantics, input_domain, kernel_control, binding_state, definition_environment, identity_membership
     modules = [reverse_ast, reverse_profile, elaborate, resolve, profile, shape,
-               validator, source_inventory, primitive, providers, primitive_semantics, input_domain, kernel_control, binding_state, definition_environment]
+               validator, source_inventory, primitive, providers, primitive_semantics, input_domain, kernel_control, binding_state, definition_environment, identity_membership]
     files = [Path(__file__), Path(__file__).parent / "adapters" / "validator.py",
              *[Path(module.__file__) for module in modules]]
     files += [profile.DATA / name for name in ('python-3.12.json', 'primitives.json', 'providers.json', 'semantic-lowering-pins.json')]

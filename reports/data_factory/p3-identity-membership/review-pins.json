@@ -1,0 +1,37 @@
+{
+  "purpose": "review evidence only; no production training export",
+  "base_commit": "69be281",
+  "branch": "fix/p3-identity-membership-20261202",
+  "spec_working_version": "v0.8.6 draft",
+  "formal_versions": {
+    "BIR": "v0.2",
+    "BCS": "v0.1",
+    "Primitive": "v0.2",
+    "wire": "prototype-0.2",
+    "Profile": "python-3.12"
+  },
+  "semantic_implementation": "3e63a684e1f32c063b992db34d66f2946fe0ae341d239d593f617fdf05a005d4",
+  "translator_revision": "2ede6118c8d7881ab644fb01a05422e27ba2a69253e6d56e91016626f7f9c47d",
+  "environment": {
+    "implementation": "CPython",
+    "python": "3.12.3",
+    "optimize": 0
+  },
+  "semantic_kernel": true,
+  "sha256": {
+    "behavior_proto/identity_membership.py": "be7ed991c17a6ad22c01eb006492ada9b158d65290c09c34c762b3554b8be5f9",
+    "behavior_proto/reverse_ast.py": "4e54f671b3df979aeb507c4b6c8ecf58c6ed76115bc0e408dd5494ad616f4b18",
+    "behavior_proto/validator.py": "57f092891d1c878c1e095cb0e43e044098c8471a437b0a1f1fc709447df5f31c",
+    "behavior_proto/shape.py": "3c5dbf297f5125456a7059b9ee0d47a619a56ad8f560b3ce560203f53ac60540",
+    "behavior_proto/lowering.py": "758090fb5eb4b166f789a4a30ff0021a74f3373db8e2da8d39e752fad32fd085",
+    "data_factory/reverse_translate.py": "d1254d9c455fedf3dd8a0664ff76c92ed0daf3439fc4c1566e4f153a8fa78dea",
+    "data_factory/adapters/validator.py": "3c4f4bf51469efd9a7fabed69fd426e6ff1f2cb9beb4fd8e29c977bc8f67125b",
+    "tests/test_p3_identity_membership.py": "24aa556775b42fa405b69f3c6d85c8866d733d46b0c97c270557ab5276943839",
+    "reports/data_factory/P3_SPEC_V086_DRAFT.md": "9e4d6d6de8e1758d42ba7c097b30b4fccc36f0e7f5e9d86eacdf0ebb5bf84a6f",
+    "reports/data_factory/P3_MIGRATION_20261202.md": "7c7788861b3af2751d5cdf076dba08f3932c626f7f5511f00c438b2ac0fe278a",
+    "behavior_proto/data/python-3.12.json": "d315a461ba78befd931c55940d1af757232a1505f7ff1f1f364d9fed3a90137a",
+    "behavior_proto/data/primitives.json": "2c599ecb10d4d6d3e5023748c6e7a353ec9751fe414f3a7c18d4d7ef3b1f9838",
+    "behavior_proto/data/providers.json": "34b1feeed7a055770e66b6b96fc7f6c31b6f8f9dd5e403e36999b7960167a68a",
+    "behavior_proto/data/semantic-lowering-pins.json": "cc67428ef9e578a822a90eed1d0fa9d97038f5ae68c1394e22e34be59cfa039c"
+  }
+}
