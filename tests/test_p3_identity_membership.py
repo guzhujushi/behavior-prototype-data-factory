@@ -134,4 +134,104 @@ class IdentityMembership(unittest.TestCase):
         self.assertEqual(relation,'UNKNOWN')
 
 
+    def test_side_effect_eq_membership_has_no_proof_and_stays_unknown(self):
+        # P3.2 gap fixture: a membership whose equality has an OBSERVABLE
+        # side effect. The translator must not expand it and the validator
+        # must not PASS it: the __eq__ callback is a dynamic protocol that
+        # may call, raise or affect shared state.
+        source = ('def f():\n'
+                  '    class Loud:\n'
+                  '        def __eq__(self, other):\n'
+                  "            LOG.append('eq')\n"
+                  '            return True\n'
+                  '    return Loud() in [Loud(), Loud()]\n')
+        bundle, _, diagnostic = translated(source)
+        # No per-case equivalence proof for this occurrence.
+        self.assertEqual(diagnostic['membership_proofs'], [])
+        # Exactly the two obligations the translator can name: the nested
+        # class definition has no canonical expansion, and the membership
+        # has no P3.2 closed-literal proof (general membership needs P3.3).
+        self.assertEqual(len(diagnostic['unknowns']), 2)
+        kinds = {u['kind'] for u in diagnostic['unknowns']}
+        self.assertEqual(kinds, {'syntax_unsupported', 'membership_domain_missing'})
+        # The nested class definition is retained as an explicit obligation
+        # row, not silently dropped.
+        rows = bundle['bir']['fn:f']
+        self.assertTrue(any(r.get('op') == 'unsupported'
+                            and 'ClassDef' in str(r.get('reason', ''))
+                            for r in rows))
+        # The return value is the membership obligation itself.
+        ret = [r for r in rows if r.get('op') == 'return'][0]
+        self.assertIn('membership_domain_missing', str(ret['value']))
+        report = validate(bundle, semantic_kernel=True)
+        self.assertEqual(report['gates']['enter_behavior'], 'UNKNOWN')
+        self.assertFalse(any(c['status'] == 'FAIL' for c in report['checks']))
+        # The membership check: PY.DYNAMIC UNKNOWN whose message carries
+        # the membership_domain_missing obligation and the dynamic-protocol
+        # warning. Note the message names the missing proof, not the
+        # callback itself: the system refuses the equivalence because it
+        # cannot prove the equality pure -- which is exactly the
+        # side-effecting case. Verbatim message (validator.py
+        # unknown_protocol): 'membership_domain_missing: P3.2 exact closed
+        # literal domain/effect proof absent; general membership and shared
+        # iterator state require P3.3 review: dynamic protocol may call,
+        # raise or affect shared state'.
+        membership = [c for c in report['checks']
+                      if c['rule_id'] == 'PY.DYNAMIC'
+                      and 'membership_domain_missing' in c['message']]
+        self.assertEqual(len(membership), 1)
+        self.assertEqual(membership[0]['status'], 'UNKNOWN')
+        self.assertIn('P3.2 exact closed literal domain/effect proof absent',
+                      membership[0]['message'])
+        self.assertIn('dynamic protocol may call, raise or affect shared state',
+                      membership[0]['message'])
+
+    def test_side_effect_eq_callback_counts_match_evaluation(self):
+        # The same source as the test above, executed natively: the __eq__
+        # callback is observable, and its invocation count must match
+        # Python's evaluation exactly -- the system may neither drop nor
+        # duplicate it. (Native execution only: validation never executes
+        # input code.)
+        source_true = ('def f():\n'
+                       '    class Loud:\n'
+                       '        def __eq__(self, other):\n'
+                       "            LOG.append('eq')\n"
+                       '            return True\n'
+                       '    return Loud() in [Loud(), Loud()]\n')
+        log = []
+        namespace = {'LOG': log}
+        exec(compile(source_true, '<native fixture>', 'exec'), namespace)
+        self.assertTrue(namespace['f']())
+        # First item matches: one __eq__ call, then short-circuit.
+        self.assertEqual(log, ['eq'])
+        source_false = source_true.replace('def f():', 'def g():').replace(
+            'return True', 'return False')
+        log.clear()
+        exec(compile(source_false, '<native fixture>', 'exec'), namespace)
+        self.assertFalse(namespace['g']())
+        # No item matches: both items compared, two __eq__ calls.
+        self.assertEqual(log, ['eq', 'eq'])
+
+    def test_closed_literal_membership_is_the_established_contrast(self):
+        # Control for the side-effect case above: the same `in` operator,
+        # but with a closed int-literal needle and closed literal elements,
+        # the per-case equivalence CAN be established (P3.2). The proof
+        # exists, the verdict is PASS, and the translated function agrees
+        # with native execution. The contrast is the point: `in` is not
+        # unconditionally unknown -- it is unknown exactly when the
+        # equivalence cannot be proven, e.g. when __eq__ may have side
+        # effects. (Mirrors the existing closed-membership test; kept here
+        # as the explicit contrast to the side-effect case.)
+        f, bundle = compiled('def f()->bool:return 1 in [1,2]')
+        namespace = {}
+        exec(compile('def f()->bool:return 1 in [1,2]', '<native fixture>', 'exec'), namespace)
+        self.assertTrue(f())
+        self.assertEqual(f(), namespace['f']())
+        _, _, diagnostic = translated('def f()->bool:return 1 in [1,2]')
+        self.assertEqual(len(diagnostic['membership_proofs']), 1)
+        proof = diagnostic['membership_proofs'][0]
+        self.assertEqual(proof['effects'], [])
+        self.assertIn('span', proof)
+        self.assertEqual(bundle['bir']['fn:f'][0]['value'], proof['expansion'])
+
 if __name__=='__main__':unittest.main()
