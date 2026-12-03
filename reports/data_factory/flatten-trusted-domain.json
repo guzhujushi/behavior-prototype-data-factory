@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "functions": {
+    "fn:flatten": {
+      "fn:flatten/sym:list_of_lists": {
+        "type": {
+          "list": {
+            "list": {
+              "builtin": "int"
+            }
+          }
+        },
+        "constraints": {}
+      }
+    }
+  },
+  "source": {
+    "kind": "task",
+    "reference": "locked repository more-itertools@aa9977698a5e6ae15d3fdfac08a5fc5621c4e179:recipes.py:flatten"
+  },
+  "environment": {
+    "implementation": "CPython",
+    "python": "3.12.3",
+    "optimize": 0
+  },
+  "review": {
+    "state": "approved",
+    "reviewer": "Muse",
+    "evidence_ref": "doctest recipes.py:301-310: list(flatten([[0, 1], [2, 3]])) -> [0, 1, 2, 3]; flatten plan section 3(a) (domain list[list[int]]); P1 goal: nested-list flatten returns Iterator[int]; DOCTEST_ORACLE_20261130.md (flatten plan section 3(e) Part C): 1 positive + 1 mechanical negative (Tianyi untracked copy; case IDs to be confirmed); MISSING (flatten plan section 3(e)): empty input (no Oracle evidence; [] is inside the domain as a type), over-one-level nesting, non-list input"
+  },
+  "bundle_digest": "e6a9190d48de5401990c53a422e7b2f64ee0eea68933be88bb3fa90f81837fca",
+  "source_hash": "e2fb8313d6ba54a5be8960c7be7833f2e6a7a8c83bb6dd12a5255666b79a9a3b",
+  "boundary": "exact-builtin-task-domain"
+}
