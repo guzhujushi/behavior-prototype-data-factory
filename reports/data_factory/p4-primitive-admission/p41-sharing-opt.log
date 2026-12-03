@@ -1,0 +1,7 @@
+S-01 matched=True expected=[False, False, True, [1, 2, 3, 'x']] actual=[False, False, True, [1, 2, 3, 'x']]
+S-02 matched=True expected=[False, False, True, [1, 2, 3, 'x']] actual=[False, False, True, [1, 2, 3, 'x']]
+S-03 matched=True expected=[1, 2, 3, [], True] actual=[1, 2, 3, [], True]
+S-04 matched=True expected=[1, 2, 3, [], True] actual=[1, 2, 3, [], True]
+S-05 matched=True expected=[[1], 2, [3], [], False] actual=[[1], 2, [3], [], False]
+S-06 matched=True expected=[[1], 2, [3], [], False] actual=[[1], 2, [3], [], False]
+summary: sharing=6 failures=0
