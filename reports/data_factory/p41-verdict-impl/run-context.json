@@ -1,0 +1,13 @@
+{
+  "baseline_ref": "bb001f6",
+  "starting_tests": 415,
+  "final_discovered_tests": 431,
+  "new_test_methods": 16,
+  "user_confirmed_independent_review": "2026-12-04",
+  "scope_adjustment": "explicit in-domain demonstration; real unknown-domain pilot remains UNKNOWN",
+  "implementation_sha256": {
+    "behavior_proto/validator.py": "f18aff02212bf7ca309b5d5981a921664f34a3328f685eaad56d29ddae1779f7",
+    "behavior_proto/stateful_certification.py": "29aa2c4611aceed77a8703e629de76d7c0fc3588d6be8b88d6a4cd0e5a707cfe",
+    "tests/test_p41_stateful_certification.py": "d9e6cbc26e732e58ed03fb0b3a2fc37cc8beab1b387d453d9efd66ca73c7bebc"
+  }
+}
