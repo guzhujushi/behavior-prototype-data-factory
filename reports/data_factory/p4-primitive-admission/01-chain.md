@@ -53,7 +53,7 @@ P2.0 Heap / P3.1 SAME、DISTINCT、UNKNOWN 仅作身份词汇，不构成规格�
 | 对象 | 身份凭据与返回对象关系 |
 |---|---|
 | 外层可迭代 O | S-01/02 的 inner 列表为实参；R is O 为 False，故该观察 DISTINCT。T-08 的 outer 为同一个探针引用。 |
-| 外层迭代器 OI | T-01 的 outer.__iter__ 返回 self，故探针 OI SAME O；S-05/06 中 iter(it) SAME it，R DISTINCT it。精确容器的隐藏 OI 身份没有直接 is 观察，UNKNOWN。 |
+| 外层迭代器 OI | T-01 的 outer.__iter__ 返回 self，故探针 OI SAME O；S-03/04 中 iter(it) SAME it，S-05/06 中 R DISTINCT it。精确容器的隐藏 OI 身份没有直接 is 观察，UNKNOWN。 |
 | 当前内层可迭代 I | S-01/02 实际 list/tuple source 引用；R is I 为 False，观察 DISTINCT。T-08 预取值 is first_inner 为 True。 |
 | 当前内层迭代器 II | T-07 的 __iter__ 返回同一 inner 探针；S-03/04 的派生迭代器 iter(it) is it，调用方与 chain 交错观察同一推进状态。精确容器内部隐藏 II 的具体身份 UNKNOWN。 |
 | 返回迭代器 R | S-01/02 观测 iter(R) is R；与实参 O 和 I DISTINCT。对未测的对象组合保留 UNKNOWN，不推出通用关系。 |
