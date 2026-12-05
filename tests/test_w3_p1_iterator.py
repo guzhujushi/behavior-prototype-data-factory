@@ -35,8 +35,8 @@ def snapshot():
 
 
 def original(name):
-    return json.loads(subprocess.check_output([
-        'git', 'show', 'fix/g1-flatten-domain-approval:reports/data_factory/'+name], cwd=ROOT))
+    # G1 doc + allowlist merged onto main (6ae9245); read them from the tree.
+    return json.loads((REPORTS / name).read_text())
 
 
 def helpers():

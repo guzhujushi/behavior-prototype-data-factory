@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "functions": {
+    "fn:first": {
+      "fn:first/sym:iterable": {
+        "type": {
+          "list": {
+            "builtin": "int"
+          }
+        },
+        "constraints": {}
+      }
+    }
+  },
+  "source": {
+    "kind": "task",
+    "reference": "locked repository more-itertools@aa9977698a5e6ae15d3fdfac08a5fc5621c4e179:more.py:first"
+  },
+  "environment": {
+    "implementation": "CPython",
+    "python": "3.12.3",
+    "optimize": 0
+  },
+  "review": {
+    "state": "pending",
+    "reviewer": "pending",
+    "evidence_ref": "doctests more.py:253-277: first([0, 1, 2, 3]) -> 0; first([], 'some default') -> 'some default'; DOCTEST_ORACLE_20261130.md Oracle cases (Tianyi untracked copy; per-case IDs to be confirmed); MISSING: empty-without-default branch (raises ValueError; 2026-11-30 summary); GAP: sym:default intentionally unlisted (see cover note)"
+  },
+  "bundle_digest": "e28c79726108cbce3a558b410af27252b8e5a9b7902f24d3064b47860f896605",
+  "source_hash": "3f0f831ee19aa135d8072f96ab6aa02a2f0f641edff3182bca59801b00358238",
+  "boundary": "exact-builtin-task-domain"
+}
