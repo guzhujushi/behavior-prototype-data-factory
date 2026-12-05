@@ -1,0 +1,102 @@
+{
+  "version": "p41-draft-1",
+  "candidate": "itertools.islice",
+  "environment": {
+    "implementation": "CPython",
+    "python": "3.12.3"
+  },
+  "scope": "schema illustration only; no stateful certification dossier or admission",
+  "states": [
+    "input",
+    "ready",
+    "skipping",
+    "yielding",
+    "exhausted"
+  ],
+  "events": [
+    "construct",
+    "next",
+    "selected index",
+    "stop reached"
+  ],
+  "transitions": [
+    {
+      "from": "input",
+      "event": "construct",
+      "to": "ready",
+      "effects": [
+        "acquire iterator; validate slice indices"
+      ],
+      "exception": "ValueError for step=0; other validation errors UNKNOWN",
+      "evidence": [
+        "tests/test_p4_primitive_admission.py::AdmissionEvidence.test_islice_lazy_skip_shared_and_validation"
+      ],
+      "missing": null
+    },
+    {
+      "from": "ready",
+      "event": "next",
+      "to": "skipping",
+      "effects": [
+        "consume skipped input elements"
+      ],
+      "exception": "none",
+      "evidence": [
+        "tests/test_p4_primitive_admission.py::AdmissionEvidence.test_islice_lazy_skip_shared_and_validation"
+      ],
+      "missing": null
+    },
+    {
+      "from": "skipping",
+      "event": "selected index",
+      "to": "yielding",
+      "effects": [
+        "consume and yield selected element"
+      ],
+      "exception": "none",
+      "evidence": [
+        "tests/test_p4_primitive_admission.py::AdmissionEvidence.test_islice_lazy_skip_shared_and_validation"
+      ],
+      "missing": null
+    },
+    {
+      "from": "yielding",
+      "event": "next",
+      "to": "skipping",
+      "effects": [
+        "advance toward next selected index"
+      ],
+      "exception": "none",
+      "evidence": [
+        "tests/test_p4_primitive_admission.py::AdmissionEvidence.test_islice_lazy_skip_shared_and_validation"
+      ],
+      "missing": null
+    },
+    {
+      "from": "skipping",
+      "event": "stop reached",
+      "to": "exhausted",
+      "effects": [
+        "finish at declared stop without exhausting shared input"
+      ],
+      "exception": "StopIteration",
+      "evidence": [
+        "tests/test_p4_primitive_admission.py::AdmissionEvidence.test_islice_lazy_skip_shared_and_validation"
+      ],
+      "missing": null
+    },
+    {
+      "from": "exhausted",
+      "event": "next",
+      "to": "exhausted",
+      "effects": [
+        "no further yielded elements; protocol-call count UNKNOWN"
+      ],
+      "exception": "StopIteration",
+      "evidence": [
+        "tests/test_p4_primitive_admission.py::AdmissionEvidence.test_islice_lazy_skip_shared_and_validation"
+      ],
+      "missing": "P4 fixed test checks empty output after stop, not a post-stop input protocol-call count"
+    }
+  ]
+}

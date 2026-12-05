@@ -15,6 +15,7 @@ from .resolve import Value, alias, join, resolve_symbols
 from .shape import IdentityError
 from .definition_environment import analyze as analyze_definition_environment
 from .input_domain import exact_domain_type
+from . import stateful_certification  # Preload code; report snapshots remain explicit.
 from . import kernel_control  # Preload before independent fixture I/O audits.
 
 INT = {"builtin": "int"}
@@ -42,6 +43,21 @@ def literal_type(value):
     return {"builtin": {int: "int", bool: "bool", str: "str", type(None): "none"}[type(value)]}
 
 
+def certified_iterator_type(types):
+    """Apply the bounded nested-iterable contract to exact input shapes only.
+
+    This is a type operation, not certification. Callers must first establish
+    a PASS verdict and trusted input facts. State remains in the dossier proof.
+    """
+    if not stateful_certification.in_domain(types):
+        return UNKNOWN
+
+    def element(kind):
+        return kind.get('list', kind.get('tuple', kind))
+
+    return {'iterator': {'element': deepcopy(element(element(types[0])))}}
+
+
 def digest(value):
     serialized = json.dumps(value, sort_keys=True, ensure_ascii=True, allow_nan=False)
     return hashlib.sha256(serialized.encode()).hexdigest()
@@ -50,7 +66,7 @@ def digest(value):
 # Fingerprint the code loaded by this interpreter, before any fixture I/O audit
 # is installed. Validation never re-opens files or executes input/provider code.
 _IMPLEMENTATION_FILES=('validator.py','profile.py','resolve.py','shape.py','lowering.py',
-                       'definition_environment.py','binding_state.py','identity_membership.py','primitive_semantics.py','kernel_control.py','input_domain.py','inventory.py','primitive.py','providers.py','elaborate.py')
+                       'definition_environment.py','binding_state.py','identity_membership.py','primitive_semantics.py','stateful_certification.py','kernel_control.py','input_domain.py','inventory.py','primitive.py','providers.py','elaborate.py')
 SEMANTIC_IMPLEMENTATION=digest({name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
                                 for name in _IMPLEMENTATION_FILES})
 
@@ -155,8 +171,23 @@ class FunctionCheck:
             if self.semantic_kernel and expr['unsupported'].startswith(prefix):
                 from .primitive_semantics import certify
                 ref = expr['unsupported'][len(prefix):]
+                binding = getattr(self, 'stateful_calls', {}).get(site)
+                snapshots = getattr(self, 'stateful_dossiers', {})
+                if binding is not None and ref in snapshots:
+                    args = [self.expression(a, state, report, site+'/arg:'+str(i), repeated)
+                            for i,a in enumerate(binding.args)]
+                    verdict, proof = stateful_certification.certify_stateful(ref, semantic_kernel=True,
+                        snapshot=snapshots[ref], types=[a.type for a in args], binding=binding,
+                        bundle_digest=self.stateful_bundle_digest, observed=self.env)
+                    if verdict == 'PASS':
+                        report('PRIMITIVE.LOWER', verdict, proof['reason'])
+                        self.bindings[site] = {'primitive':ref, 'semantic_expansion':proof,
+                                              'execution_route':'stateful-evidence-demonstration'}
+                        self.effects.update(proof['effects'])
+                        # Evidence-only demonstrations without a trusted input
+                        # domain keep the historical UNKNOWN return boundary.
+                        return Value(certified_iterator_type([a.type for a in args])) if self.input_types else Value()
                 verdict, proof = certify(ref, observed=self.env)
-                # An unsupported wire obligation cannot become executable or PASS.
                 report('PRIMITIVE.LOWER', 'UNKNOWN', ref + ': admission pending; ' + proof['reason'])
             return self.unknown_protocol(report, expr["unsupported"])
         if expr.get('expr')=='invoke':
@@ -242,6 +273,18 @@ class FunctionCheck:
             return Value({op: item}, frozenset({prefix + site}) if op == "list" else frozenset())
         if op == "call":
             ref = expr["primitive"]
+            binding = getattr(self, 'stateful_calls', {}).get(site)
+            snapshots = getattr(self, 'stateful_dossiers', {})
+            if self.semantic_kernel and binding is not None and ref in snapshots:
+                verdict, proof = stateful_certification.certify_stateful(ref, semantic_kernel=True,
+                    snapshot=snapshots[ref], types=types, binding=binding,
+                    bundle_digest=self.stateful_bundle_digest, observed=self.env)
+                report('PRIMITIVE.LOWER', verdict, proof['reason'])
+                if verdict == 'PASS':
+                    self.bindings[site] = {'primitive':ref, 'semantic_expansion':proof,
+                                          'execution_route':'stateful-evidence-demonstration'}
+                    self.effects.update(proof['effects'])
+                    return Value(certified_iterator_type(types)) if self.input_types else Value()
             status, message, provider = link_primitives(ref, types, self.env)
             report("PRIMITIVE.LINK", status, f"{ref}: {message}")
             if provider is None:
@@ -582,9 +625,19 @@ class FunctionCheck:
                 "aliases": self.aliases, "primitive_bindings": self.bindings}
 
 
-def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_kernel=False, input_domain=None, domain_approvals=(), source_context=None, definition_environment=None, environment_approvals=()):
+def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_kernel=False, input_domain=None, domain_approvals=(), source_context=None, definition_environment=None, environment_approvals=(), stateful_dossiers=None):
     checks, effective, obligations, normalized = [], {}, {}, None
     env = environment()
+    stateful_dossiers = {ref:deepcopy(snapshot) for ref,snapshot in stateful_dossiers.items()
+                         if isinstance(ref,str) and isinstance(snapshot,dict)} if semantic_kernel and isinstance(stateful_dossiers,dict) else {}
+    stateful_calls = {}
+    if stateful_dossiers and isinstance(source_context, str):
+        try:
+            stateful_calls = stateful_certification.bind_calls(source_context, bundle,
+                input_domain=input_domain, domain_approvals=domain_approvals,
+                definition_environment=definition_environment, environment_approvals=environment_approvals)
+        except (ValueError, TypeError, KeyError, RecursionError, SyntaxError):
+            pass  # Missing identity/source correspondence never grants a verdict.
     input_domain = deepcopy(input_domain)
     definition_environment=deepcopy(definition_environment)
     environment_approvals=tuple(environment_approvals)
@@ -618,6 +671,9 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_ke
         versions['semantic-kernel'] = 'python-v03'
         versions['semantic-expansions'] = digest([SOURCES, PINS])
         versions['semantic-implementation'] = SEMANTIC_IMPLEMENTATION
+        if stateful_dossiers:
+            versions['stateful-evidence'] = digest({ref: {key: stateful_certification.digest_bytes(value) for key,value in snapshot.items()}
+                for ref,snapshot in stateful_dossiers.items()})
     if input_domain is not None:
         versions['input-domain'] = digest([assume_annotations, input_domain, sorted(domain_approvals)])
     if definition_environment is not None:
@@ -687,6 +743,9 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_ke
 
             checker = FunctionCheck(fid, fn, report, env, assume_annotations, view["resources"], allowed_writes,
                                     semantic_kernel=semantic_kernel, input_types=domain_types.get(fid,{}))
+            checker.stateful_calls=stateful_calls
+            checker.stateful_dossiers=stateful_dossiers
+            checker.stateful_bundle_digest=digest(bundle)
             checker.definition_environment=definition_analysis
             checker.function_index=view['functions']
             checker.function_bodies=view['bir']

@@ -70,7 +70,29 @@
         "test": "tests/test_p4_primitive_admission.py",
         "reuse_decision": "DECOMPOSE",
         "ir_equivalence": "NOT_RUN",
-        "oracle": "../p4-primitive-admission/chain-oracle.log"
+        "oracle": "../p4-primitive-admission/chain-oracle.log",
+        "state_certification": {
+          "route": "P4.1",
+          "levels": {
+            "E1": "complete",
+            "E2": "partial",
+            "E3": "NOT_RUN"
+          },
+          "transition_table": {
+            "path": "reports/data_factory/p4-primitive-admission/01-chain-state-transitions.json",
+            "sha256": "a473406cd89213dfd4e0b953bac389437daacedfc90069b0b7ea00f641d0aa7a"
+          },
+          "missing": [
+            "1: direct doctest absent; upstream unit tests are not doctests",
+            "3: __next__ user exceptions and all post-error behavior unobserved; E2 criterion 2 unmet",
+            "4: reentry/concurrency/consumption-time mutation unobserved",
+            "5: cross-version/implementation outside CPython 3.12.3 scope",
+            "6: no universal Python dynamic-protocol proof; strict in-domain alias-sharing observation remains UNKNOWN (probe/derived-iterator observations do not extend scope)",
+            "7: IR equivalence NOT_RUN; E3 finite-domain exhaustive method proposal deferred",
+            "8: flatten closure outside this dossier; domain, types and aggregate obligations remain"
+          ],
+          "scope": "finite exact builtin inputs (finite nesting of list/tuple/str); generator inner inputs excluded; CPython 3.12.3"
+        }
       }
     ]
   },

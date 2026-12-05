@@ -87,6 +87,104 @@
     {
       "path": "reports/data_factory/P4_CHAIN_TRACE_20261202.py",
       "sha256": "23aff71e7e2296233102b47e2ba7bbd69ac9c8a0cd57acefadca874fc5d86b91"
+    },
+    {
+      "path": "reports/data_factory/p4-primitive-admission/01-chain-state-transitions.json",
+      "sha256": "a473406cd89213dfd4e0b953bac389437daacedfc90069b0b7ea00f641d0aa7a"
+    },
+    {
+      "path": "reports/data_factory/P41_CHAIN_SHARING_ORACLE_20261203.py",
+      "sha256": "90b85031fec8e539b254cfddffa85aa1515e2ea7cf94e87cc28d31d929048ccf"
+    },
+    {
+      "path": "reports/data_factory/p4-primitive-admission/p41-upstream-test-excerpts.json",
+      "sha256": "485b7181389349bda7660b4b3e3422d5690c4097990c388e8b353f9c24624291"
+    },
+    {
+      "path": "reports/data_factory/p4-primitive-admission/p41-build-table.py",
+      "sha256": "213e043b423ddba535fc3dd0dac34beafa9555e3daa53eef36f64868101ed1c0"
+    },
+    {
+      "path": "reports/data_factory/p4-primitive-admission/p41-render-check.py",
+      "sha256": "a27686abbe80d24f9d9db3691e99f07f845f711993d8ae7304d2d39abc92dd95"
+    },
+    {
+      "path": "reports/data_factory/p4-primitive-admission/p41-audit.log",
+      "sha256": "2d370878a2c0bce8c1b5f1f62769db1fc757e5b57764c0997c8dcc900fba32ac"
+    },
+    {
+      "path": "reports/data_factory/p4-primitive-admission/p41-chain-oracle-opt.log",
+      "sha256": "2f43ef16bd95562cd5b02c643d80904eccb4f1fa8c855661776c86c9904b1c83"
+    },
+    {
+      "path": "reports/data_factory/p4-primitive-admission/p41-chain-oracle.log",
+      "sha256": "2f43ef16bd95562cd5b02c643d80904eccb4f1fa8c855661776c86c9904b1c83"
+    },
+    {
+      "path": "reports/data_factory/p4-primitive-admission/p41-chain-trace-opt.log",
+      "sha256": "384e06a3c4c9787aee2b60976802de2e2d6a868c9b7d0c313d118b0a25a09479"
+    },
+    {
+      "path": "reports/data_factory/p4-primitive-admission/p41-chain-trace.log",
+      "sha256": "384e06a3c4c9787aee2b60976802de2e2d6a868c9b7d0c313d118b0a25a09479"
+    },
+    {
+      "path": "reports/data_factory/p4-primitive-admission/p41-d1-d2.log",
+      "sha256": "605955a643490da8b5422c3f5969bb634d4fe7a95a4b6210e7a4483b950e7b5b"
+    },
+    {
+      "path": "reports/data_factory/p4-primitive-admission/p41-sharing-opt.log",
+      "sha256": "990d3872cdcc3653cd6f75c3329bac24aeb79571aac7e6980dc2341a97439d4b"
+    },
+    {
+      "path": "reports/data_factory/p4-primitive-admission/p41-sharing.log",
+      "sha256": "990d3872cdcc3653cd6f75c3329bac24aeb79571aac7e6980dc2341a97439d4b"
+    },
+    {
+      "path": "reports/data_factory/p4-primitive-admission/p41-targeted-opt.log",
+      "sha256": "aa755e1510160cea09b19485f1f49caeceb32a5d6d08e7cab1a666170c44f363"
+    },
+    {
+      "path": "reports/data_factory/p4-primitive-admission/p41-targeted.log",
+      "sha256": "253d204ad62e57c63c1f6d035323c30bed50be93c539a16b57720d81a41e191f"
+    },
+    {
+      "path": "reports/data_factory/p4-primitive-admission/p41-baseline.log",
+      "sha256": "e0b6fd23b10dca955e83cbf546f544ac1d3b1b58bd6ea43dfa73fa2a4005a743"
+    },
+    {
+      "path": "reports/data_factory/p4-primitive-admission/p41-regression-opt.log",
+      "sha256": "19fbd16f02ad943daacf15cf9ea3307cfa703e5aa3c527f4bcbf9450c2264709"
+    },
+    {
+      "path": "reports/data_factory/p4-primitive-admission/p41-starting-baseline.json",
+      "sha256": "625c16667f84e06abd67db3fc22b33352e80de897686bff5d93da09ece2aee6c"
+    },
+    {
+      "path": "reports/data_factory/p4-primitive-admission/p41-check.log",
+      "sha256": "e2fbf295512608b776f93bb286a5d1ede74cf809e2c8aff4a8ecd9b6e2933a71"
     }
-  ]
+  ],
+  "state_certification": {
+    "route": "P4.1",
+    "levels": {
+      "E1": "complete",
+      "E2": "partial",
+      "E3": "NOT_RUN"
+    },
+    "transition_table": {
+      "path": "reports/data_factory/p4-primitive-admission/01-chain-state-transitions.json",
+      "sha256": "a473406cd89213dfd4e0b953bac389437daacedfc90069b0b7ea00f641d0aa7a"
+    },
+    "missing": [
+      "1: direct doctest absent; upstream unit tests are not doctests",
+      "3: __next__ user exceptions and all post-error behavior unobserved; E2 criterion 2 unmet",
+      "4: reentry/concurrency/consumption-time mutation unobserved",
+      "5: cross-version/implementation outside CPython 3.12.3 scope",
+      "6: no universal Python dynamic-protocol proof; strict in-domain alias-sharing observation remains UNKNOWN (probe/derived-iterator observations do not extend scope)",
+      "7: IR equivalence NOT_RUN; E3 finite-domain exhaustive method proposal deferred",
+      "8: flatten closure outside this dossier; domain, types and aggregate obligations remain"
+    ],
+    "scope": "finite exact builtin inputs (finite nesting of list/tuple/str); generator inner inputs excluded; CPython 3.12.3"
+  }
 }

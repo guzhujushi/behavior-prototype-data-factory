@@ -1,0 +1,300 @@
+{
+  "version": "p41-draft-1",
+  "candidate": "itertools.chain.from_iterable",
+  "environment": {
+    "implementation": "CPython",
+    "python": "3.12.3"
+  },
+  "scope": "finite exact builtin inputs: finite nesting of list/tuple/str; generator inner inputs excluded",
+  "states": [
+    "input",
+    "outer-acquiring",
+    "constructed",
+    "error-unknown",
+    "outer-advancing",
+    "inner-acquiring",
+    "inner-consuming",
+    "exhausted"
+  ],
+  "events": [
+    "construct",
+    "outer.__iter__ returns",
+    "TypeError",
+    "user_protocol_exception",
+    "next(chain)",
+    "outer.__next__ returns inner",
+    "inner.__iter__ returns",
+    "inner.__next__ returns value",
+    "inner.StopIteration",
+    "outer.StopIteration",
+    "next(chain), pre-advanced outer",
+    "caller advanced shared inner",
+    "user_protocol_exception from outer.__next__",
+    "user_protocol_exception from inner.__next__",
+    "next(chain) after error",
+    "reentry/concurrency/mutation"
+  ],
+  "transitions": [
+    {
+      "from": "input",
+      "event": "construct",
+      "to": "outer-acquiring",
+      "effects": [
+        "acquire outer iterator"
+      ],
+      "exception": "none",
+      "evidence": [
+        "T-01"
+      ],
+      "missing": null
+    },
+    {
+      "from": "outer-acquiring",
+      "event": "outer.__iter__ returns",
+      "to": "constructed",
+      "effects": [
+        "retain outer iterator; no inner consumption"
+      ],
+      "exception": "none",
+      "evidence": [
+        "T-01"
+      ],
+      "missing": null
+    },
+    {
+      "from": "outer-acquiring",
+      "event": "TypeError",
+      "to": "error-unknown",
+      "effects": [
+        "construction fails; no chain returned"
+      ],
+      "exception": "TypeError at construction",
+      "evidence": [
+        "T-09"
+      ],
+      "missing": null
+    },
+    {
+      "from": "outer-acquiring",
+      "event": "user_protocol_exception",
+      "to": "error-unknown",
+      "effects": [
+        "propagate original RuntimeError; no chain returned"
+      ],
+      "exception": "RuntimeError at construction",
+      "evidence": [
+        "tests/test_p4_primitive_admission.py::AdmissionEvidence.test_chain_user_exception_timing_and_identity"
+      ],
+      "missing": null
+    },
+    {
+      "from": "constructed",
+      "event": "next(chain)",
+      "to": "outer-advancing",
+      "effects": [
+        "call outer.__next__"
+      ],
+      "exception": "none",
+      "evidence": [
+        "T-02",
+        "T-05"
+      ],
+      "missing": null
+    },
+    {
+      "from": "outer-advancing",
+      "event": "outer.__next__ returns inner",
+      "to": "inner-acquiring",
+      "effects": [
+        "retain current inner; acquire inner iterator"
+      ],
+      "exception": "none",
+      "evidence": [
+        "T-02",
+        "T-03"
+      ],
+      "missing": null
+    },
+    {
+      "from": "inner-acquiring",
+      "event": "inner.__iter__ returns",
+      "to": "inner-consuming",
+      "effects": [
+        "retain inner iterator"
+      ],
+      "exception": "none",
+      "evidence": [
+        "T-02"
+      ],
+      "missing": null
+    },
+    {
+      "from": "inner-acquiring",
+      "event": "TypeError",
+      "to": "error-unknown",
+      "effects": [
+        "first next fails"
+      ],
+      "exception": "TypeError at first advancement",
+      "evidence": [
+        "T-10"
+      ],
+      "missing": null
+    },
+    {
+      "from": "inner-acquiring",
+      "event": "user_protocol_exception",
+      "to": "error-unknown",
+      "effects": [
+        "propagate original RuntimeError"
+      ],
+      "exception": "RuntimeError at first advancement",
+      "evidence": [
+        "tests/test_p4_primitive_admission.py::AdmissionEvidence.test_chain_user_exception_timing_and_identity"
+      ],
+      "missing": null
+    },
+    {
+      "from": "inner-consuming",
+      "event": "inner.__next__ returns value",
+      "to": "inner-consuming",
+      "effects": [
+        "advance same inner; yield value; suspend"
+      ],
+      "exception": "none",
+      "evidence": [
+        "T-02",
+        "T-03",
+        "T-07"
+      ],
+      "missing": null
+    },
+    {
+      "from": "inner-consuming",
+      "event": "inner.StopIteration",
+      "to": "outer-advancing",
+      "effects": [
+        "finish current inner; call outer.__next__ within same chain next"
+      ],
+      "exception": "none",
+      "evidence": [
+        "T-03",
+        "T-06"
+      ],
+      "missing": null
+    },
+    {
+      "from": "outer-advancing",
+      "event": "outer.StopIteration",
+      "to": "exhausted",
+      "effects": [
+        "finish chain"
+      ],
+      "exception": "StopIteration from next(chain)",
+      "evidence": [
+        "T-04",
+        "T-05"
+      ],
+      "missing": null
+    },
+    {
+      "from": "exhausted",
+      "event": "next(chain)",
+      "to": "exhausted",
+      "effects": [
+        "no new input protocol calls"
+      ],
+      "exception": "StopIteration",
+      "evidence": [
+        "T-04",
+        "T-05"
+      ],
+      "missing": null
+    },
+    {
+      "from": "constructed",
+      "event": "next(chain), pre-advanced outer",
+      "to": "outer-advancing",
+      "effects": [
+        "do not replay previously consumed inner"
+      ],
+      "exception": "none",
+      "evidence": [
+        "T-08",
+        "S-05",
+        "S-06"
+      ],
+      "missing": null
+    },
+    {
+      "from": "inner-consuming",
+      "event": "caller advanced shared inner",
+      "to": "inner-consuming",
+      "effects": [
+        "do not replay consumed elements"
+      ],
+      "exception": "none",
+      "evidence": [
+        "T-07",
+        "S-03",
+        "S-04"
+      ],
+      "missing": null
+    },
+    {
+      "from": "outer-advancing",
+      "event": "user_protocol_exception from outer.__next__",
+      "to": "error-unknown",
+      "effects": [
+        "possible callback reads/writes; propagation UNKNOWN"
+      ],
+      "exception": "UNKNOWN",
+      "evidence": [],
+      "missing": "第3项：任意推进时 __next__ 用户异常及身份未观测（外层同样未测）"
+    },
+    {
+      "from": "inner-consuming",
+      "event": "user_protocol_exception from inner.__next__",
+      "to": "error-unknown",
+      "effects": [
+        "possible callback reads/writes; propagation UNKNOWN"
+      ],
+      "exception": "UNKNOWN",
+      "evidence": [],
+      "missing": "第3项：内层 __next__ 用户异常时点/身份未观测"
+    },
+    {
+      "from": "error-unknown",
+      "event": "next(chain) after error",
+      "to": "error-unknown",
+      "effects": [
+        "recovery and retained state UNKNOWN; no returned chain for construction failure"
+      ],
+      "exception": "UNKNOWN",
+      "evidence": [],
+      "missing": "第3项：异常后全部行为未覆盖；此节点是知识边界，不断言吸收态"
+    },
+    {
+      "from": "inner-consuming",
+      "event": "reentry/concurrency/mutation",
+      "to": "error-unknown",
+      "effects": [
+        "all resulting effects UNKNOWN"
+      ],
+      "exception": "UNKNOWN",
+      "evidence": [],
+      "missing": "第4项：单线程顺序轨迹不覆盖重入、并发或消费期修改"
+    },
+    {
+      "from": "outer-advancing",
+      "event": "reentry/concurrency/mutation",
+      "to": "error-unknown",
+      "effects": [
+        "all resulting effects UNKNOWN"
+      ],
+      "exception": "UNKNOWN",
+      "evidence": [],
+      "missing": "第4项：外层的重入、并发或消费期修改未覆盖"
+    }
+  ]
+}
