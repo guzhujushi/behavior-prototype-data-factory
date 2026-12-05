@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "functions": {
+    "fn:flatten": {
+      "fn:flatten/sym:list_of_lists": {
+        "type": {
+          "list": {
+            "list": {
+              "builtin": "int"
+            }
+          }
+        },
+        "constraints": {}
+      }
+    }
+  },
+  "source": {
+    "kind": "task",
+    "reference": "mechanically constructed by semantic-kernel-v03/pilots.py dependency_imports from locked more-itertools@aa9977698a5e6ae15d3fdfac08a5fc5621c4e179:more_itertools/recipes.py import statements + semantic-kernel-v03/inputs/flatten.py slice; not a standalone upstream file"
+  },
+  "environment": {
+    "implementation": "CPython",
+    "python": "3.12.3",
+    "optimize": 0
+  },
+  "review": {
+    "state": "approved",
+    "reviewer": "Codex",
+    "evidence_ref": "本 W3 报告：两域文档实跑核对 + W3 验收，2026-12-05"
+  },
+  "bundle_digest": "36f15845e9dadd8efda341e95a2379edde75e3148d0045ab171004c2c3fac101",
+  "source_hash": "fc45a41bbf05eb143ed56609163079d0e8f6af202d4437cef1c71b25379963b3",
+  "boundary": "exact-builtin-task-domain"
+}

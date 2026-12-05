@@ -43,6 +43,21 @@ def literal_type(value):
     return {"builtin": {int: "int", bool: "bool", str: "str", type(None): "none"}[type(value)]}
 
 
+def certified_iterator_type(types):
+    """Apply the bounded nested-iterable contract to exact input shapes only.
+
+    This is a type operation, not certification. Callers must first establish
+    a PASS verdict and trusted input facts. State remains in the dossier proof.
+    """
+    if not stateful_certification.in_domain(types):
+        return UNKNOWN
+
+    def element(kind):
+        return kind.get('list', kind.get('tuple', kind))
+
+    return {'iterator': {'element': deepcopy(element(element(types[0])))}}
+
+
 def digest(value):
     serialized = json.dumps(value, sort_keys=True, ensure_ascii=True, allow_nan=False)
     return hashlib.sha256(serialized.encode()).hexdigest()
@@ -169,7 +184,9 @@ class FunctionCheck:
                         self.bindings[site] = {'primitive':ref, 'semantic_expansion':proof,
                                               'execution_route':'stateful-evidence-demonstration'}
                         self.effects.update(proof['effects'])
-                        return Value()  # Return-type application is a separate work item.
+                        # Evidence-only demonstrations without a trusted input
+                        # domain keep the historical UNKNOWN return boundary.
+                        return Value(certified_iterator_type([a.type for a in args])) if self.input_types else Value()
                 verdict, proof = certify(ref, observed=self.env)
                 report('PRIMITIVE.LOWER', 'UNKNOWN', ref + ': admission pending; ' + proof['reason'])
             return self.unknown_protocol(report, expr["unsupported"])
@@ -267,7 +284,7 @@ class FunctionCheck:
                     self.bindings[site] = {'primitive':ref, 'semantic_expansion':proof,
                                           'execution_route':'stateful-evidence-demonstration'}
                     self.effects.update(proof['effects'])
-                    return Value()
+                    return Value(certified_iterator_type(types)) if self.input_types else Value()
             status, message, provider = link_primitives(ref, types, self.env)
             report("PRIMITIVE.LINK", status, f"{ref}: {message}")
             if provider is None:
@@ -616,7 +633,9 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_ke
     stateful_calls = {}
     if stateful_dossiers and isinstance(source_context, str):
         try:
-            stateful_calls = stateful_certification.bind_calls(source_context, bundle)
+            stateful_calls = stateful_certification.bind_calls(source_context, bundle,
+                input_domain=input_domain, domain_approvals=domain_approvals,
+                definition_environment=definition_environment, environment_approvals=environment_approvals)
         except (ValueError, TypeError, KeyError, RecursionError, SyntaxError):
             pass  # Missing identity/source correspondence never grants a verdict.
     input_domain = deepcopy(input_domain)

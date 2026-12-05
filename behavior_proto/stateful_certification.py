@@ -193,7 +193,8 @@ class CallBinding:
     _token: object = None
 
 
-def bind_calls(source, bundle):
+def bind_calls(source, bundle, *, input_domain=None, domain_approvals=(),
+               definition_environment=None, environment_approvals=()):
     """Recover direct call arguments through the EXISTING identity checker.
 
 No source execution, spelling-based identity, new wire fields, or deserialization
@@ -201,9 +202,13 @@ of user-supplied identity tokens. An optional existing call wire is accepted onl
 as the exact projection of an identity-checked pending obligation.
 """
     from .reverse_ast import elaborate_reverse
+    from .input_domain import authorize
     maps = bundle.get('source_map', {})
     filename = next(iter(maps.values()), {}).get('file', '<source>')
-    original, _, diagnostic = elaborate_reverse(source, filename, semantic_kernel=True)
+    _, parameter_types, _ = authorize(input_domain, domain_approvals, source=source)
+    original, _, diagnostic = elaborate_reverse(source, filename, semantic_kernel=True,
+        parameter_types=parameter_types, definition_environment=definition_environment,
+        environment_approvals=environment_approvals)
     projected = deepcopy(original)
     calls = {tuple(c['span']): c for c in diagnostic['calls'] if c.get('pending_primitive')}
     statements = {(n.lineno,n.col_offset): n for n in ast.walk(ast.parse(source)) if isinstance(n,(ast.Return,ast.Assign,ast.AnnAssign))}

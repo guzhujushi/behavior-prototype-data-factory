@@ -338,7 +338,7 @@ def _restrict_bundle(bundle, target_ids):
             "source_map": {key: deepcopy(value) for key, value in bundle["source_map"].items() if belongs(key)}}
 
 
-def reverse(source, store, *, context="full", trusted_fixture=False, input_domain=None, domain_approvals=(), definition_environment=None, environment_approvals=()):
+def reverse(source, store, *, context="full", trusted_fixture=False, input_domain=None, domain_approvals=(), definition_environment=None, environment_approvals=(), stateful_dossiers=None):
     if context not in {"full", "slice"}:
         raise ValueError("context must be full or slice")
     definition_environment=deepcopy(definition_environment)
@@ -375,7 +375,8 @@ def reverse(source, store, *, context="full", trusted_fixture=False, input_domai
             translation[section] = [row for row in translation[section] if row["function"] in target_ids]
 
     adapter = ValidatorAdapter(store, exact_fixture_domain=trusted_fixture, semantic_kernel=True,
-                               input_domain=input_domain,domain_approvals=domain_approvals, source_context=source, definition_environment=definition_environment, environment_approvals=environment_approvals)
+                               input_domain=input_domain,domain_approvals=domain_approvals, source_context=source, definition_environment=definition_environment, environment_approvals=environment_approvals,
+                               stateful_dossiers=stateful_dossiers)
     result = adapter.check(bundle)
     result["scope"] = "exact delivered canonical bundle"
     result["input_ref"] = store.artifact(bundle)
