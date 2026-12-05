@@ -12,9 +12,9 @@ from .elaborate import normalize
 from .inventory import OP_NAMES, Translate, span, translate_source
 from .identity_membership import membership_expansion
 from .profile import UNKNOWN
-from .reverse_profile import PythonReverseProfile, ReturnInference, PINNED_BUILTINS
+from .reverse_profile import PythonReverseProfile, ReturnInference, PINNED_BUILTINS, TRUSTED_MODULES
 from .shape import VERSION, shape
-from .definition_environment import analyze as analyze_definition_environment
+from .definition_environment import analyze as analyze_definition_environment, scoped_statements
 from .binding_state import signature_rows  # Preload before fixture I/O audits.
 
 
@@ -478,6 +478,20 @@ def elaborate_reverse(source, filename='<source>', *, parameter_types=None, sema
             profile.independent_builtins=set(PINNED_BUILTINS)-profile.module_names-profile.global_writes
         if not definition_analysis.unknowns:
             profile.environment_obligations=[]
+            if not definition_analysis.unsafe_initialization and 'scope' in definition_analysis.document:
+                doc=definition_analysis.document
+                bindings=definition_analysis.modules[doc['module']]
+                stores={name for name,entry in profile.scopes['scope:module']['symbols'].items() if entry['assigns']}
+                # imports originate only in slice source (reverse_profile.py:100-136).
+                # Inject proven imports so resolve():206-208 can reach them before
+                # module_names (:472 above) would reject the name at resolve():211.
+                for node in scoped_statements(doc,doc['module']):
+                    if (isinstance(node,ast.ImportFrom) and not node.level and node.module
+                            and node.module.split('.')[0] in TRUSTED_MODULES):
+                        for alias in node.names:
+                            name=alias.asname or alias.name
+                            if alias.name!='*' and name in bindings and name not in stores | profile.global_writes:
+                                profile.imports[name]=(node.module+'.'+alias.name,bindings[name])
     tables = {(t.get_name(), t.get_lineno()): t for t in table.get_children()}
     units, calls, returns, signatures, obligations, traces = [], [], {}, {}, [], []
     membership_proofs = []
