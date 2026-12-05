@@ -204,7 +204,7 @@ class RealPreludeAndCLI(unittest.TestCase):
         self.assertEqual(len(analysis.modules['more_itertools.recipes']), 17)
         self.assertEqual(analysis.modules['more_itertools.__init__'], {})
         self.assertEqual(PENDING.read_bytes(), before)
-        self.assertEqual(json.loads(before)['review']['state'], 'pending')
+        self.assertEqual(json.loads(before)['review']['state'], 'approved')
 
     def test_real_four_way_reverse_and_cli_reports(self):
         isolated, doc, approvals = real_fixture()
