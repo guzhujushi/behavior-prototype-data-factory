@@ -107,7 +107,7 @@ class DefinitionEnvironment(unittest.TestCase):
             bad=deepcopy(doc);mutation(bad)
             self.assertIsNone(analyze(bad,approval,source=source)[0])
             self.assertIsNone(analyze(bad,[digest(bad)],source=source)[0])
-        self.assertIsNone(analyze(doc,approval,source=source+'\n# changed')[0])
+        self.assertIsNone(analyze(doc,approval,source=source+'\nx=1')[0])
 
     def test_unknown_initialization_never_runs_and_invalidates_default_facts(self):
         with patch('os.system',side_effect=AssertionError('must never execute')):

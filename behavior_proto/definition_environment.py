@@ -52,6 +52,58 @@ def prepare(source, *, package, version, module, slice_source, dependencies=None
             'invalidation':['source','dependencies','constraints','profile','runtime','analyzer']}
 
 
+def scoped_statements(document, module):
+    """Absent scope preserves full analysis; a missing module entry selects none."""
+    statements=ast.parse(document['modules'][module]['source']).body
+    if 'scope' not in document:return statements
+    spans=document['scope'].get(module,[])
+    return [node for node in statements if [node.lineno,node.end_lineno] in spans]
+
+
+def statement_bindings(statement):
+    """Yield every syntactic binding, conservatively including nested scopes.
+
+    String-valued binders (imports, handlers, patterns and declarations) are
+    deliberately included alongside Name Store/Del nodes.
+    """
+    for node in ast.walk(statement):
+        if isinstance(node,ast.Name) and isinstance(node.ctx,(ast.Store,ast.Del)):
+            yield node,node.id
+        elif isinstance(node,(ast.Global,ast.Nonlocal)):
+            for name in node.names:yield node,name
+        elif isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)):
+            yield node,node.name
+        elif isinstance(node,(ast.Import,ast.ImportFrom)):
+            for alias in node.names:
+                yield node,alias.asname or (alias.name.split('.')[0] if isinstance(node,ast.Import) else alias.name)
+        elif isinstance(node,ast.ExceptHandler) and node.name:
+            yield node,node.name
+        elif isinstance(node,(ast.MatchAs,ast.MatchStar)) and node.name:
+            yield node,node.name
+        elif isinstance(node,ast.MatchMapping) and node.rest:
+            yield node,node.rest
+
+
+def scope_violation(document, selected):
+    """Check the binding module before constructing any abstract state."""
+    module=document['module']
+    inside=scoped_statements(document,module)
+    protected={name for statement in inside for _,name in statement_bindings(statement)}
+    protected.update(node.name for node in selected)
+    spans={(node.lineno,node.end_lineno) for node in inside}
+    # Dependency star imports bind their own namespace, not this module's.
+    # Only the binding module's out-of-scope stars violate this check.
+    for statement in ast.parse(document['modules'][module]['source']).body:
+        if (statement.lineno,statement.end_lineno) in spans:continue
+        for node in ast.walk(statement):
+            if isinstance(node,ast.ImportFrom) and any(a.name=='*' for a in node.names):
+                return f'scope violation: {module}:{node.lineno} star import outside scope'
+        for node,name in statement_bindings(statement):
+            if name in protected:
+                return f'scope violation: {module}:{node.lineno} {name} rebound outside scope'
+    return None
+
+
 class Analysis:
     def __init__(self,document,identity):
         self.document,self.identity=document,identity
@@ -123,7 +175,7 @@ class Analysis:
             if isinstance(statement,(ast.Import,ast.ImportFrom)):
                 self.module_bound_names[name].update(a.asname or (a.name.split('.')[0] if isinstance(statement,ast.Import) else a.name) for a in statement.names)
         self.builtin_aliases=getattr(self,'builtin_aliases',{});self.builtin_aliases[name]=set()
-        for node in tree.body:
+        for node in scoped_statements(self.document,name):
             try:
                 if isinstance(node,ast.Import) and all(a.name=='builtins' for a in node.names):
                     for a in node.names:
@@ -135,10 +187,23 @@ class Analysis:
                     if node.level:
                         pieces=name.split('.')[:-node.level]
                         owner='.'.join([*pieces,*([owner] if owner else [])])
-                    self.module(owner)
-                    for a in node.names:
-                        if a.name not in self.modules[owner]:raise Unestablished('import dependency missing: '+owner+'.'+a.name)
-                        bindings[a.asname or a.name]=self.modules[owner][a.name]
+                    # Reuse the existing pinned module set; never import source.
+                    # Local import avoids the validator/reverse_profile import cycle.
+                    from .reverse_profile import TRUSTED_MODULES
+                    pieces=owner.split('.')
+                    pinned=TRUSTED_MODULES.get(pieces[0]) if not node.level else None
+                    if pinned is not None:
+                        for part in pieces[1:]:
+                            pinned=getattr(pinned,part,None)
+                        for a in node.names:
+                            try:value=getattr(pinned,a.name)
+                            except AttributeError:raise Unestablished('import dependency missing: '+owner+'.'+a.name) from None
+                            bindings[a.asname or a.name]=value
+                    else:
+                        self.module(owner)
+                        for a in node.names:
+                            if a.name not in self.modules[owner]:raise Unestablished('import dependency missing: '+owner+'.'+a.name)
+                            bindings[a.asname or a.name]=self.modules[owner][a.name]
                 elif isinstance(node,(ast.Assign,ast.AnnAssign)):
                     targets=node.targets if isinstance(node,ast.Assign) else [node.target]
                     if not all(isinstance(t,ast.Name) for t in targets):raise Unestablished('non-name module write')
@@ -172,6 +237,9 @@ class Analysis:
                             *[a.annotation for a in [*node.args.posonlyargs,*node.args.args,*node.args.kwonlyargs] if a.annotation is not None]]
                     if node.returns is not None:region.append(node.returns)
                 has_effects=any(isinstance(n,(ast.Call,ast.Attribute,ast.Subscript,ast.Import,ast.ImportFrom)) for r in region for n in ast.walk(r))
+                # Scoped analysis never retains bindings across an unmodeled
+                # selected initialization statement, even a syntactically empty Try.
+                if 'scope' in self.document:has_effects=True
                 self.unknown(name,node,str(error),effects=has_effects)
                 if isinstance(node,(ast.Assign,ast.AnnAssign)):
                     for target in (node.targets if isinstance(node,ast.Assign) else [node.target]):
@@ -183,7 +251,7 @@ class Analysis:
             if isinstance(node,ast.Global):
                 self.global_writes[name].update(node.names)
                 for bound in node.names:bindings.pop(bound,None)
-        for node in ast.walk(tree):
+        for node in (n for statement in scoped_statements(self.document,name) for n in ast.walk(statement)):
             if isinstance(node,ast.Attribute) and isinstance(node.ctx,(ast.Store,ast.Del)):
                 root=node.value
                 while isinstance(root,ast.Attribute):root=root.value
@@ -255,10 +323,23 @@ def analyze(document,approvals=(),*,source=None,observed=None):
             if not module or source_hash(row['source'])!=row['sha256']:raise ValueError('source digest mismatch')
             if row['statements']!=[[n.lineno,n.end_lineno] for n in ast.parse(row['source']).body] or row['initialization_path']!='module-body-in-source-order':
                 raise ValueError('source initialization path mismatch')
-        if source is None or source_hash(source)!=doc['slice_hash']:raise ValueError('slice source mismatch')
+        if source is None:raise ValueError('slice source mismatch')
         root=ast.parse(doc['modules'][doc['module']]['source'])
         originals={n.name:ast.dump(n,include_attributes=False) for n in root.body if isinstance(n,ast.FunctionDef)}
         selected=[n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef)]
+        documented={ast.dump(n,include_attributes=False) for n in root.body}
+        if any(ast.dump(n,include_attributes=False) not in documented for n in ast.parse(source).body if not isinstance(n,ast.FunctionDef)):
+            raise ValueError('slice source mismatch')
+        if 'scope' in doc:
+            if not isinstance(doc['scope'],dict):raise ValueError('scope must be a module span table')
+            for module,spans in doc['scope'].items():
+                if not isinstance(spans,list):raise ValueError('scope module spans must be a list')
+                for span in spans:
+                    if (module not in doc['modules'] or not isinstance(span,list) or len(span)!=2
+                            or any(type(n) is not int for n in span) or span not in doc['modules'][module]['statements']):
+                        return None,{'status':'UNKNOWN','reason':f'scope span does not match a documented statement: {module} {span}'}
+            violation=scope_violation(doc,selected)
+            if violation:return None,{'status':'UNKNOWN','reason':violation}
         if not selected or any(originals.get(n.name)!=ast.dump(n,include_attributes=False) for n in selected):raise ValueError('slice differs from actual module definitions')
         analysis=Analysis(doc,identity)
         try:

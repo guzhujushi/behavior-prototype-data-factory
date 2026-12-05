@@ -40,6 +40,8 @@ def _run(command):
     parser.add_argument("--live", action="store_true", help="explicitly enable configured network teacher requests")
     parser.add_argument('--input-domain',type=Path,help='reviewed task/fixture domain document; reverse static only')
     parser.add_argument('--domain-approval',type=Path,help='explicit external trust root containing approved_domain_digests')
+    parser.add_argument('--definition-environment',type=Path,help='reviewed definition environment document; reverse static only')
+    parser.add_argument('--environment-approval',type=Path,help='explicit external trust root containing approved_environment_digests')
     args = parser.parse_args()
     if (args.input_domain or args.domain_approval) and (command != 'reverse' or args.live):
         parser.error('input domains require static reverse')
@@ -50,6 +52,16 @@ def _run(command):
     if not isinstance(approval,dict) or approval.keys() != {'approved_domain_digests'} or not isinstance(approval['approved_domain_digests'],list):
         parser.error('invalid domain approval file')
     domain_approvals = approval['approved_domain_digests']
+    if (args.definition_environment or args.environment_approval) and (command != 'reverse' or args.live):
+        parser.error('definition environments require static reverse')
+    if bool(args.definition_environment) != bool(args.environment_approval):
+        parser.error('both environment document and external approval file are required')
+    definition_environment = parse(args.definition_environment.read_text()) if args.definition_environment else None
+    environment_approval = parse(args.environment_approval.read_text()) if args.environment_approval else {'approved_environment_digests':[]}
+    if (not isinstance(environment_approval,dict) or environment_approval.keys() != {'approved_environment_digests'}
+            or not isinstance(environment_approval['approved_environment_digests'],list)):
+        parser.error('invalid environment approval file')
+    environment_approvals = environment_approval['approved_environment_digests']
     if args.limit < 1 or args.limit > 20:
         parser.error("limit must be 1..20 for preparation")
     config = parse(args.config.read_text())
@@ -65,6 +77,8 @@ def _run(command):
         signature_input.append({"reverse_semantics": semantic_revision()})
     if domain is not None:
         signature_input.append({'input_domain':domain,'domain_approvals':domain_approvals})
+    if definition_environment is not None:
+        signature_input.append({'definition_environment':definition_environment,'environment_approvals':environment_approvals})
     signature = digest(signature_input)
     if args.dry_run:
         print(canonical({"mode": "DRY_RUN", "job_id": args.resume, "signature": signature,
@@ -94,7 +108,8 @@ def _run(command):
                   "save": store.save_project_candidate({"record": record})}
     elif command == "reverse":
         from .reverse_translate import reverse
-        output = reverse(text, store, context=args.context,input_domain=domain,domain_approvals=domain_approvals)
+        output = reverse(text, store, context=args.context,input_domain=domain,domain_approvals=domain_approvals,
+                         definition_environment=definition_environment,environment_approvals=environment_approvals)
         store.append("reverse", signature, output)
     elif command == "ingest":
         from .primitive_ingest import ingest
