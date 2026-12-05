@@ -1,0 +1,11 @@
+runtime CPython 3.12.3
+construct ['outer.iter'] same_object True
+first RuntimeError audit-inner events ['outer.iter', 'outer.next:1', 'inner.iter', 'inner.next:1']
+alias-second value 7 events ['outer.iter', 'outer.next:1', 'inner.iter', 'inner.next:1', 'inner.next:2']
+exhaust StopIteration  events ['outer.iter', 'outer.next:1', 'inner.iter', 'inner.next:1', 'inner.next:2', 'inner.next:3', 'outer.next:2']
+after-exhaust StopIteration  events ['outer.iter', 'outer.next:1', 'inner.iter', 'inner.next:1', 'inner.next:2', 'inner.next:3', 'outer.next:2']
+builtin-alias True 1 2 [3, 4]
+generator [1, 2]
+deep [[1, 2]]
+tuple [1, 2, 3, 4]
+scalar TypeError
