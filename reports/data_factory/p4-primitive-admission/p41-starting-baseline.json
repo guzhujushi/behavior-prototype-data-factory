@@ -1,0 +1,8 @@
+{
+  "git_head": "de3133f0d5094ee64fe6e42df8108e53558bc9e1",
+  "branch": "fix/p41-chain-dossier-20261203",
+  "implementation": "CPython",
+  "python": "3.12.3",
+  "discovered_tests": 415,
+  "tracked_code_or_existing_test_changes": false
+}

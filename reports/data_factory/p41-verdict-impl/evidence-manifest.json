@@ -1,0 +1,109 @@
+{
+  "baseline_ref": "bb001f6",
+  "files": [
+    {
+      "path": "reports/data_factory/p41-verdict-impl/audit.log",
+      "sha256": "2d370878a2c0bce8c1b5f1f62769db1fc757e5b57764c0997c8dcc900fba32ac"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/d1-d2.log",
+      "sha256": "9da29ced1e5f071b680fad7f4dcd6478f71f2c7df95edf2bf454fe20b4c4b2a5"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/dossier-check-opt.log",
+      "sha256": "f8cede6f8f05f177ca8784857c25b78f13cafadb46c598baaaae56c28221f46c"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/dossier-check.log",
+      "sha256": "f8cede6f8f05f177ca8784857c25b78f13cafadb46c598baaaae56c28221f46c"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/islice-schema-example.json",
+      "sha256": "51f2ab85e542f672c369c8abaaee0929406f567c0e9fcde338887a57c92c85fd"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/no-special-cases.json",
+      "sha256": "1aebb49e0aabfb237cf978aae47e2e7bde48dc0ff99e222eb644426f681a437b"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/pilot-comparison.json",
+      "sha256": "bd748e20c44fc02133bc5e3f7029e532a9d83ec7fc569165025188e5b5e568de"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/pilots-p41-baseline.json",
+      "sha256": "6b5f79083469d6330763ca45caf2665d320d844f727656856471d68bcde006c6"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/pilots-p41-explicit.json",
+      "sha256": "111b4551944182a6a981a71bb25c0cbb097cc0f99523d9959b6ab8bf87c4421d"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/pilots-p41-verdict.json",
+      "sha256": "b6c996c73e8be1e93878ed2537263d2d403c5ee6db311758047725d8bac2ac34"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/pilots.log",
+      "sha256": "de22c4bc2407ff0e7b5b6401a4b33e393f222db2d317c1581f986e86110abb79"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/regression-final-opt.log",
+      "sha256": "393e2a1e2f87e380d0f2b16be901d30dea84887e7233a0cda38e33169b736d8d"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/regression-final.log",
+      "sha256": "dd564d47811238c0f36559e44f245048207aa07f7a74c53ba91613393a2ce1ee"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/regression-opt.log",
+      "sha256": "becb7565c6edfb9b90b497ec402c295be60f3f33c51ed5056058bf1037d18eea"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/regression.log",
+      "sha256": "ef62e2d150ad768e00a3eac954a7ba26b8247c7d197d55939968c13c628f3c4c"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/replay_pilots.py",
+      "sha256": "7b5ba3c21c1673f8d73c19f69a6d5d772ba48b0451291697b3e24b9f3091d5a5"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/run-context.json",
+      "sha256": "5fdb1a6fe88a9938c7d1a0717e07335b3f97140d937d6e703623e4f6bd623edd"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/schema-final-opt.log",
+      "sha256": "492d8b5361066bafb3984ba61fc0d778fad36bbd22f3eea7a50fdcfeaa884210"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/schema-final.log",
+      "sha256": "6331e7d1e55fa6a00f257c9219e6b654d221d82df795a29e1d9a30ff1a69fee4"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/special-case-grep.log",
+      "sha256": "da52cc576baf9c178a7b02dce5677e1dff3261f6fa8074b632daf7d85106d8e3"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/targeted-opt.log",
+      "sha256": "384b9b6ed0ca63534d5eb888bb39296323f93c094da6aac2d8813b00192a938b"
+    },
+    {
+      "path": "reports/data_factory/p41-verdict-impl/targeted.log",
+      "sha256": "a2f5467b2ca97381aee4b0bc58abf6fbd3fa32d592c3f3c9bdc9d811f5fbccc2"
+    },
+    {
+      "path": "reports/data_factory/P41_VERDICT_IMPL_20261203.md",
+      "sha256": "e5d86ca00a27b19ff6eafbbca05588dd46129a3a044fa840aaa4317c5432d91c"
+    },
+    {
+      "path": "behavior_proto/stateful_certification.py",
+      "sha256": "29aa2c4611aceed77a8703e629de76d7c0fc3588d6be8b88d6a4cd0e5a707cfe"
+    },
+    {
+      "path": "behavior_proto/validator.py",
+      "sha256": "f18aff02212bf7ca309b5d5981a921664f34a3328f685eaad56d29ddae1779f7"
+    },
+    {
+      "path": "tests/test_p41_stateful_certification.py",
+      "sha256": "d9e6cbc26e732e58ed03fb0b3a2fc37cc8beab1b387d453d9efd66ca73c7bebc"
+    }
+  ]
+}

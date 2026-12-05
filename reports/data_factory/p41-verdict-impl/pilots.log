@@ -1,0 +1,56 @@
+{
+  "flatten:isolated": {
+    "historical_non_pass": 6,
+    "parent_non_pass": 6,
+    "current_non_pass": 6,
+    "explicit_non_pass": 6,
+    "unchanged_parent_vs_current": true,
+    "unchanged_parent_vs_explicit": true,
+    "identity_checked_calls": 0
+  },
+  "flatten:dependency_imports": {
+    "historical_non_pass": 6,
+    "parent_non_pass": 7,
+    "current_non_pass": 7,
+    "explicit_non_pass": 7,
+    "unchanged_parent_vs_current": true,
+    "unchanged_parent_vs_explicit": true,
+    "identity_checked_calls": 1
+  },
+  "chunked:isolated": {
+    "historical_non_pass": 20,
+    "parent_non_pass": 16,
+    "current_non_pass": 16,
+    "explicit_non_pass": 16,
+    "unchanged_parent_vs_current": true,
+    "unchanged_parent_vs_explicit": true,
+    "identity_checked_calls": 0
+  },
+  "chunked:dependency_imports": {
+    "historical_non_pass": 24,
+    "parent_non_pass": 20,
+    "current_non_pass": 20,
+    "explicit_non_pass": 20,
+    "unchanged_parent_vs_current": true,
+    "unchanged_parent_vs_explicit": true,
+    "identity_checked_calls": 0
+  },
+  "first:isolated": {
+    "historical_non_pass": 15,
+    "parent_non_pass": 14,
+    "current_non_pass": 14,
+    "explicit_non_pass": 14,
+    "unchanged_parent_vs_current": true,
+    "unchanged_parent_vs_explicit": true,
+    "identity_checked_calls": 0
+  },
+  "first:dependency_imports": {
+    "historical_non_pass": 15,
+    "parent_non_pass": 14,
+    "current_non_pass": 14,
+    "explicit_non_pass": 14,
+    "unchanged_parent_vs_current": true,
+    "unchanged_parent_vs_explicit": true,
+    "identity_checked_calls": 0
+  }
+}

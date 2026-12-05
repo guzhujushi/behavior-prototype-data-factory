@@ -1,0 +1,103 @@
+runtime = CPython 3.12.3
+version = 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+
+O-P01 positive PASS
+  source=Lib/test/test_itertools.py:237 (test_chain_from_iterable)
+  input=list(chain.from_iterable(['abc', 'def']))
+  want=list('abcdef')
+  got=['a', 'b', 'c', 'd', 'e', 'f']
+
+O-P02 positive PASS
+  source=Lib/test/test_itertools.py:238 (test_chain_from_iterable)
+  input=list(chain.from_iterable(['abc']))
+  want=list('abc')
+  got=['a', 'b', 'c']
+
+O-P03 positive PASS
+  source=Lib/test/test_itertools.py:239 (test_chain_from_iterable)
+  input=list(chain.from_iterable(['']))
+  want=[]
+  got=[]
+
+O-P04 positive PASS
+  source=Lib/test/test_itertools.py:240 (test_chain_from_iterable)
+  input=take(4, chain.from_iterable(['abc', 'def']))
+  want=list('abcd')
+  got=['a', 'b', 'c', 'd']
+
+O-P05 positive PASS
+  source=Lib/test/test_itertools.py:241 (test_chain_from_iterable)
+  input=list(chain.from_iterable([2, 3]))
+  want=TypeError
+  got=TypeError: 'int' object is not iterable
+  note=Upstream asserts that a bad inner value is rejected.
+
+O-P06 positive PASS
+  source=Lib/test/test_itertools.py:242 (test_chain_from_iterable)
+  input=list(islice(chain.from_iterable(repeat(range(5))), 2))
+  want=[0, 1]
+  got=[0, 1]
+
+O-P07 positive PASS
+  source=Lib/test/test_itertools.py:1889
+  input=''.join(chain.from_iterable(['ABC', 'DEF']))
+  want='ABCDEF'
+  got='ABCDEF'
+
+O-P08 positive PASS
+  source=Doc/library/itertools.rst:1228-1230 via flatten recipe at 829-831
+  input=list(flatten([[1, 2, 3], [4, 5, 6]]))
+  want=[1, 2, 3, 4, 5, 6]
+  got=[1, 2, 3, 4, 5, 6]
+  note=Required list-of-lists shape; through the documented flatten wrapper.
+
+O-P09 positive PASS
+  source=Doc/library/itertools.rst:1500-1501 via flatten recipe at 829-831
+  input=list(flatten([('a', 'b'), (), ('c', 'd', 'e'), ('f',), ('g', 'h', 'i')]))
+  want=['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i']
+  got=['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i']
+  note=Covers tuples and an empty inner iterable through flatten.
+
+O-P10 positive PASS
+  source=Lib/test/test_itertools.py:2485-2491 (test_long_chain_of_empty_iterables)
+  input=next(chain.from_iterable(() for unused in range(10_000_000)))
+  want=StopIteration
+  got=StopIteration: 
+  note=Exact upstream size; fixed input, no extrapolation.
+
+O-N01 negative PASS
+  source=Mechanical mutation of O-P01: drop final expected element
+  input=list(chain.from_iterable(['abc', 'def']))
+  want=list('abcde')
+  got=['a', 'b', 'c', 'd', 'e', 'f']
+  note=Wrong expectation must be rejected by the oracle.
+
+O-N02 negative PASS
+  source=Mechanical mutation of O-P05: change inner values to non-iterables
+  input=list(chain.from_iterable([1, 2]))
+  want=[1, 2]
+  got=TypeError: 'int' object is not iterable
+  note=TypeError occurs instead of the claimed value; mutation must be rejected.
+
+O-N03 negative PASS
+  source=Mechanical empty-outer mutation of O-P01
+  input=list(chain.from_iterable([]))
+  want=['unexpected']
+  got=[]
+  note=Empty outer yields []; wrong non-empty expectation must be rejected.
+
+O-N04 negative PASS
+  source=Mechanical empty-inner mutation of O-P03
+  input=list(chain.from_iterable([[]]))
+  want=[[]]
+  got=[]
+  note=An empty inner contributes no element; nested-list expectation is wrong.
+
+O-N05 negative PASS
+  source=Mechanical mutation of O-P01: reverse the expected group order
+  input=list(chain.from_iterable(['ab', 'cd']))
+  want=list('cdab')
+  got=['a', 'b', 'c', 'd']
+  note=Order-preserving behavior must reject the reversed expectation.
+
+summary: positive=10 negative=5 failures=0

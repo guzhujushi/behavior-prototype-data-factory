@@ -1,0 +1,2861 @@
+{
+  "baseline_ref": "bb001f6",
+  "locked_source_commit": "aa9977698a5e6ae15d3fdfac08a5fc5621c4e179",
+  "historical_pilots_sha256": "46b111fe79ef0803876022769680dc5b9e4b1310aaa9b5a2c6046be56eab47ac",
+  "source_sha256": {
+    "recipes.py": "227cd3fdd5ea569e92f3db25e427d11d5597713daa1ea8f778f60555ea421f0e",
+    "more.py": "a350948d63416fe461e6e9ead6ed304406e8c49b73f7eeddee23910e33412526"
+  },
+  "comparisons": {
+    "flatten:isolated": {
+      "historical_non_pass": 6,
+      "parent_non_pass": 6,
+      "current_non_pass": 6,
+      "explicit_non_pass": 6,
+      "unchanged_parent_vs_current": true,
+      "unchanged_parent_vs_explicit": true,
+      "historical_only": [],
+      "parent_only": [],
+      "non_pass_checks": [
+        [
+          "fn:flatten",
+          "fn:flatten",
+          "TYPE.INPUT",
+          "UNKNOWN",
+          "no supported exact runtime domain for fn:flatten/sym:list_of_lists"
+        ],
+        [
+          "fn:flatten",
+          "fn:flatten/op:10:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "name_unresolved: name_unresolved: no import/module/builtin binding: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:flatten",
+          "fn:flatten/op:10:4",
+          "TYPE.RETURN",
+          "UNKNOWN",
+          "expected {'unknown': True}, observed {'unknown': True}"
+        ],
+        [
+          "fn:flatten",
+          "fn:flatten",
+          "EFFECT.BOUNDARY",
+          "UNKNOWN",
+          "shared-effect upper bound could not be established"
+        ],
+        [
+          "fn:flatten",
+          "fn:flatten",
+          "FUNCTION.LOCAL",
+          "UNKNOWN",
+          "local binding, control, type, interface and effect checks"
+        ],
+        [
+          null,
+          null,
+          "EVIDENCE.INDEPENDENT",
+          "UNKNOWN",
+          "external integration and acceptance evidence is not ingested"
+        ]
+      ],
+      "identity_checked_calls": 0,
+      "coverage": [
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        }
+      ]
+    },
+    "flatten:dependency_imports": {
+      "historical_non_pass": 6,
+      "parent_non_pass": 7,
+      "current_non_pass": 7,
+      "explicit_non_pass": 7,
+      "unchanged_parent_vs_current": true,
+      "unchanged_parent_vs_explicit": true,
+      "historical_only": [
+        [
+          "fn:flatten",
+          "fn:flatten/op:11:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "external_contract_missing: external_contract_missing or frozen_semantics_unsupported; normal-return category known: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:flatten",
+          "fn:flatten/op:11:4",
+          "TYPE.RETURN",
+          "UNKNOWN",
+          "expected {'named': {'id': 'python.Iterator', 'base': {'unknown': True}}}, observed {'unknown': True}"
+        ]
+      ],
+      "parent_only": [
+        [
+          "fn:flatten",
+          "fn:flatten/op:11:4",
+          "PRIMITIVE.LOWER",
+          "UNKNOWN",
+          "itertools.chain.from_iterable: admission pending; no reviewed semantic expansion"
+        ],
+        [
+          "fn:flatten",
+          "fn:flatten/op:11:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "primitive_admission_pending: pending primitive: itertools.chain.from_iterable: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:flatten",
+          "fn:flatten/op:11:4",
+          "TYPE.RETURN",
+          "UNKNOWN",
+          "expected {'iterator': {'element': {'unknown': True}}}, observed {'unknown': True}"
+        ]
+      ],
+      "non_pass_checks": [
+        [
+          "fn:flatten",
+          "fn:flatten",
+          "TYPE.INPUT",
+          "UNKNOWN",
+          "no supported exact runtime domain for fn:flatten/sym:list_of_lists"
+        ],
+        [
+          "fn:flatten",
+          "fn:flatten/op:11:4",
+          "PRIMITIVE.LOWER",
+          "UNKNOWN",
+          "itertools.chain.from_iterable: admission pending; no reviewed semantic expansion"
+        ],
+        [
+          "fn:flatten",
+          "fn:flatten/op:11:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "primitive_admission_pending: pending primitive: itertools.chain.from_iterable: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:flatten",
+          "fn:flatten/op:11:4",
+          "TYPE.RETURN",
+          "UNKNOWN",
+          "expected {'iterator': {'element': {'unknown': True}}}, observed {'unknown': True}"
+        ],
+        [
+          "fn:flatten",
+          "fn:flatten",
+          "EFFECT.BOUNDARY",
+          "UNKNOWN",
+          "shared-effect upper bound could not be established"
+        ],
+        [
+          "fn:flatten",
+          "fn:flatten",
+          "FUNCTION.LOCAL",
+          "UNKNOWN",
+          "local binding, control, type, interface and effect checks"
+        ],
+        [
+          null,
+          null,
+          "EVIDENCE.INDEPENDENT",
+          "UNKNOWN",
+          "external integration and acceptance evidence is not ingested"
+        ]
+      ],
+      "identity_checked_calls": 1,
+      "coverage": [
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        }
+      ]
+    },
+    "chunked:isolated": {
+      "historical_non_pass": 20,
+      "parent_non_pass": 16,
+      "current_non_pass": 16,
+      "explicit_non_pass": 16,
+      "unchanged_parent_vs_current": true,
+      "unchanged_parent_vs_explicit": true,
+      "historical_only": [
+        [
+          "fn:chunked",
+          "fn:chunked/signature-obligation",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "frozen_wire_gap: definition-time defaults, omission distinction, or parameter modes need binding support: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:20:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "frozen_wire_gap: identity/membership operators are absent from frozen OPS: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:25:8",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "frozen_wire_gap: identity/membership operators are absent from frozen OPS: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:25:8",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "truth test: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:28:8",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "binding_protocol_gap: nested FunctionDef requires closure/cell and definition-time binding model: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:34:8",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "external_contract_missing: external_contract_missing: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:34:8",
+          "TYPE.RETURN",
+          "UNKNOWN",
+          "expected {'named': {'id': 'python.Iterator', 'base': {'unknown': True}}}, observed {'unknown': True}"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:36:8",
+          "TYPE.RETURN",
+          "UNKNOWN",
+          "expected {'named': {'id': 'python.Iterator', 'base': {'unknown': True}}}, observed {'unknown': True}"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/parameter-binding-contract",
+          "CONTRACT.REQUIRES",
+          "UNKNOWN",
+          "requires independent review or evidence"
+        ]
+      ],
+      "parent_only": [
+        [
+          "fn:chunked",
+          "fn:chunked/op:20:4",
+          "P3.IDENTITY",
+          "UNKNOWN",
+          "UNKNOWN: P2 exact referent provenance missing; reachability/alias locations alone are insufficient"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:25:8",
+          "P3.IDENTITY",
+          "UNKNOWN",
+          "UNKNOWN: P2 exact referent provenance missing; reachability/alias locations alone are insufficient"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:34:8",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "generator/async invocation lifecycle requires P1: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:34:8",
+          "TYPE.RETURN",
+          "UNKNOWN",
+          "expected {'iterator': {'element': {'unknown': True}}}, observed {'unknown': True}"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:36:8",
+          "TYPE.RETURN",
+          "UNKNOWN",
+          "expected {'iterator': {'element': {'unknown': True}}}, observed {'unknown': True}"
+        ],
+        [
+          "fn:chunked/function:ret:28",
+          "fn:chunked/function:ret:28",
+          "CLOSURE.INSTANCE",
+          "UNKNOWN",
+          "runtime cell/state evidence is per definition and activation"
+        ]
+      ],
+      "non_pass_checks": [
+        [
+          "fn:chunked",
+          "fn:chunked",
+          "TYPE.INPUT",
+          "UNKNOWN",
+          "no supported exact runtime domain for fn:chunked/sym:iterable"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked",
+          "TYPE.INPUT",
+          "UNKNOWN",
+          "no supported exact runtime domain for fn:chunked/sym:n"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked",
+          "TYPE.INPUT",
+          "UNKNOWN",
+          "no supported exact runtime domain for fn:chunked/sym:strict"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:20:4",
+          "P3.IDENTITY",
+          "UNKNOWN",
+          "UNKNOWN: P2 exact referent provenance missing; reachability/alias locations alone are insufficient"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:20:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "lt: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:20:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "truth test: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:23:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "external_contract_missing: external_contract_missing or frozen_semantics_unsupported; normal-return category known: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:24:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "truth test: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:25:8",
+          "P3.IDENTITY",
+          "UNKNOWN",
+          "UNKNOWN: P2 exact referent provenance missing; reachability/alias locations alone are insufficient"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:34:8",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "generator/async invocation lifecycle requires P1: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:34:8",
+          "TYPE.RETURN",
+          "UNKNOWN",
+          "expected {'iterator': {'element': {'unknown': True}}}, observed {'unknown': True}"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:36:8",
+          "TYPE.RETURN",
+          "UNKNOWN",
+          "expected {'iterator': {'element': {'unknown': True}}}, observed {'unknown': True}"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked",
+          "EFFECT.BOUNDARY",
+          "UNKNOWN",
+          "shared-effect upper bound could not be established"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked",
+          "FUNCTION.LOCAL",
+          "UNKNOWN",
+          "local binding, control, type, interface and effect checks"
+        ],
+        [
+          "fn:chunked/function:ret:28",
+          "fn:chunked/function:ret:28",
+          "CLOSURE.INSTANCE",
+          "UNKNOWN",
+          "runtime cell/state evidence is per definition and activation"
+        ],
+        [
+          null,
+          null,
+          "EVIDENCE.INDEPENDENT",
+          "UNKNOWN",
+          "external integration and acceptance evidence is not ingested"
+        ]
+      ],
+      "identity_checked_calls": 0,
+      "coverage": [
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        }
+      ]
+    },
+    "chunked:dependency_imports": {
+      "historical_non_pass": 24,
+      "parent_non_pass": 20,
+      "current_non_pass": 20,
+      "explicit_non_pass": 20,
+      "unchanged_parent_vs_current": true,
+      "unchanged_parent_vs_explicit": true,
+      "historical_only": [
+        [
+          "fn:chunked",
+          "fn:chunked/signature-obligation",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "frozen_wire_gap: definition-time defaults, omission distinction, or parameter modes need binding support: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:22:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "frozen_wire_gap: identity/membership operators are absent from frozen OPS: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:27:8",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "frozen_wire_gap: identity/membership operators are absent from frozen OPS: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:27:8",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "truth test: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:30:8",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "binding_protocol_gap: nested FunctionDef requires closure/cell and definition-time binding model: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:36:8",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "external_contract_missing: external_contract_missing: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/parameter-binding-contract",
+          "CONTRACT.REQUIRES",
+          "UNKNOWN",
+          "requires independent review or evidence"
+        ]
+      ],
+      "parent_only": [
+        [
+          "fn:chunked",
+          "fn:chunked/op:22:4",
+          "P3.IDENTITY",
+          "UNKNOWN",
+          "UNKNOWN: P2 exact referent provenance missing; reachability/alias locations alone are insufficient"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:27:8",
+          "P3.IDENTITY",
+          "UNKNOWN",
+          "UNKNOWN: P2 exact referent provenance missing; reachability/alias locations alone are insufficient"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:36:8",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "generator/async invocation lifecycle requires P1: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked/function:ret:30",
+          "fn:chunked/function:ret:30",
+          "CLOSURE.INSTANCE",
+          "UNKNOWN",
+          "runtime cell/state evidence is per definition and activation"
+        ]
+      ],
+      "non_pass_checks": [
+        [
+          "fn:chunked",
+          "fn:chunked",
+          "TYPE.INPUT",
+          "UNKNOWN",
+          "no supported exact runtime domain for fn:chunked/sym:iterable"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked",
+          "TYPE.INPUT",
+          "UNKNOWN",
+          "no supported exact runtime domain for fn:chunked/sym:n"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked",
+          "TYPE.INPUT",
+          "UNKNOWN",
+          "no supported exact runtime domain for fn:chunked/sym:strict"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/context-obligation",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "environment_or_type_information_missing: unreviewed module initialization/import bindings: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:22:4",
+          "P3.IDENTITY",
+          "UNKNOWN",
+          "UNKNOWN: P2 exact referent provenance missing; reachability/alias locations alone are insufficient"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:22:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "lt: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:22:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "truth test: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:23:8",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "exception constructor binding is not established: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:25:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "name_unresolved: environment_missing: source prelude or imported-object writes unresolved: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:26:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "truth test: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:27:8",
+          "P3.IDENTITY",
+          "UNKNOWN",
+          "UNKNOWN: P2 exact referent provenance missing; reachability/alias locations alone are insufficient"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:28:12",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "exception constructor binding is not established: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:36:8",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "generator/async invocation lifecycle requires P1: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:36:8",
+          "TYPE.RETURN",
+          "UNKNOWN",
+          "expected {'unknown': True}, observed {'unknown': True}"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/op:38:8",
+          "TYPE.RETURN",
+          "UNKNOWN",
+          "expected {'unknown': True}, observed {'unknown': True}"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked",
+          "EFFECT.BOUNDARY",
+          "UNKNOWN",
+          "shared-effect upper bound could not be established"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked/context-contract",
+          "CONTRACT.REQUIRES",
+          "UNKNOWN",
+          "requires independent review or evidence"
+        ],
+        [
+          "fn:chunked",
+          "fn:chunked",
+          "FUNCTION.LOCAL",
+          "UNKNOWN",
+          "local binding, control, type, interface and effect checks"
+        ],
+        [
+          "fn:chunked/function:ret:30",
+          "fn:chunked/function:ret:30",
+          "CLOSURE.INSTANCE",
+          "UNKNOWN",
+          "runtime cell/state evidence is per definition and activation"
+        ],
+        [
+          null,
+          null,
+          "EVIDENCE.INDEPENDENT",
+          "UNKNOWN",
+          "external integration and acceptance evidence is not ingested"
+        ]
+      ],
+      "identity_checked_calls": 0,
+      "coverage": [
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        }
+      ]
+    },
+    "first:isolated": {
+      "historical_non_pass": 15,
+      "parent_non_pass": 14,
+      "current_non_pass": 14,
+      "explicit_non_pass": 14,
+      "unchanged_parent_vs_current": true,
+      "unchanged_parent_vs_explicit": true,
+      "historical_only": [
+        [
+          "fn:first",
+          "fn:first/signature-obligation",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "frozen_wire_gap: definition-time defaults, omission distinction, or parameter modes need binding support: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:20:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "frozen_wire_gap: identity/membership operators are absent from frozen OPS: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:20:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "truth test: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:first",
+          "fn:first/parameter-binding-contract",
+          "CONTRACT.REQUIRES",
+          "UNKNOWN",
+          "requires independent review or evidence"
+        ]
+      ],
+      "parent_only": [
+        [
+          "fn:first",
+          "fn:first",
+          "BIND.DEFAULT",
+          "UNKNOWN",
+          "default binding/environment identity remains unresolved: fn:first/sym:default/default"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:20:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "name_unresolved: global/free value is not established: _marker: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:20:4",
+          "P3.IDENTITY",
+          "UNKNOWN",
+          "UNKNOWN: P2 exact referent provenance missing; reachability/alias locations alone are insufficient"
+        ]
+      ],
+      "non_pass_checks": [
+        [
+          "fn:first",
+          "fn:first",
+          "BIND.DEFAULT",
+          "UNKNOWN",
+          "default binding/environment identity remains unresolved: fn:first/sym:default/default"
+        ],
+        [
+          "fn:first",
+          "fn:first",
+          "TYPE.INPUT",
+          "UNKNOWN",
+          "no supported exact runtime domain for fn:first/sym:iterable"
+        ],
+        [
+          "fn:first",
+          "fn:first",
+          "TYPE.INPUT",
+          "UNKNOWN",
+          "no supported exact runtime domain for fn:first/sym:default"
+        ],
+        [
+          "fn:first",
+          "fn:first/context-obligation",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "environment_or_type_information_missing: definition-time evaluation/environment is not established: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:18:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "iteration outside homogeneous exact-int sequence: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:19:8",
+          "TYPE.RETURN",
+          "UNKNOWN",
+          "expected {'unknown': True}, observed {'unknown': True}"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:20:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "name_unresolved: global/free value is not established: _marker: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:20:4",
+          "P3.IDENTITY",
+          "UNKNOWN",
+          "UNKNOWN: P2 exact referent provenance missing; reachability/alias locations alone are insufficient"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:21:8",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "exception constructor binding is not established: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:25:4",
+          "TYPE.RETURN",
+          "UNKNOWN",
+          "expected {'unknown': True}, observed {'unknown': True}"
+        ],
+        [
+          "fn:first",
+          "fn:first",
+          "EFFECT.BOUNDARY",
+          "UNKNOWN",
+          "shared-effect upper bound could not be established"
+        ],
+        [
+          "fn:first",
+          "fn:first/context-contract",
+          "CONTRACT.REQUIRES",
+          "UNKNOWN",
+          "requires independent review or evidence"
+        ],
+        [
+          "fn:first",
+          "fn:first",
+          "FUNCTION.LOCAL",
+          "UNKNOWN",
+          "local binding, control, type, interface and effect checks"
+        ],
+        [
+          null,
+          null,
+          "EVIDENCE.INDEPENDENT",
+          "UNKNOWN",
+          "external integration and acceptance evidence is not ingested"
+        ]
+      ],
+      "identity_checked_calls": 0,
+      "coverage": [
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        }
+      ]
+    },
+    "first:dependency_imports": {
+      "historical_non_pass": 15,
+      "parent_non_pass": 14,
+      "current_non_pass": 14,
+      "explicit_non_pass": 14,
+      "unchanged_parent_vs_current": true,
+      "unchanged_parent_vs_explicit": true,
+      "historical_only": [
+        [
+          "fn:first",
+          "fn:first/signature-obligation",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "frozen_wire_gap: definition-time defaults, omission distinction, or parameter modes need binding support: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:21:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "frozen_wire_gap: identity/membership operators are absent from frozen OPS: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:21:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "truth test: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:first",
+          "fn:first/parameter-binding-contract",
+          "CONTRACT.REQUIRES",
+          "UNKNOWN",
+          "requires independent review or evidence"
+        ]
+      ],
+      "parent_only": [
+        [
+          "fn:first",
+          "fn:first",
+          "BIND.DEFAULT",
+          "UNKNOWN",
+          "default binding/environment identity remains unresolved: fn:first/sym:default/default"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:21:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "name_unresolved: global/free value is not established: _marker: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:21:4",
+          "P3.IDENTITY",
+          "UNKNOWN",
+          "UNKNOWN: P2 exact referent provenance missing; reachability/alias locations alone are insufficient"
+        ]
+      ],
+      "non_pass_checks": [
+        [
+          "fn:first",
+          "fn:first",
+          "BIND.DEFAULT",
+          "UNKNOWN",
+          "default binding/environment identity remains unresolved: fn:first/sym:default/default"
+        ],
+        [
+          "fn:first",
+          "fn:first",
+          "TYPE.INPUT",
+          "UNKNOWN",
+          "no supported exact runtime domain for fn:first/sym:iterable"
+        ],
+        [
+          "fn:first",
+          "fn:first",
+          "TYPE.INPUT",
+          "UNKNOWN",
+          "no supported exact runtime domain for fn:first/sym:default"
+        ],
+        [
+          "fn:first",
+          "fn:first/context-obligation",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "environment_or_type_information_missing: unreviewed module initialization/import bindings: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:19:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "iteration outside homogeneous exact-int sequence: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:20:8",
+          "TYPE.RETURN",
+          "UNKNOWN",
+          "expected {'unknown': True}, observed {'unknown': True}"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:21:4",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "name_unresolved: global/free value is not established: _marker: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:21:4",
+          "P3.IDENTITY",
+          "UNKNOWN",
+          "UNKNOWN: P2 exact referent provenance missing; reachability/alias locations alone are insufficient"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:22:8",
+          "PY.DYNAMIC",
+          "UNKNOWN",
+          "exception constructor binding is not established: dynamic protocol may call, raise or affect shared state"
+        ],
+        [
+          "fn:first",
+          "fn:first/op:26:4",
+          "TYPE.RETURN",
+          "UNKNOWN",
+          "expected {'unknown': True}, observed {'unknown': True}"
+        ],
+        [
+          "fn:first",
+          "fn:first",
+          "EFFECT.BOUNDARY",
+          "UNKNOWN",
+          "shared-effect upper bound could not be established"
+        ],
+        [
+          "fn:first",
+          "fn:first/context-contract",
+          "CONTRACT.REQUIRES",
+          "UNKNOWN",
+          "requires independent review or evidence"
+        ],
+        [
+          "fn:first",
+          "fn:first",
+          "FUNCTION.LOCAL",
+          "UNKNOWN",
+          "local binding, control, type, interface and effect checks"
+        ],
+        [
+          null,
+          null,
+          "EVIDENCE.INDEPENDENT",
+          "UNKNOWN",
+          "external integration and acceptance evidence is not ingested"
+        ]
+      ],
+      "identity_checked_calls": 0,
+      "coverage": [
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        },
+        {
+          "counts": {
+            "E": 0,
+            "P": 0,
+            "A": 0,
+            "H": 0,
+            "U0": 1
+          },
+          "total": 1,
+          "explicit": 0.0,
+          "mapped": 0.0
+        }
+      ]
+    }
+  }
+}

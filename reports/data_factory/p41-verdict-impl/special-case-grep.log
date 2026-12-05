@@ -1,0 +1,18 @@
+behavior_proto/validator.py
+
+
+behavior_proto/stateful_certification.py
+
+
+tests/test_p41_stateful_certification.py
++REF = 'itertools.chain.from_iterable'
++SOURCE = 'from itertools import chain\ndef renamed(): return chain.from_iterable([[1, 2], [3]])\n'
++        cls.snapshot = load_dossier(ROOT/'reports/data_factory/p4-primitive-admission/01-chain.json',root=ROOT)
++        source='from itertools import chain\ndef arbitrary(items): return chain.from_iterable(items)\n'
++            'from itertools import chain\ndef f(): return chain.from_iterable((x for x in [[1]]))',
++            'from itertools import chain\ndef f(): return chain.from_iterable([iter([1])])',
++            'from itertools import chain\ndef f(items): return chain.from_iterable(iterable=items)',
++            'from itertools import chain\ndef f(items): return chain.from_iterable(*items)',
++            'from itertools import chain\ndef f(chain): return chain.from_iterable([[1]])',
++            'def f(): return chain.from_iterable([[1]])',
++            'class Custom:\n def __iter__(self): return iter([[1]])\nfrom itertools import chain\ndef f(): return chain.from_iterable(Custom())']
