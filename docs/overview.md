@@ -83,14 +83,15 @@ A2 前置是“有经独立审核的 Primitive Source 可挖”，不再等 A1 �
 
 ### A1 lineage 剩余风险表（2026-12-06，供验收）
 
-每来源一行：已清到哪、缺什么、残留风险。验收判由用户拍板——
-认「有界证据 + 缺口明确披露」即过关，或继续 HOLD。
+每来源一行：已清到哪、缺什么、残留风险。这里只汇总既有证据，不新增
+“有界证据即可通过”的验收口径；两路保持 HOLD，A1 验收判由用户按既有口径拍板。
+逐行核验与一页验收版见 [A1_LINEAGE_RISK_TABLE_20261206.md](../reports/data_factory/A1_LINEAGE_RISK_TABLE_20261206.md)。
 
 | 来源 | 已清到哪 | 缺什么 | 残留风险 |
 |---|---|---|---|
-| BackendForge 56 上游 | 归属地址恢复（55 个稳定仓库身份核实，1 个 404 TomBurworthy/kitchenowl）；发布方 PKU-ASE-RISE/BackendForge（snapshot 9be64fd1）已找到 | 56 个原始上游 revision 全部无法证实（目录无逐仓 source commit） | 无法证明候选与 BackendForge 任务来源无代码级污染；仅排除“候选即上游”（URL/名字无重合，Muse 已核） |
-| CoderEval 53 项 | 逐项查过（Python 43 + Java 10）；作者亲口说没存各仓库 commit hash；gopad 历史 commit 3c0460de 只算旁证；7.4GB 镜像有界扫描在预算处停止（96 Range / 12 MiB / 1175 个 tar 头，git refs 0） | 原始 checkout revision 0 个已证实 | 同上：无法证明清除；克隆族比对未做 |
-| LiveCodeBench | v6 冻结：六文件哈希固定（流式 SHA256 与 LFS 一致），1055 题白名单（8505651，Muse 已核验） | 最终时间窗白名单 BLOCKED（模型训练截止日依据待定） | 白名单含截止日之后的题，不能直接当最终评测名单 |
-| 10 候选自身 vs 4 标杆 | 1,538 个 ≥200B blob 对 143 个标杆 blob 命中 0；15,791 函数节点对 2,017 基准节点命中 0；1,659 文件与原 commit blob 一致 | 别名缺口：cosmicpython/code 纯 URL 名称匹配识别不了（只记录，未改匹配器）；5 解析失败 + isort 1 超限已披露 | 标杆级直接复制已排除；别名/改写类污染未覆盖 |
-| 许可证 | tqdm 复合 MPL-2.0 AND MIT（不能改 MIT-only）；gitsome 自有文件有 Apache-2.0 头；boltons 三条件 BSD 风格（UNKNOWN 不改）；llama-models Llama 3 硬阻断（8cdd833 已逐项审完适用范围） | —（本轮审查已完成） | tqdm 复合许可限制使用方式；Llama 3 当前范围硬阻断，不能换名/重划范围绕过 |
-| 目标区域证据 | 区域验证 8 目标 121/121 通过（tqdm 12、cookiecutter 11、tushare 16、gymnasium 37、streamlink 19、gitsome 7、watchdog 9、isort 10）；57 加载文件与固定 blob 一致 | 完整评测来源/commit 映射与可审计克隆族比对 | 只证明明确范围内的执行行为，不构成 Oracle 认证或来源清除 |
+| BackendForge 56 上游 | 发布方 PKU-ASE-RISE/BackendForge 的固定目录恢复 56 个归属地址；55 个稳定身份核实，TomBurworthy/kitchenowl 地址 404；9 个原新增候选与已核实身份/已声明 fork 的比对命中 0（见恢复报告 §2 及 [身份比对记录](../reports/data_factory/a1-recovery-region-20261206/backend-source-identity-comparison.json)） | 56 个原始上游 revision 全部无法证实；1 个上游身份不可核实；归属不等于可复现源码 | 身份零命中只覆盖上述 9 候选/55 身份；不能排除复制、改名或未知历史版本污染，不能写成“候选即上游已全部排除” |
+| CoderEval 53 项 | Python 43 + Java 10 的身份字段逐项核对；作者说明未保存逐仓 commit；gopad 历史版本仅旁证；镜像 96 Range / 12 MiB / 1175 tar 头，仅遇到 atmosphere 目录、git refs 0；已对公开 Python 230 个函数作有限 AST 指纹比对，命中 0（见 lineage 审查 §2、恢复报告 §3） | 原始 checkout revision 已证实 0/53；Java、完整上游源码与完整克隆族/语义克隆排除未完成 | 不能说“克隆族比对全未做”，也不能说已完整清除；共享镜像有界扫描不等于 53 项 git refs 都查过 |
+| LiveCodeBench | release_v6 固定 runner/托管 SHA；六文件流式 SHA256 与 LFS 一致，1055 个唯一题目身份及版本成员白名单固定（8505651；冻结报告 §1–2） | 模型身份、有效训练截止日依据及时间精度/时区策略待定，最终时间窗白名单 BLOCKED；解答/语义克隆完整排除未完成 | 截止日未知，不能判断哪些题在其之前或之后；版本成员清单不能直接当最终评测名单，也不能代表来源无污染 |
+| 10 候选自身 vs 指定标杆/公开输入 | 对 4 个固定标杆：1,538 个 ≥200B Python blob 对 143 blob，命中 0；另对 5 份公开数据输入：15,791 函数节点对 2,017 节点（未去重），命中 0；1,659 个候选解析文件与原 commit blob 一致（lineage 审查 §2） | cosmicpython/code 纯 URL 名称别名缺口只记录、未改匹配器；5 文件解析失败、1 文件超 AST 上限；其他版本/改写/语义克隆未覆盖 | 只能说所覆盖的固定输入及方法未命中；不能推广为“标杆级直接复制已排除”或 10 候选无污染 |
+| 许可证 | 4 项特殊许可范围已作审查：tqdm 复合 MPL-2.0 AND MIT，不改 MIT-only；gitsome 自有目标文件有 Apache-2.0 头；boltons 三条件 BSD 风格文本，原 UNKNOWN 不改；Llama 3 当前范围硬阻断（许可审查 §3、区域依赖/许可账本） | 具体使用/修改/分发范围和必要依赖的义务仍随来源审核，不能将文本/身份识别算作训练用途批准；原 UNKNOWN 保持 | tqdm 复合义务、gitsome 自有文件与 vendored 范围、boltons 原措辞差异不能抹平；Llama 3 不因纯函数抽取、换名或重划范围解除阻断 |
+| 目标区域证据 | 8 目标 121/121、0 fail/skip：tqdm 12、cookiecutter 11、tushare 16、gymnasium 37、streamlink 19、gitsome 7、watchdog 9、isort 10；57 个实际加载项目源码文件与固定 blob 一致（恢复报告 §5） | 完整来源/版本与克隆排除、正式独立 Oracle/准入仍未闭环；任意动态输入/可选配置/平台未获证明 | 只证明声明范围的隔离执行行为；原模块直载与函数闭包包装不同，不扩写为整仓/全输入支持或来源清除 |
