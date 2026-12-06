@@ -54,6 +54,15 @@
   `reports/data_factory/a1-dual-track/` 产物文件 + review 通道分路审核事件
   （`project:<digest>:task` / `project:<digest>:primitive`），不动原记录。
   补验报告：`reports/data_factory/A1_FOLLOWUP_VALIDATION_20261206.md`（两路均保持待审，未闭环）。
+  下一轮（2026-12-06，用户选定）：补 lineage 映射 + 许可证审查：
+  ① 评测来源/commit 映射——核实 BackendForge 上游映射及其他冻结评测来源，
+  给出可审计的克隆族比对（来源、commit、比对方法、命中数）；无法证明清除时
+  两路都 HOLD，不把 0 直接名称命中写成无污染；② 许可证适用范围审查——
+  对复合/未知许可证逐项审适用范围（tqdm 的 MPL-2.0 AND MIT + LICENCE 例外、
+  gitsome 的 Apache 文本 vs NOASSERTION、boltons 的三项 BSD 风格文本 vs
+  NOASSERTION、llama-models 定制/未知许可），结论写进分路产物与审核事件，
+  原机器 UNKNOWN 不改；③ 目标区域证据（按分路产物选目标模块/函数，补完整
+  必要依赖与独立区域证据）仍待后续，不在本轮丢弃。
 - [ ] **A2 Script 3 候选生产验收**——优先从纯函数、确定性操作、现有支持范围内的标准库
   及已批准项目提取 Primitive 候选，首批 10–20 个；检查契约、输入输出、效果、
   独立测试证据、Provider 依赖、来源和污染隔离；明确区分 Candidate / Verified /
