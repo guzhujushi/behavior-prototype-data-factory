@@ -66,8 +66,9 @@
 | P1–P4 语义核 | `reports/data_factory/semantic-kernel-v03/SPEC_APPROVALS_V0.3.md` | BIR v0.2 / BCS v0.1 / Primitive v0.2 冻结 |
 | 50 任务 / 冷启动 | `reports/data_factory/PLAN_50_TASKS_20261129.md` + TODO.md C 路线 | 不复制 H1–H20；不碰 20 个冻结开发任务 |
 | 教师 / 试生产 | TODO.md C 路线 | 正式导出保持关闭；Mock 不冒充真实轨迹 |
-| 发现 / 入库脚本 | TODO.md A 路线 | 候选先进审核区，不自动成为正式训练来源 |
+| 发现 / 入库脚本 | `docs/scripts-decisions.md` + TODO.md A 路线 | 候选先进审核区，不自动成为正式训练来源 |
 | 50 任务计划调整记录 | `reports/data_factory/TODO_ADJUSTMENT_20261206.md` | 三路线划分与已删除的错误依赖 |
+| 决议与结构（新） | `docs/README.md`（索引）、`docs/decisions.md`（总表）、`docs/overview.md`、`docs/protocol-bir-bcs.md`、`docs/primitive-decisions.md`、`docs/scripts-decisions.md` | 决议以 docs/ 为准；有冲突时以用户原话与最新报告为准 |
 
 ## 环境与路径
 
@@ -85,3 +86,4 @@
 
 - `TODO.md` 只留未闭环的待办 + 红线；已完成只打勾 + 日期 + 提交号，不展开叙述。
 - 历史细节在报告文件里，不回填 TODO.md；已提交的报告不重写，只追加更正记录。
+- 新决议写进 `docs/`（索引见 `docs/README.md`），不在 TODO 里展开；TODO 瘦身后只留队列。

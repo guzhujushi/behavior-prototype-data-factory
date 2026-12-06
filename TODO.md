@@ -6,6 +6,8 @@
 > C 可信任务建设与教师轨迹试生产），仅保留真实技术依赖，不设全局等待；
 > 某条路线阻塞时，继续安排其他不受影响的任务。
 > 本文件只管 Data Factory；个人事项在主聊天跟踪。
+> 决议见 `docs/`（`docs/README.md` 为索引）；本文件只留未闭环待办 + 红线，
+> 已完成只打勾 + 日期 + 提交号，不展开叙述。
 
 ## 执行规则（全文见 `AGENTS.md`，Codex 启动时自动读）
 
@@ -16,8 +18,9 @@
 - 结论须文件 + 符号 + 原文引用；不确定写“未证实”；绝不写“用户已确认”。
 - 代码改动须全量双模全绿 + 冻结审计 0 违规，否则不算做完；待用户决定的项不擅自开工。
 
-状态（2026-12-06）：main = `e26a0ad`，全量双模 460 项（459 过 + DF_T21 跳过），
-三试点 coverage 仍 0/7、0/56、0/16，chain 仍 `admitted=false`。
+状态（2026-12-06）：全量双模 460 项（459 过 + DF_T21 跳过），
+三试点 coverage 仍 0/7、0/56、0/16，chain 仍 `admitted=false`，
+Store projects 11 / review 94。
 
 调整记录（2026-12-06）：按 ChatGPT 调整意见重排，原单线队列 → 三路线；
 不再把整个数据工厂的生产工作依赖于逆向转译器和 P4.2 的全部完成，
@@ -38,53 +41,20 @@
   测试文件及可复现性证据、来源污染和 lineage、去重/保存/审核机制；
   全部结果先进入候选或审核区，不自动成为正式训练来源；验收通过后再扩大到 50–100 个。
   项目发现不依赖 P4.2、G4 或 W5 完成。
-  首轮试产（2026-12-06，dfe064e）验收未通过，见
-  `reports/data_factory/A1_SMALL_SCALE_VALIDATION_20261206.md`；补缺口重验：
-  ① 收窄筛选——排除强化学习环境、模型仓库、金融接口等与“小型后端工具”无关的检索结果，
-  复核许可证（首轮 3 个 UNKNOWN），项目专属任务替代通用未审核建议；
-  ② 独立执行——在隔离环境下用固定依赖与固定测试命令逐个执行已入库候选的测试，
-  留独立执行证据（文件存在不等于测试可运行）；
-  ③ lineage 审核——克隆族/来源污染审核，排除项与污染结论写清；
-  ④ 重验通过后才能勾选本项、扩到 50–100、进 A2。boltons 的不可变冲突记录保持原样，不重写旧记录。
-  双路调整（2026-12-06，见 `reports/data_factory/A1A2_DUAL_TRACK_ADJUSTMENT_20261206.md`）：
+  验收口径（双路，2026-12-06，见 `reports/data_factory/A1A2_DUAL_TRACK_ADJUSTMENT_20261206.md`）：
   Task Source 与 Primitive Source 分别评价、分别验收、分别计数；收窄筛选只排除
-  “两路都不适用”，不因任务路线不适用整体丢弃项目（大型算法库、专业领域库、复杂框架
-  可保留为 Primitive 挖掘来源）；用途不匹配是软拒绝，许可禁止、冻结污染排除、来源安全
-  是硬门禁，不得经局部抽取绕过。已入库 9 条候选因记录不可变，按双路补评估，结论写
-  `reports/data_factory/a1-dual-track/` 产物文件 + review 通道分路审核事件
-  （`project:<digest>:task` / `project:<digest>:primitive`），不动原记录。
-  补验报告：`reports/data_factory/A1_FOLLOWUP_VALIDATION_20261206.md`（两路均保持待审，未闭环）。
-  下一轮（2026-12-06，用户选定）：补 lineage 映射 + 许可证审查：
-  ① 评测来源/commit 映射——核实 BackendForge 上游映射及其他冻结评测来源，
-  给出可审计的克隆族比对（来源、commit、比对方法、命中数）；无法证明清除时
-  两路都 HOLD，不把 0 直接名称命中写成无污染；② 许可证适用范围审查——
-  对复合/未知许可证逐项审适用范围（tqdm 的 MPL-2.0 AND MIT + LICENCE 例外、
-  gitsome 的 Apache 文本 vs NOASSERTION、boltons 的三项 BSD 风格文本 vs
-  NOASSERTION、llama-models 定制/未知许可），结论写进分路产物与审核事件，
-  原机器 UNKNOWN 不改；③ 目标区域证据（按分路产物选目标模块/函数，补完整
-  必要依赖与独立区域证据）仍待后续，不在本轮丢弃。
-  本轮审查报告：`reports/data_factory/A1_LINEAGE_LICENSE_REVIEW_20261206.md`（两路 HOLD；区域证据仍待后续）。
-  再下一轮（2026-12-06，用户选定：Codex 自修直到修好或确认卡住）：
-  ① CoderEval 53 个上游 commit 恢复——按已投影的仓库身份逐项恢复，
-  不能用各上游当前 HEAD 填空；恢复不出的逐项列明，仍 HOLD；
-  ② BackendForge 上游映射有界核实——论文/作者/公开托管等多路检索，
-  找不到权威映射就写明“无法证实”、两路 HOLD，不许用同名仓库或当前 HEAD 冒充；
-  ③ LiveCodeBench：只列出可选冻结 release 与题目来源映射，冻结选择由用户定，
-  Codex 不替选；④ 目标区域证据——按分路产物选目标模块/函数，补完整必要依赖
-  与独立区域证据；⑤ 别名缺口（cosmicpython/code 等）只记录，不在本轮改匹配器
-  （机制改动另批）；Llama 3 当前范围保持硬阻断，不许换名/重划范围绕过。
-  停止条件：以上做完仍证不出清除的，两路 HOLD 即为本轮结论，不再循环；
-  A1 勾选仍按验收判，由用户拍板。
-  本轮恢复/区域验证报告：`reports/data_factory/A1_REVISION_RECOVERY_REGION_VALIDATION_20261206.md`
-  （两路 HOLD；LiveCodeBench 冻结选项待用户选择；本轮按停止条件收束，不勾选 A1）。
-  LiveCodeBench 冻结（2026-12-06，用户选定，Muse 推荐 v6）：release_v6（1055 题，
-  2023-05～2025-04，累计 test.jsonl～test6.jsonl；runner 固定
-  28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24，托管 revision 固定
-  0fe84c3912ea0c4d4a78037083943e8f0c4dd505）。六文件哈希与 1055 题版本成员白名单见
-  `reports/data_factory/A1_LIVECODEBENCH_V6_FREEZE_20261206.md`。最终时间窗白名单
-  仍待模型训练截止日依据（训练在寒假）；不把版本成员清单当作已完成时间筛选。
-  冻结选择不改变两路 HOLD（BackendForge/CoderEval 原始 revision 仍无法证实），
-  A1 仍不勾选。
+  “两路都不适用”，不因任务路线不适用整体丢弃项目；用途不匹配是软拒绝，
+  许可禁止、冻结污染排除、来源安全是硬门禁，不得经局部抽取绕过；
+  已入库 9 条因记录不可变，按双路补评估，结论写分路产物 + review 通道分路审核事件，
+  不动原记录。独立执行按项目 / 模块 / 函数 / 区域四级分别记证据。
+  当前状态（2026-12-06，两路 HOLD，不勾选、不扩量、不进 A2）：
+  首轮未通过（dfe064e）→ 补验（2f5e0fb，隔离执行 1,968/46/0）→ lineage/许可证审查
+  （8cdd833）→ 恢复/区域验证（3e0a5e7，区域 121/121）；BackendForge 56 个与
+  CoderEval 53 个原始 revision 均无法证实，Llama 3 当前范围硬阻断；
+  LiveCodeBench 冻 v6（1055 题，2023-05～2025-04），冻结落地报告见
+  `reports/data_factory/A1_LIVECODEBENCH_V6_FREEZE_20261206.md`（8505651）；
+  最终时间窗白名单仍待模型训练截止日依据（训练在寒假）。
+  决议与缺口细目见 `docs/decisions.md` 与各轮报告；boltons 的不可变冲突记录保持原样，不重写旧记录。
 - [ ] **A2 Script 3 候选生产验收**——优先从纯函数、确定性操作、现有支持范围内的标准库
   及已批准项目提取 Primitive 候选，首批 10–20 个；检查契约、输入输出、效果、
   独立测试证据、Provider 依赖、来源和污染隔离；明确区分 Candidate / Verified /
