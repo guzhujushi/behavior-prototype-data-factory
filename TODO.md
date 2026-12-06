@@ -57,7 +57,7 @@ Store projects 11 / review 94。
   决议与缺口细目见 `docs/decisions.md` 与各轮报告；boltons 的不可变冲突记录保持原样，不重写旧记录。
   用户决定（2026-12-06）：A1 继续 HOLD，先做 A2/C1；A1 验收判另行决定。
   - [x] **A1 剩余风险表核验与一页验收版**（2026-12-06，3dd58b7）——[报告](reports/data_factory/A1_LINEAGE_RISK_TABLE_20261206.md)
-- [ ] **A2 Script 3 候选生产验收**——优先从纯函数、确定性操作、现有支持范围内的标准库
+- [x] **A2 Script 3 候选生产验收**（2026-12-06，4b8a6b3）——优先从纯函数、确定性操作、现有支持范围内的标准库
   及已批准项目提取 Primitive 候选，首批 10–20 个；检查契约、输入输出、效果、
   独立测试证据、Provider 依赖、来源和污染隔离；明确区分 Candidate / Verified /
   Reusable / 正式 Admission / 正式 Installation；不得将 Reusable 等同于已正式安装
