@@ -77,6 +77,13 @@
   A1 勾选仍按验收判，由用户拍板。
   本轮恢复/区域验证报告：`reports/data_factory/A1_REVISION_RECOVERY_REGION_VALIDATION_20261206.md`
   （两路 HOLD；LiveCodeBench 冻结选项待用户选择；本轮按停止条件收束，不勾选 A1）。
+  LiveCodeBench 冻结（2026-12-06，用户选定，Muse 推荐 v6）：release_v6（1055 题，
+  2023-05～2025-04，累计 test.jsonl～test6.jsonl；runner 固定
+  28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24，托管 revision 固定
+  0fe84c3912ea0c4d4a78037083943e8f0c4dd505）。下一步：固定托管文件哈希与最终
+  题目白名单；题目时间窗按模型训练截止日筛，截止日依据待定（训练在寒假）。
+  冻结选择不改变两路 HOLD（BackendForge/CoderEval 原始 revision 仍无法证实），
+  A1 仍不勾选。
 - [ ] **A2 Script 3 候选生产验收**——优先从纯函数、确定性操作、现有支持范围内的标准库
   及已批准项目提取 Primitive 候选，首批 10–20 个；检查契约、输入输出、效果、
   独立测试证据、Provider 依赖、来源和污染隔离；明确区分 Candidate / Verified /
