@@ -55,6 +55,11 @@ Store projects 11 / review 94。
   `reports/data_factory/A1_LIVECODEBENCH_V6_FREEZE_20261206.md`（8505651）；
   最终时间窗白名单仍待模型训练截止日依据（训练在寒假）。
   决议与缺口细目见 `docs/decisions.md` 与各轮报告；boltons 的不可变冲突记录保持原样，不重写旧记录。
+  - [ ] **A1 剩余风险表核验与一页验收版**——核验 `docs/overview.md` 的
+    “A1 lineage 剩余风险表”：逐行对证据（各轮报告、Store 计数、artifact 哈希），
+    更正错误行，出具一页验收版报告 `reports/data_factory/A1_LINEAGE_RISK_TABLE_20261206.md`
+    （每来源：已清到哪、缺什么、残留风险）；不新增证据、不改结论口径、不勾选 A1。
+    A1 验收判仍由用户拍板。
 - [ ] **A2 Script 3 候选生产验收**——优先从纯函数、确定性操作、现有支持范围内的标准库
   及已批准项目提取 Primitive 候选，首批 10–20 个；检查契约、输入输出、效果、
   独立测试证据、Provider 依赖、来源和污染隔离；明确区分 Candidate / Verified /

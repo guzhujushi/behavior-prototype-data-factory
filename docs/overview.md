@@ -80,3 +80,17 @@ A2 前置是“有经独立审核的 Primitive Source 可挖”，不再等 A1 �
 - B1 架构方向及范围约束获原则同意，具体实施范围待独立审批；B3 工单规划已形成，未启动。
 - C0 审计：可计入的新独立合格任务数为 0，首阶段目标 ≥10 个。
 - 细目与出处见 `decisions.md`；验收证据见各轮报告。
+
+### A1 lineage 剩余风险表（2026-12-06，供验收）
+
+每来源一行：已清到哪、缺什么、残留风险。验收判由用户拍板——
+认「有界证据 + 缺口明确披露」即过关，或继续 HOLD。
+
+| 来源 | 已清到哪 | 缺什么 | 残留风险 |
+|---|---|---|---|
+| BackendForge 56 上游 | 归属地址恢复（55 个稳定仓库身份核实，1 个 404 TomBurworthy/kitchenowl）；发布方 PKU-ASE-RISE/BackendForge（snapshot 9be64fd1）已找到 | 56 个原始上游 revision 全部无法证实（目录无逐仓 source commit） | 无法证明候选与 BackendForge 任务来源无代码级污染；仅排除“候选即上游”（URL/名字无重合，Muse 已核） |
+| CoderEval 53 项 | 逐项查过（Python 43 + Java 10）；作者亲口说没存各仓库 commit hash；gopad 历史 commit 3c0460de 只算旁证；7.4GB 镜像有界扫描在预算处停止（96 Range / 12 MiB / 1175 个 tar 头，git refs 0） | 原始 checkout revision 0 个已证实 | 同上：无法证明清除；克隆族比对未做 |
+| LiveCodeBench | v6 冻结：六文件哈希固定（流式 SHA256 与 LFS 一致），1055 题白名单（8505651，Muse 已核验） | 最终时间窗白名单 BLOCKED（模型训练截止日依据待定） | 白名单含截止日之后的题，不能直接当最终评测名单 |
+| 10 候选自身 vs 4 标杆 | 1,538 个 ≥200B blob 对 143 个标杆 blob 命中 0；15,791 函数节点对 2,017 基准节点命中 0；1,659 文件与原 commit blob 一致 | 别名缺口：cosmicpython/code 纯 URL 名称匹配识别不了（只记录，未改匹配器）；5 解析失败 + isort 1 超限已披露 | 标杆级直接复制已排除；别名/改写类污染未覆盖 |
+| 许可证 | tqdm 复合 MPL-2.0 AND MIT（不能改 MIT-only）；gitsome 自有文件有 Apache-2.0 头；boltons 三条件 BSD 风格（UNKNOWN 不改）；llama-models Llama 3 硬阻断（8cdd833 已逐项审完适用范围） | —（本轮审查已完成） | tqdm 复合许可限制使用方式；Llama 3 当前范围硬阻断，不能换名/重划范围绕过 |
+| 目标区域证据 | 区域验证 8 目标 121/121 通过（tqdm 12、cookiecutter 11、tushare 16、gymnasium 37、streamlink 19、gitsome 7、watchdog 9、isort 10）；57 加载文件与固定 blob 一致 | 完整评测来源/commit 映射与可审计克隆族比对 | 只证明明确范围内的执行行为，不构成 Oracle 认证或来源清除 |
