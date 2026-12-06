@@ -1,0 +1,11 @@
+Processing /work/src
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: cookiecutter
+  Building wheel for cookiecutter (pyproject.toml): started
+  Building wheel for cookiecutter (pyproject.toml): finished with status 'done'
+  Created wheel for cookiecutter: filename=cookiecutter-2.7.1-py3-none-any.whl size=41319 sha256=e32d5e8708e1e477e354dfcf65cde30e0cf46b7890c5ab2c4ad0e3a86127477b
+  Stored in directory: /tmp/pip-ephem-wheel-cache-5wwspm8m/wheels/c9/17/a3/acdd2d5436ccb9c68a8aee41ccccbeb3c92a461fa69b1c2d07
+Successfully built cookiecutter
+Installing collected packages: cookiecutter
+Successfully installed cookiecutter-2.7.1

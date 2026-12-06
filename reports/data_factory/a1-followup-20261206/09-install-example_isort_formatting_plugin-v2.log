@@ -1,0 +1,11 @@
+Processing ./example_isort_formatting_plugin
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: example_isort_formatting_plugin
+  Building wheel for example_isort_formatting_plugin (pyproject.toml): started
+  Building wheel for example_isort_formatting_plugin (pyproject.toml): finished with status 'done'
+  Created wheel for example_isort_formatting_plugin: filename=example_isort_formatting_plugin-0.1.1-py3-none-any.whl size=1847 sha256=35e28a83197295796cffddcab90a0c92afbe60b9be76d400c5ac632b0f3c362b
+  Stored in directory: /tmp/pip-ephem-wheel-cache-qiw6wo9b/wheels/dd/34/78/547f7fc56c932916cd3440248506d08f13a2f459b8e84107de
+Successfully built example_isort_formatting_plugin
+Installing collected packages: example_isort_formatting_plugin
+Successfully installed example_isort_formatting_plugin-0.1.1

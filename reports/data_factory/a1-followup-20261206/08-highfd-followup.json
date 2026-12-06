@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/work/venv/bin/python3",
+    "-m",
+    "pytest",
+    "tests/test_inotify_c.py::test_select_fd",
+    "--junitxml=/work/highfd-results.xml"
+  ],
+  "bwrap_configuration": "08-execution-v2.json",
+  "RLIMIT_NOFILE": 2048,
+  "reason": "Original full run skip was induced by supervisory RLIMIT_NOFILE=1024; recheck original test without editing it",
+  "exit_code": 0,
+  "seconds": 1.321
+}

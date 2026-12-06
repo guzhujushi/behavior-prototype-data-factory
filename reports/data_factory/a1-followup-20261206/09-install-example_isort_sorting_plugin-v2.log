@@ -1,0 +1,11 @@
+Processing ./example_isort_sorting_plugin
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: example_isort_sorting_plugin
+  Building wheel for example_isort_sorting_plugin (pyproject.toml): started
+  Building wheel for example_isort_sorting_plugin (pyproject.toml): finished with status 'done'
+  Created wheel for example_isort_sorting_plugin: filename=example_isort_sorting_plugin-0.1.0-py3-none-any.whl size=1678 sha256=2943be1e34aaae8ecdcc757c905030ebf55cde5aeb7413c29195bd3b4ede958c
+  Stored in directory: /tmp/pip-ephem-wheel-cache-3hm_i4ln/wheels/c5/8a/ca/b75e58c416f54ee94b7dd0e172f1e83ea071a0972c7a73bf42
+Successfully built example_isort_sorting_plugin
+Installing collected packages: example_isort_sorting_plugin
+Successfully installed example_isort_sorting_plugin-0.1.0

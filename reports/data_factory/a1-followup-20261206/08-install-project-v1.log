@@ -1,0 +1,12 @@
+Processing /work/src
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: watchdog
+  Building wheel for watchdog (pyproject.toml): started
+  Building wheel for watchdog (pyproject.toml): finished with status 'done'
+  Created wheel for watchdog: filename=watchdog-7.1.2-py3-none-any.whl size=126511 sha256=734064d09c856c73f9f7cb62fdab59defa27eae266796b8b7d379d4107d2269f
+  Stored in directory: /tmp/pip-ephem-wheel-cache-0v5h_isb/wheels/c9/17/a3/acdd2d5436ccb9c68a8aee41ccccbeb3c92a461fa69b1c2d07
+Successfully built watchdog
+Installing collected packages: watchdog
+Successfully installed watchdog-7.1.2
+WARNING: Target directory /work/deps/bin already exists. Specify --upgrade to force replacement.

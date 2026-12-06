@@ -1,0 +1,21 @@
+{
+  "index": "02",
+  "gitattributes_text": "# By default, all text files should use LF newlines.\n*       text=auto eol=lf\n\n# Use CRLF newlines for text files containing \"crlf\" in their names.\n*crlf*  text=auto eol=crlf\n",
+  "reconciled": [
+    {
+      "path": "tests/files/{{cookiecutter.generate_file}}_crlf_newlines.txt",
+      "expected_git_blob": "793746729da8f76051da7c39f4f3c432ab693632",
+      "archive_bytes_sha256": "3c16ac6ae7b77ecbcdb636f995470a93582297899036f0fb8b195d7143feab56",
+      "crlf_to_lf_git_blob": "793746729da8f76051da7c39f4f3c432ab693632",
+      "attribution": "Git .gitattributes eol=crlf checkout transformation; no supervisor file changes"
+    },
+    {
+      "path": "tests/test-generate-files/input{{cookiecutter.food}}/simple-with-newline-crlf.txt",
+      "expected_git_blob": "793746729da8f76051da7c39f4f3c432ab693632",
+      "archive_bytes_sha256": "3c16ac6ae7b77ecbcdb636f995470a93582297899036f0fb8b195d7143feab56",
+      "crlf_to_lf_git_blob": "793746729da8f76051da7c39f4f3c432ab693632",
+      "attribution": "Git .gitattributes eol=crlf checkout transformation; no supervisor file changes"
+    }
+  ],
+  "remaining_unexplained_mismatches": 0
+}

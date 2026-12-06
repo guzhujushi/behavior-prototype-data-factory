@@ -1,0 +1,586 @@
+[
+  {
+    "file": "01-pytest-v1.xml",
+    "tests": 179,
+    "errors": 0,
+    "failures": 1,
+    "skipped": 13,
+    "seconds": 9.255,
+    "passed": 165,
+    "skips": [
+      {
+        "class": "",
+        "name": "tests.tests_pandas",
+        "message": "collection skipped"
+      },
+      {
+        "class": "tests.tests_concurrent",
+        "name": "test_concurrent_map[interpreter_map]",
+        "message": "cannot import name 'interpreters' from 'concurrent' (/usr/lib/python3.12/concurrent/__init__.py)"
+      },
+      {
+        "class": "tests.tests_concurrent",
+        "name": "test_concurrent_map_unknown_len[interpreter_map]",
+        "message": "cannot import name 'interpreters' from 'concurrent' (/usr/lib/python3.12/concurrent/__init__.py)"
+      },
+      {
+        "class": "tests.tests_concurrent",
+        "name": "test_interpreter_map_lock",
+        "message": "requires Python 3.14+"
+      },
+      {
+        "class": "tests.tests_contrib",
+        "name": "test_enumerate_numpy",
+        "message": "could not import 'numpy': No module named 'numpy'"
+      },
+      {
+        "class": "tests.tests_dask",
+        "name": "test_dask",
+        "message": "could not import 'tqdm.dask': No module named 'dask'"
+      },
+      {
+        "class": "tests.tests_keras",
+        "name": "test_keras",
+        "message": "could not import 'tqdm.keras': No module named 'keras'"
+      },
+      {
+        "class": "tests.tests_perf",
+        "name": "test_iter_basic_overhead",
+        "message": "cpu time not reliable on this machine"
+      },
+      {
+        "class": "tests.tests_perf",
+        "name": "test_manual_basic_overhead",
+        "message": "cpu time not reliable on this machine"
+      },
+      {
+        "class": "tests.tests_perf",
+        "name": "test_lock_args",
+        "message": "cpu time not reliable on this machine"
+      },
+      {
+        "class": "tests.tests_perf",
+        "name": "test_iter_overhead_hard",
+        "message": "cpu time not reliable on this machine"
+      },
+      {
+        "class": "tests.tests_tk",
+        "name": "test_tk_import",
+        "message": "could not import 'tqdm.tk': No module named 'tkinter'"
+      },
+      {
+        "class": "tests.tests_tqdm",
+        "name": "test_len",
+        "message": "could not import 'numpy': No module named 'numpy'"
+      }
+    ],
+    "failures_detail": [
+      {
+        "class": "tests.tests_version",
+        "name": "test_version",
+        "message": "ValueError: malformed node or string on line 1: <ast.Name object at 0x7ee5daff9bd0>"
+      }
+    ]
+  },
+  {
+    "file": "01-pytest-v2.xml",
+    "tests": 179,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 16,
+    "seconds": 5.55,
+    "passed": 163,
+    "skips": [
+      {
+        "class": "",
+        "name": "tests.tests_pandas",
+        "message": "collection skipped"
+      },
+      {
+        "class": "tests.tests_concurrent",
+        "name": "test_concurrent_map[interpreter_map]",
+        "message": "cannot import name 'interpreters' from 'concurrent' (/usr/lib/python3.12/concurrent/__init__.py)"
+      },
+      {
+        "class": "tests.tests_concurrent",
+        "name": "test_concurrent_map_unknown_len[interpreter_map]",
+        "message": "cannot import name 'interpreters' from 'concurrent' (/usr/lib/python3.12/concurrent/__init__.py)"
+      },
+      {
+        "class": "tests.tests_concurrent",
+        "name": "test_interpreter_map_lock",
+        "message": "requires Python 3.14+"
+      },
+      {
+        "class": "tests.tests_contrib",
+        "name": "test_enumerate_numpy",
+        "message": "could not import 'numpy': No module named 'numpy'"
+      },
+      {
+        "class": "tests.tests_dask",
+        "name": "test_dask",
+        "message": "could not import 'tqdm.dask': No module named 'dask'"
+      },
+      {
+        "class": "tests.tests_keras",
+        "name": "test_keras",
+        "message": "could not import 'tqdm.keras': No module named 'keras'"
+      },
+      {
+        "class": "tests.tests_perf",
+        "name": "test_iter_basic_overhead",
+        "message": "cpu time not reliable on this machine"
+      },
+      {
+        "class": "tests.tests_perf",
+        "name": "test_manual_basic_overhead",
+        "message": "cpu time not reliable on this machine"
+      },
+      {
+        "class": "tests.tests_perf",
+        "name": "test_lock_args",
+        "message": "cpu time not reliable on this machine"
+      },
+      {
+        "class": "tests.tests_perf",
+        "name": "test_iter_overhead_hard",
+        "message": "cpu time not reliable on this machine"
+      },
+      {
+        "class": "tests.tests_perf",
+        "name": "test_manual_overhead_hard",
+        "message": "cpu time not reliable on this machine"
+      },
+      {
+        "class": "tests.tests_perf",
+        "name": "test_iter_overhead_simplebar_hard",
+        "message": "cpu time not reliable on this machine"
+      },
+      {
+        "class": "tests.tests_perf",
+        "name": "test_manual_overhead_simplebar_hard",
+        "message": "cpu time not reliable on this machine"
+      },
+      {
+        "class": "tests.tests_tk",
+        "name": "test_tk_import",
+        "message": "could not import 'tqdm.tk': No module named 'tkinter'"
+      },
+      {
+        "class": "tests.tests_tqdm",
+        "name": "test_len",
+        "message": "could not import 'numpy': No module named 'numpy'"
+      }
+    ],
+    "failures_detail": []
+  },
+  {
+    "file": "02-pytest-v1.xml",
+    "tests": 383,
+    "errors": 0,
+    "failures": 3,
+    "skipped": 4,
+    "seconds": 9.27,
+    "passed": 376,
+    "skips": [
+      {
+        "class": "tests.test_generate_hooks",
+        "name": "test_run_shell_hooks_win",
+        "message": "Win only test"
+      },
+      {
+        "class": "tests.test_prompt",
+        "name": "test_cookiecutter_nested_templates_invalid_win_paths[]",
+        "message": "Win only test"
+      },
+      {
+        "class": "tests.test_prompt",
+        "name": "test_cookiecutter_nested_templates_invalid_win_paths[C:/tmp]",
+        "message": "Win only test"
+      },
+      {
+        "class": "tests.test_prompt",
+        "name": "test_cookiecutter_nested_templates_invalid_win_paths[D:/tmp]",
+        "message": "Win only test"
+      }
+    ],
+    "failures_detail": [
+      {
+        "class": "tests.test_cookiecutter_invocation",
+        "name": "test_should_invoke_main",
+        "message": "subprocess.CalledProcessError: Command '['/usr/bin/python3', '-m', 'cookiecutter.cli', 'tests/fake-repo-tmpl', '--no-input']' returned non-zero exit status 1."
+      },
+      {
+        "class": "tests.test_get_user_config",
+        "name": "test_get_user_config_valid",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: '~/.cookiecutterrc'"
+      },
+      {
+        "class": "tests.test_get_user_config",
+        "name": "test_get_user_config_invalid",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: '~/.cookiecutterrc'"
+      }
+    ]
+  },
+  {
+    "file": "02-pytest-v2.xml",
+    "tests": 383,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 4,
+    "seconds": 6.122,
+    "passed": 379,
+    "skips": [
+      {
+        "class": "tests.test_generate_hooks",
+        "name": "test_run_shell_hooks_win",
+        "message": "Win only test"
+      },
+      {
+        "class": "tests.test_prompt",
+        "name": "test_cookiecutter_nested_templates_invalid_win_paths[]",
+        "message": "Win only test"
+      },
+      {
+        "class": "tests.test_prompt",
+        "name": "test_cookiecutter_nested_templates_invalid_win_paths[C:/tmp]",
+        "message": "Win only test"
+      },
+      {
+        "class": "tests.test_prompt",
+        "name": "test_cookiecutter_nested_templates_invalid_win_paths[D:/tmp]",
+        "message": "Win only test"
+      }
+    ],
+    "failures_detail": []
+  },
+  {
+    "file": "08-pytest-v1.xml",
+    "tests": 586,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 24,
+    "seconds": 144.434,
+    "passed": 562,
+    "skips": [
+      {
+        "class": "",
+        "name": "tests.test_fsevents",
+        "message": "collection skipped"
+      },
+      {
+        "class": "",
+        "name": "tests.test_kqueue",
+        "message": "collection skipped"
+      },
+      {
+        "class": "",
+        "name": "tests.test_observers_winapi",
+        "message": "collection skipped"
+      },
+      {
+        "class": "tests.test_0_watchmedo",
+        "name": "test_kill_process_routes_sigbreak_through_ctrl_break_event",
+        "message": "CTRL_BREAK_EVENT routing is Windows-only"
+      },
+      {
+        "class": "tests.test_emitter",
+        "name": "test_move_nested_subdirectories_on_windows",
+        "message": "Non-Windows create another set of events for this test"
+      },
+      {
+        "class": "tests.test_inotify_c",
+        "name": "test_select_fd",
+        "message": "A file descriptor above select()'s limit requires RLIMIT_NOFILE > 1024"
+      },
+      {
+        "class": "tests.test_inotify_watch_group",
+        "name": "test_unmount_watched_directory_filesystem",
+        "message": "sudo password prompt"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[None-put-False-0]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[None-put-False-1]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[None-put-True-0]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[None-put-True-1]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[None-put_nowait-False-0]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[None-put_nowait-False-1]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[None-put_nowait-True-0]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[None-put_nowait-True-1]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[event-put-False-0]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[event-put-False-1]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[event-put-True-0]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[event-put-True-1]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[event-put_nowait-False-0]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[event-put_nowait-False-1]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[event-put_nowait-True-0]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[event-put_nowait-True-1]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_snapshot_diff",
+        "name": "test_freebsd_touch_backdated_file",
+        "message": "FreeBSD filesystem timestamp behavior"
+      }
+    ],
+    "failures_detail": []
+  },
+  {
+    "file": "08-pytest-v2.xml",
+    "tests": 586,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 24,
+    "seconds": 144.053,
+    "passed": 562,
+    "skips": [
+      {
+        "class": "",
+        "name": "tests.test_fsevents",
+        "message": "collection skipped"
+      },
+      {
+        "class": "",
+        "name": "tests.test_kqueue",
+        "message": "collection skipped"
+      },
+      {
+        "class": "",
+        "name": "tests.test_observers_winapi",
+        "message": "collection skipped"
+      },
+      {
+        "class": "tests.test_0_watchmedo",
+        "name": "test_kill_process_routes_sigbreak_through_ctrl_break_event",
+        "message": "CTRL_BREAK_EVENT routing is Windows-only"
+      },
+      {
+        "class": "tests.test_emitter",
+        "name": "test_move_nested_subdirectories_on_windows",
+        "message": "Non-Windows create another set of events for this test"
+      },
+      {
+        "class": "tests.test_inotify_c",
+        "name": "test_select_fd",
+        "message": "A file descriptor above select()'s limit requires RLIMIT_NOFILE > 1024"
+      },
+      {
+        "class": "tests.test_inotify_watch_group",
+        "name": "test_unmount_watched_directory_filesystem",
+        "message": "sudo password prompt"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[None-put-False-0]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[None-put-False-1]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[None-put-True-0]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[None-put-True-1]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[None-put_nowait-False-0]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[None-put_nowait-False-1]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[None-put_nowait-True-0]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[None-put_nowait-True-1]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[event-put-False-0]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[event-put-False-1]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[event-put-True-0]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[event-put-True-1]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[event-put_nowait-False-0]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[event-put_nowait-False-1]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[event-put_nowait-True-0]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_skip_repeats_queue",
+        "name": "test_put_duplicate_after_shutdown[event-put_nowait-True-1]",
+        "message": "Queue.shutdown requires Python 3.13+"
+      },
+      {
+        "class": "tests.test_snapshot_diff",
+        "name": "test_freebsd_touch_backdated_file",
+        "message": "FreeBSD filesystem timestamp behavior"
+      }
+    ],
+    "failures_detail": []
+  },
+  {
+    "file": "09-pytest-v1.xml",
+    "tests": 866,
+    "errors": 0,
+    "failures": 4,
+    "skipped": 2,
+    "seconds": 10.003,
+    "passed": 860,
+    "skips": [
+      {
+        "class": "tests.unit.test_isort",
+        "name": "test_to_ensure_imports_are_brought_to_top_issue_651",
+        "message": "TODO: Duplicates currently not handled."
+      },
+      {
+        "class": "tests.unit.test_settings.TestConfig",
+        "name": "test_skip_path_preserves_drive",
+        "message": "Windows drive-qualified paths"
+      }
+    ],
+    "failures_detail": [
+      {
+        "class": "tests.unit.test_isort",
+        "name": "test_settings_path_skip_issue_909",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'isort'"
+      },
+      {
+        "class": "tests.unit.test_isort",
+        "name": "test_skip_paths_issue_938",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'isort'"
+      },
+      {
+        "class": "tests.unit.test_ticketed_features",
+        "name": "test_isort_supports_shared_profiles_issue_970",
+        "message": "isort.exceptions.ProfileDoesNotExist: Specified profile of example does not exist. Available profiles: black,django,pycharm,google,open_stack,plone,attrs,hug,wemake,appnexus."
+      },
+      {
+        "class": "tests.unit.test_ticketed_features",
+        "name": "test_sort_configurable_sort_issue_1732",
+        "message": "isort.exceptions.SortingFunctionDoesNotExist: Specified sort_order of natural_plus does not exist. Available sort_orders: natural,native."
+      }
+    ]
+  },
+  {
+    "file": "09-pytest-v2.xml",
+    "tests": 866,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 2,
+    "seconds": 9.362,
+    "passed": 864,
+    "skips": [
+      {
+        "class": "tests.unit.test_isort",
+        "name": "test_to_ensure_imports_are_brought_to_top_issue_651",
+        "message": "TODO: Duplicates currently not handled."
+      },
+      {
+        "class": "tests.unit.test_settings.TestConfig",
+        "name": "test_skip_path_preserves_drive",
+        "message": "Windows drive-qualified paths"
+      }
+    ],
+    "failures_detail": []
+  }
+]

@@ -1,0 +1,52 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+benchmark: 5.3.1 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /work/src
+configfile: pyproject.toml
+plugins: platformdirs-4.14.9, asyncio-1.5.0, mock-3.17.0, hypothesis-6.170.29, cov-7.1.0, flaky-3.8.1, benchmark-5.3.1, timeout-2.4.0, xdist-3.8.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 866 items
+
+tests/unit/profiles/test_attrs.py ...                                    [  0%]
+tests/unit/profiles/test_black.py .....                                  [  0%]
+tests/unit/profiles/test_django.py ...                                   [  1%]
+tests/unit/profiles/test_google.py ....                                  [  1%]
+tests/unit/profiles/test_hug.py ...                                      [  2%]
+tests/unit/profiles/test_open_stack.py ...                               [  2%]
+tests/unit/profiles/test_plone.py .....                                  [  3%]
+tests/unit/profiles/test_pycharm.py .                                    [  3%]
+tests/unit/profiles/test_wemake.py .....                                 [  3%]
+tests/unit/test_action_comments.py ..                                    [  3%]
+tests/unit/test_api.py .......................                           [  6%]
+tests/unit/test_comments.py .....                                        [  7%]
+tests/unit/test_exceptions.py ......................................     [ 11%]
+tests/unit/test_files.py ............................................... [ 16%]
+...........................                                              [ 20%]
+tests/unit/test_format.py ..........                                     [ 21%]
+tests/unit/test_hooks.py ....                                            [ 21%]
+tests/unit/test_identify.py ........                                     [ 22%]
+tests/unit/test_importable.py ..                                         [ 22%]
+tests/unit/test_io.py ...                                                [ 23%]
+tests/unit/test_isort.py ............................................... [ 28%]
+........................................................................ [ 36%]
+................................s....................................... [ 45%]
+............................................................             [ 52%]
+tests/unit/test_lazy_imports.py ..................                       [ 54%]
+tests/unit/test_literal.py .................................             [ 58%]
+tests/unit/test_main.py ....................................             [ 62%]
+tests/unit/test_output.py .                                              [ 62%]
+tests/unit/test_parse.py ........................                        [ 65%]
+tests/unit/test_place.py ....                                            [ 65%]
+tests/unit/test_regressions.py ......................................... [ 70%]
+........................................................................ [ 78%]
+.......................................                                  [ 83%]
+tests/unit/test_settings.py ...........................s................ [ 88%]
+....................                                                     [ 90%]
+tests/unit/test_ticketed_features.py ................................... [ 94%]
+....                                                                     [ 95%]
+tests/unit/test_utils.py .                                               [ 95%]
+tests/unit/test_wrap.py .............                                    [ 96%]
+tests/unit/test_wrap_modes.py .............................              [100%]
+
+-------------------- generated xml file: /work/results.xml ---------------------
+======================== 864 passed, 2 skipped in 9.36s ========================

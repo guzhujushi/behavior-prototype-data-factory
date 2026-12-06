@@ -1,0 +1,11 @@
+Processing /work/src
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: tqdm
+  Building wheel for tqdm (pyproject.toml): started
+  Building wheel for tqdm (pyproject.toml): finished with status 'done'
+  Created wheel for tqdm: filename=tqdm-0.0.0.dev0+a1.9cf5a12b-py3-none-any.whl size=76619 sha256=630bbc75390a1ce7707f1986a87f36706a5ae51d9970e5d56c3dddcfa87e9948
+  Stored in directory: /tmp/pip-ephem-wheel-cache-uj2dsvp6/wheels/c9/17/a3/acdd2d5436ccb9c68a8aee41ccccbeb3c92a461fa69b1c2d07
+Successfully built tqdm
+Installing collected packages: tqdm
+Successfully installed tqdm-0.0.0.dev0+a1.9cf5a12b

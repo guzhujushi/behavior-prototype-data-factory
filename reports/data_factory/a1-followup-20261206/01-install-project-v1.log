@@ -1,0 +1,12 @@
+Processing /work/src
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: tqdm
+  Building wheel for tqdm (pyproject.toml): started
+  Building wheel for tqdm (pyproject.toml): finished with status 'done'
+  Created wheel for tqdm: filename=tqdm-0.0.0+a1.9cf5a12b-py3-none-any.whl size=76552 sha256=2a8f68ecffac16f19da19d0703cf192ed40097a96d3e6f90e057640c6feba282
+  Stored in directory: /tmp/pip-ephem-wheel-cache-82d9847k/wheels/c9/17/a3/acdd2d5436ccb9c68a8aee41ccccbeb3c92a461fa69b1c2d07
+Successfully built tqdm
+Installing collected packages: tqdm
+Successfully installed tqdm-0.0.0+a1.9cf5a12b
+WARNING: Target directory /work/deps/bin already exists. Specify --upgrade to force replacement.

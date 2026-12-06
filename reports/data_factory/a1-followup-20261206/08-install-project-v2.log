@@ -1,0 +1,11 @@
+Processing /work/src
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: watchdog
+  Building wheel for watchdog (pyproject.toml): started
+  Building wheel for watchdog (pyproject.toml): finished with status 'done'
+  Created wheel for watchdog: filename=watchdog-7.1.2-py3-none-any.whl size=126511 sha256=55c58848a5e117dc4ca1d03263dba139a94320c393db779b8dae9f117c3a8404
+  Stored in directory: /tmp/pip-ephem-wheel-cache-0700mxe8/wheels/c9/17/a3/acdd2d5436ccb9c68a8aee41ccccbeb3c92a461fa69b1c2d07
+Successfully built watchdog
+Installing collected packages: watchdog
+Successfully installed watchdog-7.1.2

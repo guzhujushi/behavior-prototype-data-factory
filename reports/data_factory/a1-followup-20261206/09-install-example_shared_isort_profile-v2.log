@@ -1,0 +1,11 @@
+Processing ./example_shared_isort_profile
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: example_shared_isort_profile
+  Building wheel for example_shared_isort_profile (pyproject.toml): started
+  Building wheel for example_shared_isort_profile (pyproject.toml): finished with status 'done'
+  Created wheel for example_shared_isort_profile: filename=example_shared_isort_profile-0.1.0-py3-none-any.whl size=1605 sha256=0cd88fb1e37ec202bd66bb7cb451130fa3dacfd8264baba4bda53f2400a944e3
+  Stored in directory: /tmp/pip-ephem-wheel-cache-5yjy8zem/wheels/a7/71/8a/42e7566294c6f3c84ab7ac74f18f6228d51fbc448f10d04e93
+Successfully built example_shared_isort_profile
+Installing collected packages: example_shared_isort_profile
+Successfully installed example_shared_isort_profile-0.1.0

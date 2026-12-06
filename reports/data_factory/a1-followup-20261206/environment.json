@@ -1,0 +1,13 @@
+{
+  "python_version": "3.12.3",
+  "python_binary": "/usr/bin/python3.12",
+  "python_binary_sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+  "bubblewrap_version": "bubblewrap 0.9.0",
+  "wheel_count": 61,
+  "wheel_total_bytes": 32235006,
+  "architecture": "x86_64",
+  "system": "Linux",
+  "source_archives_retained_in_tmp_only": true,
+  "replay_sources": "sources.json, 02-fetch-recovery.json, archive-pin-verification.json",
+  "note": "System libraries not packaged as a container image; execution evidence is specific to this Linux/Python host, not a cross-platform certificate"
+}

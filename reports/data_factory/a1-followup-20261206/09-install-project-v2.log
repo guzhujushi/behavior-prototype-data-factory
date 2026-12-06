@@ -1,0 +1,11 @@
+Processing /work/src
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: isort
+  Building wheel for isort (pyproject.toml): started
+  Building wheel for isort (pyproject.toml): finished with status 'done'
+  Created wheel for isort: filename=isort-0.0.0.dev0+a1.e45081c1-py3-none-any.whl size=98480 sha256=c2818bf4992dd7825be0fb9ed6c95bae216ab4d003e320edf9c8281605cb2ecb
+  Stored in directory: /tmp/pip-ephem-wheel-cache-22k1yf42/wheels/c9/17/a3/acdd2d5436ccb9c68a8aee41ccccbeb3c92a461fa69b1c2d07
+Successfully built isort
+Installing collected packages: isort
+Successfully installed isort-0.0.0.dev0+a1.e45081c1

@@ -1,0 +1,14 @@
+{
+  "python": "3.12.3",
+  "prefix": "/work/venv",
+  "package_file": "/work/src/tqdm/__init__.py",
+  "interfaces": [
+    [
+      1,
+      "lo"
+    ]
+  ],
+  "host_repository_visible": false,
+  "credential_environment_keys": [],
+  "exit_code": 0
+}

@@ -53,6 +53,7 @@
   是硬门禁，不得经局部抽取绕过。已入库 9 条候选因记录不可变，按双路补评估，结论写
   `reports/data_factory/a1-dual-track/` 产物文件 + review 通道分路审核事件
   （`project:<digest>:task` / `project:<digest>:primitive`），不动原记录。
+  补验报告：`reports/data_factory/A1_FOLLOWUP_VALIDATION_20261206.md`（两路均保持待审，未闭环）。
 - [ ] **A2 Script 3 候选生产验收**——优先从纯函数、确定性操作、现有支持范围内的标准库
   及已批准项目提取 Primitive 候选，首批 10–20 个；检查契约、输入输出、效果、
   独立测试证据、Provider 依赖、来源和污染隔离；明确区分 Candidate / Verified /

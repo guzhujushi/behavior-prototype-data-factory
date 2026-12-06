@@ -1,0 +1,203 @@
+{
+  "type": "A1 evidence supplement, not a formal task or protocol",
+  "original_batch": "a1-small-20261206T030657Z",
+  "shortlisted": 4,
+  "scope_excluded": 5,
+  "immutable_conflict_unchanged": 1,
+  "rows": [
+    {
+      "index": 1,
+      "repository": "https://github.com/tqdm/tqdm",
+      "commit": "9cf5a12b1f955468a17f0ba3c59092b23e4258ac",
+      "original_record_id": "project:d3b3bbdd93e9b1c97d70392966290714fc6353974984b2eb11c87e55a7f1731f",
+      "original_candidate_sha256": "8f545dac8b54ade28e2bb011dd3978f75e7f21c99cd281de284568d47e01e4da",
+      "disposition": "shortlisted_pending",
+      "reason": "限于批处理进度工具中的时间格式化；不接受整个交互/可视化功能面",
+      "formal_admission": false,
+      "task_proposal": {
+        "status": "unreviewed; replaces generic goal only in this supplement, does not mutate immutable original",
+        "description": "输入有限的非负秒数，按原函数 int 截断，输出 [H:]MM:SS 字符串；无文件、网络、可变共享状态。",
+        "source_path": "tqdm/std.py",
+        "symbol": "format_interval",
+        "line": 398,
+        "source_quote": "    def format_interval(t):\n        \"\"\"\n        Formats a number of seconds as a clock time, [H:]MM:SS\n\n        Parameters\n        ----------\n        t  : int\n            Number of seconds.\n\n        Returns",
+        "source_sha256": "dd76d965de52c590819dec376644220cb35dc4831e40efb4c30944884fc57d86",
+        "upstream_test_path": "tests/tests_tqdm.py",
+        "upstream_test_symbol": "test_format_interval",
+        "upstream_test_sha256": "c80b92e8104ab1156be50347717e19e3018b5264795c5f3f2bc27e3796a3d293",
+        "upstream_test_original_file_unchanged": true,
+        "formal_task_created": false
+      },
+      "license_review": [
+        {
+          "path": "LICENCE",
+          "sha256": "fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de",
+          "quote": "`tqdm` is a product of collaborative work.\nUnless otherwise stated, all authors (see commit logs) retain copyright\nfor their respective work, and release the work under the MIT licence\n(text below).\n\nExceptions or notable authors are listed below\nin reverse chronological order:\n\n* files: *\n  MPL-2.0 2015-2026 (c) Casper da Costa-Luis\n  [casperdcl](https://github.com/casperdcl).\n* files: tqdm/_tqdm.py\n  MIT 2016 (c) [PR #96] on behalf of Google In"
+        }
+      ],
+      "license_interpretation": "MPL-2.0 AND MIT in pyproject; LICENCE spells out file/author exceptions; not MIT-only, no automatic license clearance"
+    },
+    {
+      "index": 2,
+      "repository": "https://github.com/cookiecutter/cookiecutter",
+      "commit": "c88fbe921c97c58b65f1883ba90a0ab53cc91b34",
+      "original_record_id": "project:e735dc65f4a8131439537b139a24a85cf0b7461ac57d0d22634559866bb8ecc6",
+      "original_candidate_sha256": "0495b89bda2f0af6625f200a8ef41622b6488f9aaa790d432895126d594a743f",
+      "disposition": "shortlisted_pending",
+      "reason": "限于后端项目脚手架的本地模板上下文操作；不运行远程模板/钩子",
+      "formal_admission": false,
+      "task_proposal": {
+        "status": "unreviewed; replaces generic goal only in this supplement, does not mutate immutable original",
+        "description": "输入模板上下文字典与覆盖字典，按原规则就地覆盖已有变量，选择项将合法选择前置；非法选择抛 ValueError；返回 None，显式记录修改 context 的效果。",
+        "source_path": "cookiecutter/generate.py",
+        "symbol": "apply_overwrites_to_context",
+        "line": 59,
+        "source_quote": "def apply_overwrites_to_context(\n    context: dict[str, Any],\n    overwrite_context: dict[str, Any],\n    *,\n    in_dictionary_variable: bool = False,\n) -> None:\n    \"\"\"Modify the given context in place based on the overwrite_context.\"\"\"\n    for variable, overwrite in overwrite_context.items():\n        if variable not in context:\n            if not in_dictionary_variable:",
+        "source_sha256": "f3898d30deb78e06d176c36c38c417f68883407e05dd81eca8931d62d1c14e2e",
+        "upstream_test_path": "tests/test_generate_context.py",
+        "upstream_test_symbol": "test_apply_overwrites_sets_default_for_choice_variable",
+        "upstream_test_sha256": "822acda2e426cc1f4f3258968f608b5958ca05395050de9cc9186dd301da5934",
+        "upstream_test_original_file_unchanged": true,
+        "formal_task_created": false
+      },
+      "license_review": [
+        {
+          "path": "LICENSE",
+          "sha256": "a30f1b36607116ae7bc25a9d0bdf23df235c3f25d50b070e426deb07b0ebe9e0",
+          "quote": "Copyright (c) 2013-2026, Audrey M. Roy Greenfeld\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or\nwithout modification, are permitted provided that the following\nconditions are met:\n\n* Redistributions of source code must retain the above copyright\nnotice, this list of conditions and the following disclaimer.\n\n* Redistributions in binary form must reproduce the above\ncopyright notice, this list of conditions and the"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "repository": "https://github.com/waditu/tushare",
+      "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+      "original_record_id": "project:c73265af81120797f8fb7beaf2db66e2beae00f45865ab3e3ef243fcddb495a9",
+      "original_candidate_sha256": "3543b8647c045ab91db9a11e1c280a774cf62f8900ac4a0b309279c72715725d",
+      "disposition": "scope_excluded",
+      "reason": "排除：金融行情接口，与小型后端工具筛选目标不符",
+      "formal_admission": false
+    },
+    {
+      "index": 4,
+      "repository": "https://github.com/Farama-Foundation/Gymnasium",
+      "commit": "ee658619cf3731725469ac463dfeba1397ae8a94",
+      "original_record_id": "project:c15b624c5bd8ab05420a5e9de4e51ebc497dbab75622de6de3a587fe26d929d5",
+      "original_candidate_sha256": "34f3c0beb29abf96e82316b84d811b19f0ad80261660a525fa6aa472fcd10d01",
+      "disposition": "scope_excluded",
+      "reason": "排除：强化学习环境，与筛选目标不符",
+      "formal_admission": false
+    },
+    {
+      "index": 5,
+      "repository": "https://github.com/streamlink/streamlink",
+      "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+      "original_record_id": "project:05a374f218f3a645e4a453ae462bb0055c1401396c00377fab541fae16714bd6",
+      "original_candidate_sha256": "8862a17043e27cefc7b01c71862c4371feb4ccd09a16609082e97f8512e2badd",
+      "disposition": "scope_excluded",
+      "reason": "排除：流媒体播放工具，与筛选目标不符",
+      "formal_admission": false
+    },
+    {
+      "index": 6,
+      "repository": "https://github.com/meta-llama/llama-models",
+      "commit": "0e0b8c519242d5833d8c11bffc1232b77ad7f301",
+      "original_record_id": "project:9931c73b190d277c2671852c7fd438abdf9255c5d8fb1aad54d0110b1e20b9f7",
+      "original_candidate_sha256": "c1cd1c96ca65e28fede80825568da1cdf30dc8e5ecb931f92131cd536b94235e",
+      "disposition": "scope_excluded",
+      "reason": "排除：模型仓库，与筛选目标不符；定制许可证保持未解决",
+      "formal_admission": false
+    },
+    {
+      "index": 7,
+      "repository": "https://github.com/donnemartin/gitsome",
+      "commit": "d7c57abc7cb66e9c910a844f15d4536866da3310",
+      "original_record_id": "project:47c1dd88b0115d3aca70666ce7b96c296dff3d4f062c85cdab4ac0fe6b36ff1e",
+      "original_candidate_sha256": "b8794d1f4b4785d4234af1a529619d96a9869cd880811cefae3562a5f2bfe14c",
+      "disposition": "scope_excluded",
+      "reason": "排除：交互式 GitHub shell/开发者客户端，与本轮后端工具目标不符",
+      "formal_admission": false,
+      "license_interpretation": "LICENSE contains Apache 2.0 text but GitHub SPDX NOASSERTION; remains pending, not rewritten"
+    },
+    {
+      "index": 8,
+      "repository": "https://github.com/gorakhargosh/watchdog",
+      "commit": "0867957e1b3883f19cd8f93df8b8fa7e5d4ebe30",
+      "original_record_id": "project:1b66e07f0031dafe611583120221aafc30d170acbb0171e8234bb862396ca313",
+      "original_candidate_sha256": "943b605c19d69bebbf117152e075ba58c9869ec2ac3db2bd89aef223375a3df5",
+      "disposition": "shortlisted_pending",
+      "reason": "限于文件监控工具的路径模式过滤；独立列出 CPython 派生依赖",
+      "formal_admission": false,
+      "task_proposal": {
+        "status": "unreviewed; replaces generic goal only in this supplement, does not mutate immutable original",
+        "description": "输入路径列表、include/exclude 模式、大小写开关和可选 base_path；按原顺序产出被保留路径，验收消费成列表；只做字符串路径匹配、不启动文件监控。",
+        "source_path": "src/watchdog/utils/patterns.py",
+        "symbol": "filter_paths",
+        "line": 90,
+        "source_quote": "def filter_paths(\n    paths: list[str],\n    *,\n    included_patterns: list[str] | None = None,\n    excluded_patterns: list[str] | None = None,\n    case_sensitive: bool = True,\n    base_path: str | None = None,\n) -> Iterator[str]:\n    \"\"\"Filters from a set of paths based on acceptable patterns and\n    ignorable patterns.",
+        "source_sha256": "45171db0549716e216e3e6072a51331da96cc65dc81a533e7d71606b3751b1b9",
+        "upstream_test_path": "tests/test_patterns.py",
+        "upstream_test_symbol": "test_filter_paths",
+        "upstream_test_sha256": "00a524ee6c7b190252293e2693bc0318fbfb071e45cd455e65cf53048d4884fe",
+        "upstream_test_original_file_unchanged": true,
+        "formal_task_created": false
+      },
+      "license_review": [
+        {
+          "path": "COPYING",
+          "sha256": "8dfd87df299f156db7dd6387dd025f914568419b10db3e074d224e67d7621d2d",
+          "quote": "Copyright 2018-2026 Mickaël Schoentgen & contributors\nCopyright 2014-2018 Thomas Amland & contributors\nCopyright 2012-2014 Google, Inc.\nCopyright 2011-2012 Yesudeep Mangalapilly\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n   http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writ"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "quote": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or ent"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "repository": "https://github.com/PyCQA/isort",
+      "commit": "e45081c143d000978be92d086e47d770a876b994",
+      "original_record_id": "project:8217eda2489c4773e324c950860183b8c974396c30eb0b0505eeff9c1dc56f5f",
+      "original_candidate_sha256": "6de1664cc1b15aba9d5ef4dead6275f78dac0ec51c953028eb9ceac68b422244",
+      "disposition": "shortlisted_pending",
+      "reason": "限于后端开发工具中的导入文本规范化；非整个仓库的语义支持证明",
+      "formal_admission": false,
+      "task_proposal": {
+        "status": "unreviewed; replaces generic goal only in this supplement, does not mutate immutable original",
+        "description": "输入 Python 导入代码字符串与显式 Config，输出规范化导入代码；不读取文件、不调用 CLI、不启用外部插件；本轮只形成候选规格，不声称语义核支持。",
+        "source_path": "isort/api.py",
+        "symbol": "sort_code_string",
+        "line": 66,
+        "source_quote": "def sort_code_string(\n    code: str,\n    extension: str | None = None,\n    config: Config = DEFAULT_CONFIG,\n    file_path: Path | None = None,\n    disregard_skip: bool = False,\n    show_diff: bool | TextIO = False,\n    **config_kwargs: Any,\n) -> str:\n    \"\"\"Sorts any imports within the provided code string, returning a new string with them sorted.",
+        "source_sha256": "cab6a868201d790fe1179eb5c51ae0a720da44a99cf2aecf45831c8e23ae67fb",
+        "upstream_test_path": "tests/unit/test_api.py",
+        "upstream_test_symbol": "test_sort_code_string_mixed_newlines",
+        "upstream_test_sha256": "369f3def3d94a5d4a94017906f3d774b6d7f34f4a0b33348bff4cc1be7147165",
+        "upstream_test_original_file_unchanged": true,
+        "formal_task_created": false
+      },
+      "license_review": [
+        {
+          "path": "LICENSE",
+          "sha256": "063294001c3d523dbacbab9dd54ac229982756ccaf592ca53240b2b0cdd82065",
+          "quote": "The MIT License (MIT)\n\nCopyright (c) 2013 Timothy Edmund Crosley\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnishe"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "repository": "https://github.com/mahmoud/boltons",
+      "commit": "d31d821d56c8f7756af9c30a864077f2e5855321",
+      "original_record_id": "project:91b6fab4c43b5612e661198d73a2ef470d77742edcb2d6c14e7cc6709f49b91e",
+      "original_candidate_sha256": "b55193f6fac7b19757bc335dcfe1ae0b2608df95a676fe36daeb6d2387296d93",
+      "disposition": "immutable_conflict_unchanged",
+      "reason": "保留原不可变冲突：不覆盖、不重新保存 boltons",
+      "formal_admission": false,
+      "license_interpretation": "LICENSE has BSD-style three conditions including contributor-name restriction; GitHub NOASSERTION; original UNKNOWN untouched"
+    }
+  ],
+  "new_formal_training_sources": 0,
+  "overall_lineage_clearance": "UNKNOWN"
+}
