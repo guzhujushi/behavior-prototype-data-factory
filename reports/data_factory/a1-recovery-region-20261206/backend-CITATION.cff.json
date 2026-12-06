@@ -1,0 +1,8 @@
+{
+  "repository": "PKU-ASE-RISE/BackendForge",
+  "snapshot_commit": "9be64fd11fa24cda16d6b0c5720ae889b95d55b0",
+  "path": "CITATION.cff",
+  "git_blob": "6a933045c1d436c0690ecfdc23925a4de6127077",
+  "sha256": "929ce56025eb757c66508a346ae485f768032b0af86841df3fedb6b6bd56e1c0",
+  "text": "cff-version: 1.2.0\nmessage: \"If you use BackendForge, please cite this paper.\"\ntitle: \"BackendForge: Benchmarking Agentic End-to-End Code Generation with Backend Services\"\ntype: software\nversion: 1.0.0\ndate-released: 2026-09-03\nauthors:\n  - family-names: Guo\n    given-names: Yuzhe\n  - family-names: Wu\n    given-names: Mengzhou\n  - family-names: Cao\n    given-names: Yuan\n  - family-names: Wei\n    given-names: Jialei\n  - family-names: Ran\n    given-names: Dezhi\n  - family-names: Yang\n    given-names: Wei\n  - family-names: Xie\n    given-names: Tao\nrepository-code: \"https://github.com/PKU-ASE-RISE/BackendForge\"\nurl: \"https://arxiv.org/abs/2607.11042\"\npreferred-citation:\n  type: conference-paper\n  title: \"BackendForge: Benchmarking Agentic End-to-End Code Generation with Backend Services\"\n  year: 2026\n  conference:\n    name: \"Findings of the Association for Computational Linguistics: EMNLP 2026\"\n  authors:\n    - family-names: Guo\n      given-names: Yuzhe\n    - family-names: Wu\n      given-names: Mengzhou\n    - family-names: Cao\n      given-names: Yuan\n    - family-names: Wei\n      given-names: Jialei\n    - family-names: Ran\n      given-names: Dezhi\n    - family-names: Yang\n      given-names: Wei\n    - family-names: Xie\n      given-names: Tao\n"
+}

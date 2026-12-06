@@ -1,0 +1,32 @@
+{
+  "url": "https://drive.google.com/drive/folders/1F8M7e25MgHZ3XJ4RSOGWindFSWC5QOvI",
+  "final_url": "https://drive.google.com/drive/folders/1F8M7e25MgHZ3XJ4RSOGWindFSWC5QOvI",
+  "http": 200,
+  "sha256": "1ac1628238f5f2dfe0d4ec3ba7aac553830448bec157730e5c278cf4d5e3145d",
+  "bytes": 324468,
+  "quotes": [
+    {
+      "symbol": "public folder file listing",
+      "text": "CoderEval-simple-intro.txt"
+    },
+    {
+      "symbol": "public folder file listing",
+      "text": "CoderEval.tar"
+    }
+  ],
+  "links": [
+    "https://drive.google.com/drive/folders/1F8M7e25MgHZ3XJ4RSOGWindFSWC5QOvI"
+  ],
+  "file_listing": [
+    {
+      "id": "1-pm_OUAk9HJ_s_sQrKY96TtTn6uyUFaE",
+      "name": "CoderEval-simple-intro.txt",
+      "bytes": 1332
+    },
+    {
+      "id": "1epc1V5lWYfncsbZ3TtTa3YbKxYfm5xV_",
+      "name": "CoderEval.tar",
+      "bytes": 7389037056
+    }
+  ]
+}

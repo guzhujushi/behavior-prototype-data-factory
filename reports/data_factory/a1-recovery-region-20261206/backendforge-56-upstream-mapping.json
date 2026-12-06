@@ -1,0 +1,1018 @@
+{
+  "hosting_snapshot": "9be64fd11fa24cda16d6b0c5720ae889b95d55b0",
+  "source_file": "benchmark/tasks.json",
+  "meaning": "publisher-declared upstream repo attribution; no source revisions in catalog",
+  "rows": [
+    {
+      "id": "actualbudget",
+      "application": "Actual Budget",
+      "repository": "https://github.com/actualbudget/actual",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"actualbudget\", \"name\": \"Actual Budget\", \"source_application\": \"https://github.com/actualbudget/actual\"}",
+      "host_identity": {
+        "id": 486815039,
+        "full_name": "actualbudget/actual",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/actualbudget/actual",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Actual Budget"
+    },
+    {
+      "id": "bookstack",
+      "application": "BookStack",
+      "repository": "https://github.com/BookStackApp/BookStack",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"bookstack\", \"name\": \"BookStack\", \"source_application\": \"https://github.com/BookStackApp/BookStack\"}",
+      "host_identity": {
+        "id": 41589337,
+        "full_name": "BookStackApp/BookStack",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/BookStackApp/BookStack",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "BookStack"
+    },
+    {
+      "id": "calcom",
+      "application": "Cal.com",
+      "repository": "https://github.com/calcom/cal.com",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"calcom\", \"name\": \"Cal.com\", \"source_application\": \"https://github.com/calcom/cal.com\"}",
+      "host_identity": {
+        "id": 350360184,
+        "full_name": "calcom/cal.diy",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/calcom/cal.diy",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Cal.com"
+    },
+    {
+      "id": "discourse",
+      "application": "Discourse",
+      "repository": "https://github.com/discourse/discourse",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"discourse\", \"name\": \"Discourse\", \"source_application\": \"https://github.com/discourse/discourse\"}",
+      "host_identity": {
+        "id": 7569578,
+        "full_name": "discourse/discourse",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/discourse/discourse",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Discourse"
+    },
+    {
+      "id": "djangocrm",
+      "application": "Django CRM",
+      "repository": "https://github.com/MicroPyramid/Django-CRM",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"djangocrm\", \"name\": \"Django CRM\", \"source_application\": \"https://github.com/MicroPyramid/Django-CRM\"}",
+      "host_identity": {
+        "id": 92284018,
+        "full_name": "Django-CRM/Django-CRM",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/Django-CRM/Django-CRM",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Django CRM"
+    },
+    {
+      "id": "documenso",
+      "application": "Documenso",
+      "repository": "https://github.com/documenso/documenso",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"documenso\", \"name\": \"Documenso\", \"source_application\": \"https://github.com/documenso/documenso\"}",
+      "host_identity": {
+        "id": 613010835,
+        "full_name": "documenso/documenso",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/documenso/documenso",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Documenso"
+    },
+    {
+      "id": "dub",
+      "application": "Dub",
+      "repository": "https://github.com/dubinc/dub",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"dub\", \"name\": \"Dub\", \"source_application\": \"https://github.com/dubinc/dub\"}",
+      "host_identity": {
+        "id": 529708137,
+        "full_name": "dubinc/dub.link",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/dubinc/dub.link",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Dub"
+    },
+    {
+      "id": "ezbookkeeping",
+      "application": "EZBookkeeping",
+      "repository": "https://github.com/mayswind/ezbookkeeping",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"ezbookkeeping\", \"name\": \"EZBookkeeping\", \"source_application\": \"https://github.com/mayswind/ezbookkeeping\"}",
+      "host_identity": {
+        "id": 304836585,
+        "full_name": "mayswind/ezbookkeeping",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/mayswind/ezbookkeeping",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "EZBookkeeping"
+    },
+    {
+      "id": "fittrackee",
+      "application": "FitTrackee",
+      "repository": "https://github.com/SamR1/FitTrackee",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"fittrackee\", \"name\": \"FitTrackee\", \"source_application\": \"https://github.com/SamR1/FitTrackee\"}",
+      "host_identity": {
+        "id": 87005375,
+        "full_name": "SamR1/FitTrackee",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/SamR1/FitTrackee",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "FitTrackee"
+    },
+    {
+      "id": "flagsmith",
+      "application": "Flagsmith",
+      "repository": "https://github.com/Flagsmith/flagsmith",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"flagsmith\", \"name\": \"Flagsmith\", \"source_application\": \"https://github.com/Flagsmith/flagsmith\"}",
+      "host_identity": {
+        "id": 136163130,
+        "full_name": "Flagsmith/flagsmith",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/Flagsmith/flagsmith",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Flagsmith"
+    },
+    {
+      "id": "focalboard",
+      "application": "Focalboard",
+      "repository": "https://github.com/mattermost/focalboard",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"focalboard\", \"name\": \"Focalboard\", \"source_application\": \"https://github.com/mattermost/focalboard\"}",
+      "host_identity": {
+        "id": 301793434,
+        "full_name": "mattermost-community/focalboard",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/mattermost-community/focalboard",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Focalboard"
+    },
+    {
+      "id": "forem",
+      "application": "Developer Community Platform (Forem)",
+      "repository": "https://github.com/forem/forem",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"forem\", \"name\": \"Developer Community Platform (Forem)\", \"source_application\": \"https://github.com/forem/forem\"}",
+      "host_identity": {
+        "id": 73648678,
+        "full_name": "forem/forem",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/forem/forem",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Forem"
+    },
+    {
+      "id": "formbricks",
+      "application": "Formbricks",
+      "repository": "https://github.com/formbricks/formbricks",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"formbricks\", \"name\": \"Formbricks\", \"source_application\": \"https://github.com/formbricks/formbricks\"}",
+      "host_identity": {
+        "id": 500289888,
+        "full_name": "formbricks/formbricks",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/formbricks/formbricks",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Formbricks"
+    },
+    {
+      "id": "ghostfolio",
+      "application": "Ghostfolio",
+      "repository": "https://github.com/ghostfolio/ghostfolio",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"ghostfolio\", \"name\": \"Ghostfolio\", \"source_application\": \"https://github.com/ghostfolio/ghostfolio\"}",
+      "host_identity": {
+        "id": 357671824,
+        "full_name": "ghostfolio/ghostfolio",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/ghostfolio/ghostfolio",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Ghostfolio"
+    },
+    {
+      "id": "gotify",
+      "application": "Gotify",
+      "repository": "https://github.com/gotify/server",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"gotify\", \"name\": \"Gotify\", \"source_application\": \"https://github.com/gotify/server\"}",
+      "host_identity": {
+        "id": 117591846,
+        "full_name": "gotify/server",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/gotify/server",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Gotify"
+    },
+    {
+      "id": "growthbook",
+      "application": "GrowthBook",
+      "repository": "https://github.com/growthbook/growthbook",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"growthbook\", \"name\": \"GrowthBook\", \"source_application\": \"https://github.com/growthbook/growthbook\"}",
+      "host_identity": {
+        "id": 365373172,
+        "full_name": "growthbook/growthbook",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/growthbook/growthbook",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "GrowthBook"
+    },
+    {
+      "id": "healthchecks",
+      "application": "Healthchecks",
+      "repository": "https://github.com/healthchecks/healthchecks",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"healthchecks\", \"name\": \"Healthchecks\", \"source_application\": \"https://github.com/healthchecks/healthchecks\"}",
+      "host_identity": {
+        "id": 38067078,
+        "full_name": "healthchecks/healthchecks",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/healthchecks/healthchecks",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Healthchecks"
+    },
+    {
+      "id": "hedgedoc",
+      "application": "HedgeDoc",
+      "repository": "https://github.com/hedgedoc/hedgedoc",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"hedgedoc\", \"name\": \"HedgeDoc\", \"source_application\": \"https://github.com/hedgedoc/hedgedoc\"}",
+      "host_identity": {
+        "id": 177987738,
+        "full_name": "hedgedoc/hedgedoc",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/hedgedoc/hedgedoc",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "HedgeDoc"
+    },
+    {
+      "id": "homebox",
+      "application": "Homebox",
+      "repository": "https://github.com/sysadminsmedia/homebox",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"homebox\", \"name\": \"Homebox\", \"source_application\": \"https://github.com/sysadminsmedia/homebox\"}",
+      "host_identity": {
+        "id": 816422401,
+        "full_name": "sysadminsmedia/homebox",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/sysadminsmedia/homebox",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Homebox"
+    },
+    {
+      "id": "hoppscotch",
+      "application": "Hoppscotch API Development Platform",
+      "repository": "https://github.com/hoppscotch/hoppscotch",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"hoppscotch\", \"name\": \"Hoppscotch API Development Platform\", \"source_application\": \"https://github.com/hoppscotch/hoppscotch\"}",
+      "host_identity": {
+        "id": 203587744,
+        "full_name": "hoppscotch/hoppscotch",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/hoppscotch/hoppscotch",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Hoppscotch"
+    },
+    {
+      "id": "inventree",
+      "application": "InvenTree",
+      "repository": "https://github.com/inventree/InvenTree",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"inventree\", \"name\": \"InvenTree\", \"source_application\": \"https://github.com/inventree/InvenTree\"}",
+      "host_identity": {
+        "id": 85894461,
+        "full_name": "inventree/InvenTree",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/inventree/InvenTree",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "InvenTree"
+    },
+    {
+      "id": "invoiceninja",
+      "application": "Invoice Ninja",
+      "repository": "https://github.com/invoiceninja/invoiceninja",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"invoiceninja\", \"name\": \"Invoice Ninja\", \"source_application\": \"https://github.com/invoiceninja/invoiceninja\"}",
+      "host_identity": {
+        "id": 14716368,
+        "full_name": "invoiceninja/invoiceninja",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/invoiceninja/invoiceninja",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Invoice Ninja"
+    },
+    {
+      "id": "kitchenowl",
+      "application": "KitchenOwl",
+      "repository": "https://github.com/TomBurworthy/kitchenowl",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"kitchenowl\", \"name\": \"KitchenOwl\", \"source_application\": \"https://github.com/TomBurworthy/kitchenowl\"}",
+      "paper_application_label": "KitchenOwl"
+    },
+    {
+      "id": "lago",
+      "application": "Lago",
+      "repository": "https://github.com/getlago/lago",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"lago\", \"name\": \"Lago\", \"source_application\": \"https://github.com/getlago/lago\"}",
+      "host_identity": {
+        "id": 464415161,
+        "full_name": "getlago/lago",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/getlago/lago",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Lago"
+    },
+    {
+      "id": "langfuse",
+      "application": "Langfuse",
+      "repository": "https://github.com/langfuse/langfuse",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"langfuse\", \"name\": \"Langfuse\", \"source_application\": \"https://github.com/langfuse/langfuse\"}",
+      "host_identity": {
+        "id": 642497346,
+        "full_name": "langfuse/langfuse",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/langfuse/langfuse",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Langfuse"
+    },
+    {
+      "id": "leantime",
+      "application": "Leantime",
+      "repository": "https://github.com/Leantime/leantime",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"leantime\", \"name\": \"Leantime\", \"source_application\": \"https://github.com/Leantime/leantime\"}",
+      "host_identity": {
+        "id": 29745084,
+        "full_name": "Leantime/leantime",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/Leantime/leantime",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Leantime"
+    },
+    {
+      "id": "linkwarden",
+      "application": "Linkwarden",
+      "repository": "https://github.com/linkwarden/linkwarden",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"linkwarden\", \"name\": \"Linkwarden\", \"source_application\": \"https://github.com/linkwarden/linkwarden\"}",
+      "host_identity": {
+        "id": 479657569,
+        "full_name": "linkwarden/linkwarden",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/linkwarden/linkwarden",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Linkwarden"
+    },
+    {
+      "id": "logto",
+      "application": "Logto",
+      "repository": "https://github.com/logto-io/logto",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"logto\", \"name\": \"Logto\", \"source_application\": \"https://github.com/logto-io/logto\"}",
+      "host_identity": {
+        "id": 378310716,
+        "full_name": "logto-io/logto",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/logto-io/logto",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Logto"
+    },
+    {
+      "id": "maybefinance",
+      "application": "Maybe Finance",
+      "repository": "https://github.com/maybe-finance/maybe",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"maybefinance\", \"name\": \"Maybe Finance\", \"source_application\": \"https://github.com/maybe-finance/maybe\"}",
+      "host_identity": {
+        "id": 737898780,
+        "full_name": "maybe-finance/maybe",
+        "fork": false,
+        "archived": true,
+        "html_url": "https://github.com/maybe-finance/maybe",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Maybe Finance"
+    },
+    {
+      "id": "mealie",
+      "application": "RecipeVault",
+      "repository": "https://github.com/mealie-recipes/mealie",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"mealie\", \"name\": \"RecipeVault\", \"source_application\": \"https://github.com/mealie-recipes/mealie\"}",
+      "host_identity": {
+        "id": 319167362,
+        "full_name": "mealie-recipes/mealie",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/mealie-recipes/mealie",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "RecipeVault"
+    },
+    {
+      "id": "medusa",
+      "application": "Medusa",
+      "repository": "https://github.com/medusajs/medusa",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"medusa\", \"name\": \"Medusa\", \"source_application\": \"https://github.com/medusajs/medusa\"}",
+      "host_identity": {
+        "id": 234739976,
+        "full_name": "medusajs/medusa",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/medusajs/medusa",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Medusa"
+    },
+    {
+      "id": "memos",
+      "application": "Memos",
+      "repository": "https://github.com/usememos/memos",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"memos\", \"name\": \"Memos\", \"source_application\": \"https://github.com/usememos/memos\"}",
+      "host_identity": {
+        "id": 436297812,
+        "full_name": "usememos/memos",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/usememos/memos",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Memos"
+    },
+    {
+      "id": "miniflux",
+      "application": "Miniflux",
+      "repository": "https://github.com/miniflux/v2",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"miniflux\", \"name\": \"Miniflux\", \"source_application\": \"https://github.com/miniflux/v2\"}",
+      "host_identity": {
+        "id": 111364256,
+        "full_name": "miniflux/v2",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/miniflux/v2",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Miniflux"
+    },
+    {
+      "id": "netbox",
+      "application": "NetBox",
+      "repository": "https://github.com/netbox-community/netbox",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"netbox\", \"name\": \"NetBox\", \"source_application\": \"https://github.com/netbox-community/netbox\"}",
+      "host_identity": {
+        "id": 52796596,
+        "full_name": "netbox-community/netbox",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/netbox-community/netbox",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "NetBox"
+    },
+    {
+      "id": "nocodb",
+      "application": "NocoDB",
+      "repository": "https://github.com/nocodb/nocodb",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"nocodb\", \"name\": \"NocoDB\", \"source_application\": \"https://github.com/nocodb/nocodb\"}",
+      "host_identity": {
+        "id": 108761645,
+        "full_name": "nocodb/nocodb",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/nocodb/nocodb",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "NocoDB"
+    },
+    {
+      "id": "novu",
+      "application": "Novu",
+      "repository": "https://github.com/novuhq/novu",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"novu\", \"name\": \"Novu\", \"source_application\": \"https://github.com/novuhq/novu\"}",
+      "host_identity": {
+        "id": 400215964,
+        "full_name": "novuhq/novu",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/novuhq/novu",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Novu"
+    },
+    {
+      "id": "ntfy",
+      "application": "Ntfy",
+      "repository": "https://github.com/binwiederhier/ntfy",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"ntfy\", \"name\": \"Ntfy\", \"source_application\": \"https://github.com/binwiederhier/ntfy\"}",
+      "host_identity": {
+        "id": 420503947,
+        "full_name": "binwiederhier/ntfy",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/binwiederhier/ntfy",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Ntfy"
+    },
+    {
+      "id": "outline",
+      "application": "Outline",
+      "repository": "https://github.com/outline/outline",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"outline\", \"name\": \"Outline\", \"source_application\": \"https://github.com/outline/outline\"}",
+      "host_identity": {
+        "id": 59435364,
+        "full_name": "outline/outline",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/outline/outline",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Outline"
+    },
+    {
+      "id": "paperless",
+      "application": "Paperless-ngx",
+      "repository": "https://github.com/paperless-ngx/paperless-ngx",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"paperless\", \"name\": \"Paperless-ngx\", \"source_application\": \"https://github.com/paperless-ngx/paperless-ngx\"}",
+      "host_identity": {
+        "id": 458648791,
+        "full_name": "paperless-ngx/paperless-ngx",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/paperless-ngx/paperless-ngx",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Paperless-ngx"
+    },
+    {
+      "id": "plane",
+      "application": "Plane",
+      "repository": "https://github.com/makeplane/plane",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"plane\", \"name\": \"Plane\", \"source_application\": \"https://github.com/makeplane/plane\"}",
+      "host_identity": {
+        "id": 568098118,
+        "full_name": "makeplane/plane",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/makeplane/plane",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Plane"
+    },
+    {
+      "id": "plausible",
+      "application": "Plausible",
+      "repository": "https://github.com/plausible/analytics",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"plausible\", \"name\": \"Plausible\", \"source_application\": \"https://github.com/plausible/analytics\"}",
+      "host_identity": {
+        "id": 160427405,
+        "full_name": "plausible/analytics",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/plausible/analytics",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Plausible"
+    },
+    {
+      "id": "saleor",
+      "application": "Saleor",
+      "repository": "https://github.com/saleor/saleor",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"saleor\", \"name\": \"Saleor\", \"source_application\": \"https://github.com/saleor/saleor\"}",
+      "host_identity": {
+        "id": 8162715,
+        "full_name": "saleor/saleor",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/saleor/saleor",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Saleor"
+    },
+    {
+      "id": "shlink",
+      "application": "Shlink",
+      "repository": "https://github.com/shlinkio/shlink",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"shlink\", \"name\": \"Shlink\", \"source_application\": \"https://github.com/shlinkio/shlink\"}",
+      "host_identity": {
+        "id": 55801807,
+        "full_name": "shlinkio/shlink",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/shlinkio/shlink",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Shlink"
+    },
+    {
+      "id": "solidtime",
+      "application": "Solidtime",
+      "repository": "https://github.com/solidtime-io/solidtime",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"solidtime\", \"name\": \"Solidtime\", \"source_application\": \"https://github.com/solidtime-io/solidtime\"}",
+      "host_identity": {
+        "id": 744080913,
+        "full_name": "solidtime-io/solidtime",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/solidtime-io/solidtime",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Solidtime"
+    },
+    {
+      "id": "spree",
+      "application": "Spree",
+      "repository": "https://github.com/spree/spree",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"spree\", \"name\": \"Spree\", \"source_application\": \"https://github.com/spree/spree\"}",
+      "host_identity": {
+        "id": 3314,
+        "full_name": "spree/spree",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/spree/spree",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Spree"
+    },
+    {
+      "id": "strapi",
+      "application": "Strapi",
+      "repository": "https://github.com/strapi/strapi",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"strapi\", \"name\": \"Strapi\", \"source_application\": \"https://github.com/strapi/strapi\"}",
+      "host_identity": {
+        "id": 43441403,
+        "full_name": "strapi/strapi",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/strapi/strapi",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Strapi"
+    },
+    {
+      "id": "tandoor",
+      "application": "Tandoor Recipes",
+      "repository": "https://github.com/TandoorRecipes/recipes",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"tandoor\", \"name\": \"Tandoor Recipes\", \"source_application\": \"https://github.com/TandoorRecipes/recipes\"}",
+      "host_identity": {
+        "id": 221546437,
+        "full_name": "TandoorRecipes/recipes",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/TandoorRecipes/recipes",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Tandoor Recipes"
+    },
+    {
+      "id": "taskcafe",
+      "application": "TaskCafe",
+      "repository": "https://github.com/JordanKnott/taskcafe",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"taskcafe\", \"name\": \"TaskCafe\", \"source_application\": \"https://github.com/JordanKnott/taskcafe\"}",
+      "host_identity": {
+        "id": 268405433,
+        "full_name": "JordanKnott/taskcafe",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/JordanKnott/taskcafe",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "TaskCafe"
+    },
+    {
+      "id": "traduora",
+      "application": "Traduora",
+      "repository": "https://github.com/ever-co/ever-traduora",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"traduora\", \"name\": \"Traduora\", \"source_application\": \"https://github.com/ever-co/ever-traduora\"}",
+      "host_identity": {
+        "id": 173899470,
+        "full_name": "ever-co/traduora",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/ever-co/traduora",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Traduora"
+    },
+    {
+      "id": "tubearchivist",
+      "application": "TubeArchivist",
+      "repository": "https://github.com/tubearchivist/tubearchivist",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"tubearchivist\", \"name\": \"TubeArchivist\", \"source_application\": \"https://github.com/tubearchivist/tubearchivist\"}",
+      "host_identity": {
+        "id": 403368935,
+        "full_name": "tubearchivist/tubearchivist",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/tubearchivist/tubearchivist",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "TubeArchivist"
+    },
+    {
+      "id": "twenty",
+      "application": "Twenty CRM",
+      "repository": "https://github.com/twentyhq/twenty",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"twenty\", \"name\": \"Twenty CRM\", \"source_application\": \"https://github.com/twentyhq/twenty\"}",
+      "host_identity": {
+        "id": 572984571,
+        "full_name": "twentyhq/twenty",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/twentyhq/twenty",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Twenty"
+    },
+    {
+      "id": "umami",
+      "application": "Umami",
+      "repository": "https://github.com/umami-software/umami",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"umami\", \"name\": \"Umami\", \"source_application\": \"https://github.com/umami-software/umami\"}",
+      "host_identity": {
+        "id": 280363952,
+        "full_name": "umami-software/umami",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/umami-software/umami",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Umami"
+    },
+    {
+      "id": "vaultwarden",
+      "application": "Vaultwarden",
+      "repository": "https://github.com/dani-garcia/vaultwarden",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"vaultwarden\", \"name\": \"Vaultwarden\", \"source_application\": \"https://github.com/dani-garcia/vaultwarden\"}",
+      "host_identity": {
+        "id": 121898717,
+        "full_name": "dani-garcia/vaultwarden",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/dani-garcia/vaultwarden",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Vaultwarden"
+    },
+    {
+      "id": "vikunja",
+      "application": "Vikunja",
+      "repository": "https://github.com/go-vikunja/vikunja",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"vikunja\", \"name\": \"Vikunja\", \"source_application\": \"https://github.com/go-vikunja/vikunja\"}",
+      "host_identity": {
+        "id": 159556794,
+        "full_name": "go-vikunja/vikunja",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/go-vikunja/vikunja",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Vikunja"
+    },
+    {
+      "id": "zitadel",
+      "application": "Zitadel",
+      "repository": "https://github.com/zitadel/zitadel",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"zitadel\", \"name\": \"Zitadel\", \"source_application\": \"https://github.com/zitadel/zitadel\"}",
+      "host_identity": {
+        "id": 247714750,
+        "full_name": "zitadel/zitadel",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/zitadel/zitadel",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Zitadel"
+    },
+    {
+      "id": "zulip",
+      "application": "Zulip",
+      "repository": "https://github.com/zulip/zulip",
+      "source_commit": null,
+      "status": "HOLD: repository attribution recovered; exact upstream revision 无法证实",
+      "quote": "{\"id\": \"zulip\", \"name\": \"Zulip\", \"source_application\": \"https://github.com/zulip/zulip\"}",
+      "host_identity": {
+        "id": 43160685,
+        "full_name": "zulip/zulip",
+        "fork": false,
+        "archived": false,
+        "html_url": "https://github.com/zulip/zulip",
+        "parent_repository_id": null,
+        "source_repository_id": null
+      },
+      "paper_application_label": "Zulip"
+    }
+  ],
+  "paper_catalog_name_reconciliation": {
+    "Forem": "Developer Community Platform (Forem)",
+    "Hoppscotch": "Hoppscotch API Development Platform",
+    "Twenty": "Twenty CRM"
+  },
+  "publisher_authority_evidence": [
+    "backend-CITATION.cff.json",
+    "backend-NOTICE.json",
+    "backendforge-publisher.json",
+    "PKU-ASE-RISE-README.md.json"
+  ],
+  "original_paper_56_labels_all_accounted_for": true
+}

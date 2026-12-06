@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/work/a1_region_probe.py", line 14, in <module>
+    cfg=Config(settings_file='',settings_path='',src_paths=(),known_first_party=(),known_third_party=(),formatter='')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/isort/settings.py", line 478, in __init__
+    raise FormattingPluginDoesNotExist(combined_config["formatter"])
+isort.exceptions.FormattingPluginDoesNotExist: Specified formatting plugin of  does not exist.

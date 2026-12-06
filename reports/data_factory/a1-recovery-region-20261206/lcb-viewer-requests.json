@@ -1,0 +1,7 @@
+[
+  {
+    "url": "https://datasets-server.huggingface.co/rows?dataset=livecodebench%2Fcode_generation_lite&config=release_v6&split=test&offset=0&length=100",
+    "status": "unavailable",
+    "error_type": "HTTPError"
+  }
+]

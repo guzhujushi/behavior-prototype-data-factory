@@ -1,0 +1,23 @@
+[
+  {
+    "label": "splits",
+    "url": "https://datasets-server.huggingface.co/splits?dataset=livecodebench/code_generation_lite",
+    "status": "unavailable",
+    "error_type": "HTTPError",
+    "http": 501
+  },
+  {
+    "label": "rows1",
+    "url": "https://datasets-server.huggingface.co/rows?dataset=livecodebench/code_generation_lite&config=release_v6&split=test&offset=0&length=1",
+    "status": "unavailable",
+    "error_type": "HTTPError",
+    "http": 404
+  },
+  {
+    "label": "official-web-tree",
+    "url": "https://api.github.com/repos/LiveCodeBench/livecodebench.github.io/git/trees/main?recursive=1",
+    "status": "unavailable",
+    "error_type": "HTTPError",
+    "http": 403
+  }
+]

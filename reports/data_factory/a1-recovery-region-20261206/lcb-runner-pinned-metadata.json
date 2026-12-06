@@ -1,0 +1,140 @@
+[
+  {
+    "repository": "LiveCodeBench/LiveCodeBench",
+    "snapshot_commit": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
+    "path": "README.md",
+    "git_blob": "10ab6020f51e3cc524860097737a9f84e33d97da",
+    "sha256": "ee0029cddc1d9051f35818f3348a4327819a3e35a9e597732519245605195cf6",
+    "quotes": [
+      {
+        "line": 12,
+        "text": "LiveCodeBench provides holistic and contamination-free evaluation of coding capabilities of LLMs.  Particularly, LiveCodeBench continuously collects new problems over time from contests across three competition platforms -- LeetCode, AtCoder, and CodeForces. Next, LiveCodeBench also focuses on a broader range of code-related capabilities, such as self-repair, code execution, and test output prediction, beyond just code generation. Currently, LiveCodeBench hosts four hundred high-quality coding problems that were published between May 2023 and March 2024."
+      },
+      {
+        "line": 44,
+        "text": "- [Code Generation](https://huggingface.co/datasets/livecodebench/code_generation_lite)"
+      },
+      {
+        "line": 52,
+        "text": "- `release_v1`: The initial release of the dataset with problems released between May 2023 and Mar 2024 containing 400 problems."
+      },
+      {
+        "line": 53,
+        "text": "- `release_v2`: The updated release of the dataset with problems released between May 2023 and May 2024 containing 511 problems."
+      },
+      {
+        "line": 54,
+        "text": "- `release_v3`: The updated release of the dataset with problems released between May 2023 and Jul 2024 containing 612 problems."
+      },
+      {
+        "line": 55,
+        "text": "- `release_v4`: The updated release of the dataset with problems released between May 2023 and Sep 2024 containing 713 problems."
+      },
+      {
+        "line": 56,
+        "text": "- `release_v5`: The updated release of the dataset with problems released between May 2023 and Jan 2025 containing 880 problems."
+      },
+      {
+        "line": 57,
+        "text": "- `release_v6`: The updated release of the dataset with problems released between May 2023 and Apr 2025 containing 1055 problems."
+      },
+      {
+        "line": 59,
+        "text": "You can use the `--release_version` flag to specify the dataset version you wish to use. Particularly, you can use the following command to run the evaluation on the `release_v2` dataset. Release version defaults to `release_latest`. Additionally, we have introduced fine-grained release versions such as `v1`, `v2`, `v1_v3`, `v4_v5` for specific versions of the dataset."
+      },
+      {
+        "line": 62,
+        "text": "python -m lcb_runner.runner.main --model {model_name} --scenario codegeneration --evaluate --release_version release_v2"
+      },
+      {
+        "line": 100,
+        "text": "**NOTE: We have pruned a large number of test cases from the original benchmark and created `code_generation_lite` which is set as the default benchmark offering similar performance estimation much faster. If you wish to use the original benchmark, please use the `--not_fast` flag. We are in the process of updating the leaderboard scores with this updated setting.** "
+      },
+      {
+        "line": 102,
+        "text": "**NOTE: V2 Update: to run the update LiveCodeBench please use `--release_version release_v2`. In addition, if you have existing results from `release_v1` you can add `--continue_existing` or better `--continue_existing_with_eval` flags to reuse the old completions or evaluations respectively.**"
+      },
+      {
+        "line": 151,
+        "text": "    {\"question_id\": \"id1\", \"code_list\": [\"code1\", \"code2\"]},"
+      },
+      {
+        "line": 152,
+        "text": "    {\"question_id\": \"id2\", \"code_list\": [\"code1\", \"code2\"]}"
+      }
+    ]
+  },
+  {
+    "repository": "LiveCodeBench/LiveCodeBench",
+    "snapshot_commit": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
+    "path": "lcb_runner/benchmarks/code_generation.py",
+    "git_blob": "e2e48a73b68c4981dae44356dd4d52df87d9f070",
+    "sha256": "0bc93f5a650b55d6a1b54d3db852d80ae64891ece4ff085b2e6b469eb89f8846",
+    "quotes": [
+      {
+        "line": 12,
+        "text": "class Platform(Enum):"
+      },
+      {
+        "line": 46,
+        "text": "    platform: Platform"
+      },
+      {
+        "line": 47,
+        "text": "    question_id: str"
+      },
+      {
+        "line": 48,
+        "text": "    contest_id: str"
+      },
+      {
+        "line": 49,
+        "text": "    contest_date: datetime"
+      },
+      {
+        "line": 57,
+        "text": "        self.platform = Platform(self.platform)"
+      },
+      {
+        "line": 59,
+        "text": "        self.contest_date = datetime.fromisoformat(self.contest_date)"
+      },
+      {
+        "line": 82,
+        "text": "            \"platform\": self.platform.value,"
+      },
+      {
+        "line": 83,
+        "text": "            \"question_id\": self.question_id,"
+      },
+      {
+        "line": 84,
+        "text": "            \"contest_id\": self.contest_id,"
+      },
+      {
+        "line": 85,
+        "text": "            \"contest_date\": self.contest_date.isoformat(),"
+      },
+      {
+        "line": 124,
+        "text": "def load_code_generation_dataset(release_version=\"release_v1\", start_date=None, end_date=None) -> list[CodeGenerationProblem]:"
+      },
+      {
+        "line": 125,
+        "text": "    dataset = load_dataset(\"livecodebench/code_generation_lite\", split=\"test\", version_tag=release_version, trust_remote_code=True)"
+      },
+      {
+        "line": 129,
+        "text": "        dataset = [e for e in dataset if p_start_date <= e.contest_date]"
+      },
+      {
+        "line": 133,
+        "text": "        dataset = [e for e in dataset if e.contest_date <= p_end_date]"
+      },
+      {
+        "line": 139,
+        "text": "def load_code_generation_dataset_not_fast(release_version=\"release_v1\") -> list[CodeGenerationProblem]:"
+      }
+    ]
+  }
+]

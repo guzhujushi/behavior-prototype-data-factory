@@ -1,0 +1,22 @@
+[
+  {
+    "path": "/repos/PKU-ASE-RISE/BackendForge/git/blobs/7ca91f5fffc01dbea46ce25c2081676ebe12b743",
+    "params": null,
+    "http": 200
+  },
+  {
+    "path": "/repos/CoderEval/CoderEval/releases",
+    "params": {
+      "per_page": 100
+    },
+    "http": 200
+  },
+  {
+    "path": "/search/issues",
+    "params": {
+      "q": "repo:CoderEval/CoderEval commit",
+      "per_page": 100
+    },
+    "http": 200
+  }
+]

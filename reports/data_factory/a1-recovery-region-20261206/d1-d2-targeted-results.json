@@ -1,0 +1,22 @@
+[
+  {
+    "name": "d1-targeted",
+    "command": ".venv-df/bin/python -B -m unittest discover -s tests -p test_d1_and_teacher_trials.py -v",
+    "count": 10,
+    "seconds": 12.376,
+    "skipped": 0,
+    "exit_code": 0,
+    "raw_log_sha256": "13337e97d2f3c44ab282b1ead16f23d9f87808bfe386b881f3b1dc2f453807d3",
+    "summary_only_persisted": true
+  },
+  {
+    "name": "d2-targeted",
+    "command": ".venv-df/bin/python -B -m unittest discover -s tests -p test_d2_pilot.py -v",
+    "count": 6,
+    "seconds": 6.367,
+    "skipped": 0,
+    "exit_code": 0,
+    "raw_log_sha256": "d2ece5cabed3781107a367ec846df3d3ef1f6508302c67d3483dcbf4dbd26d06",
+    "summary_only_persisted": true
+  }
+]

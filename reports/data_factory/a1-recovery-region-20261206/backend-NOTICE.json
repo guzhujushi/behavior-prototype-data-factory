@@ -1,0 +1,8 @@
+{
+  "repository": "PKU-ASE-RISE/BackendForge",
+  "snapshot_commit": "9be64fd11fa24cda16d6b0c5720ae889b95d55b0",
+  "path": "NOTICE",
+  "git_blob": "e4afd26adcf8086d3ef572f4610b789e5466c988",
+  "sha256": "d372218311fbf5153c3f513a1e50d88dc66911fef743b3ef8d1064b634297284",
+  "text": "BackendForge\nCopyright 2026 BackendForge authors\n\nThe benchmark tasks are rewritten from publicly available open-source\napplications. Upstream project names are retained in the task identifiers\nfor attribution. Upstream trademarks and project licenses remain with their\nrespective owners. No affiliation or endorsement by the upstream\nprojects is implied.\n"
+}

@@ -1,0 +1,27 @@
+{
+  "git_blob": "27ca48fb7556e1bcb6714ebdbf60bef2a0442ccb",
+  "sha256": "2d2a7ce9a90371ad29b5b7a16c20e1c07e406edea0723c296b106dcc074ae318",
+  "entries": [
+    {
+      "path": "CoderEval-Input4Models/",
+      "size": 0
+    },
+    {
+      "path": "CoderEval-Input4Models/CEJavaHumanLabel.jsonl",
+      "size": 90714
+    },
+    {
+      "path": "CoderEval-Input4Models/CEJavaRaw.jsonl",
+      "size": 152286
+    },
+    {
+      "path": "CoderEval-Input4Models/CEPythonHumanLabel.jsonl",
+      "size": 136708
+    },
+    {
+      "path": "CoderEval-Input4Models/CEPythonRaw.jsonl",
+      "size": 165906
+    }
+  ],
+  "contents_not_used": "Prompt inputs are not source checkout metadata; no code/test/oracle read"
+}

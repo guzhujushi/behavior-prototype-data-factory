@@ -1,0 +1,13 @@
+[
+  {
+    "stage": "review preparation first attempt",
+    "error": "Audit lookup used payload record_id as Store primary key; result was None and original-payload-hash assertion failed",
+    "mutation_before_failure": "No artifacts/events had been written; review remained 54",
+    "repair": "Locate existing immutable payload by record_id, then retain the original full digest equality check; no Store API changes"
+  },
+  {
+    "stage": "validation summary first attempt",
+    "error": "Audit expected two unittest summaries (10,6) from discover -s d1-d2, but actual command emits one summary of 6",
+    "repair": "Record the actual 6 independently; identify D1 10 and D2 6 in their proper tests files, with separate targeted command evidence; no test assertion or skip changed"
+  }
+]

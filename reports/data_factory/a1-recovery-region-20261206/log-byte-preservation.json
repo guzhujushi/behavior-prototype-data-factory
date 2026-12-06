@@ -1,0 +1,8 @@
+{
+  "path": "region-attempt-1/09-region-stderr.log",
+  "reason": "git diff --check rejected upstream exception message trailing whitespace; text log normalized only at line ends",
+  "original_sha256": "ae90a1727602e9f0f7975b7df112e70815f5e181485e0c9ff825ae93deadc6be",
+  "original_text": "Traceback (most recent call last):\n  File \"/work/a1_region_probe.py\", line 14, in <module>\n    cfg=Config(settings_file='',settings_path='',src_paths=(),known_first_party=(),known_third_party=(),formatter='')\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/src/isort/settings.py\", line 478, in __init__\n    raise FormattingPluginDoesNotExist(combined_config[\"formatter\"])\nisort.exceptions.FormattingPluginDoesNotExist: Specified formatting plugin of  does not exist. \n",
+  "normalized_sha256": "3a7aa0e00ddd5441a37767ecefacf88bdb9d5adeb982b05fe0987226633cf441",
+  "source_code_or_test_assertions_changed": false
+}

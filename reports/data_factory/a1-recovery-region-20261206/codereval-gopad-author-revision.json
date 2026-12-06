@@ -1,0 +1,41 @@
+{
+  "repository_requested": "gopad/gopad-python",
+  "canonical_repository": "gopad/gopad-python",
+  "author_cited_revision": "3c0460de7efc383436d5c77223d05be62367311a",
+  "commit_object": {
+    "sha": "3c0460de7efc383436d5c77223d05be62367311a",
+    "node_id": "C_kwDOB6VRUdoAKDNjMDQ2MGRlN2VmYzM4MzQzNmQ1Yzc3MjIzZDA1YmU2MjM2NzMxMWE",
+    "url": "https://api.github.com/repos/gopad/gopad-python/git/commits/3c0460de7efc383436d5c77223d05be62367311a",
+    "html_url": "https://github.com/gopad/gopad-python/commit/3c0460de7efc383436d5c77223d05be62367311a",
+    "author": {
+      "name": "Thomas Boerger",
+      "email": "thomas@webhippie.de",
+      "date": "2022-04-27T18:33:21Z"
+    },
+    "committer": {
+      "name": "Thomas Boerger",
+      "email": "thomas@webhippie.de",
+      "date": "2022-04-27T18:33:21Z"
+    },
+    "tree": {
+      "sha": "e632dcd7dc7d0b3a017f3344470cf4ef67391666",
+      "url": "https://api.github.com/repos/gopad/gopad-python/git/trees/e632dcd7dc7d0b3a017f3344470cf4ef67391666"
+    },
+    "message": "chore: apply new repo structure",
+    "parents": [
+      {
+        "sha": "773e1d5f15475bc72b7de50afa12a05b10e9d3bd",
+        "url": "https://api.github.com/repos/gopad/gopad-python/git/commits/773e1d5f15475bc72b7de50afa12a05b10e9d3bd",
+        "html_url": "https://github.com/gopad/gopad-python/commit/773e1d5f15475bc72b7de50afa12a05b10e9d3bd"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\niQIzBAABCgAdFiEEKDpgOy7+YZh7HLUpCXRa/51jx5sFAmJpjHEACgkQCXRa/51j\nx5s4SRAAx3O5niXXi2TtZRNmmm83GsWNwK8yMQAW/GIB7lxrRF4viqusBrZlSuQI\nTvXT+44eCae/q8OpAZkO3maz6WzAaStcpbrGGf0T408yyXfIu5I8ryv3KdFo5xW0\nMoS8KCI4r6g1edyLsaDaphs85ObOCtLKtIjBSPq1Gtja/RAupqKmSlk5E9CaEXI7\nC90oww0qO9Kanq7R4+UFAPpfoKLmP6Tv/ilGcnlUfFJOc/m8z13VGlUpMu/3nZWU\nmGkUUy8bNxm7Ia2EglscXKlLWmOYrXGWGuepW1mirt7VNLq53tGUCkSeYz/1eDlv\neBnLKZVVjFe+xgiGByxwjYBlnFWzdGKpi1/rsd2enwFsAiCFtBiGBMc5pyG2zS2F\n0cnL6hlWJ0nuIZuHYjNYlx3HSXcO+94ovetyhzvYpoMgyohV/nIB866owuQcZuef\nY47QH9YlRft08e4o2MNDWXDhnDX3JQbUyn2v8dUy5T8i/2NMGwdsxDnbCYSVyJNb\nVitqJwNgwH/8zSXhUX5Jx3AWquk6MvokPjnelpECddYWaMG0LnKKmhxQXiSPUXsu\nPcu9wflduQjbwqvJ2TKvt+fN2ogFQUUsiJXnuE2fpeqK6R70htCJP1mGubCLsqOI\nuOKefPuUT5JFhsmhCOsEAUXGvnB3cuyv1dbG6Gf7THhCO6L1ORw=\n=Mb2Z\n-----END PGP SIGNATURE-----",
+      "payload": "tree e632dcd7dc7d0b3a017f3344470cf4ef67391666\nparent 773e1d5f15475bc72b7de50afa12a05b10e9d3bd\nauthor Thomas Boerger <thomas@webhippie.de> 1651084401 +0200\ncommitter Thomas Boerger <thomas@webhippie.de> 1651084401 +0200\n\nchore: apply new repo structure\n",
+      "verified_at": "2025-03-21T00:09:36Z"
+    }
+  },
+  "meaning": "author linked historical version for standalone task; not proof of whole original benchmark checkout revision"
+}

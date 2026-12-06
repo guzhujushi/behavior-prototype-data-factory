@@ -1,0 +1,48 @@
+{
+  "suites": [
+    {
+      "name": "full-normal",
+      "command": ".venv-df/bin/python -m unittest discover -s tests",
+      "exit_code": 0,
+      "runs": [
+        {
+          "count": 460,
+          "seconds": 832.834,
+          "skipped": 1
+        }
+      ],
+      "raw_log_sha256": "d36926aab84d1c42382de64b231caf06e834251c2e8b3c2e6339951f0eb7e887",
+      "summary_only_persisted": true
+    },
+    {
+      "name": "full-optimized",
+      "command": ".venv-df/bin/python -O -m unittest discover -s tests",
+      "exit_code": 0,
+      "runs": [
+        {
+          "count": 460,
+          "seconds": 840.408,
+          "skipped": 1
+        }
+      ],
+      "raw_log_sha256": "4ad3c0b9986229599eb9ed56c60afef72d749e73222426c4b66be17f39d99810",
+      "summary_only_persisted": true
+    },
+    {
+      "name": "d1-d2",
+      "command": ".venv-df/bin/python -B -m unittest discover -s d1-d2 -v",
+      "exit_code": 0,
+      "runs": [
+        {
+          "count": 6,
+          "seconds": 1.582,
+          "skipped": 0
+        }
+      ],
+      "raw_log_sha256": "e737fb1e671c9164e437434c2a5d274a64d9613638dcac6f92c3f43df930e55b",
+      "summary_only_persisted": true
+    }
+  ],
+  "freeze_checks": "Included in passed full suites; zero violations",
+  "obsolete_verify_release_used": false
+}

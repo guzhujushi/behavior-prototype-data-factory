@@ -75,6 +75,8 @@
   （机制改动另批）；Llama 3 当前范围保持硬阻断，不许换名/重划范围绕过。
   停止条件：以上做完仍证不出清除的，两路 HOLD 即为本轮结论，不再循环；
   A1 勾选仍按验收判，由用户拍板。
+  本轮恢复/区域验证报告：`reports/data_factory/A1_REVISION_RECOVERY_REGION_VALIDATION_20261206.md`
+  （两路 HOLD；LiveCodeBench 冻结选项待用户选择；本轮按停止条件收束，不勾选 A1）。
 - [ ] **A2 Script 3 候选生产验收**——优先从纯函数、确定性操作、现有支持范围内的标准库
   及已批准项目提取 Primitive 候选，首批 10–20 个；检查契约、输入输出、效果、
   独立测试证据、Provider 依赖、来源和污染隔离；明确区分 Candidate / Verified /

@@ -1,0 +1,19 @@
+[
+  {
+    "author": "yh1105",
+    "url": "https://github.com/CoderEval/CoderEval/issues/7#issuecomment-1819946976",
+    "body_sha256": "bf1bfe0b4bab5e1219de330d89868489b74bb34d2e58366f9b673587970d09e8",
+    "scope": "revision/artifact metadata only; raw comment body not persisted",
+    "quotes": [
+      "Sorry, I did not store the commit hash for each repo.",
+      "https://github.com/gopad/gopad-python/tree/3c0460de7efc383436d5c77223d05be62367311a"
+    ],
+    "summary": "Author says open-source Docker is a reimplementation, project versions changed, standalone functions can differ from the bundled project revision."
+  },
+  {
+    "author": "3usi9",
+    "url": "https://github.com/CoderEval/CoderEval/issues/7#issuecomment-1820047737",
+    "body_sha256": "ba9eb05d0eeace6aa5f9114496dcfb8e6c066e6738500b2a70e1b80492a60305",
+    "scope": "revision/artifact metadata only; raw comment body not persisted"
+  }
+]

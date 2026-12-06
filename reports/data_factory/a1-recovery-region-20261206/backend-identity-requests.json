@@ -1,0 +1,226 @@
+[
+  {
+    "repository": "actualbudget/actual",
+    "http": 200
+  },
+  {
+    "repository": "BookStackApp/BookStack",
+    "http": 200
+  },
+  {
+    "repository": "calcom/cal.com",
+    "http": 200
+  },
+  {
+    "repository": "discourse/discourse",
+    "http": 200
+  },
+  {
+    "repository": "MicroPyramid/Django-CRM",
+    "http": 200
+  },
+  {
+    "repository": "documenso/documenso",
+    "http": 200
+  },
+  {
+    "repository": "dubinc/dub",
+    "http": 200
+  },
+  {
+    "repository": "mayswind/ezbookkeeping",
+    "http": 200
+  },
+  {
+    "repository": "SamR1/FitTrackee",
+    "http": 200
+  },
+  {
+    "repository": "Flagsmith/flagsmith",
+    "http": 200
+  },
+  {
+    "repository": "mattermost/focalboard",
+    "http": 200
+  },
+  {
+    "repository": "forem/forem",
+    "http": 200
+  },
+  {
+    "repository": "formbricks/formbricks",
+    "http": 200
+  },
+  {
+    "repository": "ghostfolio/ghostfolio",
+    "http": 200
+  },
+  {
+    "repository": "gotify/server",
+    "http": 200
+  },
+  {
+    "repository": "growthbook/growthbook",
+    "http": 200
+  },
+  {
+    "repository": "healthchecks/healthchecks",
+    "http": 200
+  },
+  {
+    "repository": "hedgedoc/hedgedoc",
+    "http": 200
+  },
+  {
+    "repository": "sysadminsmedia/homebox",
+    "http": 200
+  },
+  {
+    "repository": "hoppscotch/hoppscotch",
+    "http": 200
+  },
+  {
+    "repository": "inventree/InvenTree",
+    "http": 200
+  },
+  {
+    "repository": "invoiceninja/invoiceninja",
+    "http": 200
+  },
+  {
+    "repository": "TomBurworthy/kitchenowl",
+    "http": 404
+  },
+  {
+    "repository": "getlago/lago",
+    "http": 200
+  },
+  {
+    "repository": "langfuse/langfuse",
+    "http": 200
+  },
+  {
+    "repository": "Leantime/leantime",
+    "http": 200
+  },
+  {
+    "repository": "linkwarden/linkwarden",
+    "http": 200
+  },
+  {
+    "repository": "logto-io/logto",
+    "http": 200
+  },
+  {
+    "repository": "maybe-finance/maybe",
+    "http": 200
+  },
+  {
+    "repository": "mealie-recipes/mealie",
+    "http": 200
+  },
+  {
+    "repository": "medusajs/medusa",
+    "http": 200
+  },
+  {
+    "repository": "usememos/memos",
+    "http": 200
+  },
+  {
+    "repository": "miniflux/v2",
+    "http": 200
+  },
+  {
+    "repository": "netbox-community/netbox",
+    "http": 200
+  },
+  {
+    "repository": "nocodb/nocodb",
+    "http": 200
+  },
+  {
+    "repository": "novuhq/novu",
+    "http": 200
+  },
+  {
+    "repository": "binwiederhier/ntfy",
+    "http": 200
+  },
+  {
+    "repository": "outline/outline",
+    "http": 200
+  },
+  {
+    "repository": "paperless-ngx/paperless-ngx",
+    "http": 200
+  },
+  {
+    "repository": "makeplane/plane",
+    "http": 200
+  },
+  {
+    "repository": "plausible/analytics",
+    "http": 200
+  },
+  {
+    "repository": "saleor/saleor",
+    "http": 200
+  },
+  {
+    "repository": "shlinkio/shlink",
+    "http": 200
+  },
+  {
+    "repository": "solidtime-io/solidtime",
+    "http": 200
+  },
+  {
+    "repository": "spree/spree",
+    "http": 200
+  },
+  {
+    "repository": "strapi/strapi",
+    "http": 200
+  },
+  {
+    "repository": "TandoorRecipes/recipes",
+    "http": 200
+  },
+  {
+    "repository": "JordanKnott/taskcafe",
+    "http": 200
+  },
+  {
+    "repository": "ever-co/ever-traduora",
+    "http": 200
+  },
+  {
+    "repository": "tubearchivist/tubearchivist",
+    "http": 200
+  },
+  {
+    "repository": "twentyhq/twenty",
+    "http": 200
+  },
+  {
+    "repository": "umami-software/umami",
+    "http": 200
+  },
+  {
+    "repository": "dani-garcia/vaultwarden",
+    "http": 200
+  },
+  {
+    "repository": "go-vikunja/vikunja",
+    "http": 200
+  },
+  {
+    "repository": "zitadel/zitadel",
+    "http": 200
+  },
+  {
+    "repository": "zulip/zulip",
+    "http": 200
+  }
+]

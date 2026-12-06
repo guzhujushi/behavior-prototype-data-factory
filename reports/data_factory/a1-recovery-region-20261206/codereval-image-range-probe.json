@@ -1,0 +1,13 @@
+{
+  "url": "https://drive.google.com/uc?export=download&id=1epc1V5lWYfncsbZ3TtTa3YbKxYfm5xV_",
+  "final_url": "https://drive.usercontent.google.com/download?id=1epc1V5lWYfncsbZ3TtTa3YbKxYfm5xV_&export=download",
+  "http": 200,
+  "content_range": null,
+  "content_type": "text/html; charset=utf-8",
+  "content_length": "2461",
+  "bytes_read": 2461,
+  "sha256": "26bc220d252591ee032a687275f3d3397cec7db2a241c47ad0826adaecbf4780",
+  "bounded_read_cap": 4097,
+  "tar_header_available": false,
+  "status": "HOLD: direct unauthenticated range did not supply a verified tar header; no bulk image fetched"
+}

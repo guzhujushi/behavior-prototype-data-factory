@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://wumengz.github.io/",
+    "symbol": "News",
+    "quote": "Released the BackendForge benchmark for agentic end-to-end backend generation.",
+    "retrieval": "web tool direct page read, 2026-12-06; shell HTTP unavailable independently"
+  },
+  {
+    "url": "https://github.com/PKU-ASE-RISE",
+    "symbol": "README",
+    "quote": "The PKU-RISE is a research group led by",
+    "retrieval": "web tool direct page read, 2026-12-06"
+  },
+  {
+    "url": "https://livecodebench.github.io/",
+    "symbol": "Contamination",
+    "quote": "For a newer model with a training-cutoff date D, we can evaluate it on problems released after D",
+    "retrieval": "web tool direct page read, 2026-12-06"
+  }
+]

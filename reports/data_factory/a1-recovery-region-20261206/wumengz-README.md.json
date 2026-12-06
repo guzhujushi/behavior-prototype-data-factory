@@ -1,0 +1,49 @@
+{
+  "repository": "wumengz/wumengz.github.io",
+  "commit": "a1c4b83f304d4f539b3045680ca829cba21915a3",
+  "path": "README.md",
+  "git_blob": "6bb336d5ebccd3212c559b1972aa16d9d7039eb9",
+  "sha256": "f446a9dcaae76b9a33e573dd59d786a232a839e90d1c378bec4c1bbb4f22a2ca",
+  "quotes": [
+    {
+      "line": 8,
+      "text": "[![](https://img.shields.io/github/stars/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)"
+    },
+    {
+      "line": 9,
+      "text": "[![](https://img.shields.io/github/forks/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)"
+    },
+    {
+      "line": 10,
+      "text": "[![](https://img.shields.io/github/issues/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)"
+    },
+    {
+      "line": 11,
+      "text": "[![](https://img.shields.io/github/license/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io/blob/main/LICENSE)  | [中文文档](./docs/README-zh.md) "
+    },
+    {
+      "line": 38,
+      "text": "    1. Set GOOGLE_SCHOLAR_ID variable to your google scholar ID in `Settings -> Secrets -> Actions -> New repository secret` of the REPO website with `name=GOOGLE_SCHOLAR_ID` and `value=SCHOLAR_ID`."
+    },
+    {
+      "line": 44,
+      "text": "    1. `repository`: USER_NAME/REPO_NAME  "
+    },
+    {
+      "line": 65,
+      "text": "1. If you change the source code of the website, the livereload server will automatically refresh."
+    },
+    {
+      "line": 66,
+      "text": "1. When you finish the modification of your homepage, `commit` your changings and `push` to your remote REPO using `git` command."
+    },
+    {
+      "line": 71,
+      "text": "- AcadHomepage is influenced by the github repo [mmistakes/minimal-mistakes](https://github.com/mmistakes/minimal-mistakes), which is distributed under the MIT License."
+    },
+    {
+      "line": 72,
+      "text": "- AcadHomepage is influenced by the github repo [academicpages/academicpages.github.io](https://github.com/academicpages/academicpages.github.io), which is distributed under the MIT License."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "regions": {
+    "count": 8,
+    "passed": 121,
+    "failed": 0,
+    "skipped": 0,
+    "loaded_project_blobs_verified": 57,
+    "source_quotes_exact": true,
+    "formal_oracle_certification": false
+  },
+  "BackendForge": {
+    "repo_attributions": 56,
+    "host_identities": 55,
+    "unproven_source_revisions": 56,
+    "missing_host_identity": 1
+  },
+  "CoderEval": {
+    "python_projects": 43,
+    "java_projects": 10,
+    "input_rows": 460,
+    "proven_original_checkout_revisions": 0,
+    "historical_author_witnesses": 1,
+    "remaining_hold": 53
+  },
+  "image_scan": {
+    "stop": "range request budget reached",
+    "headers": 1175,
+    "downloaded_bytes": 12582912,
+    "source_directories": {
+      "atmosphere": 220
+    }
+  },
+  "LiveCodeBench": {
+    "options": 6,
+    "selected": null,
+    "full_question_map": "UNAVAILABLE",
+    "status": "HOLD"
+  },
+  "repository_suites": [
+    {
+      "name": "full-normal",
+      "command": ".venv-df/bin/python -m unittest discover -s tests",
+      "exit_code": 0,
+      "runs": [
+        {
+          "count": 460,
+          "seconds": 832.834,
+          "skipped": 1
+        }
+      ],
+      "raw_log_sha256": "d36926aab84d1c42382de64b231caf06e834251c2e8b3c2e6339951f0eb7e887",
+      "summary_only_persisted": true
+    },
+    {
+      "name": "full-optimized",
+      "command": ".venv-df/bin/python -O -m unittest discover -s tests",
+      "exit_code": 0,
+      "runs": [
+        {
+          "count": 460,
+          "seconds": 840.408,
+          "skipped": 1
+        }
+      ],
+      "raw_log_sha256": "4ad3c0b9986229599eb9ed56c60afef72d749e73222426c4b66be17f39d99810",
+      "summary_only_persisted": true
+    },
+    {
+      "name": "d1-d2",
+      "command": ".venv-df/bin/python -B -m unittest discover -s d1-d2 -v",
+      "exit_code": 0,
+      "runs": [
+        {
+          "count": 6,
+          "seconds": 1.582,
+          "skipped": 0
+        }
+      ],
+      "raw_log_sha256": "e737fb1e671c9164e437434c2a5d274a64d9613638dcac6f92c3f43df930e55b",
+      "summary_only_persisted": true
+    }
+  ],
+  "mechanisms": {
+    "production_code_config_tests_unchanged": true,
+    "no_added_production_pilot_names": true,
+    "alias_matcher_unchanged": true,
+    "coverage_unchanged": true,
+    "formal_export_disabled_unchanged": true,
+    "A1_unchecked": true
+  },
+  "store": {
+    "project_hashes_unchanged": true,
+    "events_added": 20,
+    "approved_added": 0,
+    "artifact_digests_verified": 10,
+    "before": {
+      "projects": 11,
+      "review": 54
+    },
+    "after": {
+      "projects": 11,
+      "review": 74
+    }
+  },
+  "safety": {
+    "files_scanned": 133,
+    "passed": true,
+    "raw_benchmark_code_or_oracle_persisted": false,
+    "scan_note": "Metadata/identity/source-license records only; local Oracle and heldout inputs not used for lineage comparisons"
+  },
+  "overall": "AUDIT_CHECKS_PASS; BOTH_SOURCE_ROUTES_HOLD; A1_NOT_CLOSED"
+}

@@ -1,0 +1,33 @@
+{
+  "requests_cap": 2,
+  "bytes_cap_per_response": [
+    10001,
+    513
+  ],
+  "logs": [
+    {
+      "stage": "public confirmation form",
+      "bytes": 2461,
+      "sha256": "9dd578ae98980a4ba4f3fd4ad809c738682e21047db79cb0b3804c0f8be76505",
+      "action_host": "drive.usercontent.google.com",
+      "field_names": [
+        "confirm",
+        "export",
+        "id",
+        "uuid"
+      ]
+    },
+    {
+      "stage": "confirmed bounded range probe",
+      "http": 206,
+      "content_type": "application/octet-stream",
+      "content_range": "bytes 0-511/7389037056",
+      "content_length": "512",
+      "bytes_read": 512,
+      "sha256": "228734e291a2cf638827c4d498848bb26f9188cb326db677831cc16363db125a",
+      "tar_header": true
+    }
+  ],
+  "full_image_downloaded_or_executed": false,
+  "recovery_status": "No per-project git refs obtained; do not infer revision"
+}

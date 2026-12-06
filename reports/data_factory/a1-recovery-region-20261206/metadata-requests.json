@@ -1,0 +1,100 @@
+[
+  {
+    "path": "/repos/CoderEval/CoderEval/issues/4/comments",
+    "params": {
+      "per_page": 100
+    },
+    "http": 200
+  },
+  {
+    "path": "/repos/CoderEval/CoderEval/issues/7/comments",
+    "params": {
+      "per_page": 100
+    },
+    "http": 200
+  },
+  {
+    "path": "/repos/CoderEval/CoderEval/issues/9/comments",
+    "params": {
+      "per_page": 100
+    },
+    "http": 200
+  },
+  {
+    "path": "/repos/CoderEval/CoderEval/issues/14/comments",
+    "params": {
+      "per_page": 100
+    },
+    "http": 200
+  },
+  {
+    "path": "/repos/CoderEval/CoderEval/issues/17/comments",
+    "params": {
+      "per_page": 100
+    },
+    "http": 200
+  },
+  {
+    "path": "/repos/CoderEval/CoderEval/issues/18/comments",
+    "params": {
+      "per_page": 100
+    },
+    "http": 200
+  },
+  {
+    "path": "/repos/CoderEval/CoderEval/issues/19/comments",
+    "params": {
+      "per_page": 100
+    },
+    "http": 200
+  },
+  {
+    "path": "/repos/CoderEval/CoderEval/git/blobs/7e41a4b7e7fccc152ae0ebd86a318f241d0274f7",
+    "params": null,
+    "http": 200
+  },
+  {
+    "path": "/repos/CoderEval/CoderEval/git/blobs/86b87fc689218fc7e8dcae8c1fa9fd5a336e8691",
+    "params": null,
+    "http": 200
+  },
+  {
+    "path": "/repos/CoderEval/CoderEval/git/blobs/27ca48fb7556e1bcb6714ebdbf60bef2a0442ccb",
+    "params": null,
+    "http": 200
+  },
+  {
+    "path": "/search/repositories",
+    "params": {
+      "q": "BackendForge in:name",
+      "per_page": 100
+    },
+    "http": 200
+  },
+  {
+    "path": "/search/repositories",
+    "params": {
+      "q": "BackendForge in:readme",
+      "per_page": 100
+    },
+    "http": 200
+  },
+  {
+    "path": "/search/repositories",
+    "params": {
+      "q": "BackendForge user:wumengz",
+      "per_page": 100
+    },
+    "http": 200
+  },
+  {
+    "path": "/repos/BackendForge/BackendForge",
+    "params": null,
+    "http": 404
+  },
+  {
+    "path": "/repos/wumengz/wumengz.github.io",
+    "params": null,
+    "http": 200
+  }
+]

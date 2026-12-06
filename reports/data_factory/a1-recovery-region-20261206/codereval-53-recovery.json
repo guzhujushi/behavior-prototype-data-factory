@@ -1,0 +1,2847 @@
+[
+  {
+    "language": "Python",
+    "project": "neo4j/neo4j-python-driver",
+    "record_count": 19,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "neo4j/_async/io/_bolt.py",
+        "neo4j/_async/io/_bolt3.py",
+        "neo4j/_codec/hydration/v1/spatial.py",
+        "neo4j/_codec/hydration/v1/temporal.py",
+        "neo4j/_codec/packstream/v1/__init__.py",
+        "neo4j/_data.py",
+        "neo4j/_meta.py",
+        "neo4j/_spatial/__init__.py",
+        "neo4j/_sync/io/_bolt.py",
+        "neo4j/api.py",
+        "neo4j/time/__init__.py",
+        "neo4j/time/_arithmetic.py",
+        "neo4j/work/query.py"
+      ],
+      "project": [
+        "neo4j/neo4j-python-driver"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "pre-commit/pre-commit",
+    "record_count": 5,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "pre_commit/languages/helpers.py",
+        "pre_commit/languages/r.py",
+        "pre_commit/parse_shebang.py",
+        "pre_commit/util.py",
+        "pre_commit/xargs.py"
+      ],
+      "project": [
+        "pre-commit/pre-commit"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "pexip/os-python-cachetools",
+    "record_count": 14,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "cachetools/cache.py",
+        "cachetools/decorators.py",
+        "cachetools/fifo.py",
+        "cachetools/func.py",
+        "cachetools/lfu.py",
+        "cachetools/lru.py",
+        "cachetools/mru.py",
+        "cachetools/rr.py"
+      ],
+      "project": [
+        "pexip/os-python-cachetools"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "champax/pysolbase",
+    "record_count": 5,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "pysolbase/FileUtility.py",
+        "pysolbase/SolBase.py"
+      ],
+      "project": [
+        "champax/pysolbase"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "pexip/os-zope",
+    "record_count": 15,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "src/zope/interface/_compat.py",
+        "src/zope/interface/advice.py",
+        "src/zope/interface/declarations.py",
+        "src/zope/interface/interface.py",
+        "src/zope/interface/ro.py",
+        "src/zope/interface/tests/test_declarations.py",
+        "src/zope/interface/verify.py"
+      ],
+      "project": [
+        "pexip/os-zope"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "ynikitenko/lena",
+    "record_count": 15,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "lena/context/functions.py",
+        "lena/core/check_sequence_type.py",
+        "lena/core/split.py",
+        "lena/structures/graph.py",
+        "lena/structures/hist_functions.py",
+        "lena/structures/histogram.py"
+      ],
+      "project": [
+        "ynikitenko/lena"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "rak-n-rok/Krake",
+    "record_count": 10,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "krake/krake/controller/kubernetes/hooks.py",
+        "krake/krake/data/core.py",
+        "krake/tests/conftest.py"
+      ],
+      "project": [
+        "rak-n-rok/Krake"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "cpburnz/python-sql-parameters",
+    "record_count": 4,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "sqlparams/__init__.py"
+      ],
+      "project": [
+        "cpburnz/python-sql-parameters"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "zimeon/ocfl-py",
+    "record_count": 15,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "ocfl/dispositor.py",
+        "ocfl/inventory_validator.py",
+        "ocfl/object_utils.py",
+        "ocfl/store.py",
+        "ocfl/validation_logger.py",
+        "ocfl/validator.py"
+      ],
+      "project": [
+        "zimeon/ocfl-py"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "scieloorg/packtools",
+    "record_count": 13,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "packtools/file_utils.py",
+        "packtools/sps/models/front_articlemeta_issue.py",
+        "packtools/sps/models/packages.py",
+        "packtools/sps/utils/xml_utils.py"
+      ],
+      "project": [
+        "scieloorg/packtools"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "bastikr/boolean",
+    "record_count": 2,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "boolean/boolean.py"
+      ],
+      "project": [
+        "bastikr/boolean"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "pexip/os-python-dateutil",
+    "record_count": 7,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "dateutil/parser/_parser.py",
+        "dateutil/parser/isoparser.py",
+        "dateutil/relativedelta.py",
+        "dateutil/tz/_common.py",
+        "dateutil/utils.py"
+      ],
+      "project": [
+        "pexip/os-python-dateutil"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "eykd/prestoplot",
+    "record_count": 6,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "src/prestoplot/_version.py"
+      ],
+      "project": [
+        "eykd/prestoplot"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "mozilla/relman-auto-nag",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "auto_nag/bzcleaner.py"
+      ],
+      "project": [
+        "mozilla/relman-auto-nag"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "witten/atticmatic",
+    "record_count": 6,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "borgmatic/commands/arguments.py",
+        "borgmatic/commands/completion.py",
+        "borgmatic/commands/generate_config.py",
+        "borgmatic/config/load.py"
+      ],
+      "project": [
+        "witten/atticmatic"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "witten/borgmatic",
+    "record_count": 13,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "borgmatic/borg/check.py",
+        "borgmatic/borg/list.py",
+        "borgmatic/commands/arguments.py",
+        "borgmatic/commands/borgmatic.py",
+        "borgmatic/commands/completion.py",
+        "borgmatic/commands/generate_config.py",
+        "borgmatic/config/generate.py",
+        "borgmatic/config/load.py",
+        "borgmatic/config/override.py"
+      ],
+      "project": [
+        "witten/borgmatic"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "infobloxopen/infoblox-client",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "infoblox_client/utils.py"
+      ],
+      "project": [
+        "infobloxopen/infoblox-client"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "SoftwareHeritage/swh-lister",
+    "record_count": 3,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "swh/lister/arch/lister.py",
+        "swh/lister/arch/tests/__init__.py"
+      ],
+      "project": [
+        "SoftwareHeritage/swh-lister"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "ossobv/planb",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "contrib/planb-swiftsync.py"
+      ],
+      "project": [
+        "ossobv/planb"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "SEED-platform/py-seed",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "pyseed/apibase.py"
+      ],
+      "project": [
+        "SEED-platform/py-seed"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "openstack/cinder",
+    "record_count": 2,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "cinder/api/api_utils.py",
+        "cinder/image/glance.py"
+      ],
+      "project": [
+        "openstack/cinder"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "burgerbecky/makeprojects",
+    "record_count": 4,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "makeprojects/core.py",
+        "makeprojects/util.py"
+      ],
+      "project": [
+        "burgerbecky/makeprojects"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "santoshphilip/eppy",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "eppy/geometry/surface.py"
+      ],
+      "project": [
+        "santoshphilip/eppy"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "skorokithakis/shortuuid",
+    "record_count": 2,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "shortuuid/main.py"
+      ],
+      "project": [
+        "skorokithakis/shortuuid"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "openstack/neutron-lib",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "neutron_lib/agent/common/utils.py"
+      ],
+      "project": [
+        "openstack/neutron-lib"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "sipwise/repoapi",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "release_dashboard/templatetags/rd_extras.py"
+      ],
+      "project": [
+        "sipwise/repoapi"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "turicas/rows",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "rows/utils/__init__.py"
+      ],
+      "project": [
+        "turicas/rows"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "cloudmesh/cloudmesh-common",
+    "record_count": 5,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "cloudmesh/common/Shell.py",
+        "cloudmesh/common/shlex.py",
+        "cloudmesh/common/systeminfo.py",
+        "cloudmesh/common/util.py"
+      ],
+      "project": [
+        "cloudmesh/cloudmesh-common"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "ikus060/rdiffweb",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "rdiffweb/core/librdiff.py"
+      ],
+      "project": [
+        "ikus060/rdiffweb"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "commandline/flashbake",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "src/flashbake/plugins/ignored.py"
+      ],
+      "project": [
+        "commandline/flashbake"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "bazaar-projects/docopt-ng",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "docopt/__init__.py"
+      ],
+      "project": [
+        "bazaar-projects/docopt-ng"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "rougier/matplotlib",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "lib/matplotlib/testing/__init__.py"
+      ],
+      "project": [
+        "rougier/matplotlib"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "kirankotari/shconfparser",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "shconfparser/search.py"
+      ],
+      "project": [
+        "kirankotari/shconfparser"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "gopad/gopad-python",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "gopad/rest.py"
+      ],
+      "project": [
+        "gopad/gopad-python"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "historical_author_witness": {
+      "commit": "3c0460de7efc383436d5c77223d05be62367311a",
+      "evidence": "codereval-gopad-author-revision.json",
+      "meaning": "author-linked historical version, not certified whole original benchmark checkout"
+    },
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "mwatts15/rdflib",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "rdflib/util.py"
+      ],
+      "project": [
+        "mwatts15/rdflib"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "ansible-security/ansible_collections.ibm.qradar",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "tests/unit/mock/yaml_helper.py"
+      ],
+      "project": [
+        "ansible-security/ansible_collections.ibm.qradar"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "scrolltech/apphelpers",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "apphelpers/loggers.py"
+      ],
+      "project": [
+        "scrolltech/apphelpers"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "sunpy/radiospectra",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "radiospectra/spectrogram.py"
+      ],
+      "project": [
+        "sunpy/radiospectra"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "ufo-kit/concert",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "concert/tests/unit/devices/test_monochromator.py"
+      ],
+      "project": [
+        "ufo-kit/concert"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "awsteiner/o2sclpy",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "o2sclpy/utils.py"
+      ],
+      "project": [
+        "awsteiner/o2sclpy"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "MozillaSecurity/lithium",
+    "record_count": 1,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "src/lithium/testcases.py"
+      ],
+      "project": [
+        "MozillaSecurity/lithium"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "jaywink/federation",
+    "record_count": 16,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "federation/entities/diaspora/mappers.py",
+        "federation/entities/diaspora/utils.py",
+        "federation/hostmeta/generators.py",
+        "federation/protocols/diaspora/protocol.py",
+        "federation/protocols/diaspora/signatures.py",
+        "federation/protocols/matrix/protocol.py",
+        "federation/utils/diaspora.py",
+        "federation/utils/network.py",
+        "federation/utils/text.py"
+      ],
+      "project": [
+        "jaywink/federation"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Python",
+    "project": "redhat-openstack/infrared",
+    "record_count": 28,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "code",
+      "dependency",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_path",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project",
+      "test_lineno",
+      "test_name"
+    ],
+    "identity_fields": {
+      "file_path": [
+        "infrared/core/execute.py",
+        "infrared/core/inspector/helper.py",
+        "infrared/core/inspector/inspector.py",
+        "infrared/core/services/__init__.py",
+        "infrared/core/services/ansible_config.py",
+        "infrared/core/settings.py",
+        "infrared/core/utils/dict_utils.py",
+        "infrared/core/utils/validators.py",
+        "infrared/main.py",
+        "tests/test_complex_types.py",
+        "tests/test_plugins.py"
+      ],
+      "project": [
+        "redhat-openstack/infrared"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-python-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Java",
+    "project": "jjwt-master",
+    "record_count": 18,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "class_name",
+      "code",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_name",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project"
+    ],
+    "identity_fields": {
+      "file_name": [
+        "Collections.java",
+        "Objects.java",
+        "Strings.java"
+      ],
+      "project": [
+        "jjwt-master"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-java-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Java",
+    "project": "hasor-master",
+    "record_count": 82,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "class_name",
+      "code",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_name",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project"
+    ],
+    "identity_fields": {
+      "file_name": [
+        "ArrayUtils.java",
+        "Base64OutputStream.java",
+        "BeanMap.java",
+        "BooleanConverter.java",
+        "BooleanUtils.java",
+        "ByteVector.java",
+        "CharUtils.java",
+        "CharacterConverter.java",
+        "ClassReader.java",
+        "CommonCodeUtils.java",
+        "ConverterBean.java",
+        "FileUpload.java",
+        "FileUtils.java",
+        "FilenameUtils.java",
+        "Frame.java",
+        "Label.java",
+        "MethodWriter.java",
+        "MimeUtility.java",
+        "MultipartStream.java",
+        "NumberUtils.java",
+        "ObjectUtils.java",
+        "ParameterParser.java",
+        "ParsedSql.java",
+        "ReaderInputStream.java",
+        "ReflectionToStringBuilder.java",
+        "ServletRequestContext.java",
+        "StringUdfSource.java",
+        "StringUtils.java",
+        "SymbolTable.java",
+        "ThresholdingOutputStream.java",
+        "ToStringStyle.java",
+        "Type.java",
+        "TypeUtil.java",
+        "WeakFastHashMap.java",
+        "WebUdfSource.java",
+        "WriterOutputStream.java"
+      ],
+      "project": [
+        "hasor-master"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-java-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Java",
+    "project": "fastjson2-main",
+    "record_count": 10,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "class_name",
+      "code",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_name",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project"
+    ],
+    "identity_fields": {
+      "file_name": [
+        "ByteVector.java",
+        "Frame.java",
+        "JSONArray.java",
+        "MethodWriter.java",
+        "PrimeFinder.java"
+      ],
+      "project": [
+        "fastjson2-main"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-java-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Java",
+    "project": "interviews-master",
+    "record_count": 3,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "class_name",
+      "code",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_name",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project"
+    ],
+    "identity_fields": {
+      "file_name": [
+        "InsertDeleteGetRandomO1.java",
+        "LoggerRateLimiter.java"
+      ],
+      "project": [
+        "interviews-master"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-java-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Java",
+    "project": "atmosphere-atmosphere-2.7.x",
+    "record_count": 25,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "class_name",
+      "code",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_name",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project"
+    ],
+    "identity_fields": {
+      "file_name": [
+        "AtmosphereFramework.java",
+        "AtmosphereRequestImpl.java",
+        "AtmosphereResourceImpl.java",
+        "AtmosphereResourceLifecycleInterceptor.java",
+        "ClassFileBuffer.java",
+        "ClassFileIterator.java",
+        "DefaultBroadcaster.java",
+        "FileIterator.java",
+        "InputStreamIterator.java",
+        "IntrospectionUtils.java",
+        "Meteor.java",
+        "QueryStringDecoder.java",
+        "StringEscapeUtils.java",
+        "TypeResolver.java",
+        "UriComponent.java",
+        "UriPattern.java",
+        "UriTemplate.java",
+        "WebSocket.java"
+      ],
+      "project": [
+        "atmosphere-atmosphere-2.7.x"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-java-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Java",
+    "project": "logging-log4j1-main",
+    "record_count": 24,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "class_name",
+      "code",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_name",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project"
+    ],
+    "identity_fields": {
+      "file_name": [
+        "AppenderAttachableImpl.java",
+        "BoundedFIFO.java",
+        "CategoryNodeEditor.java",
+        "CompositeRollingAppender.java",
+        "CyclicBuffer.java",
+        "EnhancedPatternLayout.java",
+        "EnhancedThrowableRenderer.java",
+        "Hierarchy.java",
+        "LF5SwingUtils.java",
+        "LogBrokerMonitor.java",
+        "LogRecord.java",
+        "MRUFileManager.java",
+        "MyTableModel.java",
+        "NDC.java",
+        "NameAbbreviator.java",
+        "OptionConverter.java",
+        "PatternLayout.java",
+        "StringMatchFilter.java",
+        "TelnetAppender.java",
+        "TempFileAppender.java"
+      ],
+      "project": [
+        "logging-log4j1-main"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-java-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Java",
+    "project": "jgrapht-master",
+    "record_count": 35,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "class_name",
+      "code",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_name",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project"
+    ],
+    "identity_fields": {
+      "file_name": [
+        "AVLTree.java",
+        "ArrayUtil.java",
+        "BlossomVTreeEdge.java",
+        "Boxes.java",
+        "BoyerMyrvoldPlanarityInspector.java",
+        "CSRBooleanMatrix.java",
+        "CliqueMinimalSeparatorDecomposition.java",
+        "CompleteBipartiteGraphGenerator.java",
+        "CycleDetector.java",
+        "DOTEventDrivenImporter.java",
+        "Distributor.java",
+        "DoublyLinkedList.java",
+        "FastLookupDirectedSpecifics.java",
+        "FixedSizeIntegerQueue.java",
+        "HamiltonianCycleAlgorithmBase.java",
+        "IsomorphicGraphMapping.java",
+        "LexBreadthFirstIterator.java",
+        "MathUtil.java",
+        "PadbergRaoOddMinimumCutset.java",
+        "PathGrowingWeightedMatching.java",
+        "Points.java",
+        "StoerWagnerMinimumCut.java",
+        "SupplierUtil.java",
+        "ToleranceDoubleComparator.java",
+        "TransitiveClosure.java",
+        "WeakChordalityInspector.java"
+      ],
+      "project": [
+        "jgrapht-master"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-java-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Java",
+    "project": "skywalking-master",
+    "record_count": 17,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "class_name",
+      "code",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_name",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project"
+    ],
+    "identity_fields": {
+      "file_name": [
+        "BucketedValues.java",
+        "DataTable.java",
+        "EBPFProcessServiceHandler.java",
+        "EBPFProfilingAnalyzer.java",
+        "ExporterConfig.java",
+        "FeishuHookCallback.java",
+        "IndexStructures.java",
+        "MergableBufferedData.java",
+        "Metrics.java",
+        "MultipleChannelsConsumer.java",
+        "PointOfTime.java",
+        "ProfileSnapshotDumper.java",
+        "ProfiledBasicInfo.java",
+        "SQLDatabaseExtension.java",
+        "StorageModels.java",
+        "TimeSeriesUtils.java"
+      ],
+      "project": [
+        "skywalking-master"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-java-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Java",
+    "project": "protostuff-master",
+    "record_count": 14,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "class_name",
+      "code",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_name",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project"
+    ],
+    "identity_fields": {
+      "file_name": [
+        "ByteBufferInput.java",
+        "ByteString.java",
+        "CodedInput.java",
+        "LinkedBuffer.java",
+        "ProtobufIOUtil.java",
+        "StringSerializer.java",
+        "TextFormat.java",
+        "UnsignedNumberUtil.java",
+        "WriteSession.java"
+      ],
+      "project": [
+        "protostuff-master"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-java-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  },
+  {
+    "language": "Java",
+    "project": "framework-master",
+    "record_count": 2,
+    "metadata_keys": [
+      "_id",
+      "all_context",
+      "class_name",
+      "code",
+      "docstring",
+      "end_lineno",
+      "file_content",
+      "file_name",
+      "human_label",
+      "level",
+      "lineno",
+      "name",
+      "oracle_context",
+      "package",
+      "project"
+    ],
+    "identity_fields": {
+      "file_name": [
+        "PaginationHelper.java"
+      ],
+      "project": [
+        "framework-master"
+      ]
+    },
+    "revision_fields": [],
+    "source_commit": null,
+    "status": "HOLD: exact revision not proven by dataset metadata; shared author artifact recovery attempted",
+    "snapshot_commit": "edd43a9444f4186ab60487a2b8149ce283313b63",
+    "recovery_evidence": [
+      "codereval-java-input-identity.json",
+      "codereval-issue-7-comments.json",
+      "codereval-releases.json",
+      "codereval-revision-search.json",
+      "coder-drive-folder.json",
+      "codereval-docker-intro.json",
+      "codereval-image-range-probe.json",
+      "codereval-image-confirmed-range-probe.json",
+      "codereval-image-metadata-scan.json"
+    ],
+    "exact_original_checkout_revision_recovered": false,
+    "reason": "Per-project original metadata has no revision field; author did not retain repo hashes; official Docker artifact metadata did not yield per-project git refs in bounded retrieval; current HEAD not requested for source revision recovery",
+    "image_scan_coverage": "Shared partial scan stopped at 96 ranges / 1175 headers / 12 MiB, only atmosphere directory encountered; not evidence of per-project git-ref inspection for all 53"
+  }
+]

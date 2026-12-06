@@ -1,0 +1,43 @@
+{
+  "url": "https://huggingface.co/datasets/livecodebench/code_generation_lite/raw/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/README.md",
+  "final_url": "https://huggingface.co/datasets/livecodebench/code_generation_lite/raw/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/README.md",
+  "http": 200,
+  "sha256": "fbf0df23c9fb430778f037691bd191ece41d49373c0695151d87549b6f45d809",
+  "bytes": 3390,
+  "quotes": [
+    {
+      "line": 23,
+      "text": "- `release_v1`: The initial release of the dataset with problems released between May 2023 and Mar 2024 containing 400 problems."
+    },
+    {
+      "line": 24,
+      "text": "- `release_v2`: The updated release of the dataset with problems released between May 2023 and May 2024 containing 511 problems."
+    },
+    {
+      "line": 25,
+      "text": "- `release_v3`: The updated release of the dataset with problems released between May 2023 and Jul 2024 containing 612 problems."
+    },
+    {
+      "line": 26,
+      "text": "- `release_v4`: The updated release of the dataset with problems released between May 2023 and Sep 2024 containing 713 problems."
+    },
+    {
+      "line": 27,
+      "text": "- `release_v5`: The updated release of the dataset with problems released between May 2023 and Jan 2025 containing 880 problems."
+    },
+    {
+      "line": 46,
+      "text": "You can use the dataset by loading it from the Hugging Face datasets library. Additionally, the version tag \"release_v1\" is used to specify the (temporal) version of the dataset. \"v1\" corresponds to the initial release of the dataset and \"release_v2\" is the second version."
+    },
+    {
+      "line": 50,
+      "text": "lcb_codegen = load_dataset(\"livecodebench/code_generation_lite\", version_tag=\"release_v2\")"
+    }
+  ],
+  "links": [
+    "https://arxiv.org/abs/2403.07974",
+    "https://github.com/LiveCodeBench/LiveCodeBench",
+    "https://livecodebench.github.io/",
+    "https://livecodebench.github.io/leaderboard.html"
+  ]
+}

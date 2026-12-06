@@ -1,0 +1,10 @@
+{
+  "paths_considered": [
+    "CITATION.cff",
+    "NOTICE",
+    "benchmark/oracle_summary.json",
+    "benchmark/tasks.json",
+    "docs/EVALUATION.md"
+  ],
+  "oracle_or_task_implementation_read": false
+}

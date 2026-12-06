@@ -1,0 +1,22 @@
+{
+  "repository": "PKU-ASE-RISE/BackendForge",
+  "snapshot_commit": "9be64fd11fa24cda16d6b0c5720ae889b95d55b0",
+  "path": "benchmark/tasks.json",
+  "git_blob": "7ca91f5fffc01dbea46ce25c2081676ebe12b743",
+  "sha256": "34edaa8a4c05bed21e080d28a62d9ecaef83a37348daaba01e2278b84334b393",
+  "root_type": "list",
+  "root_keys": null,
+  "sample_row_keys": [
+    "id",
+    "name",
+    "domain",
+    "source_application",
+    "contract",
+    "mock_services",
+    "api_operations",
+    "openapi_schemas",
+    "base_pytest_items",
+    "coevolved_pytest_items",
+    "final_pytest_items"
+  ]
+}

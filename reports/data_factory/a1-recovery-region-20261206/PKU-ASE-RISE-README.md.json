@@ -1,0 +1,53 @@
+{
+  "repository": "PKU-ASE-RISE/BackendForge",
+  "commit": "9be64fd11fa24cda16d6b0c5720ae889b95d55b0",
+  "path": "README.md",
+  "git_blob": "df5ddec9d9595446ef58047cb2e49be519c3ecda",
+  "sha256": "8d8cf2e5b66f2f343a6ac05c6cd8f4a8fe8c614b9d2aa55c3b4b2a5af1362bef",
+  "quotes": [
+    {
+      "line": 1,
+      "text": "# BackendForge"
+    },
+    {
+      "line": 10,
+      "text": "git clone https://github.com/PKU-ASE-RISE/BackendForge.git"
+    },
+    {
+      "line": 11,
+      "text": "cd BackendForge"
+    },
+    {
+      "line": 13,
+      "text": "source .venv/bin/activate"
+    },
+    {
+      "line": 23,
+      "text": "backendforge run actualbudget --model openai/YOUR_MODEL"
+    },
+    {
+      "line": 31,
+      "text": "backendforge run --model openai/YOUR_MODEL --concurrency 10 --output agent-results/run1"
+    },
+    {
+      "line": 36,
+      "text": "Defaults: 500 model calls, 120 seconds per shell command, temperature 0, and the final oracle. Set provider-specific options with `--model-kwargs '{\"reasoning_effort\":\"max\"}'`. See `backendforge run --help` for all options."
+    },
+    {
+      "line": 52,
+      "text": "backendforge list"
+    },
+    {
+      "line": 53,
+      "text": "backendforge prepare actualbudget workspaces/actualbudget"
+    },
+    {
+      "line": 55,
+      "text": "backendforge evaluate actualbudget workspaces/actualbudget"
+    },
+    {
+      "line": 60,
+      "text": "Apache-2.0. Tasks are rewritten from public applications; upstream names are retained for attribution. See [NOTICE](NOTICE)."
+    }
+  ]
+}

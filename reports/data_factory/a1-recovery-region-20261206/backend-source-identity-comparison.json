@@ -1,0 +1,9 @@
+{
+  "candidate_identity_count": 9,
+  "benchmark_catalog_count": 56,
+  "verified_current_identities": 55,
+  "stable_identity_or_declared_fork_hits": [],
+  "unknown_identity_count": 1,
+  "clearance": "HOLD; identity non-match does not exclude copied/renamed code or unknown source versions",
+  "current_upstream_HEAD_used_as_revision": false
+}
