@@ -27,12 +27,12 @@
 
 ## A 路线：素材发现与 Primitive 候选生产
 
-- [ ] **A0 生产入口审计**——核查 `discover_projects.py`、`primitive_ingest.py` 及相关 CLI、
+- [x] **A0 生产入口审计**（2026-12-06，6681083）——核查 `discover_projects.py`、`primitive_ingest.py` 及相关 CLI、
   配置和 Store 的真实能力；明确区分已实现且实际验收 / 仅通过 fixture 验收 /
   真实网络环境下尚待验收 / 尚未实现的批量生产能力；特别检查发现脚本的 GitHub API
   适配入口与普通 CLI 是否已完整接线，以及 live 模式生成的 proposal 是否实际经过
   正式候选保存流程；不得把接口存在等同于生产入口已经验收。
-  状态：首个待执行工单（与 C0、C2 并列）。
+
 - [ ] **A1 Script 1 小规模生产验收**——已授权的免费网络/API 环境下真实项目发现试产，
   首批 10–20 个项目；检查仓库身份与固定 commit、License、README/用途/候选任务、
   测试文件及可复现性证据、来源污染和 lineage、去重/保存/审核机制；
