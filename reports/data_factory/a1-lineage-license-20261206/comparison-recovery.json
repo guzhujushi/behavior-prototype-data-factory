@@ -1,0 +1,8 @@
+{
+  "initial_HumanEval_parsed_rows": 11,
+  "initial_HumanEvalPlus_parsed_rows": 23,
+  "reason": "Canonical_solution often contains only an indented body; parsing dedented bodies can succeed without yielding a function node",
+  "fix": "Combine original prompt signature and canonical body before AST parsing, fall back to self-contained canonical function; no test/oracle access",
+  "final_coverage_file": "extended-public-function-comparison.json",
+  "partial_zero_hits_were_not_used_as_clearance": true
+}

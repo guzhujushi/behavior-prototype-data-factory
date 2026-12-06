@@ -1,0 +1,10 @@
+{
+  "phase": "candidate archive fingerprint acquisition",
+  "initial_limit_bytes": 30000000,
+  "initial_blocked_repository": "Farama-Foundation/Gymnasium",
+  "reason": "archive exceeds size cap due to large non-code assets",
+  "tree_total_blob_bytes": 103520351,
+  "tree_python_blob_bytes": 2265859,
+  "retry_limit_bytes": 134217728,
+  "note": "No comparison marked clean after partial run; inputs/results recomputed after bounded retry"
+}

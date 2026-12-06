@@ -63,6 +63,7 @@
   NOASSERTION、llama-models 定制/未知许可），结论写进分路产物与审核事件，
   原机器 UNKNOWN 不改；③ 目标区域证据（按分路产物选目标模块/函数，补完整
   必要依赖与独立区域证据）仍待后续，不在本轮丢弃。
+  本轮审查报告：`reports/data_factory/A1_LINEAGE_LICENSE_REVIEW_20261206.md`（两路 HOLD；区域证据仍待后续）。
 - [ ] **A2 Script 3 候选生产验收**——优先从纯函数、确定性操作、现有支持范围内的标准库
   及已批准项目提取 Primitive 候选，首批 10–20 个；检查契约、输入输出、效果、
   独立测试证据、Provider 依赖、来源和污染隔离；明确区分 Candidate / Verified /

@@ -1,0 +1,34 @@
+{
+  "repository": "google-research/google-research",
+  "inventory_snapshot_commit": "2925645f4e882dcadff978000a422cc1a22127fe",
+  "root_tree_sha": "2925645f4e882dcadff978000a422cc1a22127fe",
+  "complete_tree_entry_count": 27166,
+  "complete_tree_truncated": false,
+  "selection": "paths starting with mbpp/ only",
+  "selected_entries": [
+    {
+      "mode": "100644",
+      "path": "mbpp/README.md",
+      "sha": "719199c2d95ba6683d6ce5c716f3db35eaeb2a55",
+      "size": 1422,
+      "type": "blob",
+      "url": "https://api.github.com/repos/google-research/google-research/git/blobs/719199c2d95ba6683d6ce5c716f3db35eaeb2a55"
+    },
+    {
+      "mode": "100644",
+      "path": "mbpp/mbpp.jsonl",
+      "sha": "96e2dc2f7dd95b7b87b38dc46e42cbed444251bb",
+      "size": 563743,
+      "type": "blob",
+      "url": "https://api.github.com/repos/google-research/google-research/git/blobs/96e2dc2f7dd95b7b87b38dc46e42cbed444251bb"
+    },
+    {
+      "mode": "100644",
+      "path": "mbpp/sanitized-mbpp.json",
+      "sha": "a999d25df7e489e4c183cadfa5c0ecf557a702b6",
+      "size": 255053,
+      "type": "blob",
+      "url": "https://api.github.com/repos/google-research/google-research/git/blobs/a999d25df7e489e4c183cadfa5c0ecf557a702b6"
+    }
+  ]
+}
