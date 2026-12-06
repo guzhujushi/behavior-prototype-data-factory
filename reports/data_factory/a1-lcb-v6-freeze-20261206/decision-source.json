@@ -1,0 +1,9 @@
+{
+  "repository_commit": "e7360b1",
+  "path": "TODO.md",
+  "symbol": "A1 / LiveCodeBench 冻结",
+  "git_blob": "1e5c0c49a5b1b4f57a7c6ee348c54ae280605646",
+  "source_sha256": "c48a50f014a27829187acba886b041ef99df0b201e2f902204f3e75da9fc5aed",
+  "original_decision_excerpt": "  LiveCodeBench 冻结（2026-12-06，用户选定，Muse 推荐 v6）：release_v6（1055 题，\n  2023-05～2025-04，累计 test.jsonl～test6.jsonl；runner 固定\n  28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24，托管 revision 固定\n  0fe84c3912ea0c4d4a78037083943e8f0c4dd505）。下一步：固定托管文件哈希与最终\n  题目白名单；题目时间窗按模型训练截止日筛，截止日依据待定（训练在寒假）。\n  冻结选择不改变两路 HOLD（BackendForge/CoderEval 原始 revision 仍无法证实），\n  A1 仍不勾选。",
+  "source_meaning": "Exact baseline queue decision; current TODO status is supplemented by this round, not a different release choice"
+}

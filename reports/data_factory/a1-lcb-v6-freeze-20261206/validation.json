@@ -1,0 +1,39 @@
+{
+  "scope": "Frozen LiveCodeBench v6 byte hashes and source-identity release membership; model-cutoff final whitelist remains blocked",
+  "release": "release_v6",
+  "runner_commit": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
+  "hosting_revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+  "verified_files": 6,
+  "verified_native_bytes": 4485994821,
+  "native_rows": 1055,
+  "unique_platform_question_ids": 1055,
+  "platform_counts": {
+    "atcoder": 602,
+    "codeforces": 9,
+    "leetcode": 444
+  },
+  "row_offsets_and_byte_sums_pass": true,
+  "LFS_pointer_git_blob_and_stream_sha256_pass": true,
+  "membership_and_whitelist_equal": true,
+  "final_time_filtered_evaluation_whitelist": "BLOCKED; null selection; no implicit full-release approval",
+  "source_routes": "HOLD",
+  "source_payloads_unchanged": true,
+  "review_events_added": 20,
+  "new_approved": 0,
+  "artifact_digests_verified": 10,
+  "A1_unchecked": true,
+  "UNKNOWN_unchanged": true,
+  "Llama3_hard_block_preserved": true,
+  "production_code_config_tests_exclusion_unchanged": true,
+  "tests_changed": false,
+  "full_dual_mode_D1_D2_rerun": false,
+  "prior_suite_results_reference": "../a1-recovery-region-20261206/repository-suite-results.json",
+  "sensitive_payload_scan": {
+    "passed": true,
+    "json_files": 21
+  },
+  "raw_prompts_tests_solutions_persisted": false,
+  "benchmark_or_teacher_executed": false,
+  "formal_exports_delta": 0,
+  "overall": "FREEZE_METADATA_VALIDATED; BOTH_SOURCE_ROUTES_HOLD; FINAL_TIME_WINDOW_PENDING"
+}

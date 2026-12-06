@@ -80,8 +80,9 @@
   LiveCodeBench 冻结（2026-12-06，用户选定，Muse 推荐 v6）：release_v6（1055 题，
   2023-05～2025-04，累计 test.jsonl～test6.jsonl；runner 固定
   28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24，托管 revision 固定
-  0fe84c3912ea0c4d4a78037083943e8f0c4dd505）。下一步：固定托管文件哈希与最终
-  题目白名单；题目时间窗按模型训练截止日筛，截止日依据待定（训练在寒假）。
+  0fe84c3912ea0c4d4a78037083943e8f0c4dd505）。六文件哈希与 1055 题版本成员白名单见
+  `reports/data_factory/A1_LIVECODEBENCH_V6_FREEZE_20261206.md`。最终时间窗白名单
+  仍待模型训练截止日依据（训练在寒假）；不把版本成员清单当作已完成时间筛选。
   冻结选择不改变两路 HOLD（BackendForge/CoderEval 原始 revision 仍无法证实），
   A1 仍不勾选。
 - [ ] **A2 Script 3 候选生产验收**——优先从纯函数、确定性操作、现有支持范围内的标准库

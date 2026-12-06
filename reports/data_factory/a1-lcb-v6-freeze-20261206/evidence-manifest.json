@@ -1,0 +1,57 @@
+[
+  {
+    "path": "acquisition-policy.json",
+    "bytes": 1188,
+    "sha256": "3ad24946ac5f40914eb14036cf9a827e035306141c2e81d7fffc9852a76cbb4b"
+  },
+  {
+    "path": "acquisition-requests.json",
+    "bytes": 1303,
+    "sha256": "86efecb15777a5298fdc6fed6a845df8ae72113901a1798074ff2273adbeaada"
+  },
+  {
+    "path": "decision-source.json",
+    "bytes": 980,
+    "sha256": "aaa54b689354a159e97291e0bdd4597408ceb568f087873830856baecddcca06"
+  },
+  {
+    "path": "evaluation-whitelist-pending.json",
+    "bytes": 746,
+    "sha256": "b908b1b7e8a83705a4b11ca9750f16986fd942d0fdc969f2026e31f5f19ca981"
+  },
+  {
+    "path": "file-manifest.json",
+    "bytes": 5255,
+    "sha256": "4ac5231103c6ce32dcf219730810fd7958dd6f21dabd99f906d9a26a2ee8c332"
+  },
+  {
+    "path": "freeze-summary.json",
+    "bytes": 746,
+    "sha256": "f224ba6e10b9807f4e19607abf70ac5fe8c24d114f6423fa0d45398354cc3e7d"
+  },
+  {
+    "path": "hosting-tree.json",
+    "bytes": 2730,
+    "sha256": "c2cca13e5e7ef2f0cc3b696e18542d7a05e1d9c20350b24b0f28ae823637ab06"
+  },
+  {
+    "path": "release-v6-membership.json",
+    "bytes": 410376,
+    "sha256": "8900ef69a31177e767879156ed6676f1d63ebedecb1c33e49c5a49a7f2c3f2d6"
+  },
+  {
+    "path": "release-v6-whitelist.json",
+    "bytes": 310663,
+    "sha256": "ded21b9b7587b61b6679abaa25d8ada08bbf1074fcf4214564d21198bbb20d6d"
+  },
+  {
+    "path": "review-store-audit.json",
+    "bytes": 10425,
+    "sha256": "8d3927c9aff95ff89874a128a14c2eb8c2612f85924aa69e6774e51bc947fa43"
+  },
+  {
+    "path": "validation.json",
+    "bytes": 1511,
+    "sha256": "6d4dd1a13a3ecac0d8db081923ad00fa008c1ce3697d442377726182dc1b82a0"
+  }
+]

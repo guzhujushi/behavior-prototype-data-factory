@@ -1,0 +1,17 @@
+{
+  "release": "release_v6",
+  "hosting_revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+  "status": "BLOCKED_PENDING_MODEL_TRAINING_CUTOFF_BASIS",
+  "model_identity": null,
+  "model_training_cutoff": null,
+  "cutoff_evidence": null,
+  "time_zone_or_precision_policy": null,
+  "question_ids": null,
+  "selected_count": null,
+  "usable_for_evaluation": false,
+  "formal_training_export": false,
+  "source_pool": "release-v6-whitelist.json",
+  "selection_rule": "Select strictly after substantiated effective model training cutoff, only from the frozen release membership; exact timestamp/date precision policy remains unresolved",
+  "winter_training_start_is_not_model_knowledge_cutoff": true,
+  "no_implicit_all_questions_approval": true
+}

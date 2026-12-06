@@ -1,0 +1,26 @@
+{
+  "release": "release_v6",
+  "hosting_revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+  "runner_commit": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
+  "files": 6,
+  "total_bytes": 4485994821,
+  "rows": 1055,
+  "unique_platform_question_ids": 1055,
+  "platform_counts": {
+    "atcoder": 602,
+    "codeforces": 9,
+    "leetcode": 444
+  },
+  "contest_dates": {
+    "min": "2023-05-07T00:00:00",
+    "max": "2025-04-06T00:00:00"
+  },
+  "selected_model_cutoff": null,
+  "final_time_filtered_whitelist": null,
+  "final_time_filtered_whitelist_status": "BLOCKED_PENDING_MODEL_TRAINING_CUTOFF_BASIS",
+  "both_source_routes": "HOLD",
+  "A1_complete": false,
+  "benchmark_executed": false,
+  "formal_export": false,
+  "elapsed_seconds": 333.116
+}

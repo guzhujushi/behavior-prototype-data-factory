@@ -1,0 +1,27 @@
+{
+  "release": "release_v6",
+  "hosting_revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+  "runner_commit": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
+  "selected_by": "TODO.md LiveCodeBench freezing decision committed e7360b1",
+  "purpose": "Fixed-byte hashes + release membership/source-identity metadata, no benchmark execution or training",
+  "parameters": {
+    "output": "reports/data_factory/a1-lcb-v6-freeze-20261206",
+    "tree": "/tmp/vscode-agent-codex-sandbox-9I6xvp/a1-lcb-freeze/hosting-tree.json",
+    "prefix_bytes": 262144,
+    "chunk_bytes": 1048576,
+    "timeout": 60,
+    "retry_limit": 3,
+    "byte_budget": 6442450944
+  },
+  "whitelisted_metadata_fields": [
+    "platform",
+    "question_id",
+    "contest_id",
+    "contest_date",
+    "difficulty"
+  ],
+  "projection_algorithm": "Stream full files to SHA256 and newline-framed row SHA256; retain at most prefix_bytes of each row; JSONDecoder reads top-level fields until metadata complete, stops before test fields; never access test/solution values; discard buffers",
+  "cutoff": null,
+  "post_cutoff_final_whitelist_status": "BLOCKED_PENDING_MODEL_TRAINING_CUTOFF_BASIS",
+  "raw_payload_persisted": false
+}
