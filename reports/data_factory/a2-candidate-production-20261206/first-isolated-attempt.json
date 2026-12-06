@@ -1,0 +1,3370 @@
+{
+  "before": {
+    "primitives": 12,
+    "primitive_promotions": 0,
+    "projects": 11,
+    "review": 94
+  },
+  "after": {
+    "primitives": 12,
+    "primitive_promotions": 0,
+    "projects": 11,
+    "review": 94
+  },
+  "candidate_count": 12,
+  "verified": 0,
+  "reusable": 0,
+  "formal_admission": 0,
+  "formal_installation": 0,
+  "project_execution": "not rerun; see A1 historical evidence",
+  "module_execution": "not performed; extracted dependency closures only",
+  "function_execution": "independent fixed expected cases in isolated process",
+  "region_execution": "exact analyze_slices ranges; no source implementation edits",
+  "passed": 71,
+  "failed": 1,
+  "rows": [
+    {
+      "symbol": "strip_syntax",
+      "source": "09-_parse_utils.py",
+      "source_refs": [
+        {
+          "repo": "PyCQA/isort",
+          "commit": "e45081c143d000978be92d086e47d770a876b994",
+          "path": "isort/_parse_utils.py",
+          "sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd",
+          "line": 27,
+          "end_line": 39
+        }
+      ],
+      "dependencies": [],
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "str"
+          ],
+          "output": "str"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "移除 import 语法分隔符，保留标识符中的 _import/_cimport",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "result": {
+        "proposal": {
+          "candidate_ref": "mined:77f658e8552611f660bd890ac984b65acadb40cc1f7d603224f44b2128865326",
+          "operation": "new",
+          "target_ref": null,
+          "semantic_record": {
+            "id": "mined.isort.strip_syntax",
+            "revision": 0,
+            "description": "移除 import 语法分隔符，保留标识符中的 _import/_cimport",
+            "inputs": [
+              {
+                "builtin": "str"
+              }
+            ],
+            "output": {
+              "builtin": "str"
+            },
+            "tags": [
+              "source-mined",
+              "deterministic-restricted-domain"
+            ],
+            "errors": [
+              "ValueError/TypeError outside restricted domain; complete errors unverified"
+            ],
+            "effects": [],
+            "contracts": {
+              "requires": [
+                "exact builtin argument types",
+                "移除 import 语法分隔符，保留标识符中的 _import/_cimport"
+              ],
+              "ensures": [
+                "移除 import 语法分隔符，保留标识符中的 _import/_cimport"
+              ]
+            },
+            "obligations": [
+              "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+              "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+            ],
+            "expandable": false,
+            "provenance": {
+              "source": "PyCQA/isort@e45081c143d000978be92d086e47d770a876b994:isort/_parse_utils.py",
+              "license": "MIT; see bundled original license; use obligations pending review"
+            }
+          },
+          "provider_proposal": null,
+          "optional_body_ref": "sources/09-_parse_utils.py#strip_syntax",
+          "source_refs": [
+            {
+              "repo": "PyCQA/isort",
+              "commit": "e45081c143d000978be92d086e47d770a876b994",
+              "path": "isort/_parse_utils.py",
+              "sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd",
+              "line": 27,
+              "end_line": 39
+            }
+          ],
+          "assumptions": [
+            "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+          ],
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "unknowns": [
+            "source contamination clearance pending",
+            "provider certification absent",
+            "formal admission and installation absent"
+          ],
+          "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+        },
+        "snapshot": "e210b20c65b66509bdbe7e70f4cad2251a3e5872372f39f841650997bab26a02",
+        "compatibility": "UNKNOWN",
+        "reason": "candidate registry requires M2",
+        "matches": [],
+        "exclusion": {
+          "path": "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/EXCLUSION_v0.1.md",
+          "sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "names": [
+            "backendforge",
+            "baxbench",
+            "click",
+            "codereval",
+            "cosmic-python",
+            "humaneval",
+            "livecodebench",
+            "mbpp",
+            "requests",
+            "voluptuous"
+          ],
+          "commits": [
+            "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+            "17215904806967ee80a71ce0c6f771932382ed0f",
+            "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+            "92c6bafbfe1dbad2ad0f95a104e2c680bc440252"
+          ]
+        },
+        "state": "Candidate",
+        "stored": true,
+        "candidate_id": "dcf34f65a4e57036af5726fb9690fd2b2bd3cd918da88e8a438c4d8a5b6a183e",
+        "exclusion_matches": []
+      },
+      "idempotent": true,
+      "extracted_sha256": "04f138a74a5edc9a384fc23bdf7c42d86eb09c8b27a1757005f7782ea63eef26",
+      "harness_sha256": "47e0cbf6738012ec406866dea3dd398e90d45fae51a3e93713f532185a05141d",
+      "execution": {
+        "returncode": 0,
+        "tests": [
+          {
+            "args": [
+              "from os import path, getenv"
+            ],
+            "kwargs": {},
+            "expected": "os path getenv",
+            "actual": "os path getenv",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "import os"
+            ],
+            "kwargs": {},
+            "expected": "os",
+            "actual": "os",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              ""
+            ],
+            "kwargs": {},
+            "expected": "",
+            "actual": "",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "from x import (_import, _cimport)"
+            ],
+            "kwargs": {},
+            "expected": "x _import _cimport",
+            "actual": "x _import _cimport",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "from x import (a,\\\nb)"
+            ],
+            "kwargs": {},
+            "expected": "x a b",
+            "actual": "x a b",
+            "status": "PASS"
+          }
+        ],
+        "passed": 5,
+        "failed": 0,
+        "stderr": "",
+        "command": [
+          "bwrap",
+          "--unshare-all",
+          "--new-session",
+          "--die-with-parent",
+          "--cap-drop",
+          "ALL",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind",
+          "/lib64",
+          "/lib64",
+          "--symlink",
+          "usr/bin",
+          "/bin",
+          "--proc",
+          "/proc",
+          "--dev",
+          "/dev",
+          "--tmpfs",
+          "/tmp",
+          "--ro-bind",
+          "/tmp/vscode-agent-codex-sandbox-9I6xvp/a2-probes/strip_syntax",
+          "/work",
+          "--chdir",
+          "/work",
+          "--setenv",
+          "PYTHONDONTWRITEBYTECODE",
+          "1",
+          "--",
+          "/usr/bin/python3",
+          "-B",
+          "/work/probe.py"
+        ]
+      }
+    },
+    {
+      "symbol": "normalize_from_import_string",
+      "source": "09-_parse_utils.py",
+      "source_refs": [
+        {
+          "repo": "PyCQA/isort",
+          "commit": "e45081c143d000978be92d086e47d770a876b994",
+          "path": "isort/_parse_utils.py",
+          "sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd",
+          "line": 153,
+          "end_line": 167
+        }
+      ],
+      "dependencies": [],
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "str"
+          ],
+          "output": "str"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "规范化 from import 字符串；具体空白与点号规则按源码，不假定等价于 Python 解析器",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "result": {
+        "proposal": {
+          "candidate_ref": "mined:32d4ef5af9f77c74e133c89f94907d229bcddd4a20f26db25ff36a0bd162f3fa",
+          "operation": "new",
+          "target_ref": null,
+          "semantic_record": {
+            "id": "mined.isort.normalize_from_import_string",
+            "revision": 0,
+            "description": "规范化 from import 字符串；具体空白与点号规则按源码，不假定等价于 Python 解析器",
+            "inputs": [
+              {
+                "builtin": "str"
+              }
+            ],
+            "output": {
+              "builtin": "str"
+            },
+            "tags": [
+              "source-mined",
+              "deterministic-restricted-domain"
+            ],
+            "errors": [
+              "ValueError/TypeError outside restricted domain; complete errors unverified"
+            ],
+            "effects": [],
+            "contracts": {
+              "requires": [
+                "exact builtin argument types",
+                "规范化 from import 字符串；具体空白与点号规则按源码，不假定等价于 Python 解析器"
+              ],
+              "ensures": [
+                "规范化 from import 字符串；具体空白与点号规则按源码，不假定等价于 Python 解析器"
+              ]
+            },
+            "obligations": [
+              "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+              "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+            ],
+            "expandable": false,
+            "provenance": {
+              "source": "PyCQA/isort@e45081c143d000978be92d086e47d770a876b994:isort/_parse_utils.py",
+              "license": "MIT; see bundled original license; use obligations pending review"
+            }
+          },
+          "provider_proposal": null,
+          "optional_body_ref": "sources/09-_parse_utils.py#normalize_from_import_string",
+          "source_refs": [
+            {
+              "repo": "PyCQA/isort",
+              "commit": "e45081c143d000978be92d086e47d770a876b994",
+              "path": "isort/_parse_utils.py",
+              "sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd",
+              "line": 153,
+              "end_line": 167
+            }
+          ],
+          "assumptions": [
+            "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+          ],
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "unknowns": [
+            "source contamination clearance pending",
+            "provider certification absent",
+            "formal admission and installation absent"
+          ],
+          "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+        },
+        "snapshot": "e210b20c65b66509bdbe7e70f4cad2251a3e5872372f39f841650997bab26a02",
+        "compatibility": "UNKNOWN",
+        "reason": "candidate registry requires M2",
+        "matches": [],
+        "exclusion": {
+          "path": "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/EXCLUSION_v0.1.md",
+          "sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "names": [
+            "backendforge",
+            "baxbench",
+            "click",
+            "codereval",
+            "cosmic-python",
+            "humaneval",
+            "livecodebench",
+            "mbpp",
+            "requests",
+            "voluptuous"
+          ],
+          "commits": [
+            "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+            "17215904806967ee80a71ce0c6f771932382ed0f",
+            "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+            "92c6bafbfe1dbad2ad0f95a104e2c680bc440252"
+          ]
+        },
+        "state": "Candidate",
+        "stored": true,
+        "candidate_id": "4d20c80014b9926aa9fac6199f69cb693c04280d07bc1b91bd18795218397f2b",
+        "exclusion_matches": []
+      },
+      "idempotent": true,
+      "extracted_sha256": "30bacfa64b3c83e51a47e7058309dcac70cba8c7ca5331ad4501f899daccc55d",
+      "harness_sha256": "643fbfaabd2f64bcd56cdc5bcb1ffd5e4303a89664f6849caf51e91213cf5080",
+      "execution": {
+        "returncode": 0,
+        "tests": [
+          {
+            "args": [
+              "from os import path"
+            ],
+            "kwargs": {},
+            "expected": "from os import path",
+            "actual": "from os import path",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "from  os import path"
+            ],
+            "kwargs": {},
+            "expected": "from os import path",
+            "actual": "from os import path",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "from . os import path"
+            ],
+            "kwargs": {},
+            "expected": "from .os import path",
+            "actual": "from .os import path",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "from x import(a, b)"
+            ],
+            "kwargs": {},
+            "expected": "from x import (a, b)",
+            "actual": "from x import (a, b)",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "from x cimport y"
+            ],
+            "kwargs": {},
+            "expected": "from x cimport y",
+            "actual": "from x cimport y",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "from x import a,\\\n b"
+            ],
+            "kwargs": {},
+            "expected": "from x import a,   b",
+            "actual": "from x import a,   b",
+            "status": "PASS"
+          }
+        ],
+        "passed": 6,
+        "failed": 0,
+        "stderr": "",
+        "command": [
+          "bwrap",
+          "--unshare-all",
+          "--new-session",
+          "--die-with-parent",
+          "--cap-drop",
+          "ALL",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind",
+          "/lib64",
+          "/lib64",
+          "--symlink",
+          "usr/bin",
+          "/bin",
+          "--proc",
+          "/proc",
+          "--dev",
+          "/dev",
+          "--tmpfs",
+          "/tmp",
+          "--ro-bind",
+          "/tmp/vscode-agent-codex-sandbox-9I6xvp/a2-probes/normalize_from_import_string",
+          "/work",
+          "--chdir",
+          "/work",
+          "--setenv",
+          "PYTHONDONTWRITEBYTECODE",
+          "1",
+          "--",
+          "/usr/bin/python3",
+          "-B",
+          "/work/probe.py"
+        ]
+      }
+    },
+    {
+      "symbol": "bound",
+      "source": "04-acrobot.py",
+      "source_refs": [
+        {
+          "repo": "Farama-Foundation/Gymnasium",
+          "commit": "ee658619cf3731725469ac463dfeba1397ae8a94",
+          "path": "gymnasium/envs/classic_control/acrobot.py",
+          "sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45",
+          "line": 410,
+          "end_line": 426
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "max",
+          "kind": "builtin",
+          "target": null,
+          "definition_range": null,
+          "reference_ranges": [
+            {
+              "file": "gymnasium/envs/classic_control/acrobot.py",
+              "line": 426,
+              "column": 15,
+              "end_line": 426,
+              "end_column": 18
+            }
+          ]
+        },
+        {
+          "name": "min",
+          "kind": "builtin",
+          "target": null,
+          "definition_range": null,
+          "reference_ranges": [
+            {
+              "file": "gymnasium/envs/classic_control/acrobot.py",
+              "line": 426,
+              "column": 11,
+              "end_line": 426,
+              "end_column": 14
+            }
+          ]
+        }
+      ],
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "int",
+            "int",
+            "int"
+          ],
+          "output": "int"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "精确整数域夹取；仅使用显式上下界分支",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "result": {
+        "proposal": {
+          "candidate_ref": "mined:aa13d34a76a6de1d49339411fd591fccc8f12eeb9afa75c409a5532c8034a234",
+          "operation": "new",
+          "target_ref": null,
+          "semantic_record": {
+            "id": "mined.Gymnasium.bound",
+            "revision": 0,
+            "description": "精确整数域夹取；仅使用显式上下界分支",
+            "inputs": [
+              {
+                "builtin": "int"
+              },
+              {
+                "builtin": "int"
+              },
+              {
+                "builtin": "int"
+              }
+            ],
+            "output": {
+              "builtin": "int"
+            },
+            "tags": [
+              "source-mined",
+              "deterministic-restricted-domain"
+            ],
+            "errors": [
+              "ValueError/TypeError outside restricted domain; complete errors unverified"
+            ],
+            "effects": [],
+            "contracts": {
+              "requires": [
+                "exact builtin argument types",
+                "精确整数域夹取；仅使用显式上下界分支"
+              ],
+              "ensures": [
+                "精确整数域夹取；仅使用显式上下界分支"
+              ]
+            },
+            "obligations": [
+              "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+              "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+            ],
+            "expandable": false,
+            "provenance": {
+              "source": "Farama-Foundation/Gymnasium@ee658619cf3731725469ac463dfeba1397ae8a94:gymnasium/envs/classic_control/acrobot.py",
+              "license": "MIT; see bundled original license; use obligations pending review"
+            }
+          },
+          "provider_proposal": null,
+          "optional_body_ref": "sources/04-acrobot.py#bound",
+          "source_refs": [
+            {
+              "repo": "Farama-Foundation/Gymnasium",
+              "commit": "ee658619cf3731725469ac463dfeba1397ae8a94",
+              "path": "gymnasium/envs/classic_control/acrobot.py",
+              "sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45",
+              "line": 410,
+              "end_line": 426
+            }
+          ],
+          "assumptions": [
+            "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+          ],
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "unknowns": [
+            "source contamination clearance pending",
+            "provider certification absent",
+            "formal admission and installation absent"
+          ],
+          "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+        },
+        "snapshot": "e210b20c65b66509bdbe7e70f4cad2251a3e5872372f39f841650997bab26a02",
+        "compatibility": "UNKNOWN",
+        "reason": "candidate registry requires M2",
+        "matches": [],
+        "exclusion": {
+          "path": "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/EXCLUSION_v0.1.md",
+          "sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "names": [
+            "backendforge",
+            "baxbench",
+            "click",
+            "codereval",
+            "cosmic-python",
+            "humaneval",
+            "livecodebench",
+            "mbpp",
+            "requests",
+            "voluptuous"
+          ],
+          "commits": [
+            "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+            "17215904806967ee80a71ce0c6f771932382ed0f",
+            "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+            "92c6bafbfe1dbad2ad0f95a104e2c680bc440252"
+          ]
+        },
+        "state": "Candidate",
+        "stored": true,
+        "candidate_id": "b42e1bb6d0a447856a081645ff911e76c7fa27216d658576c6fea3a2f528d44f",
+        "exclusion_matches": []
+      },
+      "idempotent": true,
+      "extracted_sha256": "64047206dcdd65de280fe49605ae72aeb818cc5ff7b461f60259025070a6d802",
+      "harness_sha256": "d398a0e2b2e389738795965ff6985c8f25c4610b8c19c4ab0d2a770e30aabed7",
+      "execution": {
+        "returncode": 0,
+        "tests": [
+          {
+            "args": [
+              -10,
+              0,
+              10
+            ],
+            "kwargs": {},
+            "expected": 0,
+            "actual": 0,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              0,
+              0,
+              10
+            ],
+            "kwargs": {},
+            "expected": 0,
+            "actual": 0,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              1,
+              0,
+              10
+            ],
+            "kwargs": {},
+            "expected": 1,
+            "actual": 1,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              9,
+              0,
+              10
+            ],
+            "kwargs": {},
+            "expected": 9,
+            "actual": 9,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              10,
+              0,
+              10
+            ],
+            "kwargs": {},
+            "expected": 10,
+            "actual": 10,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              20,
+              0,
+              10
+            ],
+            "kwargs": {},
+            "expected": 10,
+            "actual": 10,
+            "status": "PASS"
+          }
+        ],
+        "passed": 6,
+        "failed": 0,
+        "stderr": "",
+        "command": [
+          "bwrap",
+          "--unshare-all",
+          "--new-session",
+          "--die-with-parent",
+          "--cap-drop",
+          "ALL",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind",
+          "/lib64",
+          "/lib64",
+          "--symlink",
+          "usr/bin",
+          "/bin",
+          "--proc",
+          "/proc",
+          "--dev",
+          "/dev",
+          "--tmpfs",
+          "/tmp",
+          "--ro-bind",
+          "/tmp/vscode-agent-codex-sandbox-9I6xvp/a2-probes/bound",
+          "/work",
+          "--chdir",
+          "/work",
+          "--setenv",
+          "PYTHONDONTWRITEBYTECODE",
+          "1",
+          "--",
+          "/usr/bin/python3",
+          "-B",
+          "/work/probe.py"
+        ]
+      }
+    },
+    {
+      "symbol": "wrap",
+      "source": "04-acrobot.py",
+      "source_refs": [
+        {
+          "repo": "Farama-Foundation/Gymnasium",
+          "commit": "ee658619cf3731725469ac463dfeba1397ae8a94",
+          "path": "gymnasium/envs/classic_control/acrobot.py",
+          "sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45",
+          "line": 389,
+          "end_line": 407
+        }
+      ],
+      "dependencies": [],
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "int",
+            "int",
+            "int"
+          ],
+          "output": "int"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "精确整数域周期回绕，保留两端点；m<M 且输入距边界至多 10 个周期",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "result": {
+        "proposal": {
+          "candidate_ref": "mined:d4838c9c89ccd5fb2d483601e5c67f14af37778f806cf313207116233f006d8e",
+          "operation": "new",
+          "target_ref": null,
+          "semantic_record": {
+            "id": "mined.Gymnasium.wrap",
+            "revision": 0,
+            "description": "精确整数域周期回绕，保留两端点；m<M 且输入距边界至多 10 个周期",
+            "inputs": [
+              {
+                "builtin": "int"
+              },
+              {
+                "builtin": "int"
+              },
+              {
+                "builtin": "int"
+              }
+            ],
+            "output": {
+              "builtin": "int"
+            },
+            "tags": [
+              "source-mined",
+              "deterministic-restricted-domain"
+            ],
+            "errors": [
+              "ValueError/TypeError outside restricted domain; complete errors unverified"
+            ],
+            "effects": [],
+            "contracts": {
+              "requires": [
+                "exact builtin argument types",
+                "精确整数域周期回绕，保留两端点；m<M 且输入距边界至多 10 个周期"
+              ],
+              "ensures": [
+                "精确整数域周期回绕，保留两端点；m<M 且输入距边界至多 10 个周期"
+              ]
+            },
+            "obligations": [
+              "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+              "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+            ],
+            "expandable": false,
+            "provenance": {
+              "source": "Farama-Foundation/Gymnasium@ee658619cf3731725469ac463dfeba1397ae8a94:gymnasium/envs/classic_control/acrobot.py",
+              "license": "MIT; see bundled original license; use obligations pending review"
+            }
+          },
+          "provider_proposal": null,
+          "optional_body_ref": "sources/04-acrobot.py#wrap",
+          "source_refs": [
+            {
+              "repo": "Farama-Foundation/Gymnasium",
+              "commit": "ee658619cf3731725469ac463dfeba1397ae8a94",
+              "path": "gymnasium/envs/classic_control/acrobot.py",
+              "sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45",
+              "line": 389,
+              "end_line": 407
+            }
+          ],
+          "assumptions": [
+            "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+          ],
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "unknowns": [
+            "source contamination clearance pending",
+            "provider certification absent",
+            "formal admission and installation absent"
+          ],
+          "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+        },
+        "snapshot": "e210b20c65b66509bdbe7e70f4cad2251a3e5872372f39f841650997bab26a02",
+        "compatibility": "UNKNOWN",
+        "reason": "candidate registry requires M2",
+        "matches": [],
+        "exclusion": {
+          "path": "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/EXCLUSION_v0.1.md",
+          "sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "names": [
+            "backendforge",
+            "baxbench",
+            "click",
+            "codereval",
+            "cosmic-python",
+            "humaneval",
+            "livecodebench",
+            "mbpp",
+            "requests",
+            "voluptuous"
+          ],
+          "commits": [
+            "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+            "17215904806967ee80a71ce0c6f771932382ed0f",
+            "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+            "92c6bafbfe1dbad2ad0f95a104e2c680bc440252"
+          ]
+        },
+        "state": "Candidate",
+        "stored": true,
+        "candidate_id": "a096380951765d459e51aa7c732c273c0d63f07653ab8feee25669e50f825d56",
+        "exclusion_matches": []
+      },
+      "idempotent": true,
+      "extracted_sha256": "8061daec82ab328edc801e81f747e08d00e2e4ef797c8ed2365dd93c6386e3fa",
+      "harness_sha256": "c7caf4fe9ecfefd9c408f393e6eb2326988df5cae8b1e6a067aea7eb54396691",
+      "execution": {
+        "returncode": 0,
+        "tests": [
+          {
+            "args": [
+              -21,
+              0,
+              10
+            ],
+            "kwargs": {},
+            "expected": 9,
+            "actual": 9,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              -10,
+              0,
+              10
+            ],
+            "kwargs": {},
+            "expected": 0,
+            "actual": 0,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              -1,
+              0,
+              10
+            ],
+            "kwargs": {},
+            "expected": 9,
+            "actual": 9,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              0,
+              0,
+              10
+            ],
+            "kwargs": {},
+            "expected": 0,
+            "actual": 0,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              1,
+              0,
+              10
+            ],
+            "kwargs": {},
+            "expected": 1,
+            "actual": 1,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              10,
+              0,
+              10
+            ],
+            "kwargs": {},
+            "expected": 10,
+            "actual": 10,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              11,
+              0,
+              10
+            ],
+            "kwargs": {},
+            "expected": 1,
+            "actual": 1,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              20,
+              0,
+              10
+            ],
+            "kwargs": {},
+            "expected": 10,
+            "actual": 10,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              21,
+              0,
+              10
+            ],
+            "kwargs": {},
+            "expected": 1,
+            "actual": 1,
+            "status": "PASS"
+          }
+        ],
+        "passed": 9,
+        "failed": 0,
+        "stderr": "",
+        "command": [
+          "bwrap",
+          "--unshare-all",
+          "--new-session",
+          "--die-with-parent",
+          "--cap-drop",
+          "ALL",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind",
+          "/lib64",
+          "/lib64",
+          "--symlink",
+          "usr/bin",
+          "/bin",
+          "--proc",
+          "/proc",
+          "--dev",
+          "/dev",
+          "--tmpfs",
+          "/tmp",
+          "--ro-bind",
+          "/tmp/vscode-agent-codex-sandbox-9I6xvp/a2-probes/wrap",
+          "/work",
+          "--chdir",
+          "/work",
+          "--setenv",
+          "PYTHONDONTWRITEBYTECODE",
+          "1",
+          "--",
+          "/usr/bin/python3",
+          "-B",
+          "/work/probe.py"
+        ]
+      }
+    },
+    {
+      "symbol": "absolute_url",
+      "source": "05-url.py",
+      "source_refs": [
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 1,
+          "end_line": 1
+        },
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 4,
+          "end_line": 9
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "urljoin",
+          "kind": "import",
+          "target": null,
+          "definition_range": {
+            "file": "src/streamlink/utils/url.py",
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 88
+          },
+          "reference_ranges": [
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 7,
+              "column": 14,
+              "end_line": 7,
+              "end_column": 21
+            }
+          ],
+          "module": "urllib.parse",
+          "imported": "urljoin",
+          "level": 0
+        },
+        {
+          "name": "urlparse",
+          "kind": "import",
+          "target": null,
+          "definition_range": {
+            "file": "src/streamlink/utils/url.py",
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 88
+          },
+          "reference_ranges": [
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 5,
+              "column": 13,
+              "end_line": 5,
+              "end_column": 21
+            }
+          ],
+          "module": "urllib.parse",
+          "imported": "urlparse",
+          "level": 0
+        }
+      ],
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "str",
+            "str"
+          ],
+          "output": "str"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "有 scheme 的 URL 原样返回，否则按 urllib.parse.urljoin 解析",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "result": {
+        "proposal": {
+          "candidate_ref": "mined:154d467bdbcac22098add0f7dc1a77df8dbd17ea33fa7cca47d161866b099166",
+          "operation": "new",
+          "target_ref": null,
+          "semantic_record": {
+            "id": "mined.streamlink.absolute_url",
+            "revision": 0,
+            "description": "有 scheme 的 URL 原样返回，否则按 urllib.parse.urljoin 解析",
+            "inputs": [
+              {
+                "builtin": "str"
+              },
+              {
+                "builtin": "str"
+              }
+            ],
+            "output": {
+              "builtin": "str"
+            },
+            "tags": [
+              "source-mined",
+              "deterministic-restricted-domain"
+            ],
+            "errors": [
+              "ValueError/TypeError outside restricted domain; complete errors unverified"
+            ],
+            "effects": [],
+            "contracts": {
+              "requires": [
+                "exact builtin argument types",
+                "有 scheme 的 URL 原样返回，否则按 urllib.parse.urljoin 解析"
+              ],
+              "ensures": [
+                "有 scheme 的 URL 原样返回，否则按 urllib.parse.urljoin 解析"
+              ]
+            },
+            "obligations": [
+              "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+              "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+            ],
+            "expandable": false,
+            "provenance": {
+              "source": "streamlink/streamlink@c1226bdda3ba84767cad70b86126424bedb85721:src/streamlink/utils/url.py",
+              "license": "BSD-2-Clause; see bundled original license; use obligations pending review"
+            }
+          },
+          "provider_proposal": null,
+          "optional_body_ref": "sources/05-url.py#absolute_url",
+          "source_refs": [
+            {
+              "repo": "streamlink/streamlink",
+              "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+              "path": "src/streamlink/utils/url.py",
+              "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+              "line": 1,
+              "end_line": 1
+            },
+            {
+              "repo": "streamlink/streamlink",
+              "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+              "path": "src/streamlink/utils/url.py",
+              "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+              "line": 4,
+              "end_line": 9
+            }
+          ],
+          "assumptions": [
+            "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+          ],
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "unknowns": [
+            "source contamination clearance pending",
+            "provider certification absent",
+            "formal admission and installation absent"
+          ],
+          "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+        },
+        "snapshot": "e210b20c65b66509bdbe7e70f4cad2251a3e5872372f39f841650997bab26a02",
+        "compatibility": "UNKNOWN",
+        "reason": "candidate registry requires M2",
+        "matches": [],
+        "exclusion": {
+          "path": "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/EXCLUSION_v0.1.md",
+          "sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "names": [
+            "backendforge",
+            "baxbench",
+            "click",
+            "codereval",
+            "cosmic-python",
+            "humaneval",
+            "livecodebench",
+            "mbpp",
+            "requests",
+            "voluptuous"
+          ],
+          "commits": [
+            "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+            "17215904806967ee80a71ce0c6f771932382ed0f",
+            "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+            "92c6bafbfe1dbad2ad0f95a104e2c680bc440252"
+          ]
+        },
+        "state": "Candidate",
+        "stored": true,
+        "candidate_id": "0a033b465f36d9a7079c20b1e54d5d68dc8d7de791fa282e9b633aca40ed9e37",
+        "exclusion_matches": []
+      },
+      "idempotent": true,
+      "extracted_sha256": "d59f5ab05f9a77ee91b691dbb9531781b05d272aa779fd7e8ab2e8ecbc8d5d10",
+      "harness_sha256": "78444f947a47514021fd87cce3ff9c94f8f22ebdbfe588513e373b51d0308843",
+      "execution": {
+        "returncode": 0,
+        "tests": [
+          {
+            "args": [
+              "https://example.org/a/b",
+              "../c"
+            ],
+            "kwargs": {},
+            "expected": "https://example.org/c",
+            "actual": "https://example.org/c",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "https://a/x",
+              "https://b/y"
+            ],
+            "kwargs": {},
+            "expected": "https://b/y",
+            "actual": "https://b/y",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "https://a/x",
+              "//b/y"
+            ],
+            "kwargs": {},
+            "expected": "https://b/y",
+            "actual": "https://b/y",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "https://a/x",
+              ""
+            ],
+            "kwargs": {},
+            "expected": "https://a/x",
+            "actual": "https://a/x",
+            "status": "PASS"
+          }
+        ],
+        "passed": 4,
+        "failed": 0,
+        "stderr": "",
+        "command": [
+          "bwrap",
+          "--unshare-all",
+          "--new-session",
+          "--die-with-parent",
+          "--cap-drop",
+          "ALL",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind",
+          "/lib64",
+          "/lib64",
+          "--symlink",
+          "usr/bin",
+          "/bin",
+          "--proc",
+          "/proc",
+          "--dev",
+          "/dev",
+          "--tmpfs",
+          "/tmp",
+          "--ro-bind",
+          "/tmp/vscode-agent-codex-sandbox-9I6xvp/a2-probes/absolute_url",
+          "/work",
+          "--chdir",
+          "/work",
+          "--setenv",
+          "PYTHONDONTWRITEBYTECODE",
+          "1",
+          "--",
+          "/usr/bin/python3",
+          "-B",
+          "/work/probe.py"
+        ]
+      }
+    },
+    {
+      "symbol": "prepend_www",
+      "source": "05-url.py",
+      "source_refs": [
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 1,
+          "end_line": 1
+        },
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 12,
+          "end_line": 18
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "urlparse",
+          "kind": "import",
+          "target": null,
+          "definition_range": {
+            "file": "src/streamlink/utils/url.py",
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 88
+          },
+          "reference_ranges": [
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 13,
+              "column": 13,
+              "end_line": 13,
+              "end_column": 21
+            }
+          ],
+          "module": "urllib.parse",
+          "imported": "urlparse",
+          "level": 0
+        }
+      ],
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "str"
+          ],
+          "output": "str"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "按 urlparse 的 netloc 增加 www. 前缀，已有 www. 不重复；不保证 URL 安全性",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "result": {
+        "proposal": {
+          "candidate_ref": "mined:6893f5d09a7f9c7dee68db8c82ebd9eacf4d0aed60126fe4714bfa994babc226",
+          "operation": "new",
+          "target_ref": null,
+          "semantic_record": {
+            "id": "mined.streamlink.prepend_www",
+            "revision": 0,
+            "description": "按 urlparse 的 netloc 增加 www. 前缀，已有 www. 不重复；不保证 URL 安全性",
+            "inputs": [
+              {
+                "builtin": "str"
+              }
+            ],
+            "output": {
+              "builtin": "str"
+            },
+            "tags": [
+              "source-mined",
+              "deterministic-restricted-domain"
+            ],
+            "errors": [
+              "ValueError/TypeError outside restricted domain; complete errors unverified"
+            ],
+            "effects": [],
+            "contracts": {
+              "requires": [
+                "exact builtin argument types",
+                "按 urlparse 的 netloc 增加 www. 前缀，已有 www. 不重复；不保证 URL 安全性"
+              ],
+              "ensures": [
+                "按 urlparse 的 netloc 增加 www. 前缀，已有 www. 不重复；不保证 URL 安全性"
+              ]
+            },
+            "obligations": [
+              "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+              "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+            ],
+            "expandable": false,
+            "provenance": {
+              "source": "streamlink/streamlink@c1226bdda3ba84767cad70b86126424bedb85721:src/streamlink/utils/url.py",
+              "license": "BSD-2-Clause; see bundled original license; use obligations pending review"
+            }
+          },
+          "provider_proposal": null,
+          "optional_body_ref": "sources/05-url.py#prepend_www",
+          "source_refs": [
+            {
+              "repo": "streamlink/streamlink",
+              "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+              "path": "src/streamlink/utils/url.py",
+              "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+              "line": 1,
+              "end_line": 1
+            },
+            {
+              "repo": "streamlink/streamlink",
+              "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+              "path": "src/streamlink/utils/url.py",
+              "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+              "line": 12,
+              "end_line": 18
+            }
+          ],
+          "assumptions": [
+            "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+          ],
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "unknowns": [
+            "source contamination clearance pending",
+            "provider certification absent",
+            "formal admission and installation absent"
+          ],
+          "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+        },
+        "snapshot": "e210b20c65b66509bdbe7e70f4cad2251a3e5872372f39f841650997bab26a02",
+        "compatibility": "UNKNOWN",
+        "reason": "candidate registry requires M2",
+        "matches": [],
+        "exclusion": {
+          "path": "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/EXCLUSION_v0.1.md",
+          "sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "names": [
+            "backendforge",
+            "baxbench",
+            "click",
+            "codereval",
+            "cosmic-python",
+            "humaneval",
+            "livecodebench",
+            "mbpp",
+            "requests",
+            "voluptuous"
+          ],
+          "commits": [
+            "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+            "17215904806967ee80a71ce0c6f771932382ed0f",
+            "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+            "92c6bafbfe1dbad2ad0f95a104e2c680bc440252"
+          ]
+        },
+        "state": "Candidate",
+        "stored": true,
+        "candidate_id": "a5e1ee5513b8adfb6a746311693dc2f35f3e3d8c7d8b4bc4c0ae0417c33554e8",
+        "exclusion_matches": []
+      },
+      "idempotent": true,
+      "extracted_sha256": "e1175bb4788cc74b8419e22d2cece5f654c1b2dd00ae290555180f6a7f2f5e91",
+      "harness_sha256": "fd4dbce9f2c445ec3953f412ed8f4ad7ce3243cbdcc970149f6cd1b07bde8fcf",
+      "execution": {
+        "returncode": 0,
+        "tests": [
+          {
+            "args": [
+              "https://example.org/a"
+            ],
+            "kwargs": {},
+            "expected": "https://www.example.org/a",
+            "actual": "https://www.example.org/a",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "https://www.example.org"
+            ],
+            "kwargs": {},
+            "expected": "https://www.example.org",
+            "actual": "https://www.example.org",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "//example.org/x"
+            ],
+            "kwargs": {},
+            "expected": "//www.example.org/x",
+            "actual": "//www.example.org/x",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "https://a:80/x?q=1#f"
+            ],
+            "kwargs": {},
+            "expected": "https://www.a:80/x?q=1#f",
+            "actual": "https://www.a:80/x?q=1#f",
+            "status": "PASS"
+          }
+        ],
+        "passed": 4,
+        "failed": 0,
+        "stderr": "",
+        "command": [
+          "bwrap",
+          "--unshare-all",
+          "--new-session",
+          "--die-with-parent",
+          "--cap-drop",
+          "ALL",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind",
+          "/lib64",
+          "/lib64",
+          "--symlink",
+          "usr/bin",
+          "/bin",
+          "--proc",
+          "/proc",
+          "--dev",
+          "/dev",
+          "--tmpfs",
+          "/tmp",
+          "--ro-bind",
+          "/tmp/vscode-agent-codex-sandbox-9I6xvp/a2-probes/prepend_www",
+          "/work",
+          "--chdir",
+          "/work",
+          "--setenv",
+          "PYTHONDONTWRITEBYTECODE",
+          "1",
+          "--",
+          "/usr/bin/python3",
+          "-B",
+          "/work/probe.py"
+        ]
+      }
+    },
+    {
+      "symbol": "is_insecure_scheme",
+      "source": "05-url.py",
+      "source_refs": [
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 21,
+          "end_line": 25
+        }
+      ],
+      "dependencies": [],
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "str",
+            "str"
+          ],
+          "output": "bool"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "仅检测目标 file 跨 scheme 以及 https 到 http 的两个条件",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "result": {
+        "proposal": {
+          "candidate_ref": "mined:1db4de7dd4d1b0812af891480bf82ad51fad5e10ad5a711e48c8119036f79df3",
+          "operation": "new",
+          "target_ref": null,
+          "semantic_record": {
+            "id": "mined.streamlink.is_insecure_scheme",
+            "revision": 0,
+            "description": "仅检测目标 file 跨 scheme 以及 https 到 http 的两个条件",
+            "inputs": [
+              {
+                "builtin": "str"
+              },
+              {
+                "builtin": "str"
+              }
+            ],
+            "output": {
+              "builtin": "bool"
+            },
+            "tags": [
+              "source-mined",
+              "deterministic-restricted-domain"
+            ],
+            "errors": [
+              "ValueError/TypeError outside restricted domain; complete errors unverified"
+            ],
+            "effects": [],
+            "contracts": {
+              "requires": [
+                "exact builtin argument types",
+                "仅检测目标 file 跨 scheme 以及 https 到 http 的两个条件"
+              ],
+              "ensures": [
+                "仅检测目标 file 跨 scheme 以及 https 到 http 的两个条件"
+              ]
+            },
+            "obligations": [
+              "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+              "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+            ],
+            "expandable": false,
+            "provenance": {
+              "source": "streamlink/streamlink@c1226bdda3ba84767cad70b86126424bedb85721:src/streamlink/utils/url.py",
+              "license": "BSD-2-Clause; see bundled original license; use obligations pending review"
+            }
+          },
+          "provider_proposal": null,
+          "optional_body_ref": "sources/05-url.py#is_insecure_scheme",
+          "source_refs": [
+            {
+              "repo": "streamlink/streamlink",
+              "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+              "path": "src/streamlink/utils/url.py",
+              "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+              "line": 21,
+              "end_line": 25
+            }
+          ],
+          "assumptions": [
+            "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+          ],
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "unknowns": [
+            "source contamination clearance pending",
+            "provider certification absent",
+            "formal admission and installation absent"
+          ],
+          "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+        },
+        "snapshot": "e210b20c65b66509bdbe7e70f4cad2251a3e5872372f39f841650997bab26a02",
+        "compatibility": "UNKNOWN",
+        "reason": "candidate registry requires M2",
+        "matches": [],
+        "exclusion": {
+          "path": "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/EXCLUSION_v0.1.md",
+          "sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "names": [
+            "backendforge",
+            "baxbench",
+            "click",
+            "codereval",
+            "cosmic-python",
+            "humaneval",
+            "livecodebench",
+            "mbpp",
+            "requests",
+            "voluptuous"
+          ],
+          "commits": [
+            "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+            "17215904806967ee80a71ce0c6f771932382ed0f",
+            "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+            "92c6bafbfe1dbad2ad0f95a104e2c680bc440252"
+          ]
+        },
+        "state": "Candidate",
+        "stored": true,
+        "candidate_id": "f6226d1be1f73e2cd1aff690705c57227e1a7e1c9f1eda72bb4a9ae8d5335a1a",
+        "exclusion_matches": []
+      },
+      "idempotent": true,
+      "extracted_sha256": "f02dd7c185f337218e23b33c0a391fec5a790e3ba5c04b731dd270933b0fd664",
+      "harness_sha256": "7105a120a626bf77367e5033c0f9bb06d53c319cecd7a2d6c02d4826a2c69dd0",
+      "execution": {
+        "returncode": 0,
+        "tests": [
+          {
+            "args": [
+              "http",
+              "http"
+            ],
+            "kwargs": {},
+            "expected": false,
+            "actual": false,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "http",
+              "https"
+            ],
+            "kwargs": {},
+            "expected": false,
+            "actual": false,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "http",
+              "file"
+            ],
+            "kwargs": {},
+            "expected": true,
+            "actual": true,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "http",
+              ""
+            ],
+            "kwargs": {},
+            "expected": false,
+            "actual": false,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "https",
+              "http"
+            ],
+            "kwargs": {},
+            "expected": true,
+            "actual": true,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "https",
+              "https"
+            ],
+            "kwargs": {},
+            "expected": false,
+            "actual": false,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "https",
+              "file"
+            ],
+            "kwargs": {},
+            "expected": true,
+            "actual": true,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "https",
+              ""
+            ],
+            "kwargs": {},
+            "expected": false,
+            "actual": false,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "file",
+              "http"
+            ],
+            "kwargs": {},
+            "expected": false,
+            "actual": false,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "file",
+              "https"
+            ],
+            "kwargs": {},
+            "expected": false,
+            "actual": false,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "file",
+              "file"
+            ],
+            "kwargs": {},
+            "expected": false,
+            "actual": false,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "file",
+              ""
+            ],
+            "kwargs": {},
+            "expected": false,
+            "actual": false,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "",
+              "http"
+            ],
+            "kwargs": {},
+            "expected": false,
+            "actual": false,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "",
+              "https"
+            ],
+            "kwargs": {},
+            "expected": false,
+            "actual": false,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "",
+              "file"
+            ],
+            "kwargs": {},
+            "expected": true,
+            "actual": true,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "",
+              ""
+            ],
+            "kwargs": {},
+            "expected": false,
+            "actual": false,
+            "status": "PASS"
+          }
+        ],
+        "passed": 16,
+        "failed": 0,
+        "stderr": "",
+        "command": [
+          "bwrap",
+          "--unshare-all",
+          "--new-session",
+          "--die-with-parent",
+          "--cap-drop",
+          "ALL",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind",
+          "/lib64",
+          "/lib64",
+          "--symlink",
+          "usr/bin",
+          "/bin",
+          "--proc",
+          "/proc",
+          "--dev",
+          "/dev",
+          "--tmpfs",
+          "/tmp",
+          "--ro-bind",
+          "/tmp/vscode-agent-codex-sandbox-9I6xvp/a2-probes/is_insecure_scheme",
+          "/work",
+          "--chdir",
+          "/work",
+          "--setenv",
+          "PYTHONDONTWRITEBYTECODE",
+          "1",
+          "--",
+          "/usr/bin/python3",
+          "-B",
+          "/work/probe.py"
+        ]
+      }
+    },
+    {
+      "symbol": "update_scheme",
+      "source": "05-url.py",
+      "source_refs": [
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 1,
+          "end_line": 1
+        },
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 28,
+          "end_line": 64
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "urlparse",
+          "kind": "import",
+          "target": null,
+          "definition_range": {
+            "file": "src/streamlink/utils/url.py",
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 88
+          },
+          "reference_ranges": [
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 36,
+              "column": 15,
+              "end_line": 36,
+              "end_column": 23
+            },
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 52,
+              "column": 18,
+              "end_line": 52,
+              "end_column": 26
+            },
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 56,
+              "column": 18,
+              "end_line": 56,
+              "end_column": 26
+            },
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 61,
+              "column": 51,
+              "end_line": 61,
+              "end_column": 59
+            }
+          ],
+          "module": "urllib.parse",
+          "imported": "urlparse",
+          "level": 0
+        },
+        {
+          "name": "urlunparse",
+          "kind": "import",
+          "target": null,
+          "definition_range": {
+            "file": "src/streamlink/utils/url.py",
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 88
+          },
+          "reference_ranges": [
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 52,
+              "column": 47,
+              "end_line": 52,
+              "end_column": 57
+            },
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 56,
+              "column": 45,
+              "end_line": 56,
+              "end_column": 55
+            },
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 61,
+              "column": 15,
+              "end_line": 61,
+              "end_column": 25
+            }
+          ],
+          "module": "urllib.parse",
+          "imported": "urlunparse",
+          "level": 0
+        }
+      ],
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "str",
+            "str",
+            "bool"
+          ],
+          "output": "str"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "从 current 取 scheme 并按 force 与目标形式替换；不是 URL 安全校验",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "result": {
+        "proposal": {
+          "candidate_ref": "mined:56233cf317773faf45d990f405fc65147a0fb16a9d95871c1d4ae46b73c73f1c",
+          "operation": "new",
+          "target_ref": null,
+          "semantic_record": {
+            "id": "mined.streamlink.update_scheme",
+            "revision": 0,
+            "description": "从 current 取 scheme 并按 force 与目标形式替换；不是 URL 安全校验",
+            "inputs": [
+              {
+                "builtin": "str"
+              },
+              {
+                "builtin": "str"
+              },
+              {
+                "builtin": "bool"
+              }
+            ],
+            "output": {
+              "builtin": "str"
+            },
+            "tags": [
+              "source-mined",
+              "deterministic-restricted-domain"
+            ],
+            "errors": [
+              "ValueError/TypeError outside restricted domain; complete errors unverified"
+            ],
+            "effects": [],
+            "contracts": {
+              "requires": [
+                "exact builtin argument types",
+                "从 current 取 scheme 并按 force 与目标形式替换；不是 URL 安全校验"
+              ],
+              "ensures": [
+                "从 current 取 scheme 并按 force 与目标形式替换；不是 URL 安全校验"
+              ]
+            },
+            "obligations": [
+              "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+              "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+            ],
+            "expandable": false,
+            "provenance": {
+              "source": "streamlink/streamlink@c1226bdda3ba84767cad70b86126424bedb85721:src/streamlink/utils/url.py",
+              "license": "BSD-2-Clause; see bundled original license; use obligations pending review"
+            }
+          },
+          "provider_proposal": null,
+          "optional_body_ref": "sources/05-url.py#update_scheme",
+          "source_refs": [
+            {
+              "repo": "streamlink/streamlink",
+              "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+              "path": "src/streamlink/utils/url.py",
+              "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+              "line": 1,
+              "end_line": 1
+            },
+            {
+              "repo": "streamlink/streamlink",
+              "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+              "path": "src/streamlink/utils/url.py",
+              "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+              "line": 28,
+              "end_line": 64
+            }
+          ],
+          "assumptions": [
+            "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+          ],
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "unknowns": [
+            "source contamination clearance pending",
+            "provider certification absent",
+            "formal admission and installation absent"
+          ],
+          "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+        },
+        "snapshot": "e210b20c65b66509bdbe7e70f4cad2251a3e5872372f39f841650997bab26a02",
+        "compatibility": "UNKNOWN",
+        "reason": "candidate registry requires M2",
+        "matches": [],
+        "exclusion": {
+          "path": "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/EXCLUSION_v0.1.md",
+          "sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "names": [
+            "backendforge",
+            "baxbench",
+            "click",
+            "codereval",
+            "cosmic-python",
+            "humaneval",
+            "livecodebench",
+            "mbpp",
+            "requests",
+            "voluptuous"
+          ],
+          "commits": [
+            "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+            "17215904806967ee80a71ce0c6f771932382ed0f",
+            "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+            "92c6bafbfe1dbad2ad0f95a104e2c680bc440252"
+          ]
+        },
+        "state": "Candidate",
+        "stored": true,
+        "candidate_id": "ee6f6306c3764c1f40847a570e3700714ca7c085a201cfc8133254ac4859b1d9",
+        "exclusion_matches": []
+      },
+      "idempotent": true,
+      "extracted_sha256": "4daec79ccb4597a97b49c416b9f1fb0a3f2bcc331d030c9962518896d37a94f6",
+      "harness_sha256": "d906b4117516ad298b5dd99d009dc72b86137d607b35e611983498e3dd7bdc39",
+      "execution": {
+        "returncode": 0,
+        "tests": [
+          {
+            "args": [
+              "https://a",
+              "http://b/x",
+              true
+            ],
+            "kwargs": {},
+            "expected": "https://b/x",
+            "actual": "https://b/x",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "https://a",
+              "http://b/x",
+              false
+            ],
+            "kwargs": {},
+            "expected": "http://b/x",
+            "actual": "http://b/x",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "https://a",
+              "//b/x",
+              false
+            ],
+            "kwargs": {},
+            "expected": "https://b/x",
+            "actual": "https://b/x",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "https://a",
+              "b:123/x",
+              true
+            ],
+            "kwargs": {},
+            "expected": "https://b:123/x",
+            "actual": "https://b:123/x",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "http://a",
+              "b/x",
+              false
+            ],
+            "kwargs": {},
+            "expected": "http://b/x",
+            "actual": "http://b/x",
+            "status": "PASS"
+          }
+        ],
+        "passed": 5,
+        "failed": 0,
+        "stderr": "",
+        "command": [
+          "bwrap",
+          "--unshare-all",
+          "--new-session",
+          "--die-with-parent",
+          "--cap-drop",
+          "ALL",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind",
+          "/lib64",
+          "/lib64",
+          "--symlink",
+          "usr/bin",
+          "/bin",
+          "--proc",
+          "/proc",
+          "--dev",
+          "/dev",
+          "--tmpfs",
+          "/tmp",
+          "--ro-bind",
+          "/tmp/vscode-agent-codex-sandbox-9I6xvp/a2-probes/update_scheme",
+          "/work",
+          "--chdir",
+          "/work",
+          "--setenv",
+          "PYTHONDONTWRITEBYTECODE",
+          "1",
+          "--",
+          "/usr/bin/python3",
+          "-B",
+          "/work/probe.py"
+        ]
+      }
+    },
+    {
+      "symbol": "url_equal",
+      "source": "05-url.py",
+      "source_refs": [
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 1,
+          "end_line": 1
+        },
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 67,
+          "end_line": 101
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "urlparse",
+          "kind": "import",
+          "target": null,
+          "definition_range": {
+            "file": "src/streamlink/utils/url.py",
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 88
+          },
+          "reference_ranges": [
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 91,
+              "column": 13,
+              "end_line": 91,
+              "end_column": 21
+            },
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 92,
+              "column": 14,
+              "end_line": 92,
+              "end_column": 22
+            }
+          ],
+          "module": "urllib.parse",
+          "imported": "urlparse",
+          "level": 0
+        }
+      ],
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "str",
+            "str",
+            "bool",
+            "bool",
+            "bool",
+            "bool",
+            "bool",
+            "bool"
+          ],
+          "output": "bool"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "按 URL 六个解析分量比较，显式布尔开关允许忽略对应分量",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "result": {
+        "proposal": {
+          "candidate_ref": "mined:279d393e7aaad2aece9a15652a6a08cfb950b8677bed4c0e58367a6575cdb8cf",
+          "operation": "new",
+          "target_ref": null,
+          "semantic_record": {
+            "id": "mined.streamlink.url_equal",
+            "revision": 0,
+            "description": "按 URL 六个解析分量比较，显式布尔开关允许忽略对应分量",
+            "inputs": [
+              {
+                "builtin": "str"
+              },
+              {
+                "builtin": "str"
+              },
+              {
+                "builtin": "bool"
+              },
+              {
+                "builtin": "bool"
+              },
+              {
+                "builtin": "bool"
+              },
+              {
+                "builtin": "bool"
+              },
+              {
+                "builtin": "bool"
+              },
+              {
+                "builtin": "bool"
+              }
+            ],
+            "output": {
+              "builtin": "bool"
+            },
+            "tags": [
+              "source-mined",
+              "deterministic-restricted-domain"
+            ],
+            "errors": [
+              "ValueError/TypeError outside restricted domain; complete errors unverified"
+            ],
+            "effects": [],
+            "contracts": {
+              "requires": [
+                "exact builtin argument types",
+                "按 URL 六个解析分量比较，显式布尔开关允许忽略对应分量"
+              ],
+              "ensures": [
+                "按 URL 六个解析分量比较，显式布尔开关允许忽略对应分量"
+              ]
+            },
+            "obligations": [
+              "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+              "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+            ],
+            "expandable": false,
+            "provenance": {
+              "source": "streamlink/streamlink@c1226bdda3ba84767cad70b86126424bedb85721:src/streamlink/utils/url.py",
+              "license": "BSD-2-Clause; see bundled original license; use obligations pending review"
+            }
+          },
+          "provider_proposal": null,
+          "optional_body_ref": "sources/05-url.py#url_equal",
+          "source_refs": [
+            {
+              "repo": "streamlink/streamlink",
+              "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+              "path": "src/streamlink/utils/url.py",
+              "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+              "line": 1,
+              "end_line": 1
+            },
+            {
+              "repo": "streamlink/streamlink",
+              "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+              "path": "src/streamlink/utils/url.py",
+              "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+              "line": 67,
+              "end_line": 101
+            }
+          ],
+          "assumptions": [
+            "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+          ],
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "unknowns": [
+            "source contamination clearance pending",
+            "provider certification absent",
+            "formal admission and installation absent"
+          ],
+          "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+        },
+        "snapshot": "e210b20c65b66509bdbe7e70f4cad2251a3e5872372f39f841650997bab26a02",
+        "compatibility": "UNKNOWN",
+        "reason": "candidate registry requires M2",
+        "matches": [],
+        "exclusion": {
+          "path": "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/EXCLUSION_v0.1.md",
+          "sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "names": [
+            "backendforge",
+            "baxbench",
+            "click",
+            "codereval",
+            "cosmic-python",
+            "humaneval",
+            "livecodebench",
+            "mbpp",
+            "requests",
+            "voluptuous"
+          ],
+          "commits": [
+            "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+            "17215904806967ee80a71ce0c6f771932382ed0f",
+            "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+            "92c6bafbfe1dbad2ad0f95a104e2c680bc440252"
+          ]
+        },
+        "state": "Candidate",
+        "stored": true,
+        "candidate_id": "05c0f7cc336d158f7534da35032e87dc73622d68c1d0fb655d83e7c27d6ab296",
+        "exclusion_matches": []
+      },
+      "idempotent": true,
+      "extracted_sha256": "c30449edb78064e077332dea4e86ab88691dbe50c39476943c07facf28e94540",
+      "harness_sha256": "dd9a0ec80e9b191448b2549200bd900df789700a8c1d4c68f82c767e6f0261f0",
+      "execution": {
+        "returncode": 0,
+        "tests": [
+          {
+            "args": [
+              "http://a/x",
+              "https://a/x"
+            ],
+            "kwargs": {},
+            "expected": false,
+            "actual": false,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "http://a/x",
+              "https://a/x",
+              true
+            ],
+            "kwargs": {},
+            "expected": true,
+            "actual": true,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "http://a/x",
+              "http://a/x"
+            ],
+            "kwargs": {},
+            "expected": true,
+            "actual": true,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "http://a/x?q=1",
+              "http://a/x?q=2"
+            ],
+            "kwargs": {},
+            "expected": false,
+            "actual": false,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "http://a/x#f",
+              "http://a/x#g"
+            ],
+            "kwargs": {
+              "ignore_fragment": true
+            },
+            "expected": true,
+            "actual": true,
+            "status": "PASS"
+          }
+        ],
+        "passed": 5,
+        "failed": 0,
+        "stderr": "",
+        "command": [
+          "bwrap",
+          "--unshare-all",
+          "--new-session",
+          "--die-with-parent",
+          "--cap-drop",
+          "ALL",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind",
+          "/lib64",
+          "/lib64",
+          "--symlink",
+          "usr/bin",
+          "/bin",
+          "--proc",
+          "/proc",
+          "--dev",
+          "/dev",
+          "--tmpfs",
+          "/tmp",
+          "--ro-bind",
+          "/tmp/vscode-agent-codex-sandbox-9I6xvp/a2-probes/url_equal",
+          "/work",
+          "--chdir",
+          "/work",
+          "--setenv",
+          "PYTHONDONTWRITEBYTECODE",
+          "1",
+          "--",
+          "/usr/bin/python3",
+          "-B",
+          "/work/probe.py"
+        ]
+      }
+    },
+    {
+      "symbol": "url_concat",
+      "source": "05-url.py",
+      "source_refs": [
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 1,
+          "end_line": 1
+        },
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 104,
+          "end_line": 115
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "urljoin",
+          "kind": "import",
+          "target": null,
+          "definition_range": {
+            "file": "src/streamlink/utils/url.py",
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 88
+          },
+          "reference_ranges": [
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 114,
+              "column": 15,
+              "end_line": 114,
+              "end_column": 22
+            }
+          ],
+          "module": "urllib.parse",
+          "imported": "urljoin",
+          "level": 0
+        }
+      ],
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "str",
+            "str"
+          ],
+          "output": "str"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "受限调用 base 与一个 part；使用默认 allow_fragments=True，按 urljoin 拼接",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "result": {
+        "proposal": {
+          "candidate_ref": "mined:f781dc3b0f99444ee3ba2ec141f672f0a4fbc70d165135c717422a29d2e355c7",
+          "operation": "new",
+          "target_ref": null,
+          "semantic_record": {
+            "id": "mined.streamlink.url_concat",
+            "revision": 0,
+            "description": "受限调用 base 与一个 part；使用默认 allow_fragments=True，按 urljoin 拼接",
+            "inputs": [
+              {
+                "builtin": "str"
+              },
+              {
+                "builtin": "str"
+              }
+            ],
+            "output": {
+              "builtin": "str"
+            },
+            "tags": [
+              "source-mined",
+              "deterministic-restricted-domain"
+            ],
+            "errors": [
+              "ValueError/TypeError outside restricted domain; complete errors unverified"
+            ],
+            "effects": [],
+            "contracts": {
+              "requires": [
+                "exact builtin argument types",
+                "受限调用 base 与一个 part；使用默认 allow_fragments=True，按 urljoin 拼接"
+              ],
+              "ensures": [
+                "受限调用 base 与一个 part；使用默认 allow_fragments=True，按 urljoin 拼接"
+              ]
+            },
+            "obligations": [
+              "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+              "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+            ],
+            "expandable": false,
+            "provenance": {
+              "source": "streamlink/streamlink@c1226bdda3ba84767cad70b86126424bedb85721:src/streamlink/utils/url.py",
+              "license": "BSD-2-Clause; see bundled original license; use obligations pending review"
+            }
+          },
+          "provider_proposal": null,
+          "optional_body_ref": "sources/05-url.py#url_concat",
+          "source_refs": [
+            {
+              "repo": "streamlink/streamlink",
+              "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+              "path": "src/streamlink/utils/url.py",
+              "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+              "line": 1,
+              "end_line": 1
+            },
+            {
+              "repo": "streamlink/streamlink",
+              "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+              "path": "src/streamlink/utils/url.py",
+              "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+              "line": 104,
+              "end_line": 115
+            }
+          ],
+          "assumptions": [
+            "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+          ],
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "unknowns": [
+            "source contamination clearance pending",
+            "provider certification absent",
+            "formal admission and installation absent"
+          ],
+          "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+        },
+        "snapshot": "e210b20c65b66509bdbe7e70f4cad2251a3e5872372f39f841650997bab26a02",
+        "compatibility": "UNKNOWN",
+        "reason": "candidate registry requires M2",
+        "matches": [],
+        "exclusion": {
+          "path": "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/EXCLUSION_v0.1.md",
+          "sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "names": [
+            "backendforge",
+            "baxbench",
+            "click",
+            "codereval",
+            "cosmic-python",
+            "humaneval",
+            "livecodebench",
+            "mbpp",
+            "requests",
+            "voluptuous"
+          ],
+          "commits": [
+            "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+            "17215904806967ee80a71ce0c6f771932382ed0f",
+            "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+            "92c6bafbfe1dbad2ad0f95a104e2c680bc440252"
+          ]
+        },
+        "state": "Candidate",
+        "stored": true,
+        "candidate_id": "ee875899bdae2e6546275dd72f96486d6e9076cdeb598b63eab8f9c65bce7e4f",
+        "exclusion_matches": []
+      },
+      "idempotent": true,
+      "extracted_sha256": "f144fdb6056ea97c54d2af80a642903bb305a2b72283ed555c09f888d96c2c73",
+      "harness_sha256": "c6fccbfa98c9d1e13ad8d95500853d43897f0b5a638305a0b50ce6c0ab7ee809",
+      "execution": {
+        "returncode": 1,
+        "tests": [
+          {
+            "args": [
+              "https://a/x",
+              "y"
+            ],
+            "kwargs": {},
+            "expected": "https://a/x/y",
+            "actual": "https://a/x/y",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "https://a/x/",
+              "/y/"
+            ],
+            "kwargs": {},
+            "expected": "https://a/x/y/",
+            "actual": "https://a/x/y",
+            "status": "FAIL"
+          },
+          {
+            "args": [
+              "https://a",
+              ""
+            ],
+            "kwargs": {},
+            "expected": "https://a/",
+            "actual": "https://a/",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "https://a/x",
+              "../z"
+            ],
+            "kwargs": {},
+            "expected": "https://a/z",
+            "actual": "https://a/z",
+            "status": "PASS"
+          }
+        ],
+        "passed": 3,
+        "failed": 1,
+        "stderr": "",
+        "command": [
+          "bwrap",
+          "--unshare-all",
+          "--new-session",
+          "--die-with-parent",
+          "--cap-drop",
+          "ALL",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind",
+          "/lib64",
+          "/lib64",
+          "--symlink",
+          "usr/bin",
+          "/bin",
+          "--proc",
+          "/proc",
+          "--dev",
+          "/dev",
+          "--tmpfs",
+          "/tmp",
+          "--ro-bind",
+          "/tmp/vscode-agent-codex-sandbox-9I6xvp/a2-probes/url_concat",
+          "/work",
+          "--chdir",
+          "/work",
+          "--setenv",
+          "PYTHONDONTWRITEBYTECODE",
+          "1",
+          "--",
+          "/usr/bin/python3",
+          "-B",
+          "/work/probe.py"
+        ]
+      }
+    },
+    {
+      "symbol": "diff_day",
+      "source": "03-dateu.py",
+      "source_refs": [
+        {
+          "repo": "waditu/tushare",
+          "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+          "path": "tushare/util/dateu.py",
+          "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b",
+          "line": 3,
+          "end_line": 3
+        },
+        {
+          "repo": "waditu/tushare",
+          "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+          "path": "tushare/util/dateu.py",
+          "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b",
+          "line": 65,
+          "end_line": 69
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "datetime",
+          "kind": "import",
+          "target": null,
+          "definition_range": {
+            "file": "tushare/util/dateu.py",
+            "line": 3,
+            "column": 0,
+            "end_line": 3,
+            "end_column": 15
+          },
+          "reference_ranges": [
+            {
+              "file": "tushare/util/dateu.py",
+              "line": 66,
+              "column": 9,
+              "end_line": 66,
+              "end_column": 17
+            },
+            {
+              "file": "tushare/util/dateu.py",
+              "line": 67,
+              "column": 9,
+              "end_line": 67,
+              "end_column": 17
+            }
+          ],
+          "module": "datetime"
+        }
+      ],
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "str",
+            "str"
+          ],
+          "output": "int"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "按 %Y-%m-%d 解析并返回 end-start 的天数；有效日期字符串",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "result": {
+        "proposal": {
+          "candidate_ref": "mined:0f1791bb3441f41c7c5eef9e40da2da92e10242f1d768402c6fa4aae0761bb56",
+          "operation": "new",
+          "target_ref": null,
+          "semantic_record": {
+            "id": "mined.tushare.diff_day",
+            "revision": 0,
+            "description": "按 %Y-%m-%d 解析并返回 end-start 的天数；有效日期字符串",
+            "inputs": [
+              {
+                "builtin": "str"
+              },
+              {
+                "builtin": "str"
+              }
+            ],
+            "output": {
+              "builtin": "int"
+            },
+            "tags": [
+              "source-mined",
+              "deterministic-restricted-domain"
+            ],
+            "errors": [
+              "ValueError/TypeError outside restricted domain; complete errors unverified"
+            ],
+            "effects": [],
+            "contracts": {
+              "requires": [
+                "exact builtin argument types",
+                "按 %Y-%m-%d 解析并返回 end-start 的天数；有效日期字符串"
+              ],
+              "ensures": [
+                "按 %Y-%m-%d 解析并返回 end-start 的天数；有效日期字符串"
+              ]
+            },
+            "obligations": [
+              "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+              "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+            ],
+            "expandable": false,
+            "provenance": {
+              "source": "waditu/tushare@093856995af0811d3ebbe8c179b8febf4ae706f0:tushare/util/dateu.py",
+              "license": "BSD-3-Clause; see bundled original license; use obligations pending review"
+            }
+          },
+          "provider_proposal": null,
+          "optional_body_ref": "sources/03-dateu.py#diff_day",
+          "source_refs": [
+            {
+              "repo": "waditu/tushare",
+              "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+              "path": "tushare/util/dateu.py",
+              "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b",
+              "line": 3,
+              "end_line": 3
+            },
+            {
+              "repo": "waditu/tushare",
+              "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+              "path": "tushare/util/dateu.py",
+              "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b",
+              "line": 65,
+              "end_line": 69
+            }
+          ],
+          "assumptions": [
+            "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+          ],
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "unknowns": [
+            "source contamination clearance pending",
+            "provider certification absent",
+            "formal admission and installation absent"
+          ],
+          "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+        },
+        "snapshot": "e210b20c65b66509bdbe7e70f4cad2251a3e5872372f39f841650997bab26a02",
+        "compatibility": "UNKNOWN",
+        "reason": "candidate registry requires M2",
+        "matches": [],
+        "exclusion": {
+          "path": "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/EXCLUSION_v0.1.md",
+          "sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "names": [
+            "backendforge",
+            "baxbench",
+            "click",
+            "codereval",
+            "cosmic-python",
+            "humaneval",
+            "livecodebench",
+            "mbpp",
+            "requests",
+            "voluptuous"
+          ],
+          "commits": [
+            "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+            "17215904806967ee80a71ce0c6f771932382ed0f",
+            "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+            "92c6bafbfe1dbad2ad0f95a104e2c680bc440252"
+          ]
+        },
+        "state": "Candidate",
+        "stored": true,
+        "candidate_id": "4d786bcbad900b63a306fddddf6beb92fc4b5267c789d8be9ffe9b4db4913e37",
+        "exclusion_matches": []
+      },
+      "idempotent": true,
+      "extracted_sha256": "9b6b9d0fe91f905d6c856f42771b67dcd0e985c0d6559377c292cdb3fd7b4b54",
+      "harness_sha256": "f429463b1658d161b6750a9360cefa3dc9589e2644b2468f62bd1def74200a5b",
+      "execution": {
+        "returncode": 0,
+        "tests": [
+          {
+            "args": [
+              "2024-02-28",
+              "2024-03-01"
+            ],
+            "kwargs": {},
+            "expected": 2,
+            "actual": 2,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "2023-02-28",
+              "2023-03-01"
+            ],
+            "kwargs": {},
+            "expected": 1,
+            "actual": 1,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "2024-01-01",
+              "2024-01-01"
+            ],
+            "kwargs": {},
+            "expected": 0,
+            "actual": 0,
+            "status": "PASS"
+          },
+          {
+            "args": [
+              "2024-01-02",
+              "2024-01-01"
+            ],
+            "kwargs": {},
+            "expected": -1,
+            "actual": -1,
+            "status": "PASS"
+          }
+        ],
+        "passed": 4,
+        "failed": 0,
+        "stderr": "",
+        "command": [
+          "bwrap",
+          "--unshare-all",
+          "--new-session",
+          "--die-with-parent",
+          "--cap-drop",
+          "ALL",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind",
+          "/lib64",
+          "/lib64",
+          "--symlink",
+          "usr/bin",
+          "/bin",
+          "--proc",
+          "/proc",
+          "--dev",
+          "/dev",
+          "--tmpfs",
+          "/tmp",
+          "--ro-bind",
+          "/tmp/vscode-agent-codex-sandbox-9I6xvp/a2-probes/diff_day",
+          "/work",
+          "--chdir",
+          "/work",
+          "--setenv",
+          "PYTHONDONTWRITEBYTECODE",
+          "1",
+          "--",
+          "/usr/bin/python3",
+          "-B",
+          "/work/probe.py"
+        ]
+      }
+    },
+    {
+      "symbol": "get_q_date",
+      "source": "03-dateu.py",
+      "source_refs": [
+        {
+          "repo": "waditu/tushare",
+          "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+          "path": "tushare/util/dateu.py",
+          "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b",
+          "line": 124,
+          "end_line": 126
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "str",
+          "kind": "builtin",
+          "target": null,
+          "definition_range": null,
+          "reference_ranges": [
+            {
+              "file": "tushare/util/dateu.py",
+              "line": 126,
+              "column": 19,
+              "end_line": 126,
+              "end_column": 22
+            },
+            {
+              "file": "tushare/util/dateu.py",
+              "line": 126,
+              "column": 33,
+              "end_line": 126,
+              "end_column": 36
+            }
+          ]
+        }
+      ],
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "int",
+            "int"
+          ],
+          "output": "str"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "年份与季度 1..4 格式化为季末日期；不自动验证年份有效性",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "result": {
+        "proposal": {
+          "candidate_ref": "mined:2219ad73c860d49d5c42c753b7069e7c20a8d7dfa47094d1c0f04319224ddcb0",
+          "operation": "new",
+          "target_ref": null,
+          "semantic_record": {
+            "id": "mined.tushare.get_q_date",
+            "revision": 0,
+            "description": "年份与季度 1..4 格式化为季末日期；不自动验证年份有效性",
+            "inputs": [
+              {
+                "builtin": "int"
+              },
+              {
+                "builtin": "int"
+              }
+            ],
+            "output": {
+              "builtin": "str"
+            },
+            "tags": [
+              "source-mined",
+              "deterministic-restricted-domain"
+            ],
+            "errors": [
+              "ValueError/TypeError outside restricted domain; complete errors unverified"
+            ],
+            "effects": [],
+            "contracts": {
+              "requires": [
+                "exact builtin argument types",
+                "年份与季度 1..4 格式化为季末日期；不自动验证年份有效性"
+              ],
+              "ensures": [
+                "年份与季度 1..4 格式化为季末日期；不自动验证年份有效性"
+              ]
+            },
+            "obligations": [
+              "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+              "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+            ],
+            "expandable": false,
+            "provenance": {
+              "source": "waditu/tushare@093856995af0811d3ebbe8c179b8febf4ae706f0:tushare/util/dateu.py",
+              "license": "BSD-3-Clause; see bundled original license; use obligations pending review"
+            }
+          },
+          "provider_proposal": null,
+          "optional_body_ref": "sources/03-dateu.py#get_q_date",
+          "source_refs": [
+            {
+              "repo": "waditu/tushare",
+              "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+              "path": "tushare/util/dateu.py",
+              "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b",
+              "line": 124,
+              "end_line": 126
+            }
+          ],
+          "assumptions": [
+            "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+          ],
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "unknowns": [
+            "source contamination clearance pending",
+            "provider certification absent",
+            "formal admission and installation absent"
+          ],
+          "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+        },
+        "snapshot": "e210b20c65b66509bdbe7e70f4cad2251a3e5872372f39f841650997bab26a02",
+        "compatibility": "UNKNOWN",
+        "reason": "candidate registry requires M2",
+        "matches": [],
+        "exclusion": {
+          "path": "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/reports/data_factory/EXCLUSION_v0.1.md",
+          "sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "names": [
+            "backendforge",
+            "baxbench",
+            "click",
+            "codereval",
+            "cosmic-python",
+            "humaneval",
+            "livecodebench",
+            "mbpp",
+            "requests",
+            "voluptuous"
+          ],
+          "commits": [
+            "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+            "17215904806967ee80a71ce0c6f771932382ed0f",
+            "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+            "92c6bafbfe1dbad2ad0f95a104e2c680bc440252"
+          ]
+        },
+        "state": "Candidate",
+        "stored": true,
+        "candidate_id": "d9b227b8f9fb6801c1e144adbc4735bfed66a0361df225591a091d3b9a326f66",
+        "exclusion_matches": []
+      },
+      "idempotent": true,
+      "extracted_sha256": "afb2301d99037c0cb6354f94ff7d1fb934e996a89d358ce00c401623f56dea81",
+      "harness_sha256": "dca568af0e1ac2e028508febc5192b91f722679d9ea89d6cddd70ae238f677bb",
+      "execution": {
+        "returncode": 0,
+        "tests": [
+          {
+            "args": [
+              2024,
+              1
+            ],
+            "kwargs": {},
+            "expected": "2024-03-31",
+            "actual": "2024-03-31",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              2024,
+              2
+            ],
+            "kwargs": {},
+            "expected": "2024-06-30",
+            "actual": "2024-06-30",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              2024,
+              3
+            ],
+            "kwargs": {},
+            "expected": "2024-09-30",
+            "actual": "2024-09-30",
+            "status": "PASS"
+          },
+          {
+            "args": [
+              2024,
+              4
+            ],
+            "kwargs": {},
+            "expected": "2024-12-31",
+            "actual": "2024-12-31",
+            "status": "PASS"
+          }
+        ],
+        "passed": 4,
+        "failed": 0,
+        "stderr": "",
+        "command": [
+          "bwrap",
+          "--unshare-all",
+          "--new-session",
+          "--die-with-parent",
+          "--cap-drop",
+          "ALL",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind",
+          "/lib64",
+          "/lib64",
+          "--symlink",
+          "usr/bin",
+          "/bin",
+          "--proc",
+          "/proc",
+          "--dev",
+          "/dev",
+          "--tmpfs",
+          "/tmp",
+          "--ro-bind",
+          "/tmp/vscode-agent-codex-sandbox-9I6xvp/a2-probes/get_q_date",
+          "/work",
+          "--chdir",
+          "/work",
+          "--setenv",
+          "PYTHONDONTWRITEBYTECODE",
+          "1",
+          "--",
+          "/usr/bin/python3",
+          "-B",
+          "/work/probe.py"
+        ]
+      }
+    }
+  ]
+}

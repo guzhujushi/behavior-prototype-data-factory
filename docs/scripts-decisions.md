@@ -81,6 +81,11 @@ limit 约束 Mock 候选批次。
   首期只做模块与独立函数，代码块级行为抽象是后续扩展，不阻塞 A1 与首轮 A2 验收。
 - 独立执行按项目 / 模块 / 函数 / 区域四级分别记证据；项目测试通过不自动证明
   抽取后的 Primitive 正确。
+- A2 首批实现与证据见 [候选生产验收](../reports/data_factory/A2_CANDIDATE_PRODUCTION_ACCEPTANCE_20261206.md)：
+  `primitive_mining.SourceReader` 固定树/blob 与共用请求预算，`inventory()` 复用函数切片，
+  逐候选显式评估契约后由 `stage()` 绑定原始来源并调用既有 `ingest()`；
+  12 个真实候选仅暂存，72 个有限独立行为案例不构成 Verified/Reusable 或正式安装。
+  A1 来源门禁仍 HOLD；逆向转译器自动建议、通用自动契约生成仍未实现。
 - 挖掘原语：`reverse_translate.analyze_slices`（函数级）。
 
 ## 教师 harness 机制（2026-11-29 取证与修复，见 `docs/codex-prompts-*.md`）

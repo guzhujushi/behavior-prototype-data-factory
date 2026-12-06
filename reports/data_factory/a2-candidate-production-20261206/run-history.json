@@ -1,0 +1,35 @@
+{
+  "kind": "agent-recorded execution history; reconstructed from actual command outputs, not original HTTP logs",
+  "first_staging": {
+    "before": {
+      "primitives": 0,
+      "primitive_promotions": 0,
+      "projects": 11,
+      "review": 94
+    },
+    "after": {
+      "primitives": 12,
+      "primitive_promotions": 0,
+      "projects": 11,
+      "review": 94
+    },
+    "process_returncode": 1,
+    "reason": "bwrap blocked by outer sandbox; zero actual behavior tests; Candidates only"
+  },
+  "first_actual_isolation": {
+    "passed": 71,
+    "failed": 1,
+    "evidence": "first-isolated-attempt.json"
+  },
+  "corrected_isolation": {
+    "passed": 72,
+    "failed": 0,
+    "evidence": "acceptance.json"
+  },
+  "obsolete_full_runs": {
+    "normal_exit": 130,
+    "optimized_exit": 130,
+    "counted_as_pass": false,
+    "reason": "superseded by duplicate-definition guard; final full runs started on final code"
+  }
+}

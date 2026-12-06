@@ -1,0 +1,1592 @@
+{
+  "sources": {
+    "09-_parse_utils.py": {
+      "repo": "PyCQA/isort",
+      "commit": "e45081c143d000978be92d086e47d770a876b994",
+      "path": "isort/_parse_utils.py",
+      "git_blob": "fd0f8a3ed50bfd34fa3355620d9ede3bec7b3dc5",
+      "sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd",
+      "file": "sources/09-_parse_utils.py",
+      "review_ref": "../a1-dual-track/lcb-v6-freeze-20261206/project-8217eda2489c4773e324c950860183b8c974396c30eb0b0505eeff9c1dc56f5f.json",
+      "source_review": "independently reviewed; pending formal clearance; staging only",
+      "license": "MIT"
+    },
+    "04-acrobot.py": {
+      "repo": "Farama-Foundation/Gymnasium",
+      "commit": "ee658619cf3731725469ac463dfeba1397ae8a94",
+      "path": "gymnasium/envs/classic_control/acrobot.py",
+      "git_blob": "93fa0f9dd3cf4e22a46a118cacd9189031ec74d2",
+      "sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45",
+      "file": "sources/04-acrobot.py",
+      "review_ref": "../a1-dual-track/lcb-v6-freeze-20261206/project-c15b624c5bd8ab05420a5e9de4e51ebc497dbab75622de6de3a587fe26d929d5.json",
+      "source_review": "independently reviewed; pending formal clearance; staging only",
+      "license": "MIT"
+    },
+    "05-url.py": {
+      "repo": "streamlink/streamlink",
+      "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+      "path": "src/streamlink/utils/url.py",
+      "git_blob": "5ae99047ce5a928398117c8b10738649b98d076a",
+      "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+      "file": "sources/05-url.py",
+      "review_ref": "../a1-dual-track/lcb-v6-freeze-20261206/project-05a374f218f3a645e4a453ae462bb0055c1401396c00377fab541fae16714bd6.json",
+      "source_review": "independently reviewed; pending formal clearance; staging only",
+      "license": "BSD-2-Clause"
+    },
+    "03-dateu.py": {
+      "repo": "waditu/tushare",
+      "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+      "path": "tushare/util/dateu.py",
+      "git_blob": "7beb5cfa55858debcbba553543e227c5d7d731e1",
+      "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b",
+      "file": "sources/03-dateu.py",
+      "review_ref": "../a1-dual-track/lcb-v6-freeze-20261206/project-c73265af81120797f8fb7beaf2db66e2beae00f45865ab3e3ef243fcddb495a9.json",
+      "source_review": "independently reviewed; pending formal clearance; staging only",
+      "license": "BSD-3-Clause"
+    }
+  },
+  "candidates": [
+    {
+      "source": "09-_parse_utils.py",
+      "symbol": "strip_syntax",
+      "proposal": {
+        "candidate_ref": "pending",
+        "operation": "new",
+        "target_ref": null,
+        "semantic_record": {
+          "id": "mined.isort.strip_syntax",
+          "revision": 0,
+          "description": "移除 import 语法分隔符，保留标识符中的 _import/_cimport",
+          "inputs": [
+            {
+              "builtin": "str"
+            }
+          ],
+          "output": {
+            "builtin": "str"
+          },
+          "tags": [
+            "source-mined",
+            "deterministic-restricted-domain"
+          ],
+          "errors": [
+            "ValueError/TypeError outside restricted domain; complete errors unverified"
+          ],
+          "effects": [],
+          "contracts": {
+            "requires": [
+              "exact builtin argument types",
+              "移除 import 语法分隔符，保留标识符中的 _import/_cimport"
+            ],
+            "ensures": [
+              "移除 import 语法分隔符，保留标识符中的 _import/_cimport"
+            ]
+          },
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "expandable": false,
+          "provenance": {
+            "source": "PyCQA/isort@e45081c143d000978be92d086e47d770a876b994:isort/_parse_utils.py",
+            "license": "MIT; see bundled original license; use obligations pending review"
+          }
+        },
+        "provider_proposal": null,
+        "optional_body_ref": "sources/09-_parse_utils.py#strip_syntax",
+        "source_refs": [],
+        "assumptions": [
+          "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "unknowns": [
+          "source contamination clearance pending",
+          "provider certification absent",
+          "formal admission and installation absent"
+        ],
+        "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+      },
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "str"
+          ],
+          "output": "str"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "移除 import 语法分隔符，保留标识符中的 _import/_cimport",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "cases": [
+        {
+          "args": [
+            "from os import path, getenv"
+          ],
+          "expected": "os path getenv"
+        },
+        {
+          "args": [
+            "import os"
+          ],
+          "expected": "os"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        },
+        {
+          "args": [
+            "from x import (_import, _cimport)"
+          ],
+          "expected": "x _import _cimport"
+        },
+        {
+          "args": [
+            "from x import (a,\\\nb)"
+          ],
+          "expected": "x a b"
+        }
+      ]
+    },
+    {
+      "source": "09-_parse_utils.py",
+      "symbol": "normalize_from_import_string",
+      "proposal": {
+        "candidate_ref": "pending",
+        "operation": "new",
+        "target_ref": null,
+        "semantic_record": {
+          "id": "mined.isort.normalize_from_import_string",
+          "revision": 0,
+          "description": "规范化 from import 字符串；具体空白与点号规则按源码，不假定等价于 Python 解析器",
+          "inputs": [
+            {
+              "builtin": "str"
+            }
+          ],
+          "output": {
+            "builtin": "str"
+          },
+          "tags": [
+            "source-mined",
+            "deterministic-restricted-domain"
+          ],
+          "errors": [
+            "ValueError/TypeError outside restricted domain; complete errors unverified"
+          ],
+          "effects": [],
+          "contracts": {
+            "requires": [
+              "exact builtin argument types",
+              "规范化 from import 字符串；具体空白与点号规则按源码，不假定等价于 Python 解析器"
+            ],
+            "ensures": [
+              "规范化 from import 字符串；具体空白与点号规则按源码，不假定等价于 Python 解析器"
+            ]
+          },
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "expandable": false,
+          "provenance": {
+            "source": "PyCQA/isort@e45081c143d000978be92d086e47d770a876b994:isort/_parse_utils.py",
+            "license": "MIT; see bundled original license; use obligations pending review"
+          }
+        },
+        "provider_proposal": null,
+        "optional_body_ref": "sources/09-_parse_utils.py#normalize_from_import_string",
+        "source_refs": [],
+        "assumptions": [
+          "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "unknowns": [
+          "source contamination clearance pending",
+          "provider certification absent",
+          "formal admission and installation absent"
+        ],
+        "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+      },
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "str"
+          ],
+          "output": "str"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "规范化 from import 字符串；具体空白与点号规则按源码，不假定等价于 Python 解析器",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "cases": [
+        {
+          "args": [
+            "from os import path"
+          ],
+          "expected": "from os import path"
+        },
+        {
+          "args": [
+            "from  os import path"
+          ],
+          "expected": "from os import path"
+        },
+        {
+          "args": [
+            "from . os import path"
+          ],
+          "expected": "from .os import path"
+        },
+        {
+          "args": [
+            "from x import(a, b)"
+          ],
+          "expected": "from x import (a, b)"
+        },
+        {
+          "args": [
+            "from x cimport y"
+          ],
+          "expected": "from x cimport y"
+        },
+        {
+          "args": [
+            "from x import a,\\\n b"
+          ],
+          "expected": "from x import a,   b"
+        }
+      ]
+    },
+    {
+      "source": "04-acrobot.py",
+      "symbol": "bound",
+      "proposal": {
+        "candidate_ref": "pending",
+        "operation": "new",
+        "target_ref": null,
+        "semantic_record": {
+          "id": "mined.Gymnasium.bound",
+          "revision": 0,
+          "description": "精确整数域夹取；仅使用显式上下界分支",
+          "inputs": [
+            {
+              "builtin": "int"
+            },
+            {
+              "builtin": "int"
+            },
+            {
+              "builtin": "int"
+            }
+          ],
+          "output": {
+            "builtin": "int"
+          },
+          "tags": [
+            "source-mined",
+            "deterministic-restricted-domain"
+          ],
+          "errors": [
+            "ValueError/TypeError outside restricted domain; complete errors unverified"
+          ],
+          "effects": [],
+          "contracts": {
+            "requires": [
+              "exact builtin argument types",
+              "精确整数域夹取；仅使用显式上下界分支"
+            ],
+            "ensures": [
+              "精确整数域夹取；仅使用显式上下界分支"
+            ]
+          },
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "expandable": false,
+          "provenance": {
+            "source": "Farama-Foundation/Gymnasium@ee658619cf3731725469ac463dfeba1397ae8a94:gymnasium/envs/classic_control/acrobot.py",
+            "license": "MIT; see bundled original license; use obligations pending review"
+          }
+        },
+        "provider_proposal": null,
+        "optional_body_ref": "sources/04-acrobot.py#bound",
+        "source_refs": [],
+        "assumptions": [
+          "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "unknowns": [
+          "source contamination clearance pending",
+          "provider certification absent",
+          "formal admission and installation absent"
+        ],
+        "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+      },
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "int",
+            "int",
+            "int"
+          ],
+          "output": "int"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "精确整数域夹取；仅使用显式上下界分支",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "cases": [
+        {
+          "args": [
+            -10,
+            0,
+            10
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            0,
+            0,
+            10
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            1,
+            0,
+            10
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            9,
+            0,
+            10
+          ],
+          "expected": 9
+        },
+        {
+          "args": [
+            10,
+            0,
+            10
+          ],
+          "expected": 10
+        },
+        {
+          "args": [
+            20,
+            0,
+            10
+          ],
+          "expected": 10
+        }
+      ]
+    },
+    {
+      "source": "04-acrobot.py",
+      "symbol": "wrap",
+      "proposal": {
+        "candidate_ref": "pending",
+        "operation": "new",
+        "target_ref": null,
+        "semantic_record": {
+          "id": "mined.Gymnasium.wrap",
+          "revision": 0,
+          "description": "精确整数域周期回绕，保留两端点；m<M 且输入距边界至多 10 个周期",
+          "inputs": [
+            {
+              "builtin": "int"
+            },
+            {
+              "builtin": "int"
+            },
+            {
+              "builtin": "int"
+            }
+          ],
+          "output": {
+            "builtin": "int"
+          },
+          "tags": [
+            "source-mined",
+            "deterministic-restricted-domain"
+          ],
+          "errors": [
+            "ValueError/TypeError outside restricted domain; complete errors unverified"
+          ],
+          "effects": [],
+          "contracts": {
+            "requires": [
+              "exact builtin argument types",
+              "精确整数域周期回绕，保留两端点；m<M 且输入距边界至多 10 个周期"
+            ],
+            "ensures": [
+              "精确整数域周期回绕，保留两端点；m<M 且输入距边界至多 10 个周期"
+            ]
+          },
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "expandable": false,
+          "provenance": {
+            "source": "Farama-Foundation/Gymnasium@ee658619cf3731725469ac463dfeba1397ae8a94:gymnasium/envs/classic_control/acrobot.py",
+            "license": "MIT; see bundled original license; use obligations pending review"
+          }
+        },
+        "provider_proposal": null,
+        "optional_body_ref": "sources/04-acrobot.py#wrap",
+        "source_refs": [],
+        "assumptions": [
+          "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "unknowns": [
+          "source contamination clearance pending",
+          "provider certification absent",
+          "formal admission and installation absent"
+        ],
+        "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+      },
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "int",
+            "int",
+            "int"
+          ],
+          "output": "int"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "精确整数域周期回绕，保留两端点；m<M 且输入距边界至多 10 个周期",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "cases": [
+        {
+          "args": [
+            -21,
+            0,
+            10
+          ],
+          "expected": 9
+        },
+        {
+          "args": [
+            -10,
+            0,
+            10
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            -1,
+            0,
+            10
+          ],
+          "expected": 9
+        },
+        {
+          "args": [
+            0,
+            0,
+            10
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            1,
+            0,
+            10
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            10,
+            0,
+            10
+          ],
+          "expected": 10
+        },
+        {
+          "args": [
+            11,
+            0,
+            10
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            20,
+            0,
+            10
+          ],
+          "expected": 10
+        },
+        {
+          "args": [
+            21,
+            0,
+            10
+          ],
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "source": "05-url.py",
+      "symbol": "absolute_url",
+      "proposal": {
+        "candidate_ref": "pending",
+        "operation": "new",
+        "target_ref": null,
+        "semantic_record": {
+          "id": "mined.streamlink.absolute_url",
+          "revision": 0,
+          "description": "有 scheme 的 URL 原样返回，否则按 urllib.parse.urljoin 解析",
+          "inputs": [
+            {
+              "builtin": "str"
+            },
+            {
+              "builtin": "str"
+            }
+          ],
+          "output": {
+            "builtin": "str"
+          },
+          "tags": [
+            "source-mined",
+            "deterministic-restricted-domain"
+          ],
+          "errors": [
+            "ValueError/TypeError outside restricted domain; complete errors unverified"
+          ],
+          "effects": [],
+          "contracts": {
+            "requires": [
+              "exact builtin argument types",
+              "有 scheme 的 URL 原样返回，否则按 urllib.parse.urljoin 解析"
+            ],
+            "ensures": [
+              "有 scheme 的 URL 原样返回，否则按 urllib.parse.urljoin 解析"
+            ]
+          },
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "expandable": false,
+          "provenance": {
+            "source": "streamlink/streamlink@c1226bdda3ba84767cad70b86126424bedb85721:src/streamlink/utils/url.py",
+            "license": "BSD-2-Clause; see bundled original license; use obligations pending review"
+          }
+        },
+        "provider_proposal": null,
+        "optional_body_ref": "sources/05-url.py#absolute_url",
+        "source_refs": [],
+        "assumptions": [
+          "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "unknowns": [
+          "source contamination clearance pending",
+          "provider certification absent",
+          "formal admission and installation absent"
+        ],
+        "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+      },
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "str",
+            "str"
+          ],
+          "output": "str"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "有 scheme 的 URL 原样返回，否则按 urllib.parse.urljoin 解析",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "cases": [
+        {
+          "args": [
+            "https://example.org/a/b",
+            "../c"
+          ],
+          "expected": "https://example.org/c"
+        },
+        {
+          "args": [
+            "https://a/x",
+            "https://b/y"
+          ],
+          "expected": "https://b/y"
+        },
+        {
+          "args": [
+            "https://a/x",
+            "//b/y"
+          ],
+          "expected": "https://b/y"
+        },
+        {
+          "args": [
+            "https://a/x",
+            ""
+          ],
+          "expected": "https://a/x"
+        }
+      ]
+    },
+    {
+      "source": "05-url.py",
+      "symbol": "prepend_www",
+      "proposal": {
+        "candidate_ref": "pending",
+        "operation": "new",
+        "target_ref": null,
+        "semantic_record": {
+          "id": "mined.streamlink.prepend_www",
+          "revision": 0,
+          "description": "按 urlparse 的 netloc 增加 www. 前缀，已有 www. 不重复；不保证 URL 安全性",
+          "inputs": [
+            {
+              "builtin": "str"
+            }
+          ],
+          "output": {
+            "builtin": "str"
+          },
+          "tags": [
+            "source-mined",
+            "deterministic-restricted-domain"
+          ],
+          "errors": [
+            "ValueError/TypeError outside restricted domain; complete errors unverified"
+          ],
+          "effects": [],
+          "contracts": {
+            "requires": [
+              "exact builtin argument types",
+              "按 urlparse 的 netloc 增加 www. 前缀，已有 www. 不重复；不保证 URL 安全性"
+            ],
+            "ensures": [
+              "按 urlparse 的 netloc 增加 www. 前缀，已有 www. 不重复；不保证 URL 安全性"
+            ]
+          },
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "expandable": false,
+          "provenance": {
+            "source": "streamlink/streamlink@c1226bdda3ba84767cad70b86126424bedb85721:src/streamlink/utils/url.py",
+            "license": "BSD-2-Clause; see bundled original license; use obligations pending review"
+          }
+        },
+        "provider_proposal": null,
+        "optional_body_ref": "sources/05-url.py#prepend_www",
+        "source_refs": [],
+        "assumptions": [
+          "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "unknowns": [
+          "source contamination clearance pending",
+          "provider certification absent",
+          "formal admission and installation absent"
+        ],
+        "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+      },
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "str"
+          ],
+          "output": "str"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "按 urlparse 的 netloc 增加 www. 前缀，已有 www. 不重复；不保证 URL 安全性",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "cases": [
+        {
+          "args": [
+            "https://example.org/a"
+          ],
+          "expected": "https://www.example.org/a"
+        },
+        {
+          "args": [
+            "https://www.example.org"
+          ],
+          "expected": "https://www.example.org"
+        },
+        {
+          "args": [
+            "//example.org/x"
+          ],
+          "expected": "//www.example.org/x"
+        },
+        {
+          "args": [
+            "https://a:80/x?q=1#f"
+          ],
+          "expected": "https://www.a:80/x?q=1#f"
+        }
+      ]
+    },
+    {
+      "source": "05-url.py",
+      "symbol": "is_insecure_scheme",
+      "proposal": {
+        "candidate_ref": "pending",
+        "operation": "new",
+        "target_ref": null,
+        "semantic_record": {
+          "id": "mined.streamlink.is_insecure_scheme",
+          "revision": 0,
+          "description": "仅检测目标 file 跨 scheme 以及 https 到 http 的两个条件",
+          "inputs": [
+            {
+              "builtin": "str"
+            },
+            {
+              "builtin": "str"
+            }
+          ],
+          "output": {
+            "builtin": "bool"
+          },
+          "tags": [
+            "source-mined",
+            "deterministic-restricted-domain"
+          ],
+          "errors": [
+            "ValueError/TypeError outside restricted domain; complete errors unverified"
+          ],
+          "effects": [],
+          "contracts": {
+            "requires": [
+              "exact builtin argument types",
+              "仅检测目标 file 跨 scheme 以及 https 到 http 的两个条件"
+            ],
+            "ensures": [
+              "仅检测目标 file 跨 scheme 以及 https 到 http 的两个条件"
+            ]
+          },
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "expandable": false,
+          "provenance": {
+            "source": "streamlink/streamlink@c1226bdda3ba84767cad70b86126424bedb85721:src/streamlink/utils/url.py",
+            "license": "BSD-2-Clause; see bundled original license; use obligations pending review"
+          }
+        },
+        "provider_proposal": null,
+        "optional_body_ref": "sources/05-url.py#is_insecure_scheme",
+        "source_refs": [],
+        "assumptions": [
+          "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "unknowns": [
+          "source contamination clearance pending",
+          "provider certification absent",
+          "formal admission and installation absent"
+        ],
+        "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+      },
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "str",
+            "str"
+          ],
+          "output": "bool"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "仅检测目标 file 跨 scheme 以及 https 到 http 的两个条件",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "cases": [
+        {
+          "args": [
+            "http",
+            "http"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "http",
+            "https"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "http",
+            "file"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "http",
+            ""
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "https",
+            "http"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "https",
+            "https"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "https",
+            "file"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "https",
+            ""
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "file",
+            "http"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "file",
+            "https"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "file",
+            "file"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "file",
+            ""
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "",
+            "http"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "",
+            "https"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "",
+            "file"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "",
+            ""
+          ],
+          "expected": false
+        }
+      ]
+    },
+    {
+      "source": "05-url.py",
+      "symbol": "update_scheme",
+      "proposal": {
+        "candidate_ref": "pending",
+        "operation": "new",
+        "target_ref": null,
+        "semantic_record": {
+          "id": "mined.streamlink.update_scheme",
+          "revision": 0,
+          "description": "从 current 取 scheme 并按 force 与目标形式替换；不是 URL 安全校验",
+          "inputs": [
+            {
+              "builtin": "str"
+            },
+            {
+              "builtin": "str"
+            },
+            {
+              "builtin": "bool"
+            }
+          ],
+          "output": {
+            "builtin": "str"
+          },
+          "tags": [
+            "source-mined",
+            "deterministic-restricted-domain"
+          ],
+          "errors": [
+            "ValueError/TypeError outside restricted domain; complete errors unverified"
+          ],
+          "effects": [],
+          "contracts": {
+            "requires": [
+              "exact builtin argument types",
+              "从 current 取 scheme 并按 force 与目标形式替换；不是 URL 安全校验"
+            ],
+            "ensures": [
+              "从 current 取 scheme 并按 force 与目标形式替换；不是 URL 安全校验"
+            ]
+          },
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "expandable": false,
+          "provenance": {
+            "source": "streamlink/streamlink@c1226bdda3ba84767cad70b86126424bedb85721:src/streamlink/utils/url.py",
+            "license": "BSD-2-Clause; see bundled original license; use obligations pending review"
+          }
+        },
+        "provider_proposal": null,
+        "optional_body_ref": "sources/05-url.py#update_scheme",
+        "source_refs": [],
+        "assumptions": [
+          "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "unknowns": [
+          "source contamination clearance pending",
+          "provider certification absent",
+          "formal admission and installation absent"
+        ],
+        "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+      },
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "str",
+            "str",
+            "bool"
+          ],
+          "output": "str"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "从 current 取 scheme 并按 force 与目标形式替换；不是 URL 安全校验",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "cases": [
+        {
+          "args": [
+            "https://a",
+            "http://b/x",
+            true
+          ],
+          "expected": "https://b/x"
+        },
+        {
+          "args": [
+            "https://a",
+            "http://b/x",
+            false
+          ],
+          "expected": "http://b/x"
+        },
+        {
+          "args": [
+            "https://a",
+            "//b/x",
+            false
+          ],
+          "expected": "https://b/x"
+        },
+        {
+          "args": [
+            "https://a",
+            "b:123/x",
+            true
+          ],
+          "expected": "https://b:123/x"
+        },
+        {
+          "args": [
+            "http://a",
+            "b/x",
+            false
+          ],
+          "expected": "http://b/x"
+        }
+      ]
+    },
+    {
+      "source": "05-url.py",
+      "symbol": "url_equal",
+      "proposal": {
+        "candidate_ref": "pending",
+        "operation": "new",
+        "target_ref": null,
+        "semantic_record": {
+          "id": "mined.streamlink.url_equal",
+          "revision": 0,
+          "description": "按 URL 六个解析分量比较，显式布尔开关允许忽略对应分量",
+          "inputs": [
+            {
+              "builtin": "str"
+            },
+            {
+              "builtin": "str"
+            },
+            {
+              "builtin": "bool"
+            },
+            {
+              "builtin": "bool"
+            },
+            {
+              "builtin": "bool"
+            },
+            {
+              "builtin": "bool"
+            },
+            {
+              "builtin": "bool"
+            },
+            {
+              "builtin": "bool"
+            }
+          ],
+          "output": {
+            "builtin": "bool"
+          },
+          "tags": [
+            "source-mined",
+            "deterministic-restricted-domain"
+          ],
+          "errors": [
+            "ValueError/TypeError outside restricted domain; complete errors unverified"
+          ],
+          "effects": [],
+          "contracts": {
+            "requires": [
+              "exact builtin argument types",
+              "按 URL 六个解析分量比较，显式布尔开关允许忽略对应分量"
+            ],
+            "ensures": [
+              "按 URL 六个解析分量比较，显式布尔开关允许忽略对应分量"
+            ]
+          },
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "expandable": false,
+          "provenance": {
+            "source": "streamlink/streamlink@c1226bdda3ba84767cad70b86126424bedb85721:src/streamlink/utils/url.py",
+            "license": "BSD-2-Clause; see bundled original license; use obligations pending review"
+          }
+        },
+        "provider_proposal": null,
+        "optional_body_ref": "sources/05-url.py#url_equal",
+        "source_refs": [],
+        "assumptions": [
+          "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "unknowns": [
+          "source contamination clearance pending",
+          "provider certification absent",
+          "formal admission and installation absent"
+        ],
+        "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+      },
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "str",
+            "str",
+            "bool",
+            "bool",
+            "bool",
+            "bool",
+            "bool",
+            "bool"
+          ],
+          "output": "bool"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "按 URL 六个解析分量比较，显式布尔开关允许忽略对应分量",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "cases": [
+        {
+          "args": [
+            "http://a/x",
+            "https://a/x"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "http://a/x",
+            "https://a/x",
+            true
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "http://a/x",
+            "http://a/x"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "http://a/x?q=1",
+            "http://a/x?q=2"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "http://a/x#f",
+            "http://a/x#g"
+          ],
+          "expected": true,
+          "kwargs": {
+            "ignore_fragment": true
+          }
+        }
+      ]
+    },
+    {
+      "source": "05-url.py",
+      "symbol": "url_concat",
+      "proposal": {
+        "candidate_ref": "pending",
+        "operation": "new",
+        "target_ref": null,
+        "semantic_record": {
+          "id": "mined.streamlink.url_concat",
+          "revision": 0,
+          "description": "受限调用 base 与一个 part；使用默认 allow_fragments=True，按 urljoin 拼接",
+          "inputs": [
+            {
+              "builtin": "str"
+            },
+            {
+              "builtin": "str"
+            }
+          ],
+          "output": {
+            "builtin": "str"
+          },
+          "tags": [
+            "source-mined",
+            "deterministic-restricted-domain"
+          ],
+          "errors": [
+            "ValueError/TypeError outside restricted domain; complete errors unverified"
+          ],
+          "effects": [],
+          "contracts": {
+            "requires": [
+              "exact builtin argument types",
+              "受限调用 base 与一个 part；使用默认 allow_fragments=True，按 urljoin 拼接"
+            ],
+            "ensures": [
+              "受限调用 base 与一个 part；使用默认 allow_fragments=True，按 urljoin 拼接"
+            ]
+          },
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "expandable": false,
+          "provenance": {
+            "source": "streamlink/streamlink@c1226bdda3ba84767cad70b86126424bedb85721:src/streamlink/utils/url.py",
+            "license": "BSD-2-Clause; see bundled original license; use obligations pending review"
+          }
+        },
+        "provider_proposal": null,
+        "optional_body_ref": "sources/05-url.py#url_concat",
+        "source_refs": [],
+        "assumptions": [
+          "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "unknowns": [
+          "source contamination clearance pending",
+          "provider certification absent",
+          "formal admission and installation absent"
+        ],
+        "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+      },
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "str",
+            "str"
+          ],
+          "output": "str"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "受限调用 base 与一个 part；使用默认 allow_fragments=True，按 urljoin 拼接",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "cases": [
+        {
+          "args": [
+            "https://a/x",
+            "y"
+          ],
+          "expected": "https://a/x/y"
+        },
+        {
+          "args": [
+            "https://a/x/",
+            "/y/"
+          ],
+          "expected": "https://a/x/y"
+        },
+        {
+          "args": [
+            "https://a",
+            ""
+          ],
+          "expected": "https://a/"
+        },
+        {
+          "args": [
+            "https://a/x",
+            "../z"
+          ],
+          "expected": "https://a/z"
+        }
+      ]
+    },
+    {
+      "source": "03-dateu.py",
+      "symbol": "diff_day",
+      "proposal": {
+        "candidate_ref": "pending",
+        "operation": "new",
+        "target_ref": null,
+        "semantic_record": {
+          "id": "mined.tushare.diff_day",
+          "revision": 0,
+          "description": "按 %Y-%m-%d 解析并返回 end-start 的天数；有效日期字符串",
+          "inputs": [
+            {
+              "builtin": "str"
+            },
+            {
+              "builtin": "str"
+            }
+          ],
+          "output": {
+            "builtin": "int"
+          },
+          "tags": [
+            "source-mined",
+            "deterministic-restricted-domain"
+          ],
+          "errors": [
+            "ValueError/TypeError outside restricted domain; complete errors unverified"
+          ],
+          "effects": [],
+          "contracts": {
+            "requires": [
+              "exact builtin argument types",
+              "按 %Y-%m-%d 解析并返回 end-start 的天数；有效日期字符串"
+            ],
+            "ensures": [
+              "按 %Y-%m-%d 解析并返回 end-start 的天数；有效日期字符串"
+            ]
+          },
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "expandable": false,
+          "provenance": {
+            "source": "waditu/tushare@093856995af0811d3ebbe8c179b8febf4ae706f0:tushare/util/dateu.py",
+            "license": "BSD-3-Clause; see bundled original license; use obligations pending review"
+          }
+        },
+        "provider_proposal": null,
+        "optional_body_ref": "sources/03-dateu.py#diff_day",
+        "source_refs": [],
+        "assumptions": [
+          "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "unknowns": [
+          "source contamination clearance pending",
+          "provider certification absent",
+          "formal admission and installation absent"
+        ],
+        "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+      },
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "str",
+            "str"
+          ],
+          "output": "int"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "按 %Y-%m-%d 解析并返回 end-start 的天数；有效日期字符串",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "cases": [
+        {
+          "args": [
+            "2024-02-28",
+            "2024-03-01"
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            "2023-02-28",
+            "2023-03-01"
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            "2024-01-01",
+            "2024-01-01"
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            "2024-01-02",
+            "2024-01-01"
+          ],
+          "expected": -1
+        }
+      ]
+    },
+    {
+      "source": "03-dateu.py",
+      "symbol": "get_q_date",
+      "proposal": {
+        "candidate_ref": "pending",
+        "operation": "new",
+        "target_ref": null,
+        "semantic_record": {
+          "id": "mined.tushare.get_q_date",
+          "revision": 0,
+          "description": "年份与季度 1..4 格式化为季末日期；不自动验证年份有效性",
+          "inputs": [
+            {
+              "builtin": "int"
+            },
+            {
+              "builtin": "int"
+            }
+          ],
+          "output": {
+            "builtin": "str"
+          },
+          "tags": [
+            "source-mined",
+            "deterministic-restricted-domain"
+          ],
+          "errors": [
+            "ValueError/TypeError outside restricted domain; complete errors unverified"
+          ],
+          "effects": [],
+          "contracts": {
+            "requires": [
+              "exact builtin argument types",
+              "年份与季度 1..4 格式化为季末日期；不自动验证年份有效性"
+            ],
+            "ensures": [
+              "年份与季度 1..4 格式化为季末日期；不自动验证年份有效性"
+            ]
+          },
+          "obligations": [
+            "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+            "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+          ],
+          "expandable": false,
+          "provenance": {
+            "source": "waditu/tushare@093856995af0811d3ebbe8c179b8febf4ae706f0:tushare/util/dateu.py",
+            "license": "BSD-3-Clause; see bundled original license; use obligations pending review"
+          }
+        },
+        "provider_proposal": null,
+        "optional_body_ref": "sources/03-dateu.py#get_q_date",
+        "source_refs": [],
+        "assumptions": [
+          "仅显式契约输入域下提出确定性/无外部效果假设，尚未认证"
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "unknowns": [
+          "source contamination clearance pending",
+          "provider certification absent",
+          "formal admission and installation absent"
+        ],
+        "rationale": "A2 fixed-source function mining; preserve provenance; Candidate only"
+      },
+      "assessment": {
+        "dependencies": "see actual analyze_slices dependency records",
+        "effects": "restricted builtin input domain: no external state claimed; unverified outside domain",
+        "input_output": {
+          "inputs": [
+            "int",
+            "int"
+          ],
+          "output": "str"
+        },
+        "generality": "general operation; domain restricted as stated",
+        "reuse_value": "年份与季度 1..4 格式化为季末日期；不自动验证年份有效性",
+        "independent_validation_cost": "small deterministic boundary-case probe; full proof and reuse evidence pending"
+      },
+      "cases": [
+        {
+          "args": [
+            2024,
+            1
+          ],
+          "expected": "2024-03-31"
+        },
+        {
+          "args": [
+            2024,
+            2
+          ],
+          "expected": "2024-06-30"
+        },
+        {
+          "args": [
+            2024,
+            3
+          ],
+          "expected": "2024-09-30"
+        },
+        {
+          "args": [
+            2024,
+            4
+          ],
+          "expected": "2024-12-31"
+        }
+      ]
+    }
+  ],
+  "source_clearance": "A1 stays HOLD; user 2026-12-06 allows A2 staging after source review; no clean claim",
+  "network_probe": {
+    "repo": "streamlink/streamlink",
+    "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+    "path": "src/streamlink/utils/url.py",
+    "git_blob": "5ae99047ce5a928398117c8b10738649b98d076a",
+    "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+    "source": "omitted; identical to bundled fixed source"
+  }
+}
