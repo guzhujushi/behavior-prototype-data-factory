@@ -419,3 +419,7 @@ rejections.
   were NOT run — only A and F were attempted, and both hit the same
   RecursionError. The full A–F comparison awaits the fix in
   priority (1).
+
+## 更正记录（2026-12-06，C0 只读审计）
+
+§A3 的 8 GENERATED、3 SKIPPED 与历史原始输出一致；5/5/1 是包括 SKIPPED 的全部行类别数，GENERATED 类别应为 python_bir 2、primitive_composition 5、error_repair 1。8 个样本不是 8 个独立合格任务，也不能直接计入新建 50 任务库。详见 [C0 审计](C0_COLDSTART_DATA_AUDIT_20261206.md)，包含原始文件摘要值及逐行状态；原文不改写。
