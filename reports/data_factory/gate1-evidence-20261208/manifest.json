@@ -1,0 +1,32 @@
+{
+  "files": [
+    {
+      "path": "behavior-recheck.json",
+      "sha256": "2c63dec126e967c6d841000d05b14eb105b483a45e15971615be2af85a51a5e6"
+    },
+    {
+      "path": "contamination.json",
+      "sha256": "dafe84c2151be41fbcbb8e59e133ce4ed9847df0bc9e32a5cdd810c820c2bfab"
+    },
+    {
+      "path": "contract-errors-effects.json",
+      "sha256": "b7fbfb67ded4613ee2dc398e3b9a5323e511f5576b6f6ed545ec919178729a4d"
+    },
+    {
+      "path": "independent-reuse.json",
+      "sha256": "95a026ef9bbcffe657689bfe37aecf9fa9e7ecfce4914b02a08f700a7dda604b"
+    },
+    {
+      "path": "inventory.json",
+      "sha256": "83939d7c51cd6cd5159e432cf5295f7ba86cb9f980224a59524a091bf5e7dced"
+    },
+    {
+      "path": "license-use.json",
+      "sha256": "145e3d5a8c6c5b77ec8df7f7ca76df62e9efbc31e9144cfb136c8f0baffc9552"
+    },
+    {
+      "path": "provider.json",
+      "sha256": "cad38526d993082c2bb649d00bfcc24c798ac9494ce2c2fbcfd27219ab792784"
+    }
+  ]
+}

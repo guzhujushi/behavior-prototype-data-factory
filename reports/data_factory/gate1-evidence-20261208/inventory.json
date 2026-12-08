@@ -1,0 +1,329 @@
+{
+  "date": "2026-12-08",
+  "baseline_commit": "c741ff2f82a51235fadcb2849e7c63815e095383",
+  "inventory": {
+    "primitives": 12,
+    "projects": 11,
+    "review": 94
+  },
+  "candidate_count": 12,
+  "rows": [
+    {
+      "candidate_id": "dcf34f65a4e57036af5726fb9690fd2b2bd3cd918da88e8a438c4d8a5b6a183e",
+      "symbol": "strip_syntax",
+      "candidate_record_sha256": "909786acb721071eb76c41f76b80e0752812b1c1613f4194ce56f24131effdf6",
+      "source_refs": [
+        {
+          "commit": "e45081c143d000978be92d086e47d770a876b994",
+          "end_line": 39,
+          "line": 27,
+          "path": "isort/_parse_utils.py",
+          "repo": "PyCQA/isort",
+          "sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd"
+        }
+      ],
+      "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/09-_parse_utils.py",
+      "source_symbol": "strip_syntax",
+      "source_line": 27,
+      "source_quote": "def strip_syntax(import_string: str) -> str:",
+      "source_sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd",
+      "git_blob": "fd0f8a3ed50bfd34fa3355620d9ede3bec7b3dc5",
+      "current_state": "Candidate"
+    },
+    {
+      "candidate_id": "4d20c80014b9926aa9fac6199f69cb693c04280d07bc1b91bd18795218397f2b",
+      "symbol": "normalize_from_import_string",
+      "candidate_record_sha256": "f4f85ee47065b8c64f3df988e144082702436ed7824b4ccb1b272a37482ca8c4",
+      "source_refs": [
+        {
+          "commit": "e45081c143d000978be92d086e47d770a876b994",
+          "end_line": 167,
+          "line": 153,
+          "path": "isort/_parse_utils.py",
+          "repo": "PyCQA/isort",
+          "sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd"
+        }
+      ],
+      "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/09-_parse_utils.py",
+      "source_symbol": "normalize_from_import_string",
+      "source_line": 153,
+      "source_quote": "def normalize_from_import_string(import_string: str) -> str:",
+      "source_sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd",
+      "git_blob": "fd0f8a3ed50bfd34fa3355620d9ede3bec7b3dc5",
+      "current_state": "Candidate"
+    },
+    {
+      "candidate_id": "b42e1bb6d0a447856a081645ff911e76c7fa27216d658576c6fea3a2f528d44f",
+      "symbol": "bound",
+      "candidate_record_sha256": "05fb1d7652523aad282c0adaac0973af99d3f37c6de595d237e5c8f78e13d557",
+      "source_refs": [
+        {
+          "commit": "ee658619cf3731725469ac463dfeba1397ae8a94",
+          "end_line": 426,
+          "line": 410,
+          "path": "gymnasium/envs/classic_control/acrobot.py",
+          "repo": "Farama-Foundation/Gymnasium",
+          "sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45"
+        }
+      ],
+      "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/04-acrobot.py",
+      "source_symbol": "bound",
+      "source_line": 410,
+      "source_quote": "def bound(x, m, M=None):",
+      "source_sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45",
+      "git_blob": "93fa0f9dd3cf4e22a46a118cacd9189031ec74d2",
+      "current_state": "Candidate"
+    },
+    {
+      "candidate_id": "a096380951765d459e51aa7c732c273c0d63f07653ab8feee25669e50f825d56",
+      "symbol": "wrap",
+      "candidate_record_sha256": "68c78ba0618b84f1eedce85b18d7487ceaaabb03ec5347fa777e75e41fb9b116",
+      "source_refs": [
+        {
+          "commit": "ee658619cf3731725469ac463dfeba1397ae8a94",
+          "end_line": 407,
+          "line": 389,
+          "path": "gymnasium/envs/classic_control/acrobot.py",
+          "repo": "Farama-Foundation/Gymnasium",
+          "sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45"
+        }
+      ],
+      "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/04-acrobot.py",
+      "source_symbol": "wrap",
+      "source_line": 389,
+      "source_quote": "def wrap(x, m, M):",
+      "source_sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45",
+      "git_blob": "93fa0f9dd3cf4e22a46a118cacd9189031ec74d2",
+      "current_state": "Candidate"
+    },
+    {
+      "candidate_id": "0a033b465f36d9a7079c20b1e54d5d68dc8d7de791fa282e9b633aca40ed9e37",
+      "symbol": "absolute_url",
+      "candidate_record_sha256": "f8728fd8608aeebaf9486a220620a94ffdcead682b041f8b4e9d1deaced0dedd",
+      "source_refs": [
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 1,
+          "line": 1,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        },
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 9,
+          "line": 4,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        }
+      ],
+      "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+      "source_symbol": "absolute_url",
+      "source_line": 4,
+      "source_quote": "def absolute_url(baseurl, url):",
+      "source_sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+      "git_blob": "5ae99047ce5a928398117c8b10738649b98d076a",
+      "current_state": "Candidate"
+    },
+    {
+      "candidate_id": "a5e1ee5513b8adfb6a746311693dc2f35f3e3d8c7d8b4bc4c0ae0417c33554e8",
+      "symbol": "prepend_www",
+      "candidate_record_sha256": "577e5ce5607a207f79112d13a6002bc3c766030a8ab1bebf360b3896f6511167",
+      "source_refs": [
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 1,
+          "line": 1,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        },
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 18,
+          "line": 12,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        }
+      ],
+      "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+      "source_symbol": "prepend_www",
+      "source_line": 12,
+      "source_quote": "def prepend_www(url):",
+      "source_sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+      "git_blob": "5ae99047ce5a928398117c8b10738649b98d076a",
+      "current_state": "Candidate"
+    },
+    {
+      "candidate_id": "f6226d1be1f73e2cd1aff690705c57227e1a7e1c9f1eda72bb4a9ae8d5335a1a",
+      "symbol": "is_insecure_scheme",
+      "candidate_record_sha256": "364c042eb32d007f93b2240c45ef11fb035e746830e826dc3fe82da5ae9b1583",
+      "source_refs": [
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 25,
+          "line": 21,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        }
+      ],
+      "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+      "source_symbol": "is_insecure_scheme",
+      "source_line": 21,
+      "source_quote": "def is_insecure_scheme(current_scheme: str, target_scheme: str) -> bool:",
+      "source_sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+      "git_blob": "5ae99047ce5a928398117c8b10738649b98d076a",
+      "current_state": "Candidate"
+    },
+    {
+      "candidate_id": "ee6f6306c3764c1f40847a570e3700714ca7c085a201cfc8133254ac4859b1d9",
+      "symbol": "update_scheme",
+      "candidate_record_sha256": "a044e23de41991686cf257db71666db0d45aa99d30164cdb6ca99e6b4a8220d4",
+      "source_refs": [
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 1,
+          "line": 1,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        },
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 64,
+          "line": 28,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        }
+      ],
+      "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+      "source_symbol": "update_scheme",
+      "source_line": 28,
+      "source_quote": "def update_scheme(current: str, target: str, force: bool = True) -> str:",
+      "source_sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+      "git_blob": "5ae99047ce5a928398117c8b10738649b98d076a",
+      "current_state": "Candidate"
+    },
+    {
+      "candidate_id": "05c0f7cc336d158f7534da35032e87dc73622d68c1d0fb655d83e7c27d6ab296",
+      "symbol": "url_equal",
+      "candidate_record_sha256": "901876987bcd955ed366428cb51047293816c2a54da180b691db169fb641a7cd",
+      "source_refs": [
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 1,
+          "line": 1,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        },
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 101,
+          "line": 67,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        }
+      ],
+      "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+      "source_symbol": "url_equal",
+      "source_line": 67,
+      "source_quote": "def url_equal(",
+      "source_sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+      "git_blob": "5ae99047ce5a928398117c8b10738649b98d076a",
+      "current_state": "Candidate"
+    },
+    {
+      "candidate_id": "ee875899bdae2e6546275dd72f96486d6e9076cdeb598b63eab8f9c65bce7e4f",
+      "symbol": "url_concat",
+      "candidate_record_sha256": "215a278fe2a63914c568ea9338ef84ea08ca326b2f0ef44a4db72ed21285c141",
+      "source_refs": [
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 1,
+          "line": 1,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        },
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 115,
+          "line": 104,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        }
+      ],
+      "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+      "source_symbol": "url_concat",
+      "source_line": 104,
+      "source_quote": "def url_concat(base, *parts, **kwargs):",
+      "source_sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+      "git_blob": "5ae99047ce5a928398117c8b10738649b98d076a",
+      "current_state": "Candidate"
+    },
+    {
+      "candidate_id": "4d786bcbad900b63a306fddddf6beb92fc4b5267c789d8be9ffe9b4db4913e37",
+      "symbol": "diff_day",
+      "candidate_record_sha256": "5610d444e5c0c75777024384c048971b463ae64a999d6fa5c463a71cd01ebdb1",
+      "source_refs": [
+        {
+          "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+          "end_line": 3,
+          "line": 3,
+          "path": "tushare/util/dateu.py",
+          "repo": "waditu/tushare",
+          "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b"
+        },
+        {
+          "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+          "end_line": 69,
+          "line": 65,
+          "path": "tushare/util/dateu.py",
+          "repo": "waditu/tushare",
+          "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b"
+        }
+      ],
+      "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/03-dateu.py",
+      "source_symbol": "diff_day",
+      "source_line": 65,
+      "source_quote": "def diff_day(start=None, end=None):",
+      "source_sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b",
+      "git_blob": "7beb5cfa55858debcbba553543e227c5d7d731e1",
+      "current_state": "Candidate"
+    },
+    {
+      "candidate_id": "d9b227b8f9fb6801c1e144adbc4735bfed66a0361df225591a091d3b9a326f66",
+      "symbol": "get_q_date",
+      "candidate_record_sha256": "dfb19ff83eec1351bc18dfd64879bd62119ef0fb1210b4c058de2830a447d7b3",
+      "source_refs": [
+        {
+          "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+          "end_line": 126,
+          "line": 124,
+          "path": "tushare/util/dateu.py",
+          "repo": "waditu/tushare",
+          "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b"
+        }
+      ],
+      "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/03-dateu.py",
+      "source_symbol": "get_q_date",
+      "source_line": 124,
+      "source_quote": "def get_q_date(year=None, quarter=None):",
+      "source_sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b",
+      "git_blob": "7beb5cfa55858debcbba553543e227c5d7d731e1",
+      "current_state": "Candidate"
+    }
+  ],
+  "verified": 0,
+  "reusable": 0,
+  "source_integrity_passed": 12,
+  "promotion_standard_file": "semantic-kernel-promotion-criteria-20261202.md NOT FOUND",
+  "no_store_writes": true
+}
