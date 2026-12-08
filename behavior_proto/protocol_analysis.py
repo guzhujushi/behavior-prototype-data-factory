@@ -67,6 +67,7 @@ class ProtocolContext:
     environment: dict
     _result: str
     _token: object = None
+    _result_digest: str = ''
 
     @property
     def result(self):
@@ -75,14 +76,18 @@ class ProtocolContext:
     @property
     def identity(self):
         return digest([source_digest(self.source), self.bundle_digest, self.domain_digest,
-                       self.target, self.primitive, self.environment, self._result])
+                       self.target, self.primitive, self.environment, self._result, self._result_digest])
 
-    def check(self, bundle, source, domain=None, approvals=()):
-        if (self._token is not _TOKEN or source != self.source or digest(bundle) != self.bundle_digest or
+    def check(self, bundle, source, domain=None, approvals=(), *, definition_environment=None, environment_approvals=()):
+        if (self._token is not _TOKEN or not isinstance(self._result, str) or source_digest(self._result) != self._result_digest or source != self.source or digest(bundle) != self.bundle_digest or
                 environment() != self.environment or isinstance(approvals, (str, bytes))):
             return False
         if self.domain_digest is not None and (domain is None or digest(domain) != self.domain_digest or
                                                self.domain_digest not in approvals):
+            return False
+        expected = self.result.get('definition_digest')
+        if expected is not None and (definition_environment is None or digest(definition_environment) != expected or
+                                     expected not in environment_approvals):
             return False
         return True
 
@@ -731,5 +736,7 @@ def analyze_protocol(source, bundle, **options):
         result = {'version': VERSION, 'status': 'UNKNOWN', 'reason': str(error),
                   'target': target, 'primitive': primitive, 'calls': {}, 'loops': {},
                   'terminals': terminals, 'obligation_inventory_complete': False, 'formal': False}
+    result['definition_digest'] = digest(options['definition_environment']) if options.get('definition_environment') is not None else None
     return ProtocolContext(source, digest(bundle), digest(domain) if domain is not None else None,
-        target, primitive, environment(), json.dumps(result, sort_keys=True, ensure_ascii=True, allow_nan=False), _TOKEN)
+        target, primitive, environment(), json.dumps(result, sort_keys=True, ensure_ascii=True, allow_nan=False), _TOKEN,
+        source_digest(json.dumps(result, sort_keys=True, ensure_ascii=True, allow_nan=False)))

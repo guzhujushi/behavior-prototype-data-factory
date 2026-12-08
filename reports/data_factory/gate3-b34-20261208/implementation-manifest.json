@@ -1,0 +1,9 @@
+{
+  "behavior_proto/primitive.py": "d009b5b246745db8804f6f292e4de0493c72a74512af965ce31233e0b02bbd0d",
+  "behavior_proto/primitive_semantics.py": "da8d20290e1bf0cdf3b5d363f8488288cec97761d2ae78eb59c87fa138545089",
+  "behavior_proto/protocol_analysis.py": "bc09e38a646279985dbd03c110a2c379c1b2f1b88bc68c016a428d9613305954",
+  "behavior_proto/protocol_installation.py": "504e35237dea69403c46b24db60f10b0e78c380b914990e27fd28ee3558f57da",
+  "behavior_proto/validator.py": "678114b035bbf470a9b5b7b5e125dff6b3793344c5309290702707e4629ea2da",
+  "data_factory/adapters/validator.py": "52c99424548da68b117cda18b9ea72c99504c11cfca87d1c61b202ec4f199b73",
+  "tests/test_protocol_installation.py": "65c1dad245db8fc087cbad211970346eb4238fcd96181b8d11d90f980a4eaeb4"
+}

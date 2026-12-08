@@ -17,6 +17,7 @@ from .definition_environment import analyze as analyze_definition_environment
 from .input_domain import exact_domain_type
 from . import stateful_certification  # Preload code; report snapshots remain explicit.
 from . import kernel_control  # Preload before independent fixture I/O audits.
+from .protocol_installation import InstalledProtocolContext  # Preload before fixture audits.
 from .protocol_analysis import ProtocolContext  # Explicit context; never reads a default registry.
 
 INT = {"builtin": "int"}
@@ -67,7 +68,7 @@ def digest(value):
 # Fingerprint the code loaded by this interpreter, before any fixture I/O audit
 # is installed. Validation never re-opens files or executes input/provider code.
 _IMPLEMENTATION_FILES=('validator.py','profile.py','resolve.py','shape.py','lowering.py',
-                       'definition_environment.py','binding_state.py','identity_membership.py','primitive_semantics.py','stateful_certification.py','kernel_control.py','installation.py','protocol_state.py','iteration_profile.py','protocol_analysis.py','input_domain.py','inventory.py','primitive.py','providers.py','elaborate.py')
+                       'definition_environment.py','binding_state.py','identity_membership.py','primitive_semantics.py','stateful_certification.py','kernel_control.py','installation.py','protocol_state.py','iteration_profile.py','protocol_analysis.py','protocol_installation.py','input_domain.py','inventory.py','primitive.py','providers.py','elaborate.py')
 SEMANTIC_IMPLEMENTATION=digest({name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
                                 for name in _IMPLEMENTATION_FILES})
 
@@ -121,6 +122,11 @@ class FunctionCheck:
         self.installation_calls = {}
         self.installation_bundle_digest = None
         self.installation_source_digest = None
+        self.protocol_context = None
+        self.protocol_domain_approvals = ()
+        self.protocol_environment_approvals = ()
+        self.protocol_active = False
+        self.protocol_no_normal = False
         self.effects = set()
         self.scalar_types = SCALARS
         self.exception_regions = []
@@ -144,7 +150,47 @@ class FunctionCheck:
     def installation_context(self, ref, site):
         return dict(registry=self.installation_registry, call=self.installation_calls.get(site),
                     node=site, bundle_digest=self.installation_bundle_digest,
-                    source_digest=self.installation_source_digest)
+                    source_digest=self.installation_source_digest, protocol_context=self.protocol_context if self.protocol_active else None,
+                    domain_approvals=self.protocol_domain_approvals, environment_approvals=self.protocol_environment_approvals)
+
+    def protocol_ready(self):
+        if not self.protocol_active or not isinstance(self.protocol_context, InstalledProtocolContext):
+            return False
+        from .primitive_semantics import certify
+        from .installation import InstallationRegistry
+        if not isinstance(self.installation_registry, InstallationRegistry):
+            return False
+        context = self.protocol_context
+        try:
+            bindings, proof = context.live(self.installation_registry,
+                domain_approvals=self.protocol_domain_approvals,
+                environment_approvals=self.protocol_environment_approvals)
+            for site in bindings:
+                status, result = certify(context.primitive, observed=self.env,
+                    **self.installation_context(context.primitive, site))
+                if status != 'PASS':
+                    return False
+            return True
+        except (ValueError, TypeError, KeyError):
+            return False
+
+    def protocol_expression(self, site, state, report):
+        if not self.protocol_ready():
+            return None
+        certificate = self.protocol_context.result['calls'].get(site)
+        if not certificate or certificate['kind'] not in {'advance','function'}:
+            return None  # A pending constructor must use the formal normal-call path.
+        for error in certificate['exceptions']:
+            self.note_error(error, state)
+        rule = 'P4.ADVANCE' if certificate['kind'] == 'advance' else 'P4.CALL'
+        report(rule, 'PASS', 'source-bound scoped protocol consumer; formal=' + str(not self.installation_registry.isolated))
+        self.bindings[site] = {'protocol_context':self.protocol_context.identity,
+                              'execution_route':'installed-protocol-consumer',
+                              'certificate':certificate}
+        if not certificate['normal_possible']:
+            self.protocol_no_normal = True
+            return Value()
+        return Value(certificate['return_type'])
 
     def note_error(self, name, state):
         self.effects.add('raises:'+name)
@@ -166,6 +212,8 @@ class FunctionCheck:
         return Value()
 
     def truth(self, value, report):
+        if self.protocol_no_normal:
+            return
         if not (self.semantic_kernel and truth_domain(value.type)) and value.type not in SCALARS and not value.type.keys() & {"list", "tuple"}:
             self.unknown_protocol(report, "truth test")
 
@@ -176,6 +224,10 @@ class FunctionCheck:
             value = self.resolve(expr["ref"], state, report)
             self.reads.update(value.locations)
             return value
+        if 'unsupported' in expr or expr.get('expr') == 'invoke':
+            protocol_value = self.protocol_expression(site, state, report)
+            if protocol_value is not None:
+                return protocol_value
         if "unsupported" in expr:
             prefix = 'primitive_admission_pending: pending primitive: '
             if self.semantic_kernel and expr['unsupported'].startswith(prefix):
@@ -232,6 +284,10 @@ class FunctionCheck:
             child.installation_calls=self.installation_calls
             child.installation_bundle_digest=self.installation_bundle_digest
             child.installation_source_digest=self.installation_source_digest
+            child.protocol_context=self.protocol_context
+            child.protocol_active=self.protocol_active
+            child.protocol_domain_approvals=self.protocol_domain_approvals
+            child.protocol_environment_approvals=self.protocol_environment_approvals
             child.call_depth=self.call_depth+1
             child_state={k:v if isinstance(v,Value) else Value() for k,v in bindings.items()}
             for capture in spec.get('closure',{}).get('captures',[]):
@@ -277,6 +333,8 @@ class FunctionCheck:
         op = expr["expr"]
         args = [self.expression(arg, state, report, f"{site}/{index}", repeated)
                 for index, arg in enumerate(expr["args"])]
+        if self.protocol_no_normal:
+            return Value()
         types = [arg.type for arg in args]
         if op in IDENTITY_OPS:
             if not self.semantic_kernel:
@@ -300,11 +358,13 @@ class FunctionCheck:
                 report('PRIMITIVE.LOWER', verdict, proof['reason'])
                 if not self.semantic_kernel or status != 'PASS' or verdict != 'PASS':
                     return self.unknown_protocol(report, 'installed primitive unresolved')
-                for item in CATALOG[ref]['errors']:
+                semantic = proof['contract']
+                for item in semantic['errors']:
                     self.note_error(item, state)
+                self.effects.update(proof.get('effects', []))
                 self.bindings[site] = {'primitive': ref, 'provider': provider['id'],
                     'semantic_expansion': proof, 'execution_route': 'installed-reviewed-seed'}
-                return Value(CATALOG[ref]['output'])
+                return Value(semantic['output'])
             binding = getattr(self, 'stateful_calls', {}).get(site)
             snapshots = getattr(self, 'stateful_dossiers', {})
             if self.semantic_kernel and binding is not None and ref in snapshots:
@@ -368,6 +428,20 @@ class FunctionCheck:
             return Value(BOOL if op in PREDICATES else INT)
         return self.unknown_protocol(report, op)
 
+    def primitive_reference(self, ref, report):
+        if ref in CATALOG:
+            return
+        from .installation import InstallationRegistry
+        if (not self.semantic_kernel or not isinstance(self.installation_registry, InstallationRegistry) or
+                not self.installation_registry.contains(ref)):
+            report('REF.PRIMITIVE', 'FAIL', 'undefined primitive ID: ' + ref)
+            return
+        status, proof = self.installation_registry.resolve(ref, observed=self.env)
+        if status != 'PASS':
+            report('REF.PRIMITIVE', 'UNKNOWN', 'installed reference authorization/dependencies unresolved: ' + proof['reason'])
+        elif proof['dependencies']['contract'].get('id') != ref:
+            report('REF.PRIMITIVE', 'FAIL', 'installed primitive identity differs')
+
     def scan_references(self, body):
         """Check references even when flow analysis cannot reach a statement."""
         valid = True
@@ -382,8 +456,8 @@ class FunctionCheck:
                 self.resolve(expr["ref"], {}, report, read=False)
             if "expr" in expr and expr["expr"] not in EXPRESSION_OPS | IDENTITY_OPS.keys() and expr["expr"] != "invoke":
                 report("EXPR.OP", "FAIL", f"unknown operator: {expr['expr']}")
-            if expr.get("expr") == "call" and expr["primitive"] not in CATALOG:
-                report("REF.PRIMITIVE", "FAIL", f"undefined primitive ID: {expr['primitive']}")
+            if expr.get("expr") == "call":
+                self.primitive_reference(expr["primitive"], report)
             if expr.get('expr')=='invoke':
                 refs(expr['callee'],report)
                 for item in expr['keywords']: refs(item['value'],report)
@@ -409,6 +483,8 @@ class FunctionCheck:
         return valid
 
     def assign(self, target, value, state, report):
+        if self.protocol_no_normal:
+            return
         expected = self.symbols.get(target, {}).get("type", UNKNOWN)
         # An annotation describes an interface, while bindings track values independently.
         if "unknown" not in expected:
@@ -456,6 +532,10 @@ class FunctionCheck:
                         self.aliases.append({"node": node, "symbols": [left, right], "relation": relation})
             elif op == "return":
                 value = expr("value")
+                if self.protocol_no_normal:
+                    state = None
+                    self.protocol_no_normal = False
+                    continue
                 if self.semantic_kernel and self.return_frames:
                     self.return_frames[-1].append({'kind':'return','value':value,'state':state.copy(),'node':node})
                 else:
@@ -464,6 +544,10 @@ class FunctionCheck:
                 state = None
             elif op == "branch":
                 self.truth(expr("cond"), report)
+                if self.protocol_no_normal:
+                    state = None
+                    self.protocol_no_normal = False
+                    continue
                 left_state,right_state=state.copy(),state.copy()
                 if self.semantic_kernel and 'ref' in stmt['cond'] and stmt['cond']['ref'] in state:
                     ref=stmt['cond']['ref'];value=state[ref]
@@ -473,13 +557,22 @@ class FunctionCheck:
                 state = right if left is None else left if right is None else join(left, right,semantic_kernel=self.semantic_kernel)
             elif op == "foreach":
                 collection = expr("iter")
+                if self.protocol_no_normal:
+                    state = None
+                    self.protocol_no_normal = False
+                    continue
                 element = collection.type.get("list", collection.type.get("tuple",
                           {"builtin":"str"} if self.semantic_kernel and collection.type == {"builtin":"str"} else UNKNOWN))
                 protocol = any(k in collection.type for k in ('iterator','iterable','generator'))
-                if self.semantic_kernel and protocol:
+                scoped_loop = self.protocol_ready() and node in self.protocol_context.result['loops']
+                if self.semantic_kernel and protocol and not scoped_loop:
                     from .profile import element_type
                     element = element_type(collection.type)
                     self.unknown_protocol(report, 'iterator capability does not prove exact implementation, callbacks or state')
+                if self.semantic_kernel and protocol and scoped_loop:
+                    from .profile import element_type
+                    element = element_type(collection.type)
+                    report('P4.LOOP', 'PASS', 'source-bound exhaustion and early-exit alternatives retained')
                 supported = (element == INT or self.semantic_kernel and
                              ('list' in collection.type or 'tuple' in collection.type or collection.type == {"builtin":"str"}))
                 if not supported:
@@ -523,6 +616,9 @@ class FunctionCheck:
                 if stmt.get("reason") == "Assert":
                     report("PY.ASSERT", "UNKNOWN", f"assert lowering unsupported (optimize={self.env['optimize']})")
                 self.unknown_protocol(report, stmt.get("reason",op))
+            if self.protocol_no_normal:
+                state = None
+                self.protocol_no_normal = False
         return state
 
     def record_write(self, locations, report, repeated):
@@ -774,7 +870,8 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_ke
         if protocol_context is not None:
             if (semantic_kernel and isinstance(protocol_context, ProtocolContext) and
                     protocol_context.target in view['functions'] and
-                    protocol_context.check(bundle, source_context, input_domain, domain_approvals)):
+                    protocol_context.check(bundle, source_context, input_domain, domain_approvals,
+                        definition_environment=definition_environment, environment_approvals=environment_approvals)):
                 protocol_result = protocol_context.result
             else:
                 emit('P4.CONTEXT', 'UNKNOWN', 'protocol context source/bundle/domain authority missing or stale')
@@ -788,6 +885,11 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_ke
 
             checker = FunctionCheck(fid, fn, report, env, assume_annotations, view["resources"], allowed_writes,
                                     semantic_kernel=semantic_kernel, input_types=domain_types.get(fid,{}))
+            checker.protocol_context=protocol_context
+            checker.protocol_domain_approvals=domain_approvals
+            checker.protocol_environment_approvals=environment_approvals
+            checker.protocol_active=(semantic_kernel and protocol_result is not None and protocol_result['status'] == 'PASS'
+                and isinstance(protocol_context, InstalledProtocolContext) and protocol_context.target == fid)
             checker.installation_registry=installation_registry
             checker.installation_calls=installation_calls
             checker.installation_bundle_digest=digest(bundle)
@@ -816,6 +918,8 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_ke
             effective[fid] = {"properties": props, **analysis}
         emit("EVIDENCE.INDEPENDENT", "UNKNOWN", "external integration and acceptance evidence is not ingested",
              stage="final")
+    if semantic_kernel and installation_registry is not None and versions.get('installation-current') != installation_registry.state_digest():
+        emit('P4.AUTHORIZATION', 'UNKNOWN', 'registry changed during validation; fresh proof required')
     levels = {level: {"count": len(rows), "status": gate_status(rows) if rows else "UNCHECKED"}
               for level in ("L0", "L1", "L2", "L3", "L4")
               for rows in [[c for c in checks if c["level"] == level]]}

@@ -47,7 +47,7 @@
   剩余非 PASS 仅 EFFECT.BOUNDARY、FUNCTION.LOCAL、EVIDENCE.INDEPENDENT
   （须 W5 聚合 + 独立 Oracle，G4 也不直接给 7/7）。
 
-## B2、B3（待实施，均须工单批准）
+## B2、B3（批准范围与实施记录）
 
 - **B2**：优先实施不依赖新协议语义的部分——M1（证据、准入、安装记录分离及
   `check_completeness` 重构）、M2（统一 `certify()` 分派机制）、M4（正常 Primitive Call、
@@ -56,7 +56,7 @@
   但不得因此宣称 chain 已获得正式认证。
 - **B3**：B3.1→B3.4 串行、各独立验收，V01–V18 全量追踪（分首期/拒绝/未来三类，
   不删原矩阵）；三层审批；首期精确内置 list[list[int]]；正式 wire 不变；
-  具体范围待用户审批，未启动实现。通用递归、闭包、并发、重入、GC、跨进程对象
+  具体范围已于 2026-12-08 按 TODO 获批并分项验收（报告见下）。通用递归、闭包、并发、重入、GC、跨进程对象
   及任意动态 Python 协议暂不要求完整支持，但须正确拒绝。
 - **B4 W5**：通用聚合机制和独立 Oracle 证据接入，与 chain 特有的状态语义依赖分开分析；
   不得通过聚合规则变更掩盖 UNKNOWN、FAIL 或独立证据不足。
@@ -85,3 +85,28 @@ registry 中的失效安装不走种子或历史演示回退。每次新认证/�
 
 Stateful 分派仍失败关闭，B3 对象状态/义务语义与 Translator 完整接线未完成；
 B2 通过不等于门3全部通过、候选正式准入、实际安装或 M7 正例解除。
+
+## B3 受限协议接线（2026-12-08 实施记录）
+
+用户本轮指令为：“好，先按照TODO.md里面门3的最新范围，完善门3，门1我看了没问题，就按照TODO.md里面做”。
+实施按 B3.1→B3.4 分项，验收分别见
+[账本](../reports/data_factory/GATE3_B31_STATE_LEDGER_20261208.md)、
+[Profile](../reports/data_factory/GATE3_B32_ITERATION_PROFILE_20261208.md)、
+[控制流](../reports/data_factory/GATE3_B33_CONTROL_FLOW_20261208.md)、
+[调用接线](../reports/data_factory/GATE3_B34_INSTALLED_PROTOCOL_20261208.md)。
+本记录更新上一节 B2 当时“stateful 分派仍失败关闭、B3 未完成”的时间性结论，不改历史验收报告。
+
+- 通过显式 `analyze_protocol` → `project_protocol_calls` → 重审变更后的域摘要 →
+  `bind_protocol_context`，将封闭源码、正常 call 和当前 B2 安装记录绑定；
+  `validate` / `ValidatorAdapter` 消费同一个上下文。无显式上下文/安装根目录不自动启用。
+- 精确内置 list[list[int]]、只读封闭作用域、单线程；状态、别名、正常/异常出口和
+  continuation owner 进入独立账本及 proof。有限循环不收敛、未知调用、外部逃逸、
+  finally、递归、捕获闭包、动态协议等保守 UNKNOWN。
+- 每个操作及认证重查当前准入、依赖摘要、撤销、域/定义环境 authority；验证期间
+  registry epoch 改变追加 UNKNOWN。旧凭据不因对象仍存在或 active 字段而继续有效。
+- 隔离 fixture 的语义 PASS 明确 `formal=False`；正式模式还要求受审独立 E3/Oracle
+  记录、精确 Provider/环境及有限域覆盖。接口校验不会产生独立证明或替用户准入。
+  本轮没有真实 E3 正例、正式准入或正式安装。
+- W5 得到阶段效果、对象、依赖和义务接口；EFFECT/FUNCTION/EVIDENCE 聚合和 coverage
+  口径保持原样。实际 Provider 执行/代码生成的端到端运行未在本项宣称完成；
+  chain admitted=false、M7 BLOCKED、原始 flatten 闭环和 B4/B5 独立门禁继续保留。

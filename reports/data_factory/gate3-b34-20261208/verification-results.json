@@ -1,0 +1,38 @@
+{
+  "targeted-final": {
+    "tests": 87,
+    "seconds": 41.074,
+    "result": "OK",
+    "exit_code": 0
+  },
+  "full-normal": {
+    "tests": 558,
+    "seconds": 1065.543,
+    "result": "OK (skipped=1)",
+    "exit_code": 0
+  },
+  "full-optimized": {
+    "tests": 558,
+    "seconds": 1076.915,
+    "result": "OK (skipped=1)",
+    "exit_code": 0
+  },
+  "d1-d2": {
+    "tests": 6,
+    "seconds": 0.844,
+    "result": "OK",
+    "exit_code": 0
+  },
+  "d1": {
+    "tests": 10,
+    "seconds": 33.282,
+    "result": "OK",
+    "exit_code": 0
+  },
+  "d2": {
+    "tests": 6,
+    "seconds": 16.893,
+    "result": "OK",
+    "exit_code": 0
+  }
+}

@@ -42,7 +42,8 @@ def expansion(ref):
 
 
 def certify(ref, *, catalog=None, providers=None, observed=None, registry=None, call=None,
-            node=None, bundle_digest=None, source_digest=None):
+            node=None, bundle_digest=None, source_digest=None, protocol_context=None,
+            domain_approvals=(), environment_approvals=()):
     from .primitive import CATALOG, PROVIDERS, link_primitives
     from .validator import validate
     catalog = CATALOG if catalog is None else catalog
@@ -60,14 +61,17 @@ def certify(ref, *, catalog=None, providers=None, observed=None, registry=None, 
             details = {'primitive': ref, 'installation_digest': proof['installation_digest'],
                        'scope': installation['scope'], 'levels': deps['evidence']['levels'],
                        'assumptions': [], 'obligations': deps['contract'].get('obligations', []),
-                       'formal': False, 'execution': 'no provider execution'}
-            if registry.isolated:
+                       'formal': False, 'execution': 'no provider execution', 'contract': deepcopy(deps['contract'])}
+            if registry.isolated and installation['certification_strategy'] != 'stateful':
                 return 'UNKNOWN', dict(details, reason='isolated installation is not formal certification')
-            if deps['contract'] != catalog.get(ref) or deps['provider'] != providers.get(ref):
-                return 'UNKNOWN', dict(details, reason='installed contract/provider differ from current catalog')
             strategy = installation['certification_strategy']
             if strategy == 'stateful':
-                return 'UNKNOWN', dict(details, reason='stateful protocol consumer/evidence not established')
+                from .protocol_installation import certify_protocol
+                return certify_protocol(ref, proof, protocol_context, node=node, bundle_digest=bundle_digest,
+                    source_hash=source_digest, registry=registry, domain_approvals=domain_approvals,
+                    environment_approvals=environment_approvals)
+            if deps['contract'] != catalog.get(ref) or deps['provider'] != providers.get(ref):
+                return 'UNKNOWN', dict(details, reason='installed contract/provider differ from current catalog')
             expected = 'native' if ref in NATIVE_TARGETS else 'semantic_expansion'
             if strategy != expected:
                 return 'UNKNOWN', dict(details, reason='installation strategy differs from reviewed seed route')

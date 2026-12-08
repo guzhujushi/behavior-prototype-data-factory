@@ -1,0 +1,24 @@
+test_adapter_direct_and_restored_context_agree (test_protocol_installation.InstalledProtocolTests.test_adapter_direct_and_restored_context_agree) ... ok
+test_dependency_bytes_and_new_installation_version_invalidate_existing_proof (test_protocol_installation.InstalledProtocolTests.test_dependency_bytes_and_new_installation_version_invalidate_existing_proof) ... ok
+test_explicit_domain_is_reapproved_for_projection_and_current_authority_is_required (test_protocol_installation.InstalledProtocolTests.test_explicit_domain_is_reapproved_for_projection_and_current_authority_is_required) ... ok
+test_formal_mode_requires_real_independent_e3_not_level_flags (test_protocol_installation.InstalledProtocolTests.test_formal_mode_requires_real_independent_e3_not_level_flags) ... ok
+test_full_loop_and_break_have_real_consumers_and_distinct_poststates (test_protocol_installation.InstalledProtocolTests.test_full_loop_and_break_have_real_consumers_and_distinct_poststates) ... ok
+test_missing_optional_registry_keeps_unknown_instead_of_crashing (test_protocol_installation.InstalledProtocolTests.test_missing_optional_registry_keeps_unknown_instead_of_crashing) ... ok
+test_normal_call_consumes_current_protocol_proof_and_keeps_nonformal_scope (test_protocol_installation.InstalledProtocolTests.test_normal_call_consumes_current_protocol_proof_and_keeps_nonformal_scope) ... ok
+test_removing_consumer_or_lying_about_proof_cannot_preserve_same_result (test_protocol_installation.InstalledProtocolTests.test_removing_consumer_or_lying_about_proof_cannot_preserve_same_result) ... FAIL
+test_revoked_but_active_and_replay_cannot_reuse_context_or_calls (test_protocol_installation.InstalledProtocolTests.test_revoked_but_active_and_replay_cannot_reuse_context_or_calls) ... ok
+test_unsupported_raw_path_does_not_gain_formal_lowering_from_context (test_protocol_installation.InstalledProtocolTests.test_unsupported_raw_path_does_not_gain_formal_lowering_from_context) ... ok
+test_wrong_node_source_bundle_missing_consumer_and_forged_call_all_refuse (test_protocol_installation.InstalledProtocolTests.test_wrong_node_source_bundle_missing_consumer_and_forged_call_all_refuse) ... ok
+
+======================================================================
+FAIL: test_removing_consumer_or_lying_about_proof_cannot_preserve_same_result (test_protocol_installation.InstalledProtocolTests.test_removing_consumer_or_lying_about_proof_cannot_preserve_same_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/guzhujushi/SSLM/behavior-prototype-data-factory-v0.1.1/behavior-prototype/tests/test_protocol_installation.py", line 205, in test_removing_consumer_or_lying_about_proof_cannot_preserve_same_result
+    self.assertNotEqual(before['gates'],no_consumer['gates'])
+AssertionError: {'workspace_commit': 'FAIL', 'enter_behavior': 'FAIL', 'final_acceptance': 'FAIL'} == {'workspace_commit': 'FAIL', 'enter_behavior': 'FAIL', 'final_acceptance': 'FAIL'}
+
+----------------------------------------------------------------------
+Ran 11 tests in 12.139s
+
+FAILED (failures=1)
