@@ -208,3 +208,13 @@ class LedgerTests(TestCase):
         self.assertEqual(self.step(ledger), 'UNKNOWN')
         self.assertEqual(ledger.inspect('a')['status'], 'UNKNOWN')
         self.assertEqual(ledger.inspect('b')['status'], 'UNKNOWN')
+
+    def test_overflow_keeps_different_obligation_owners_with_identical_guards(self):
+        ledger, first = self.context(max_worlds=1)
+        second = ledger.allocate(CURSOR, 'zero')
+        ledger.obligation('work', first, node='source', phase='advance', detail='pending')
+        left, right = ledger.clone(), ledger.clone()
+        right.transfer('work', second)
+        joined = left.join(right)
+        self.assertEqual(joined.inspect('a')['status'], 'UNKNOWN')
+        self.assertEqual({fact.owner for fact in joined.worlds[0].obligations.values()}, {first, second})

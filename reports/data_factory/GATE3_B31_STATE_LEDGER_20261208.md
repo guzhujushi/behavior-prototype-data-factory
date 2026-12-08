@@ -77,3 +77,12 @@
 ## 7. 下一项
 
 本项完整验收并提交后进入已批准的 B3.2，加入精确内置 list[list[int]] 的局部构造、推进、耗尽、别名与干扰规则及独立 CPython 对照。B3.3 控制流与跨调用义务、B3.4 正式消费者各独立验收。
+
+## 更正记录（2026-12-08，B3.3 复核）
+
+原“预算耗尽保留所有义务”的表述对**相同 guards、相同义务 ID、不同承担者**的合流不成立：
+[protocol_state.py](../../behavior_proto/protocol_state.py) `StateLedger.join` 原键为
+`summary.obligations[(world.guards, identity)] = fact`（历史实现 2bbc2b9），后一 alternative 可能覆盖前者。
+B3.3 已改为 `(alternative, world.guards, identity)`，新增独立回归同时断言两个 owner 均保留且整体 UNKNOWN。
+原 512 项双模结果仍是当时真实运行，但未覆盖本次新反例；不能用历史绿色证明该反例原先正确。
+修正与完整验收见 [B3.3 报告](GATE3_B33_CONTROL_FLOW_20261208.md)。

@@ -17,6 +17,7 @@ from .definition_environment import analyze as analyze_definition_environment
 from .input_domain import exact_domain_type
 from . import stateful_certification  # Preload code; report snapshots remain explicit.
 from . import kernel_control  # Preload before independent fixture I/O audits.
+from .protocol_analysis import ProtocolContext  # Explicit context; never reads a default registry.
 
 INT = {"builtin": "int"}
 BOOL = {"builtin": "bool"}
@@ -66,7 +67,7 @@ def digest(value):
 # Fingerprint the code loaded by this interpreter, before any fixture I/O audit
 # is installed. Validation never re-opens files or executes input/provider code.
 _IMPLEMENTATION_FILES=('validator.py','profile.py','resolve.py','shape.py','lowering.py',
-                       'definition_environment.py','binding_state.py','identity_membership.py','primitive_semantics.py','stateful_certification.py','kernel_control.py','installation.py','input_domain.py','inventory.py','primitive.py','providers.py','elaborate.py')
+                       'definition_environment.py','binding_state.py','identity_membership.py','primitive_semantics.py','stateful_certification.py','kernel_control.py','installation.py','protocol_state.py','iteration_profile.py','protocol_analysis.py','input_domain.py','inventory.py','primitive.py','providers.py','elaborate.py')
 SEMANTIC_IMPLEMENTATION=digest({name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
                                 for name in _IMPLEMENTATION_FILES})
 
@@ -656,7 +657,7 @@ class FunctionCheck:
                 "aliases": self.aliases, "primitive_bindings": self.bindings}
 
 
-def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_kernel=False, input_domain=None, domain_approvals=(), source_context=None, definition_environment=None, environment_approvals=(), stateful_dossiers=None, installation_registry=None, installation_calls=None):
+def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_kernel=False, input_domain=None, domain_approvals=(), source_context=None, definition_environment=None, environment_approvals=(), stateful_dossiers=None, installation_registry=None, installation_calls=None, protocol_context=None):
     checks, effective, obligations, normalized = [], {}, {}, None
     env = environment()
     stateful_dossiers = {ref:deepcopy(snapshot) for ref,snapshot in stateful_dossiers.items()
@@ -703,6 +704,8 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_ke
         versions['semantic-kernel'] = 'python-v03'
         versions['semantic-expansions'] = digest([SOURCES, PINS])
         versions['semantic-implementation'] = SEMANTIC_IMPLEMENTATION
+        if isinstance(protocol_context, ProtocolContext):
+            versions['protocol-analysis'] = protocol_context.identity
         if installation_registry is not None:
             versions['installation-current'] = installation_registry.state_digest()
         if stateful_dossiers:
@@ -767,6 +770,14 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_ke
             emit('DOMAIN.AUTHORIZATION', domain_status, domain_evidence['reason'], stage='commit')
         if env["implementation"] != "CPython" or env["python"].split(".")[:2] != ["3", "12"]:
             emit("PY.ENV", "UNKNOWN", "reference runtime is CPython 3.12")
+        protocol_result = None
+        if protocol_context is not None:
+            if (semantic_kernel and isinstance(protocol_context, ProtocolContext) and
+                    protocol_context.target in view['functions'] and
+                    protocol_context.check(bundle, source_context, input_domain, domain_approvals)):
+                protocol_result = protocol_context.result
+            else:
+                emit('P4.CONTEXT', 'UNKNOWN', 'protocol context source/bundle/domain authority missing or stale')
         for fid, fn in view["functions"].items():
             versions["function:" + fid] = digest([fn, view["bir"][fid]])
         for rule, status, message, fid, node in normalized.diagnostics:
@@ -795,6 +806,9 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_ke
                     'primitive_bindings':{},'execution_context':'DEFERRED_TO_INVOCATION'}
             else:
                 analysis = checker.run(view['bir'][fid])
+            if protocol_result is not None and protocol_context.target == fid:
+                report('P4.CONTEXT', protocol_result['status'], protocol_result.get('reason') or protocol_result.get('scope', 'closed protocol analysis'))
+                analysis['protocol_analysis'] = protocol_result
             status = gate_status(c for c in checks if c["function"] in (fid, None) and c["stage"] != "final")
             report("FUNCTION.LOCAL", status, "local binding, control, type, interface and effect checks")
             props = {key: dict(normalized.provenance["functions"][fid][key], value=value)

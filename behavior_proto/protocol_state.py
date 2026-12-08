@@ -250,7 +250,7 @@ class StateLedger:
             # Preserve all effects/obligations and dependencies; never select a
             # convenient branch. Precision is lost and further proof is UNKNOWN.
             summary = World()
-            for world in merged.worlds:
+            for alternative, world in enumerate(merged.worlds):
                 for ref,cell in world.cells.items():
                     states = summary.cells[ref].states | cell.states if ref in summary.cells else cell.states
                     summary.cells[ref] = Cell(cell.contract, states, False, False)
@@ -260,7 +260,7 @@ class StateLedger:
                 summary.consumption |= world.consumption
                 summary.effects.extend(world.effects)
                 for identity,fact in world.obligations.items():
-                    summary.obligations[(world.guards, identity)] = fact
+                    summary.obligations[(alternative, world.guards, identity)] = fact
             merged.worlds = [summary]
             merged.invalidate_all('alternative budget exhausted')
         return merged

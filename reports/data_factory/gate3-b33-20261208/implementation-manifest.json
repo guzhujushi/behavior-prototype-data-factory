@@ -1,0 +1,25 @@
+{
+  "baseline": "e2612959e1964c0ec16a657392b13bcf0ac54db7",
+  "files": [
+    {
+      "path": "behavior_proto/protocol_analysis.py",
+      "sha256": "934a24bda4e22abf3c659b3da1855c5020daed256267ff67755ff19c3388ddb3"
+    },
+    {
+      "path": "behavior_proto/protocol_state.py",
+      "sha256": "e7a1a199aea1758d2d5090c34f68905041bc6b47af769db299738918b2fe0897"
+    },
+    {
+      "path": "behavior_proto/validator.py",
+      "sha256": "11ed9db7a07c1978e22f5f7e77e23d03f1fcbffe72962f9fcd8f8a4fb66517df"
+    },
+    {
+      "path": "tests/test_protocol_analysis.py",
+      "sha256": "024ced2fa8aba06d65a9e954f6885f9f85239027ab8ae7e09980235dce22419b"
+    },
+    {
+      "path": "tests/test_protocol_state.py",
+      "sha256": "8cd67be484dc209b39b1461c53fb7fc1baa895bdf53e8dd404b334c3ba82635a"
+    }
+  ]
+}
