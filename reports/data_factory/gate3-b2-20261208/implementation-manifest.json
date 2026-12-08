@@ -1,0 +1,34 @@
+{
+  "baseline": "3c11eeb783cff26612927df657583fc5aa2e37a4",
+  "files": [
+    {
+      "path": "behavior_proto/installation.py",
+      "sha256": "8b2ec7b55bde20a62a8320a31e235d43d4b53b7dbf361373083d40a245415028"
+    },
+    {
+      "path": "behavior_proto/primitive.py",
+      "sha256": "bfc9222bb3306dc9b806ae0b40a84925f7a59d6fa72108f25b0c73e6be43ac89"
+    },
+    {
+      "path": "behavior_proto/primitive_semantics.py",
+      "sha256": "a415224dc64a76967948a9fd3a9345a20efdd861c6d102bfd3c62c4aa6788780"
+    },
+    {
+      "path": "behavior_proto/stateful_certification.py",
+      "sha256": "5d5c970c389c1727e0d7e82abb065bee2eace4b32ee419af82f8b47c301a853a"
+    },
+    {
+      "path": "behavior_proto/validator.py",
+      "sha256": "804e034d0a0477642d54018213a1ca5f55773a1c3090391362b437261eaf348f"
+    },
+    {
+      "path": "data_factory/adapters/validator.py",
+      "sha256": "a377468a343b2a953a1f3d0cb6b0fe51269782d0a40dd4527c38b4b17f595b45"
+    },
+    {
+      "path": "tests/test_installation_lifecycle.py",
+      "sha256": "5218a3bc6440449dced8b342713d28ea547bab6e69c63694fa45b301d1a3d625"
+    }
+  ],
+  "no_trial_specific_production_code": true
+}

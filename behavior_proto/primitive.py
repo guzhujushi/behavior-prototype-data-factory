@@ -22,10 +22,27 @@ def expand_body(ref):
     return load_bundle(DATA / "body" / f"{ref}.json")
 
 
-def link_primitives(ref, args, env=None, dependencies=(), *, catalog=None, providers=None):
+def link_primitives(ref, args, env=None, dependencies=(), *, catalog=None, providers=None, registry=None, call=None,
+                    node=None, bundle_digest=None, source_digest=None):
     env = environment() if env is None else env
     catalog = CATALOG if catalog is None else catalog
     providers = PROVIDERS if providers is None else providers
+    if registry is not None:
+        from .installation import InstallationRegistry, check_call
+        if not isinstance(registry, InstallationRegistry):
+            return 'UNKNOWN', 'invalid installation registry', None
+        if registry.contains(ref):
+            status, proof = check_call(registry, ref, call, node=node,
+                bundle_digest=bundle_digest, source_digest=source_digest, observed=env)
+            if status != 'PASS':
+                return status, proof['reason'], None
+            from .primitive_semantics import NATIVE_TARGETS
+            expected = 'native' if ref in NATIVE_TARGETS else 'semantic_expansion'
+            if (registry.isolated or proof['installation']['certification_strategy'] != expected):
+                return 'UNKNOWN', 'formal protocol certification not established', None
+            if (proof['dependencies']['contract'] != catalog.get(ref) or
+                    proof['dependencies']['provider'] != providers.get(ref)):
+                return 'UNKNOWN', 'installed contract/provider differ from current catalog', None
     semantic = catalog.get(ref)
     provider = providers.get(ref)
     if not semantic or not provider:

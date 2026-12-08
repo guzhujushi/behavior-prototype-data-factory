@@ -74,3 +74,14 @@
   不把 Llama 3 限制自动外推成整仓永久禁止，也不反向拿其他版本条款批准当前 Llama 3 文件。
 - 三试点 coverage 仍 0/7、0/56、0/16；收率 fully_lowerable 2/361。
   coverage 是函数级全有或全无，不降低标准、不改 coverage 口径仍是硬约束。
+
+## B2 工程机制验收（2026-12-08）
+
+B2 的 M1/M2/M4/M6 可隔离范围已实现并经全量双模验收，详见
+[实现报告](../reports/data_factory/GATE3_B2_IMPLEMENTATION_20261208.md)。使用显式根目录
+`InstallationRegistry`，证据/准入/撤销/安装版本分离；准入与调用身份均依赖外部受信
+摘要 allowlist，模型记录不能自授权。无默认 registry 时保留既有受信种子兼容；显式
+registry 中的失效安装不走种子或历史演示回退。每次新认证/绑定/验证重放读取当前授权。
+
+Stateful 分派仍失败关闭，B3 对象状态/义务语义与 Translator 完整接线未完成；
+B2 通过不等于门3全部通过、候选正式准入、实际安装或 M7 正例解除。

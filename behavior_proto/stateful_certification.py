@@ -52,8 +52,8 @@ def load_dossier(proposal, *, root):
 def check_completeness(snapshot, ref):
     """Check seven substantive sections, C0, level records and their agreement."""
     record = json.loads(snapshot['proposal'])
-    if record['catalog']['id'] != ref or record['admitted'] is not False:
-        raise ValueError('candidate identity/admission boundary differs')
+    if record['catalog']['id'] != ref:
+        raise ValueError('dossier primitive identity differs')
     cert = record['state_certification']
     if cert['route'] != 'P4.1' or cert['levels']['E1'] != 'complete' or cert['levels']['E2'] not in ('complete', 'partial') or cert['levels']['E3'] != 'NOT_RUN':
         raise ValueError('missing/unsupported evidence levels')
@@ -75,6 +75,14 @@ def check_completeness(snapshot, ref):
                 if v.get('state_certification') == cert and v.get('ir_equivalence') == 'NOT_RUN']
     if len(matching) != 1:
         raise ValueError('candidate/volume certification disagrees')
+    return record
+
+
+def check_candidate(snapshot, ref):
+    """Candidate-stage boundary is separate from evidence completeness."""
+    record = check_completeness(snapshot, ref)
+    if record['admitted'] is not False:
+        raise ValueError('candidate identity/admission boundary differs')
     return record
 
 
@@ -132,7 +140,7 @@ def check_transition_table(table, *, files, expected_digest=None, raw=None):
 
 
 def check_dossier(snapshot, ref, observed=None):
-    record = check_completeness(snapshot, ref)
+    record = check_candidate(snapshot, ref)
     files = snapshot['files']
     entries = record['evidence_manifest']
     paths = [e['path'] for e in entries]

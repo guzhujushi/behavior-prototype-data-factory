@@ -66,7 +66,7 @@ def digest(value):
 # Fingerprint the code loaded by this interpreter, before any fixture I/O audit
 # is installed. Validation never re-opens files or executes input/provider code.
 _IMPLEMENTATION_FILES=('validator.py','profile.py','resolve.py','shape.py','lowering.py',
-                       'definition_environment.py','binding_state.py','identity_membership.py','primitive_semantics.py','stateful_certification.py','kernel_control.py','input_domain.py','inventory.py','primitive.py','providers.py','elaborate.py')
+                       'definition_environment.py','binding_state.py','identity_membership.py','primitive_semantics.py','stateful_certification.py','kernel_control.py','installation.py','input_domain.py','inventory.py','primitive.py','providers.py','elaborate.py')
 SEMANTIC_IMPLEMENTATION=digest({name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
                                 for name in _IMPLEMENTATION_FILES})
 
@@ -116,6 +116,10 @@ class FunctionCheck:
         self.assume_annotations = assume_annotations
         self.semantic_kernel = semantic_kernel
         self.input_types = input_types or {}
+        self.installation_registry = None
+        self.installation_calls = {}
+        self.installation_bundle_digest = None
+        self.installation_source_digest = None
         self.effects = set()
         self.scalar_types = SCALARS
         self.exception_regions = []
@@ -135,6 +139,11 @@ class FunctionCheck:
         self.writes = set()
         self.param_locations = set()
         self.declared = set(spec["writes"])
+
+    def installation_context(self, ref, site):
+        return dict(registry=self.installation_registry, call=self.installation_calls.get(site),
+                    node=site, bundle_digest=self.installation_bundle_digest,
+                    source_digest=self.installation_source_digest)
 
     def note_error(self, name, state):
         self.effects.add('raises:'+name)
@@ -171,6 +180,10 @@ class FunctionCheck:
             if self.semantic_kernel and expr['unsupported'].startswith(prefix):
                 from .primitive_semantics import certify
                 ref = expr['unsupported'][len(prefix):]
+                if self.installation_registry is not None and self.installation_registry.contains(ref):
+                    verdict, proof = certify(ref, observed=self.env, **self.installation_context(ref, site))
+                    report('PRIMITIVE.LOWER', 'UNKNOWN', proof['reason'])
+                    return self.unknown_protocol(report, expr['unsupported'])
                 binding = getattr(self, 'stateful_calls', {}).get(site)
                 snapshots = getattr(self, 'stateful_dossiers', {})
                 if binding is not None and ref in snapshots:
@@ -214,6 +227,10 @@ class FunctionCheck:
             child=FunctionCheck(target,spec,self.report,self.env,self.assume_annotations,self.resources,self.allowed_writes,
                 semantic_kernel=True)
             child.function_index=self.function_index;child.function_bodies=self.function_bodies
+            child.installation_registry=self.installation_registry
+            child.installation_calls=self.installation_calls
+            child.installation_bundle_digest=self.installation_bundle_digest
+            child.installation_source_digest=self.installation_source_digest
             child.call_depth=self.call_depth+1
             child_state={k:v if isinstance(v,Value) else Value() for k,v in bindings.items()}
             for capture in spec.get('closure',{}).get('captures',[]):
@@ -273,6 +290,20 @@ class FunctionCheck:
             return Value({op: item}, frozenset({prefix + site}) if op == "list" else frozenset())
         if op == "call":
             ref = expr["primitive"]
+            if self.installation_registry is not None and self.installation_registry.contains(ref):
+                from .primitive_semantics import certify
+                status, message, provider = link_primitives(ref, types, self.env,
+                    **self.installation_context(ref, site))
+                report('PRIMITIVE.LINK', status, message)
+                verdict, proof = certify(ref, observed=self.env, **self.installation_context(ref, site))
+                report('PRIMITIVE.LOWER', verdict, proof['reason'])
+                if not self.semantic_kernel or status != 'PASS' or verdict != 'PASS':
+                    return self.unknown_protocol(report, 'installed primitive unresolved')
+                for item in CATALOG[ref]['errors']:
+                    self.note_error(item, state)
+                self.bindings[site] = {'primitive': ref, 'provider': provider['id'],
+                    'semantic_expansion': proof, 'execution_route': 'installed-reviewed-seed'}
+                return Value(CATALOG[ref]['output'])
             binding = getattr(self, 'stateful_calls', {}).get(site)
             snapshots = getattr(self, 'stateful_dossiers', {})
             if self.semantic_kernel and binding is not None and ref in snapshots:
@@ -625,11 +656,12 @@ class FunctionCheck:
                 "aliases": self.aliases, "primitive_bindings": self.bindings}
 
 
-def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_kernel=False, input_domain=None, domain_approvals=(), source_context=None, definition_environment=None, environment_approvals=(), stateful_dossiers=None):
+def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_kernel=False, input_domain=None, domain_approvals=(), source_context=None, definition_environment=None, environment_approvals=(), stateful_dossiers=None, installation_registry=None, installation_calls=None):
     checks, effective, obligations, normalized = [], {}, {}, None
     env = environment()
     stateful_dossiers = {ref:deepcopy(snapshot) for ref,snapshot in stateful_dossiers.items()
                          if isinstance(ref,str) and isinstance(snapshot,dict)} if semantic_kernel and isinstance(stateful_dossiers,dict) else {}
+    installation_calls = dict(installation_calls or {})
     stateful_calls = {}
     if stateful_dossiers and isinstance(source_context, str):
         try:
@@ -671,6 +703,8 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_ke
         versions['semantic-kernel'] = 'python-v03'
         versions['semantic-expansions'] = digest([SOURCES, PINS])
         versions['semantic-implementation'] = SEMANTIC_IMPLEMENTATION
+        if installation_registry is not None:
+            versions['installation-current'] = installation_registry.state_digest()
         if stateful_dossiers:
             versions['stateful-evidence'] = digest({ref: {key: stateful_certification.digest_bytes(value) for key,value in snapshot.items()}
                 for ref,snapshot in stateful_dossiers.items()})
@@ -743,6 +777,10 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_ke
 
             checker = FunctionCheck(fid, fn, report, env, assume_annotations, view["resources"], allowed_writes,
                                     semantic_kernel=semantic_kernel, input_types=domain_types.get(fid,{}))
+            checker.installation_registry=installation_registry
+            checker.installation_calls=installation_calls
+            checker.installation_bundle_digest=digest(bundle)
+            checker.installation_source_digest=hashlib.sha256(source_context.encode()).hexdigest() if isinstance(source_context,str) else None
             checker.stateful_calls=stateful_calls
             checker.stateful_dossiers=stateful_dossiers
             checker.stateful_bundle_digest=digest(bundle)

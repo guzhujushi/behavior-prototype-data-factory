@@ -41,11 +41,38 @@ def expansion(ref):
     return translate_source(source, '<semantic-expansion:' + ref + '>')[0]
 
 
-def certify(ref, *, catalog=None, providers=None, observed=None):
+def certify(ref, *, catalog=None, providers=None, observed=None, registry=None, call=None,
+            node=None, bundle_digest=None, source_digest=None):
     from .primitive import CATALOG, PROVIDERS, link_primitives
     from .validator import validate
     catalog = CATALOG if catalog is None else catalog
     providers = PROVIDERS if providers is None else providers
+    if registry is not None:
+        from .installation import InstallationRegistry, check_call
+        if not isinstance(registry, InstallationRegistry):
+            return 'UNKNOWN', {'reason': 'invalid installation registry'}
+        if registry.contains(ref):
+            status, proof = check_call(registry, ref, call, node=node,
+                bundle_digest=bundle_digest, source_digest=source_digest, observed=observed)
+            if status != 'PASS':
+                return status, proof
+            installation, deps = proof['installation'], proof['dependencies']
+            details = {'primitive': ref, 'installation_digest': proof['installation_digest'],
+                       'scope': installation['scope'], 'levels': deps['evidence']['levels'],
+                       'assumptions': [], 'obligations': deps['contract'].get('obligations', []),
+                       'formal': False, 'execution': 'no provider execution'}
+            if registry.isolated:
+                return 'UNKNOWN', dict(details, reason='isolated installation is not formal certification')
+            if deps['contract'] != catalog.get(ref) or deps['provider'] != providers.get(ref):
+                return 'UNKNOWN', dict(details, reason='installed contract/provider differ from current catalog')
+            strategy = installation['certification_strategy']
+            if strategy == 'stateful':
+                return 'UNKNOWN', dict(details, reason='stateful protocol consumer/evidence not established')
+            expected = 'native' if ref in NATIVE_TARGETS else 'semantic_expansion'
+            if strategy != expected:
+                return 'UNKNOWN', dict(details, reason='installation strategy differs from reviewed seed route')
+            verdict, certified = certify(ref, catalog=catalog, providers=providers, observed=observed)
+            return verdict, dict(certified, **dict(details, formal=verdict == 'PASS'))
     semantic, provider, pin = catalog.get(ref), providers.get(ref), PINS.get(ref)
     if ref in NATIVE_TARGETS:
         return certify_native(ref,catalog=catalog,providers=providers,observed=observed)
