@@ -1,0 +1,1098 @@
+{
+  "scope": "bounded self-authored checks; no promotion authority",
+  "rows": [
+    {
+      "symbol": "strip_syntax",
+      "source_refs": [
+        {
+          "repo": "PyCQA/isort",
+          "commit": "e45081c143d000978be92d086e47d770a876b994",
+          "path": "isort/_parse_utils.py",
+          "sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd",
+          "line": 27,
+          "end_line": 39
+        }
+      ],
+      "source_sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd",
+      "slice_sha256": "04f138a74a5edc9a384fc23bdf7c42d86eb09c8b27a1757005f7782ea63eef26",
+      "dependencies": [],
+      "probe_sha256": "7ccc3216a3c3dac9a79cbec7b16ff464369ad8f12d306a9b20722c58d818ca85",
+      "command": [
+        "bwrap",
+        "--unshare-all",
+        "--new-session",
+        "--die-with-parent",
+        "--cap-drop",
+        "ALL",
+        "--clearenv",
+        "--ro-bind",
+        "/usr",
+        "/usr",
+        "--ro-bind",
+        "/lib",
+        "/lib",
+        "--ro-bind",
+        "/lib64",
+        "/lib64",
+        "--symlink",
+        "usr/bin",
+        "/bin",
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--tmpfs",
+        "/tmp",
+        "--ro-bind",
+        "/tmp/vscode-agent-codex-sandbox-KBojcg/gate1-qualification/strip_syntax",
+        "/work",
+        "--chdir",
+        "/work",
+        "--setenv",
+        "PYTHONDONTWRITEBYTECODE",
+        "1",
+        "--",
+        "/usr/bin/python3",
+        "-B",
+        "/work/probe.py",
+        "strip_syntax"
+      ],
+      "returncode": 1,
+      "execution": {
+        "error": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted\n",
+        "status": "FAIL"
+      }
+    },
+    {
+      "symbol": "normalize_from_import_string",
+      "source_refs": [
+        {
+          "repo": "PyCQA/isort",
+          "commit": "e45081c143d000978be92d086e47d770a876b994",
+          "path": "isort/_parse_utils.py",
+          "sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd",
+          "line": 153,
+          "end_line": 167
+        }
+      ],
+      "source_sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd",
+      "slice_sha256": "30bacfa64b3c83e51a47e7058309dcac70cba8c7ca5331ad4501f899daccc55d",
+      "dependencies": [],
+      "probe_sha256": "7ccc3216a3c3dac9a79cbec7b16ff464369ad8f12d306a9b20722c58d818ca85",
+      "command": [
+        "bwrap",
+        "--unshare-all",
+        "--new-session",
+        "--die-with-parent",
+        "--cap-drop",
+        "ALL",
+        "--clearenv",
+        "--ro-bind",
+        "/usr",
+        "/usr",
+        "--ro-bind",
+        "/lib",
+        "/lib",
+        "--ro-bind",
+        "/lib64",
+        "/lib64",
+        "--symlink",
+        "usr/bin",
+        "/bin",
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--tmpfs",
+        "/tmp",
+        "--ro-bind",
+        "/tmp/vscode-agent-codex-sandbox-KBojcg/gate1-qualification/normalize_from_import_string",
+        "/work",
+        "--chdir",
+        "/work",
+        "--setenv",
+        "PYTHONDONTWRITEBYTECODE",
+        "1",
+        "--",
+        "/usr/bin/python3",
+        "-B",
+        "/work/probe.py",
+        "normalize_from_import_string"
+      ],
+      "returncode": 1,
+      "execution": {
+        "error": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted\n",
+        "status": "FAIL"
+      }
+    },
+    {
+      "symbol": "bound",
+      "source_refs": [
+        {
+          "repo": "Farama-Foundation/Gymnasium",
+          "commit": "ee658619cf3731725469ac463dfeba1397ae8a94",
+          "path": "gymnasium/envs/classic_control/acrobot.py",
+          "sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45",
+          "line": 410,
+          "end_line": 426
+        }
+      ],
+      "source_sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45",
+      "slice_sha256": "64047206dcdd65de280fe49605ae72aeb818cc5ff7b461f60259025070a6d802",
+      "dependencies": [
+        {
+          "name": "max",
+          "kind": "builtin",
+          "target": null,
+          "definition_range": null,
+          "reference_ranges": [
+            {
+              "file": "gymnasium/envs/classic_control/acrobot.py",
+              "line": 426,
+              "column": 15,
+              "end_line": 426,
+              "end_column": 18
+            }
+          ]
+        },
+        {
+          "name": "min",
+          "kind": "builtin",
+          "target": null,
+          "definition_range": null,
+          "reference_ranges": [
+            {
+              "file": "gymnasium/envs/classic_control/acrobot.py",
+              "line": 426,
+              "column": 11,
+              "end_line": 426,
+              "end_column": 14
+            }
+          ]
+        }
+      ],
+      "probe_sha256": "7ccc3216a3c3dac9a79cbec7b16ff464369ad8f12d306a9b20722c58d818ca85",
+      "command": [
+        "bwrap",
+        "--unshare-all",
+        "--new-session",
+        "--die-with-parent",
+        "--cap-drop",
+        "ALL",
+        "--clearenv",
+        "--ro-bind",
+        "/usr",
+        "/usr",
+        "--ro-bind",
+        "/lib",
+        "/lib",
+        "--ro-bind",
+        "/lib64",
+        "/lib64",
+        "--symlink",
+        "usr/bin",
+        "/bin",
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--tmpfs",
+        "/tmp",
+        "--ro-bind",
+        "/tmp/vscode-agent-codex-sandbox-KBojcg/gate1-qualification/bound",
+        "/work",
+        "--chdir",
+        "/work",
+        "--setenv",
+        "PYTHONDONTWRITEBYTECODE",
+        "1",
+        "--",
+        "/usr/bin/python3",
+        "-B",
+        "/work/probe.py",
+        "bound"
+      ],
+      "returncode": 1,
+      "execution": {
+        "error": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted\n",
+        "status": "FAIL"
+      }
+    },
+    {
+      "symbol": "wrap",
+      "source_refs": [
+        {
+          "repo": "Farama-Foundation/Gymnasium",
+          "commit": "ee658619cf3731725469ac463dfeba1397ae8a94",
+          "path": "gymnasium/envs/classic_control/acrobot.py",
+          "sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45",
+          "line": 389,
+          "end_line": 407
+        }
+      ],
+      "source_sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45",
+      "slice_sha256": "8061daec82ab328edc801e81f747e08d00e2e4ef797c8ed2365dd93c6386e3fa",
+      "dependencies": [],
+      "probe_sha256": "7ccc3216a3c3dac9a79cbec7b16ff464369ad8f12d306a9b20722c58d818ca85",
+      "command": [
+        "bwrap",
+        "--unshare-all",
+        "--new-session",
+        "--die-with-parent",
+        "--cap-drop",
+        "ALL",
+        "--clearenv",
+        "--ro-bind",
+        "/usr",
+        "/usr",
+        "--ro-bind",
+        "/lib",
+        "/lib",
+        "--ro-bind",
+        "/lib64",
+        "/lib64",
+        "--symlink",
+        "usr/bin",
+        "/bin",
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--tmpfs",
+        "/tmp",
+        "--ro-bind",
+        "/tmp/vscode-agent-codex-sandbox-KBojcg/gate1-qualification/wrap",
+        "/work",
+        "--chdir",
+        "/work",
+        "--setenv",
+        "PYTHONDONTWRITEBYTECODE",
+        "1",
+        "--",
+        "/usr/bin/python3",
+        "-B",
+        "/work/probe.py",
+        "wrap"
+      ],
+      "returncode": 1,
+      "execution": {
+        "error": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted\n",
+        "status": "FAIL"
+      }
+    },
+    {
+      "symbol": "absolute_url",
+      "source_refs": [
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 1,
+          "end_line": 1
+        },
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 4,
+          "end_line": 9
+        }
+      ],
+      "source_sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+      "slice_sha256": "d59f5ab05f9a77ee91b691dbb9531781b05d272aa779fd7e8ab2e8ecbc8d5d10",
+      "dependencies": [
+        {
+          "name": "urljoin",
+          "kind": "import",
+          "target": null,
+          "definition_range": {
+            "file": "src/streamlink/utils/url.py",
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 88
+          },
+          "reference_ranges": [
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 7,
+              "column": 14,
+              "end_line": 7,
+              "end_column": 21
+            }
+          ],
+          "module": "urllib.parse",
+          "imported": "urljoin",
+          "level": 0
+        },
+        {
+          "name": "urlparse",
+          "kind": "import",
+          "target": null,
+          "definition_range": {
+            "file": "src/streamlink/utils/url.py",
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 88
+          },
+          "reference_ranges": [
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 5,
+              "column": 13,
+              "end_line": 5,
+              "end_column": 21
+            }
+          ],
+          "module": "urllib.parse",
+          "imported": "urlparse",
+          "level": 0
+        }
+      ],
+      "probe_sha256": "7ccc3216a3c3dac9a79cbec7b16ff464369ad8f12d306a9b20722c58d818ca85",
+      "command": [
+        "bwrap",
+        "--unshare-all",
+        "--new-session",
+        "--die-with-parent",
+        "--cap-drop",
+        "ALL",
+        "--clearenv",
+        "--ro-bind",
+        "/usr",
+        "/usr",
+        "--ro-bind",
+        "/lib",
+        "/lib",
+        "--ro-bind",
+        "/lib64",
+        "/lib64",
+        "--symlink",
+        "usr/bin",
+        "/bin",
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--tmpfs",
+        "/tmp",
+        "--ro-bind",
+        "/tmp/vscode-agent-codex-sandbox-KBojcg/gate1-qualification/absolute_url",
+        "/work",
+        "--chdir",
+        "/work",
+        "--setenv",
+        "PYTHONDONTWRITEBYTECODE",
+        "1",
+        "--",
+        "/usr/bin/python3",
+        "-B",
+        "/work/probe.py",
+        "absolute_url"
+      ],
+      "returncode": 1,
+      "execution": {
+        "error": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted\n",
+        "status": "FAIL"
+      }
+    },
+    {
+      "symbol": "prepend_www",
+      "source_refs": [
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 1,
+          "end_line": 1
+        },
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 12,
+          "end_line": 18
+        }
+      ],
+      "source_sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+      "slice_sha256": "e1175bb4788cc74b8419e22d2cece5f654c1b2dd00ae290555180f6a7f2f5e91",
+      "dependencies": [
+        {
+          "name": "urlparse",
+          "kind": "import",
+          "target": null,
+          "definition_range": {
+            "file": "src/streamlink/utils/url.py",
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 88
+          },
+          "reference_ranges": [
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 13,
+              "column": 13,
+              "end_line": 13,
+              "end_column": 21
+            }
+          ],
+          "module": "urllib.parse",
+          "imported": "urlparse",
+          "level": 0
+        }
+      ],
+      "probe_sha256": "7ccc3216a3c3dac9a79cbec7b16ff464369ad8f12d306a9b20722c58d818ca85",
+      "command": [
+        "bwrap",
+        "--unshare-all",
+        "--new-session",
+        "--die-with-parent",
+        "--cap-drop",
+        "ALL",
+        "--clearenv",
+        "--ro-bind",
+        "/usr",
+        "/usr",
+        "--ro-bind",
+        "/lib",
+        "/lib",
+        "--ro-bind",
+        "/lib64",
+        "/lib64",
+        "--symlink",
+        "usr/bin",
+        "/bin",
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--tmpfs",
+        "/tmp",
+        "--ro-bind",
+        "/tmp/vscode-agent-codex-sandbox-KBojcg/gate1-qualification/prepend_www",
+        "/work",
+        "--chdir",
+        "/work",
+        "--setenv",
+        "PYTHONDONTWRITEBYTECODE",
+        "1",
+        "--",
+        "/usr/bin/python3",
+        "-B",
+        "/work/probe.py",
+        "prepend_www"
+      ],
+      "returncode": 1,
+      "execution": {
+        "error": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted\n",
+        "status": "FAIL"
+      }
+    },
+    {
+      "symbol": "is_insecure_scheme",
+      "source_refs": [
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 21,
+          "end_line": 25
+        }
+      ],
+      "source_sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+      "slice_sha256": "f02dd7c185f337218e23b33c0a391fec5a790e3ba5c04b731dd270933b0fd664",
+      "dependencies": [],
+      "probe_sha256": "7ccc3216a3c3dac9a79cbec7b16ff464369ad8f12d306a9b20722c58d818ca85",
+      "command": [
+        "bwrap",
+        "--unshare-all",
+        "--new-session",
+        "--die-with-parent",
+        "--cap-drop",
+        "ALL",
+        "--clearenv",
+        "--ro-bind",
+        "/usr",
+        "/usr",
+        "--ro-bind",
+        "/lib",
+        "/lib",
+        "--ro-bind",
+        "/lib64",
+        "/lib64",
+        "--symlink",
+        "usr/bin",
+        "/bin",
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--tmpfs",
+        "/tmp",
+        "--ro-bind",
+        "/tmp/vscode-agent-codex-sandbox-KBojcg/gate1-qualification/is_insecure_scheme",
+        "/work",
+        "--chdir",
+        "/work",
+        "--setenv",
+        "PYTHONDONTWRITEBYTECODE",
+        "1",
+        "--",
+        "/usr/bin/python3",
+        "-B",
+        "/work/probe.py",
+        "is_insecure_scheme"
+      ],
+      "returncode": 1,
+      "execution": {
+        "error": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted\n",
+        "status": "FAIL"
+      }
+    },
+    {
+      "symbol": "update_scheme",
+      "source_refs": [
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 1,
+          "end_line": 1
+        },
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 28,
+          "end_line": 64
+        }
+      ],
+      "source_sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+      "slice_sha256": "4daec79ccb4597a97b49c416b9f1fb0a3f2bcc331d030c9962518896d37a94f6",
+      "dependencies": [
+        {
+          "name": "urlparse",
+          "kind": "import",
+          "target": null,
+          "definition_range": {
+            "file": "src/streamlink/utils/url.py",
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 88
+          },
+          "reference_ranges": [
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 36,
+              "column": 15,
+              "end_line": 36,
+              "end_column": 23
+            },
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 52,
+              "column": 18,
+              "end_line": 52,
+              "end_column": 26
+            },
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 56,
+              "column": 18,
+              "end_line": 56,
+              "end_column": 26
+            },
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 61,
+              "column": 51,
+              "end_line": 61,
+              "end_column": 59
+            }
+          ],
+          "module": "urllib.parse",
+          "imported": "urlparse",
+          "level": 0
+        },
+        {
+          "name": "urlunparse",
+          "kind": "import",
+          "target": null,
+          "definition_range": {
+            "file": "src/streamlink/utils/url.py",
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 88
+          },
+          "reference_ranges": [
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 52,
+              "column": 47,
+              "end_line": 52,
+              "end_column": 57
+            },
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 56,
+              "column": 45,
+              "end_line": 56,
+              "end_column": 55
+            },
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 61,
+              "column": 15,
+              "end_line": 61,
+              "end_column": 25
+            }
+          ],
+          "module": "urllib.parse",
+          "imported": "urlunparse",
+          "level": 0
+        }
+      ],
+      "probe_sha256": "7ccc3216a3c3dac9a79cbec7b16ff464369ad8f12d306a9b20722c58d818ca85",
+      "command": [
+        "bwrap",
+        "--unshare-all",
+        "--new-session",
+        "--die-with-parent",
+        "--cap-drop",
+        "ALL",
+        "--clearenv",
+        "--ro-bind",
+        "/usr",
+        "/usr",
+        "--ro-bind",
+        "/lib",
+        "/lib",
+        "--ro-bind",
+        "/lib64",
+        "/lib64",
+        "--symlink",
+        "usr/bin",
+        "/bin",
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--tmpfs",
+        "/tmp",
+        "--ro-bind",
+        "/tmp/vscode-agent-codex-sandbox-KBojcg/gate1-qualification/update_scheme",
+        "/work",
+        "--chdir",
+        "/work",
+        "--setenv",
+        "PYTHONDONTWRITEBYTECODE",
+        "1",
+        "--",
+        "/usr/bin/python3",
+        "-B",
+        "/work/probe.py",
+        "update_scheme"
+      ],
+      "returncode": 1,
+      "execution": {
+        "error": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted\n",
+        "status": "FAIL"
+      }
+    },
+    {
+      "symbol": "url_equal",
+      "source_refs": [
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 1,
+          "end_line": 1
+        },
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 67,
+          "end_line": 101
+        }
+      ],
+      "source_sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+      "slice_sha256": "c30449edb78064e077332dea4e86ab88691dbe50c39476943c07facf28e94540",
+      "dependencies": [
+        {
+          "name": "urlparse",
+          "kind": "import",
+          "target": null,
+          "definition_range": {
+            "file": "src/streamlink/utils/url.py",
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 88
+          },
+          "reference_ranges": [
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 91,
+              "column": 13,
+              "end_line": 91,
+              "end_column": 21
+            },
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 92,
+              "column": 14,
+              "end_line": 92,
+              "end_column": 22
+            }
+          ],
+          "module": "urllib.parse",
+          "imported": "urlparse",
+          "level": 0
+        }
+      ],
+      "probe_sha256": "7ccc3216a3c3dac9a79cbec7b16ff464369ad8f12d306a9b20722c58d818ca85",
+      "command": [
+        "bwrap",
+        "--unshare-all",
+        "--new-session",
+        "--die-with-parent",
+        "--cap-drop",
+        "ALL",
+        "--clearenv",
+        "--ro-bind",
+        "/usr",
+        "/usr",
+        "--ro-bind",
+        "/lib",
+        "/lib",
+        "--ro-bind",
+        "/lib64",
+        "/lib64",
+        "--symlink",
+        "usr/bin",
+        "/bin",
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--tmpfs",
+        "/tmp",
+        "--ro-bind",
+        "/tmp/vscode-agent-codex-sandbox-KBojcg/gate1-qualification/url_equal",
+        "/work",
+        "--chdir",
+        "/work",
+        "--setenv",
+        "PYTHONDONTWRITEBYTECODE",
+        "1",
+        "--",
+        "/usr/bin/python3",
+        "-B",
+        "/work/probe.py",
+        "url_equal"
+      ],
+      "returncode": 1,
+      "execution": {
+        "error": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted\n",
+        "status": "FAIL"
+      }
+    },
+    {
+      "symbol": "url_concat",
+      "source_refs": [
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 1,
+          "end_line": 1
+        },
+        {
+          "repo": "streamlink/streamlink",
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "path": "src/streamlink/utils/url.py",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+          "line": 104,
+          "end_line": 115
+        }
+      ],
+      "source_sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+      "slice_sha256": "f144fdb6056ea97c54d2af80a642903bb305a2b72283ed555c09f888d96c2c73",
+      "dependencies": [
+        {
+          "name": "urljoin",
+          "kind": "import",
+          "target": null,
+          "definition_range": {
+            "file": "src/streamlink/utils/url.py",
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 88
+          },
+          "reference_ranges": [
+            {
+              "file": "src/streamlink/utils/url.py",
+              "line": 114,
+              "column": 15,
+              "end_line": 114,
+              "end_column": 22
+            }
+          ],
+          "module": "urllib.parse",
+          "imported": "urljoin",
+          "level": 0
+        }
+      ],
+      "probe_sha256": "7ccc3216a3c3dac9a79cbec7b16ff464369ad8f12d306a9b20722c58d818ca85",
+      "command": [
+        "bwrap",
+        "--unshare-all",
+        "--new-session",
+        "--die-with-parent",
+        "--cap-drop",
+        "ALL",
+        "--clearenv",
+        "--ro-bind",
+        "/usr",
+        "/usr",
+        "--ro-bind",
+        "/lib",
+        "/lib",
+        "--ro-bind",
+        "/lib64",
+        "/lib64",
+        "--symlink",
+        "usr/bin",
+        "/bin",
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--tmpfs",
+        "/tmp",
+        "--ro-bind",
+        "/tmp/vscode-agent-codex-sandbox-KBojcg/gate1-qualification/url_concat",
+        "/work",
+        "--chdir",
+        "/work",
+        "--setenv",
+        "PYTHONDONTWRITEBYTECODE",
+        "1",
+        "--",
+        "/usr/bin/python3",
+        "-B",
+        "/work/probe.py",
+        "url_concat"
+      ],
+      "returncode": 1,
+      "execution": {
+        "error": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted\n",
+        "status": "FAIL"
+      }
+    },
+    {
+      "symbol": "diff_day",
+      "source_refs": [
+        {
+          "repo": "waditu/tushare",
+          "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+          "path": "tushare/util/dateu.py",
+          "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b",
+          "line": 3,
+          "end_line": 3
+        },
+        {
+          "repo": "waditu/tushare",
+          "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+          "path": "tushare/util/dateu.py",
+          "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b",
+          "line": 65,
+          "end_line": 69
+        }
+      ],
+      "source_sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b",
+      "slice_sha256": "9b6b9d0fe91f905d6c856f42771b67dcd0e985c0d6559377c292cdb3fd7b4b54",
+      "dependencies": [
+        {
+          "name": "datetime",
+          "kind": "import",
+          "target": null,
+          "definition_range": {
+            "file": "tushare/util/dateu.py",
+            "line": 3,
+            "column": 0,
+            "end_line": 3,
+            "end_column": 15
+          },
+          "reference_ranges": [
+            {
+              "file": "tushare/util/dateu.py",
+              "line": 66,
+              "column": 9,
+              "end_line": 66,
+              "end_column": 17
+            },
+            {
+              "file": "tushare/util/dateu.py",
+              "line": 67,
+              "column": 9,
+              "end_line": 67,
+              "end_column": 17
+            }
+          ],
+          "module": "datetime"
+        }
+      ],
+      "probe_sha256": "7ccc3216a3c3dac9a79cbec7b16ff464369ad8f12d306a9b20722c58d818ca85",
+      "command": [
+        "bwrap",
+        "--unshare-all",
+        "--new-session",
+        "--die-with-parent",
+        "--cap-drop",
+        "ALL",
+        "--clearenv",
+        "--ro-bind",
+        "/usr",
+        "/usr",
+        "--ro-bind",
+        "/lib",
+        "/lib",
+        "--ro-bind",
+        "/lib64",
+        "/lib64",
+        "--symlink",
+        "usr/bin",
+        "/bin",
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--tmpfs",
+        "/tmp",
+        "--ro-bind",
+        "/tmp/vscode-agent-codex-sandbox-KBojcg/gate1-qualification/diff_day",
+        "/work",
+        "--chdir",
+        "/work",
+        "--setenv",
+        "PYTHONDONTWRITEBYTECODE",
+        "1",
+        "--",
+        "/usr/bin/python3",
+        "-B",
+        "/work/probe.py",
+        "diff_day"
+      ],
+      "returncode": 1,
+      "execution": {
+        "error": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted\n",
+        "status": "FAIL"
+      }
+    },
+    {
+      "symbol": "get_q_date",
+      "source_refs": [
+        {
+          "repo": "waditu/tushare",
+          "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+          "path": "tushare/util/dateu.py",
+          "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b",
+          "line": 124,
+          "end_line": 126
+        }
+      ],
+      "source_sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b",
+      "slice_sha256": "afb2301d99037c0cb6354f94ff7d1fb934e996a89d358ce00c401623f56dea81",
+      "dependencies": [
+        {
+          "name": "str",
+          "kind": "builtin",
+          "target": null,
+          "definition_range": null,
+          "reference_ranges": [
+            {
+              "file": "tushare/util/dateu.py",
+              "line": 126,
+              "column": 19,
+              "end_line": 126,
+              "end_column": 22
+            },
+            {
+              "file": "tushare/util/dateu.py",
+              "line": 126,
+              "column": 33,
+              "end_line": 126,
+              "end_column": 36
+            }
+          ]
+        }
+      ],
+      "probe_sha256": "7ccc3216a3c3dac9a79cbec7b16ff464369ad8f12d306a9b20722c58d818ca85",
+      "command": [
+        "bwrap",
+        "--unshare-all",
+        "--new-session",
+        "--die-with-parent",
+        "--cap-drop",
+        "ALL",
+        "--clearenv",
+        "--ro-bind",
+        "/usr",
+        "/usr",
+        "--ro-bind",
+        "/lib",
+        "/lib",
+        "--ro-bind",
+        "/lib64",
+        "/lib64",
+        "--symlink",
+        "usr/bin",
+        "/bin",
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--tmpfs",
+        "/tmp",
+        "--ro-bind",
+        "/tmp/vscode-agent-codex-sandbox-KBojcg/gate1-qualification/get_q_date",
+        "/work",
+        "--chdir",
+        "/work",
+        "--setenv",
+        "PYTHONDONTWRITEBYTECODE",
+        "1",
+        "--",
+        "/usr/bin/python3",
+        "-B",
+        "/work/probe.py",
+        "get_q_date"
+      ],
+      "returncode": 1,
+      "execution": {
+        "error": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted\n",
+        "status": "FAIL"
+      }
+    }
+  ],
+  "formal_admission": 0,
+  "formal_installation": 0
+}

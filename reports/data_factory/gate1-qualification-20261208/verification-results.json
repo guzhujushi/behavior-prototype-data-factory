@@ -1,0 +1,32 @@
+{
+  "full-normal": {
+    "tests": 558,
+    "seconds": 1071.583,
+    "status": "OK (skipped=1)",
+    "exit_code": 0
+  },
+  "full-optimized": {
+    "tests": 558,
+    "seconds": 1082.498,
+    "status": "OK (skipped=1)",
+    "exit_code": 0
+  },
+  "d1": {
+    "tests": 10,
+    "seconds": 33.467,
+    "status": "OK",
+    "exit_code": 0
+  },
+  "d2": {
+    "tests": 6,
+    "seconds": 16.645,
+    "status": "OK",
+    "exit_code": 0
+  },
+  "d1-d2": {
+    "tests": 6,
+    "seconds": 0.964,
+    "status": "OK",
+    "exit_code": 0
+  }
+}

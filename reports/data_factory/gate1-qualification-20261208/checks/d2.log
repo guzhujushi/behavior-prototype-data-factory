@@ -1,0 +1,11 @@
+test_d2_stage_replay_and_export_one_reviewed_record (test_d2_pilot.D2Tests.test_d2_stage_replay_and_export_one_reviewed_record) ... ok
+test_excluded_clone_and_unreviewed_lineage_block_entire_group (test_d2_pilot.D2Tests.test_excluded_clone_and_unreviewed_lineage_block_entire_group) ... ok
+test_export_requires_exact_staging_receipt_current_source_and_review (test_d2_pilot.D2Tests.test_export_requires_exact_staging_receipt_current_source_and_review) ... ok
+test_other_training_types_and_raw_quality_keep_existing_gates (test_d2_pilot.D2Tests.test_other_training_types_and_raw_quality_keep_existing_gates) ... ok
+test_revalidation_invalidates_only_affected_check_and_uses_new_fact (test_d2_pilot.D2Tests.test_revalidation_invalidates_only_affected_check_and_uses_new_fact) ... ok
+test_runner_rejects_unauthorized_query_stale_revision_and_missing_source (test_d2_pilot.D2Tests.test_runner_rejects_unauthorized_query_stale_revision_and_missing_source) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 16.645s
+
+OK

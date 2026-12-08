@@ -1,0 +1,76 @@
+{
+  "files": [
+    {
+      "path": "checks/d1-d2.log",
+      "sha256": "2f16a3c5b7f82c5f7e8dfa4fb6852fc83d6f94b4298e499c7b964a9744e33e49"
+    },
+    {
+      "path": "checks/d1.log",
+      "sha256": "f3f017846bf01f850852f9210c8c1a0cded571e1aea25f8f5633a8be10b39787"
+    },
+    {
+      "path": "checks/d2.log",
+      "sha256": "2454cbfbe0cbe027afdc1309000cfb69e029767df37069949f07047d1fb3a92e"
+    },
+    {
+      "path": "checks/full-normal.log",
+      "sha256": "30a20911bdce9cd4395b4c220cc62d1c31ffdf92347a41fd698506522fdf69d4"
+    },
+    {
+      "path": "checks/full-optimized.log",
+      "sha256": "223e429daead52968fb0ad639951ad804f343c9029c113ca5369834f5754ee5c"
+    },
+    {
+      "path": "contamination.json",
+      "sha256": "dafe84c2151be41fbcbb8e59e133ce4ed9847df0bc9e32a5cdd810c820c2bfab"
+    },
+    {
+      "path": "contract-errors-effects.json",
+      "sha256": "9c42768722cccaee081adcccac5ff121983654a737e1d0da6e10bef8001d2d84"
+    },
+    {
+      "path": "execution.json",
+      "sha256": "48ceff1b2b30cc077d2a9f1a40e865ad34eef879fed0bf6a4e81f422a7ad34da"
+    },
+    {
+      "path": "independent-reuse.json",
+      "sha256": "25b177bdbe192d0323f82ad453c45eda3c20a10ee72b10c0c445426fb309dac3"
+    },
+    {
+      "path": "license-use.json",
+      "sha256": "58137363c3f10093d2a9a1af8d2636858ac2d1b3c41c8d91288ec7b9072795c6"
+    },
+    {
+      "path": "probe.py",
+      "sha256": "bf9157c3e88c86d0e70798c8ce85349a57f6b06440208b790cb29c13172b0fbf"
+    },
+    {
+      "path": "provider.json",
+      "sha256": "b0e515bd5acd46c5b33889863d4c55705c4e20ea9ce97e18f41dece91be1a5e0"
+    },
+    {
+      "path": "reuse-execution.json",
+      "sha256": "28c8efb161b305b9139e6116539f3d01b808378eedb45be583c4a62e82623d5a"
+    },
+    {
+      "path": "reuse_consumers.py",
+      "sha256": "c9de004c156f485205d36087df2b927491c3af47db0e7f130981b2db1a3fd539"
+    },
+    {
+      "path": "sandbox-denied.json",
+      "sha256": "f53844bdb06846bd8b4a0416bcd6b9c984a37b18c69cdcd5d8fbe77249c1fba0"
+    },
+    {
+      "path": "store-readonly-check.json",
+      "sha256": "1ab64aedb31315661ae150c9009531d4866a7104b282467e361d98f3a93c12ec"
+    },
+    {
+      "path": "verification-results.json",
+      "sha256": "65a3ef8bcfacf7b4268210c747c1ca8060f8e98ffe22f39345fd0d8c685c871c"
+    },
+    {
+      "path": "verify_candidates.py",
+      "sha256": "e1f31307d94d898e3fb98fba1e5a75e9aadde308af2b3a6b093f239e55aacfe6"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "command": [
+    "bwrap",
+    "--unshare-all",
+    "--new-session",
+    "--die-with-parent",
+    "--cap-drop",
+    "ALL",
+    "--clearenv",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--ro-bind",
+    "/lib",
+    "/lib",
+    "--ro-bind",
+    "/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "/tmp/vscode-agent-codex-sandbox-KBojcg/gate1-qualification/reuse",
+    "/work",
+    "--chdir",
+    "/work",
+    "--setenv",
+    "PYTHONDONTWRITEBYTECODE",
+    "1",
+    "--",
+    "/usr/bin/python3",
+    "-B",
+    "/work/reuse_consumers.py"
+  ],
+  "returncode": 0,
+  "execution": {
+    "status": "PASS",
+    "actual": {
+      "imports": [
+        {
+          "preview": "from ledger import amount, tax",
+          "search": "ledger amount tax"
+        },
+        {
+          "preview": "from reports import total",
+          "search": "reports total"
+        }
+      ],
+      "panel": [
+        {
+          "command": -100,
+          "bearing": 270
+        },
+        {
+          "command": 50,
+          "bearing": 90
+        },
+        {
+          "command": 100,
+          "bearing": 360
+        }
+      ],
+      "periods": [
+        {
+          "end": "2024-03-31",
+          "days_from_start": 90
+        },
+        {
+          "end": "2024-06-30",
+          "days_from_start": 181
+        },
+        {
+          "end": "2024-09-30",
+          "days_from_start": 273
+        },
+        {
+          "end": "2024-12-31",
+          "days_from_start": 365
+        }
+      ],
+      "media": {
+        "resolved": "http://cdn.example/media",
+        "display": "https://www.cdn.example/media",
+        "downgrade_warning": true,
+        "segment": "https://cdn.example/media/segment.ts",
+        "same_asset": true
+      }
+    },
+    "mutations": [
+      {
+        "symbol": "strip_syntax",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      {
+        "symbol": "normalize_from_import_string",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      {
+        "symbol": "bound",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      {
+        "symbol": "wrap",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      {
+        "symbol": "absolute_url",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      {
+        "symbol": "prepend_www",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      {
+        "symbol": "is_insecure_scheme",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      {
+        "symbol": "update_scheme",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      {
+        "symbol": "url_equal",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      {
+        "symbol": "url_concat",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      {
+        "symbol": "diff_day",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      {
+        "symbol": "get_q_date",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      }
+    ],
+    "consumer_count": 4,
+    "candidate_count": 12,
+    "environment": "3.12.3",
+    "scope": "new self-authored bounded research reuse, not deployed external business evidence"
+  }
+}

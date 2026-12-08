@@ -1,0 +1,94 @@
+{
+  "read_mode": "sqlite mode=ro + PRAGMA query_only=ON",
+  "inventory": {
+    "primitives": 12,
+    "projects": 11,
+    "review": 94
+  },
+  "rows": [
+    {
+      "candidate_id": "dcf34f65a4e57036af5726fb9690fd2b2bd3cd918da88e8a438c4d8a5b6a183e",
+      "symbol": "strip_syntax",
+      "record_unchanged": true,
+      "promotion_events": 0,
+      "state": "Candidate"
+    },
+    {
+      "candidate_id": "4d20c80014b9926aa9fac6199f69cb693c04280d07bc1b91bd18795218397f2b",
+      "symbol": "normalize_from_import_string",
+      "record_unchanged": true,
+      "promotion_events": 0,
+      "state": "Candidate"
+    },
+    {
+      "candidate_id": "b42e1bb6d0a447856a081645ff911e76c7fa27216d658576c6fea3a2f528d44f",
+      "symbol": "bound",
+      "record_unchanged": true,
+      "promotion_events": 0,
+      "state": "Candidate"
+    },
+    {
+      "candidate_id": "a096380951765d459e51aa7c732c273c0d63f07653ab8feee25669e50f825d56",
+      "symbol": "wrap",
+      "record_unchanged": true,
+      "promotion_events": 0,
+      "state": "Candidate"
+    },
+    {
+      "candidate_id": "0a033b465f36d9a7079c20b1e54d5d68dc8d7de791fa282e9b633aca40ed9e37",
+      "symbol": "absolute_url",
+      "record_unchanged": true,
+      "promotion_events": 0,
+      "state": "Candidate"
+    },
+    {
+      "candidate_id": "a5e1ee5513b8adfb6a746311693dc2f35f3e3d8c7d8b4bc4c0ae0417c33554e8",
+      "symbol": "prepend_www",
+      "record_unchanged": true,
+      "promotion_events": 0,
+      "state": "Candidate"
+    },
+    {
+      "candidate_id": "f6226d1be1f73e2cd1aff690705c57227e1a7e1c9f1eda72bb4a9ae8d5335a1a",
+      "symbol": "is_insecure_scheme",
+      "record_unchanged": true,
+      "promotion_events": 0,
+      "state": "Candidate"
+    },
+    {
+      "candidate_id": "ee6f6306c3764c1f40847a570e3700714ca7c085a201cfc8133254ac4859b1d9",
+      "symbol": "update_scheme",
+      "record_unchanged": true,
+      "promotion_events": 0,
+      "state": "Candidate"
+    },
+    {
+      "candidate_id": "05c0f7cc336d158f7534da35032e87dc73622d68c1d0fb655d83e7c27d6ab296",
+      "symbol": "url_equal",
+      "record_unchanged": true,
+      "promotion_events": 0,
+      "state": "Candidate"
+    },
+    {
+      "candidate_id": "ee875899bdae2e6546275dd72f96486d6e9076cdeb598b63eab8f9c65bce7e4f",
+      "symbol": "url_concat",
+      "record_unchanged": true,
+      "promotion_events": 0,
+      "state": "Candidate"
+    },
+    {
+      "candidate_id": "4d786bcbad900b63a306fddddf6beb92fc4b5267c789d8be9ffe9b4db4913e37",
+      "symbol": "diff_day",
+      "record_unchanged": true,
+      "promotion_events": 0,
+      "state": "Candidate"
+    },
+    {
+      "candidate_id": "d9b227b8f9fb6801c1e144adbc4735bfed66a0361df225591a091d3b9a326f66",
+      "symbol": "get_q_date",
+      "record_unchanged": true,
+      "promotion_events": 0,
+      "state": "Candidate"
+    }
+  ]
+}

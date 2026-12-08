@@ -82,7 +82,8 @@ Store projects 11 / review 94。
   里不存在），用户已于 2026-12-08 判“有界证据 + 缺口披露”算过（现行标准，适用门 1）；
   该项按此标准计为已满足，其余晋升证据仍须逐项完成。
   晋升结果与 G4 准入分开：晋升到 Reusable 不等于正式准入，正式准入由用户另判（B5 项）。
-  [门1证据复核（2026-12-08，未完成）](reports/data_factory/GATE1_PROMOTION_EVIDENCE_20261208.md)。
+  [门1证据复核](reports/data_factory/GATE1_PROMOTION_EVIDENCE_20261208.md)；
+  [契约/Provider/研究复用补证（2026-12-08，未完成）](reports/data_factory/GATE1_QUALIFICATION_SUPPLEMENT_20261208.md)。
 - [ ] **A3 素材库持续积累**——A1、A2 验收后，可在受控预算下继续积累项目及 Primitive 候选；
   候选生产数量与正式准入数量分别统计。
 
