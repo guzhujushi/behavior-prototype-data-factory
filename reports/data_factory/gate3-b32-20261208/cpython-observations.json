@@ -1,0 +1,138 @@
+{
+  "environment": {
+    "implementation": "CPython",
+    "python": "3.12.3",
+    "optimize": 0
+  },
+  "oracle": "CPython stdlib builtin implementation, not profile transition code",
+  "rows": [
+    {
+      "input": [],
+      "events": [
+        {
+          "event": "StopIteration"
+        },
+        {
+          "event": "StopIteration"
+        },
+        {
+          "event": "StopIteration"
+        }
+      ]
+    },
+    {
+      "input": [
+        []
+      ],
+      "events": [
+        {
+          "event": "StopIteration"
+        },
+        {
+          "event": "StopIteration"
+        },
+        {
+          "event": "StopIteration"
+        }
+      ]
+    },
+    {
+      "input": [
+        [],
+        []
+      ],
+      "events": [
+        {
+          "event": "StopIteration"
+        },
+        {
+          "event": "StopIteration"
+        },
+        {
+          "event": "StopIteration"
+        }
+      ]
+    },
+    {
+      "input": [
+        [
+          0
+        ]
+      ],
+      "events": [
+        {
+          "event": "yield",
+          "value": 0
+        },
+        {
+          "event": "StopIteration"
+        },
+        {
+          "event": "StopIteration"
+        },
+        {
+          "event": "StopIteration"
+        }
+      ]
+    },
+    {
+      "input": [
+        [
+          -3,
+          8
+        ],
+        [],
+        [
+          5
+        ]
+      ],
+      "events": [
+        {
+          "event": "yield",
+          "value": -3
+        },
+        {
+          "event": "yield",
+          "value": 8
+        },
+        {
+          "event": "yield",
+          "value": 5
+        },
+        {
+          "event": "StopIteration"
+        },
+        {
+          "event": "StopIteration"
+        },
+        {
+          "event": "StopIteration"
+        }
+      ]
+    },
+    {
+      "input": [
+        [],
+        [
+          100000000000000000000000000000000000000000000000000
+        ],
+        []
+      ],
+      "events": [
+        {
+          "event": "yield",
+          "value": 100000000000000000000000000000000000000000000000000
+        },
+        {
+          "event": "StopIteration"
+        },
+        {
+          "event": "StopIteration"
+        },
+        {
+          "event": "StopIteration"
+        }
+      ]
+    }
+  ]
+}

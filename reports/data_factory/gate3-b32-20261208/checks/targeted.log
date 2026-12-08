@@ -1,0 +1,19 @@
+test_clones_branches_and_joins_preserve_protocol_state_correlations (test_iteration_profile.ProfileTests.test_clones_branches_and_joins_preserve_protocol_state_correlations) ... ok
+test_constructor_does_not_advance_inner_state (test_iteration_profile.ProfileTests.test_constructor_does_not_advance_inner_state) ... ok
+test_empty_outer_inner_and_finite_values_match_independent_cpython (test_iteration_profile.ProfileTests.test_empty_outer_inner_and_finite_values_match_independent_cpython) ... ok
+test_environment_pin_and_summary_do_not_expose_literal_values (test_iteration_profile.ProfileTests.test_environment_pin_and_summary_do_not_expose_literal_values) ... ok
+test_exact_runtime_guard_rejects_all_wider_protocols_without_callbacks (test_iteration_profile.ProfileTests.test_exact_runtime_guard_rejects_all_wider_protocols_without_callbacks) ... ok
+test_full_normal_loop_exhaustion_differs_from_early_exit (test_iteration_profile.ProfileTests.test_full_normal_loop_exhaustion_differs_from_early_exit) ... ok
+test_interleaved_aliases_share_cursor_but_independent_constructions_do_not (test_iteration_profile.ProfileTests.test_interleaved_aliases_share_cursor_but_independent_constructions_do_not) ... ok
+test_negative_controls_detect_early_exhaustion_and_constructor_consumption (test_iteration_profile.ProfileTests.test_negative_controls_detect_early_exhaustion_and_constructor_consumption) ... ok
+test_owned_data_interference_does_not_invalidate_proven_disjoint_source (test_iteration_profile.ProfileTests.test_owned_data_interference_does_not_invalidate_proven_disjoint_source) ... ok
+test_parameter_may_alias_invalidation_is_conservative (test_iteration_profile.ProfileTests.test_parameter_may_alias_invalidation_is_conservative) ... ok
+test_repeated_inner_reference_is_data_sharing_not_a_shared_cursor (test_iteration_profile.ProfileTests.test_repeated_inner_reference_is_data_sharing_not_a_shared_cursor) ... ok
+test_summary_cursor_and_explicit_budgets_fail_closed (test_iteration_profile.ProfileTests.test_summary_cursor_and_explicit_budgets_fail_closed) ... ok
+test_symbolic_domain_overapproximates_all_bounded_cpython_traces (test_iteration_profile.ProfileTests.test_symbolic_domain_overapproximates_all_bounded_cpython_traces) ... ok
+test_unknown_interference_stays_unknown_without_assuming_error_absorption_or_reset (test_iteration_profile.ProfileTests.test_unknown_interference_stays_unknown_without_assuming_error_absorption_or_reset) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.007s
+
+OK

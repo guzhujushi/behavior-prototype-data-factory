@@ -1,0 +1,20 @@
+test_absent_reference_in_branch_and_contradictory_guard_do_not_invent_facts (test_protocol_state.LedgerTests.test_absent_reference_in_branch_and_contradictory_guard_do_not_invent_facts) ... ok
+test_branch_worlds_retain_alias_state_effect_and_obligation_correlations (test_protocol_state.LedgerTests.test_branch_worlds_retain_alias_state_effect_and_obligation_correlations) ... ok
+test_budget_overflow_retains_obligations_but_never_proves_pass (test_protocol_state.LedgerTests.test_budget_overflow_retains_obligations_but_never_proves_pass) ... ok
+test_consumption_dependency_cycle_invalidates_the_root_as_well (test_protocol_state.LedgerTests.test_consumption_dependency_cycle_invalidates_the_root_as_well) ... ok
+test_consumption_dependency_invalidates_when_source_advances (test_protocol_state.LedgerTests.test_consumption_dependency_invalidates_when_source_advances) ... ok
+test_exhaustive_sequences_match_independent_mutable_bit_objects (test_protocol_state.LedgerTests.test_exhaustive_sequences_match_independent_mutable_bit_objects) ... ok
+test_multiple_possible_targets_weak_update_each_alternative (test_protocol_state.LedgerTests.test_multiple_possible_targets_weak_update_each_alternative) ... ok
+test_mutation_controls_detect_alias_copy_and_accidental_cursor_merge (test_protocol_state.LedgerTests.test_mutation_controls_detect_alias_copy_and_accidental_cursor_merge) ... ok
+test_object_budget_and_version_change_fail_closed (test_protocol_state.LedgerTests.test_object_budget_and_version_change_fail_closed) ... ok
+test_second_distinct_contract_and_conflicting_event (test_protocol_state.LedgerTests.test_second_distinct_contract_and_conflicting_event) ... ok
+test_shared_data_does_not_create_shared_consumption_state (test_protocol_state.LedgerTests.test_shared_data_does_not_create_shared_consumption_state) ... ok
+test_single_instance_strong_update_and_alias_share_cell (test_protocol_state.LedgerTests.test_single_instance_strong_update_and_alias_share_cell) ... ok
+test_structural_obligation_transfer_preserves_provenance (test_protocol_state.LedgerTests.test_structural_obligation_transfer_preserves_provenance) ... ok
+test_summary_instance_weak_update_preserves_prior_state (test_protocol_state.LedgerTests.test_summary_instance_weak_update_preserves_prior_state) ... ok
+test_untrusted_reference_and_cross_context_join_are_rejected (test_protocol_state.LedgerTests.test_untrusted_reference_and_cross_context_join_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.135s
+
+OK

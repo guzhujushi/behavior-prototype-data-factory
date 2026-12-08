@@ -1,0 +1,77 @@
+{
+  "version": "nested-exact-int-v1",
+  "environment": {
+    "implementation": "CPython",
+    "python": "3.12.3",
+    "optimize": 0
+  },
+  "input": {
+    "list": {
+      "list": {
+        "builtin": "int"
+      }
+    }
+  },
+  "output": {
+    "iterator": {
+      "element": {
+        "builtin": "int"
+      }
+    }
+  },
+  "states": [
+    "active",
+    "exhausted",
+    "fresh"
+  ],
+  "transitions": [
+    [
+      "yield",
+      "fresh",
+      "active"
+    ],
+    [
+      "yield",
+      "active",
+      "active"
+    ],
+    [
+      "exhaust",
+      "fresh",
+      "exhausted"
+    ],
+    [
+      "exhaust",
+      "active",
+      "exhausted"
+    ],
+    [
+      "exhaust",
+      "exhausted",
+      "exhausted"
+    ],
+    [
+      "drain",
+      "fresh",
+      "exhausted"
+    ],
+    [
+      "drain",
+      "active",
+      "exhausted"
+    ],
+    [
+      "drain",
+      "exhausted",
+      "exhausted"
+    ]
+  ],
+  "evidence_scope": "mechanism analysis, not admission/E3",
+  "assumptions": [
+    "exact builtin nested lists and ints",
+    "single-thread closed read-only scope",
+    "unknown interference invalidates dependents"
+  ],
+  "formal_admission": false,
+  "formal_installation": false
+}

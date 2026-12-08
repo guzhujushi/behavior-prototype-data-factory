@@ -211,6 +211,14 @@ class StateLedger:
             old = world.obligations[identity]
             world.obligations[identity] = Fact(old.node, old.phase, owner, old.detail)
 
+    def clone(self):
+        """Independent worlds, same trusted allocation family and ID allocator."""
+        child = object.__new__(StateLedger)
+        child.__dict__ = dict(self.__dict__)
+        child.versions = deepcopy(self.versions)
+        child.worlds = [world.copy() for world in self.worlds]
+        return child
+
     def fork(self, condition, outcome):
         if not isinstance(condition, str) or not condition or type(outcome) is not bool:
             raise ValueError('invalid branch condition')
