@@ -1,0 +1,23 @@
+{
+  "baseline": "1ba4e3128ba0fa8a6f9bceed1321697093ea9bb9",
+  "files": [
+    {
+      "path": "behavior_proto/protocol_state.py",
+      "sha256": "df37db15b6025e39040af9ccc8fbc21a4b90d3cbb8925cfb713542c1c5b58ca9"
+    },
+    {
+      "path": "tests/test_protocol_state.py",
+      "sha256": "d148149dbf26ed692231b8116064daf34f5eea5cc1d8b47bb783797d5c38866d"
+    }
+  ],
+  "sequence_count": 1296,
+  "sequence_length": 4,
+  "alphabet": [
+    "step_a",
+    "step_b",
+    "alias",
+    "allocate_b",
+    "invalidate_a",
+    "fork_join"
+  ]
+}
