@@ -75,12 +75,13 @@ Store projects 11 / review 94。
   不阻塞 A1 与首轮 A2 验收。A2 前置改为“有经独立审核的 Primitive Source 可挖”，
   不再等 A1 的任务路线通过；独立执行按项目 / 模块 / 函数 / 区域四级分别记证据。
 - [ ] **A2 候选晋升证据（Candidate → Verified → Reusable）**——门 1（2026-12-08 用户决定，
-  先打通三道门再建 C1）：按晋升标准（B7 已定稿）为 A2 的 12 个候选补证据——许可用途、
+  先打通三道门再建 C1）：按独立 Primitive 候选晋升阶梯（`data_factory/primitive_ingest.py` 机制 + `docs/primitive-decisions.md` 晋升阶梯 + 候选证据）为 A2 的 12 个候选补证据——许可用途、
   污染清除、完整契约/异常/效果验证、独立复用证据、Provider 证据；每项证据独立成文，
   晋升逐级计数，不得将 Candidate 暂存说成 Verified，不得将 Reusable 等同于已正式安装
   或可正式绑定。污染清除撞 A1 同一堵墙（BackendForge/CoderEval 原始 revision 在现有材料
   里不存在），用户已于 2026-12-08 判“有界证据 + 缺口披露”算过（现行标准，适用门 1）；
   该项按此标准计为已满足，其余晋升证据仍须逐项完成。
+  门 1 与 semantic_kernel 晋升是两条独立轨道，互不阻塞：门 1 按 Primitive 晋升阶梯验收，不按 `docs/semantic-kernel-promotion-criteria.md`（该文件只管 semantic_kernel 语义能力进入正式路径）；B7 是工程缺口项，不是门 1 的标准，“B7 已定稿”的旧写法已纠正（2026-12-11）。
   晋升结果与 G4 准入分开：晋升到 Reusable 不等于正式准入，正式准入由用户另判（B5 项）。
   [门1证据复核](reports/data_factory/GATE1_PROMOTION_EVIDENCE_20261208.md)；
   [契约/Provider/研究复用补证（2026-12-08，未完成）](reports/data_factory/GATE1_QUALIFICATION_SUPPLEMENT_20261208.md)。
@@ -110,7 +111,7 @@ Store projects 11 / review 94。
   最终可成为可信任务的数量、失败原因分布；不得将语法支持、局部 PASS 或完整结构落入
   等同于正式语义通过；依据重新扫描的结果决定 Script 2 是否可以开始批量生产。
 - [ ] **B7 工程缺口（可并行）**——P1 缺真实自定义 `__iter__`/回调源 fixture（测试缺口）；
-  晋升标准草稿（`semantic-kernel-promotion-criteria-20261202.md`）按用户决定 8/9 修订定稿；
+  晋升标准草稿已按用户决定 8/9 修订并于 2026-12-11 定稿（`docs/semantic-kernel-promotion-criteria.md`，用户审阅批准；B7 本身仍开放，见下两项）；
   P4.2 折入 v0.8.6 草稿（目前 v0.8.6 未含 P4.2；审计结论也要折入）。
 - [ ] **B8 待决定**——mapping-first 还是 voluptuous 重翻先行（2026-11-28 提出，未答复）；
   DeepSeek V4.1 Flash 探针：走一次学校 deepseek-chat 调用，还是并进 ChatGPT 咨询。
@@ -148,7 +149,7 @@ Store projects 11 / review 94。
   更新 TODO 中真实合格数量和提交号。A1 保持 HOLD，A2 不扩量，正式导出和训练继续关闭。
   通关顺序（2026-12-08，用户决定）：先打通三道门，再一次做满 10 个；C1 的 10 题批量
   等三道门通了再建，不先做 6 个（本次批量不拆阶段）。三道门：
-  门 1 候选晋升证据——A2 的 12 个候选按晋升标准（B7 已定稿）向 Verified → Reusable 推进：
+  门 1 候选晋升证据——A2 的 12 个候选按独立 Primitive 候选晋升阶梯（`data_factory/primitive_ingest.py` 机制 + `docs/primitive-decisions.md` 晋升阶梯 + 候选证据）向 Verified → Reusable 推进：
   许可用途、污染清除、完整契约/异常/效果验证、独立复用证据、Provider 证据；其中污染清除
   撞 A1 同一堵墙，用户已于 2026-12-08 判“有界证据 + 缺口披露”算过（现行标准）；
   该项按此标准计为已满足。
