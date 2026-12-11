@@ -56,7 +56,7 @@
 
 | 12-11 | B8：mapping-first 先行，voluptuous 重翻保持暂缓/远期；DeepSeek V4.1 Flash 探针走一次学校 deepseek-chat 直接调用，不并进 ChatGPT 咨询 | 用户委托 Muse 决定（2026-12-11） |
 
-| 12-11 | 门 1 核对：12 候选暂均不能晋升 Verified/Reusable（证据未铸成受信 artifact、许可 REVIEW_REQUIRED、污染门禁只认 clean）；批准污染门禁最小修改——新增独立有界状态分支、保留原 clean 分支与全部其他门槛，Codex 实施并验收 | 用户审查核对报告后批准， |
+| 12-11 | 门 1 核对：12 候选暂均不能晋升 Verified/Reusable（证据未铸成受信 artifact、许可 REVIEW_REQUIRED、污染门禁只认 clean）；批准污染门禁最小修改——新增独立有界状态分支、保留原 clean 分支与全部其他门槛，Codex 实施并验收 | 用户审查核对报告后批准，reports/data_factory/GATE1_CANDIDATE_PROMOTION_AUDIT_20261211.md |
 
 ## 总原则（常驻）
 
