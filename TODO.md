@@ -113,8 +113,7 @@ Store projects 11 / review 94。
 - [ ] **B7 工程缺口（可并行）**——P1 缺真实自定义 `__iter__`/回调源 fixture（测试缺口）；
   晋升标准草稿已按用户决定 8/9 修订并于 2026-12-11 定稿（`docs/semantic-kernel-promotion-criteria.md`，用户审阅批准；B7 本身仍开放，见下两项）；
   P4.2 折入 v0.8.6 草稿（目前 v0.8.6 未含 P4.2；审计结论也要折入）。
-- [ ] **B8 待决定**——mapping-first 还是 voluptuous 重翻先行（2026-11-28 提出，未答复）；
-  DeepSeek V4.1 Flash 探针：走一次学校 deepseek-chat 调用，还是并进 ChatGPT 咨询。
+- [x] **B8 已决定（2026-12-11，Muse 按用户委托决定）**——mapping-first 先行；voluptuous 重翻保持暂缓/远期排期，不提前。DeepSeek V4.1 Flash 探针：走一次学校 deepseek-chat 直接调用（实测取证），不并进 ChatGPT 咨询。
 
 ## C 路线：可信任务建设与教师轨迹试生产
 

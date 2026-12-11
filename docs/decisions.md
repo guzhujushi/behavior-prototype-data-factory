@@ -22,8 +22,8 @@
 | 11-27 | BIR v0.2 / BCS v0.1 / Primitive v0.2 冻结；企划基线 v0.8.5；语言层直接引用行为层的代码、不自己生成 | 用户纠正 |
 | 11-28 | 污染排除表 EXCLUSION v0.1 冻结（4 标杆 + 公开评测集来源） | `reports/data_factory/EXCLUSION_v0.1.md` |
 | 11-29 | 多轮推理本身就是目的；组合正确方向是 DECOMPOSE 优先，绝不做高层复合 Primitive 压步数 | 用户纠正 |
-| 11-29 | 教师提示词规则：binding_node 语义、BIR bundle 必备、做不了就 REQUIRE、多 Primitive 组合（见 `protocol-bir-bcs.md`） | live 测试取证（T1/T19/T20），`docs/codex-prompts-*.md` |
-| 11-29 | 教师 harness 机制：预算会计五类分开、EXPLORE/COMMIT、先 BIND 再 IMPLEMENT、免费优先（见 `scripts-decisions.md`） | 机制问题报告与修复，`docs/codex-prompts-*.md` |
+| 11-29 | 教师提示词规则：binding_node 语义、BIR bundle 必备、做不了就 REQUIRE、多 Primitive 组合（见 `protocol-bir-bcs.md`） | live 测试取证（T1/T19/T20）；原提示词文件已并入 `protocol-bir-bcs.md` 并于 2026-12-11 清理 |
+| 11-29 | 教师 harness 机制：预算会计五类分开、EXPLORE/COMMIT、先 BIND 再 IMPLEMENT、免费优先（见 `scripts-decisions.md`） | 机制问题报告与修复；原提示词文件已并入 `scripts-decisions.md` 并于 2026-12-11 清理 |
 | 11-30 | 用 Codex 太贵，机械活脚本优先、零 Codex 费用；纯修复的大活拆出来给 Codex，小活直接做 | 用户亲口 |
 
 ## 2026-12
@@ -53,6 +53,8 @@
 | 12-08 | 用户接受“有界证据 + 缺口明确披露”作为污染清除的验收标准（适用 A1 验收与 A2 候选晋升门 1；“目前来看只能这样”，为现行标准）；A1 据此验收通过，门 1 污染项按此标准计为已满足；许可义务（如 Llama 3 硬阻断、tqdm 复合许可）不受影响，仍为约束 | 用户拍板 |
 | 12-08 | 澄清：A2 候选生产已完成并验收（4b8a6b3/048d51e，12 候选全为 Candidate），门 1 候选晋升尚未通过（Verified/Reusable 0；许可、契约、复用、Provider 证据待补，仅污染项按有界证据标准计为满足） | 事实澄清（用户问 A2 是否已批准） |
 | 12-08 | 批准 B2 工单与范围（按 GATE3_B2_IMPLEMENTATION_SCOPE_20261208.md：M1/M2/M4/M6，验收矩阵与 M1→M2→M4→M6 交付顺序）与 B3 范围（B3.1–B3.4，按四阶段工单规划串行），先做门 3；B2/B3 通过后仍须独立核对门 1 证据与门 2 用户准入，不自动触发正式安装或 C1 批量建设 | 用户批准 |
+
+| 12-11 | B8：mapping-first 先行，voluptuous 重翻保持暂缓/远期；DeepSeek V4.1 Flash 探针走一次学校 deepseek-chat 直接调用，不并进 ChatGPT 咨询 | 用户委托 Muse 决定（2026-12-11） |
 
 ## 总原则（常驻）
 

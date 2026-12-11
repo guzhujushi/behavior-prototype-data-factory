@@ -88,7 +88,7 @@ limit 约束 Mock 候选批次。
   A1 来源门禁仍 HOLD；逆向转译器自动建议、通用自动契约生成仍未实现。
 - 挖掘原语：`reverse_translate.analyze_slices`（函数级）。
 
-## 教师 harness 机制（2026-11-29 取证与修复，见 `docs/codex-prompts-*.md`）
+## 教师 harness 机制（2026-11-29 取证与修复）
 
 - **预算会计**：模型尝试预留、HTTP 预留、真实请求、工具调用、实际 Token 及未知消耗
   五类分开记、分开算，不要跨层重复汇总；一次探索调用只记一次。
@@ -123,6 +123,5 @@ limit 约束 Mock 候选批次。
 
 - 不再写提示词文件、不开分支；Codex 直接按仓库根 `TODO.md` 做
   （`AGENTS.md` 是规则真源，Codex 启动自动读），在 main 上自测自修到做对。
-- 旧提示词文件原样保留：`docs/codex-prompts-*.md`（2026-11-29）与根目录 `prompts/`，
-  当证据，不再新增。现行提示词：`prompts/workspace_action_v012.md`、
+- 旧提示词文件 `docs/codex-prompts-*.md`（2026-11-29）已于 2026-12-11 按用户决定清理：关键信息已并入 `protocol-bir-bcs.md`（教师提示词规则）与本文件（教师 harness 机制），文件已删除，不再新增。根目录 `prompts/`（现行提示词）保留。现行提示词：`prompts/workspace_action_v012.md`、
   `prompts/teacher_exploration_v012.md`。
