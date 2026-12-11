@@ -1,0 +1,11 @@
+test_clamp_primitive_has_nonnegative_postcondition (test_d1_oracle.TestBindingDistinguishable.test_clamp_primitive_has_nonnegative_postcondition) ... ok
+test_count_primitive_is_different_capability (test_d1_oracle.TestBindingDistinguishable.test_count_primitive_is_different_capability) ... ok
+test_sum_primitive_exists_with_right_signature (test_d1_oracle.TestBindingDistinguishable.test_sum_primitive_exists_with_right_signature) ... ok
+test_count_is_not_sum (test_d1_oracle.TestReferenceBehaviour.test_count_is_not_sum) ... ok
+test_fixed_cases (test_d1_oracle.TestReferenceBehaviour.test_fixed_cases) ... ok
+test_translate_and_validate (test_d1_oracle.TestReverseValidates.test_translate_and_validate) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.450s
+
+OK
