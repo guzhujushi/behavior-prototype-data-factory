@@ -1,0 +1,2850 @@
+{
+  "version": 1,
+  "inputs": [
+    {
+      "path": "checks/d1-d2.log",
+      "sha256": "2f16a3c5b7f82c5f7e8dfa4fb6852fc83d6f94b4298e499c7b964a9744e33e49"
+    },
+    {
+      "path": "checks/d1.log",
+      "sha256": "f3f017846bf01f850852f9210c8c1a0cded571e1aea25f8f5633a8be10b39787"
+    },
+    {
+      "path": "checks/d2.log",
+      "sha256": "2454cbfbe0cbe027afdc1309000cfb69e029767df37069949f07047d1fb3a92e"
+    },
+    {
+      "path": "checks/full-normal.log",
+      "sha256": "30a20911bdce9cd4395b4c220cc62d1c31ffdf92347a41fd698506522fdf69d4"
+    },
+    {
+      "path": "checks/full-optimized.log",
+      "sha256": "223e429daead52968fb0ad639951ad804f343c9029c113ca5369834f5754ee5c"
+    },
+    {
+      "path": "contamination.json",
+      "sha256": "dafe84c2151be41fbcbb8e59e133ce4ed9847df0bc9e32a5cdd810c820c2bfab"
+    },
+    {
+      "path": "contract-errors-effects.json",
+      "sha256": "9c42768722cccaee081adcccac5ff121983654a737e1d0da6e10bef8001d2d84"
+    },
+    {
+      "path": "execution.json",
+      "sha256": "48ceff1b2b30cc077d2a9f1a40e865ad34eef879fed0bf6a4e81f422a7ad34da"
+    },
+    {
+      "path": "independent-reuse.json",
+      "sha256": "25b177bdbe192d0323f82ad453c45eda3c20a10ee72b10c0c445426fb309dac3"
+    },
+    {
+      "path": "license-use.json",
+      "sha256": "58137363c3f10093d2a9a1af8d2636858ac2d1b3c41c8d91288ec7b9072795c6"
+    },
+    {
+      "path": "probe.py",
+      "sha256": "bf9157c3e88c86d0e70798c8ce85349a57f6b06440208b790cb29c13172b0fbf"
+    },
+    {
+      "path": "provider.json",
+      "sha256": "b0e515bd5acd46c5b33889863d4c55705c4e20ea9ce97e18f41dece91be1a5e0"
+    },
+    {
+      "path": "reuse-execution.json",
+      "sha256": "28c8efb161b305b9139e6116539f3d01b808378eedb45be583c4a62e82623d5a"
+    },
+    {
+      "path": "reuse_consumers.py",
+      "sha256": "c9de004c156f485205d36087df2b927491c3af47db0e7f130981b2db1a3fd539"
+    },
+    {
+      "path": "sandbox-denied.json",
+      "sha256": "f53844bdb06846bd8b4a0416bcd6b9c984a37b18c69cdcd5d8fbe77249c1fba0"
+    },
+    {
+      "path": "store-readonly-check.json",
+      "sha256": "1ab64aedb31315661ae150c9009531d4866a7104b282467e361d98f3a93c12ec"
+    },
+    {
+      "path": "verification-results.json",
+      "sha256": "65a3ef8bcfacf7b4268210c747c1ca8060f8e98ffe22f39345fd0d8c685c871c"
+    },
+    {
+      "path": "verify_candidates.py",
+      "sha256": "e1f31307d94d898e3fb98fba1e5a75e9aadde308af2b3a6b093f239e55aacfe6"
+    }
+  ],
+  "base": "reports/data_factory/gate1-qualification-20261208",
+  "items": [
+    {
+      "symbol": "strip_syntax",
+      "candidate_id": "dcf34f65a4e57036af5726fb9690fd2b2bd3cd918da88e8a438c4d8a5b6a183e",
+      "candidate_sha256": "909786acb721071eb76c41f76b80e0752812b1c1613f4194ce56f24131effdf6",
+      "source": [
+        {
+          "commit": "e45081c143d000978be92d086e47d770a876b994",
+          "end_line": 39,
+          "line": 27,
+          "path": "isort/_parse_utils.py",
+          "repo": "PyCQA/isort",
+          "sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd"
+        }
+      ],
+      "original_contract": {
+        "contracts": {
+          "ensures": [
+            "移除 import 语法分隔符，保留标识符中的 _import/_cimport"
+          ],
+          "requires": [
+            "exact builtin argument types",
+            "移除 import 语法分隔符，保留标识符中的 _import/_cimport"
+          ]
+        },
+        "description": "移除 import 语法分隔符，保留标识符中的 _import/_cimport",
+        "effects": [],
+        "errors": [
+          "ValueError/TypeError outside restricted domain; complete errors unverified"
+        ],
+        "expandable": false,
+        "id": "mined.isort.strip_syntax",
+        "inputs": [
+          {
+            "builtin": "str"
+          }
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "output": {
+          "builtin": "str"
+        },
+        "provenance": {
+          "license": "MIT; see bundled original license; use obligations pending review",
+          "source": "PyCQA/isort@e45081c143d000978be92d086e47d770a876b994:isort/_parse_utils.py"
+        },
+        "revision": 0,
+        "tags": [
+          "source-mined",
+          "deterministic-restricted-domain"
+        ]
+      },
+      "restricted_domain": "精确 str；按原函数词法操作，不等价 Python 解析器",
+      "behavior": {
+        "total": 15,
+        "failed": 0,
+        "immutable_arguments_unchanged": true
+      },
+      "review_focus": "核对占位符碰撞及重复关键词。",
+      "license_evidence": {
+        "candidate_id": "dcf34f65a4e57036af5726fb9690fd2b2bd3cd918da88e8a438c4d8a5b6a183e",
+        "symbol": "strip_syntax",
+        "candidate_record_sha256": "909786acb721071eb76c41f76b80e0752812b1c1613f4194ce56f24131effdf6",
+        "source_refs": [
+          {
+            "commit": "e45081c143d000978be92d086e47d770a876b994",
+            "end_line": 39,
+            "line": 27,
+            "path": "isort/_parse_utils.py",
+            "repo": "PyCQA/isort",
+            "sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/09-_parse_utils.py",
+        "source_symbol": "strip_syntax",
+        "source_line": 27,
+        "source_quote": "def strip_syntax(import_string: str) -> str:",
+        "status": "REVIEW_REQUIRED",
+        "license_label": "MIT",
+        "license_file": "reports/data_factory/a2-candidate-production-20261206/licenses/09-LICENSE",
+        "license_sha256": "063294001c3d523dbacbab9dd54ac229982756ccaf592ca53240b2b0cdd82065",
+        "license_quote": "The above copyright notice and this permission notice shall be included",
+        "intended_use": "本地受限候选研究、验证和复用证据建设；不授予正式训练导出资格",
+        "obligations": [
+          "保留原版权、许可条件及免责声明；按原许可核对再分发形式"
+        ],
+        "missing": [
+          "尚未按缺失的晋升标准定稿完成具体用途审核；本文件不是 allowed 晋升 artifact"
+        ],
+        "license_original_available": true,
+        "distribution_scope": "仅本地研究/验证；保留原许可及版权；不评定训练与再分发用途"
+      },
+      "provider_digest": "4b87f6435a4ed5ce69ae398df225bc341e98fe00d2d6aabcfe48ec251748257c",
+      "reuse_evidence": {
+        "candidate_id": "dcf34f65a4e57036af5726fb9690fd2b2bd3cd918da88e8a438c4d8a5b6a183e",
+        "symbol": "strip_syntax",
+        "candidate_record_sha256": "909786acb721071eb76c41f76b80e0752812b1c1613f4194ce56f24131effdf6",
+        "source_refs": [
+          {
+            "commit": "e45081c143d000978be92d086e47d770a876b994",
+            "end_line": 39,
+            "line": 27,
+            "path": "isort/_parse_utils.py",
+            "repo": "PyCQA/isort",
+            "sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/09-_parse_utils.py",
+        "source_symbol": "strip_syntax",
+        "source_line": 27,
+        "source_quote": "def strip_syntax(import_string: str) -> str:",
+        "source_sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd",
+        "git_blob": "fd0f8a3ed50bfd34fa3355620d9ede3bec7b3dc5",
+        "current_state": "Candidate",
+        "status": "research-consumer-PASS",
+        "dependency_removal_detected": true,
+        "missing": [
+          "独立复用定稿的验收条件未能核对；自编有限研究流程不冒充外部部署或独立人工审计"
+        ],
+        "execution_ref": "reuse-execution.json",
+        "formal_installation": false
+      },
+      "mutation": {
+        "symbol": "strip_syntax",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      "execution_row_digest": "95cc21aa4c672cd41286a87d4b343a4d1fcd925faa637ef4fb3a348e6ee6a854",
+      "bounded_objects": {
+        "97848c4ecafcf8d3a945350c49ea22440cdf7eda620416af21da1bdcbcf326f9": {
+          "kind": "bounded-result",
+          "candidate_id": "dcf34f65a4e57036af5726fb9690fd2b2bd3cd918da88e8a438c4d8a5b6a183e",
+          "candidate_sha256": "909786acb721071eb76c41f76b80e0752812b1c1613f4194ce56f24131effdf6",
+          "source": {
+            "candidate_id": "dcf34f65a4e57036af5726fb9690fd2b2bd3cd918da88e8a438c4d8a5b6a183e",
+            "symbol": "strip_syntax",
+            "candidate_record_sha256": "909786acb721071eb76c41f76b80e0752812b1c1613f4194ce56f24131effdf6",
+            "source_refs": [
+              {
+                "commit": "e45081c143d000978be92d086e47d770a876b994",
+                "end_line": 39,
+                "line": 27,
+                "path": "isort/_parse_utils.py",
+                "repo": "PyCQA/isort",
+                "sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd"
+              }
+            ],
+            "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/09-_parse_utils.py",
+            "source_symbol": "strip_syntax",
+            "source_line": 27,
+            "source_quote": "def strip_syntax(import_string: str) -> str:",
+            "status": "SATISFIED_BOUNDED_STANDARD",
+            "matches": [],
+            "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+            "decision_ref": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露",
+            "decision_quote": "用户接受“有界证据 + 缺口明确披露”作为污染清除的验收标准",
+            "risk_ref": "reports/data_factory/A1_LINEAGE_RISK_TABLE_20261206.md",
+            "gaps": [
+              "BackendForge 56 个原始 revision 无法证实",
+              "CoderEval 53 个原始 revision 无法证实",
+              "模型训练截止日及最终题目时间窗依据待定"
+            ],
+            "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+            "mechanical_status": "未改写为旧 promote() 接口的 clean；需定稿明确编码映射"
+          },
+          "file_sha256": "dafe84c2151be41fbcbb8e59e133ce4ed9847df0bc9e32a5cdd810c820c2bfab"
+        },
+        "90b983a8c228f4ed9acee2d64e2958bb1cc4dbe15e707699063c6674ae9181a4": {
+          "candidate_id": "dcf34f65a4e57036af5726fb9690fd2b2bd3cd918da88e8a438c4d8a5b6a183e",
+          "candidate_sha256": "909786acb721071eb76c41f76b80e0752812b1c1613f4194ce56f24131effdf6",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "97848c4ecafcf8d3a945350c49ea22440cdf7eda620416af21da1bdcbcf326f9",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        },
+        "7155ac4bdfa8819daf9e25281962ce87620135f52c95b8525aeac4dfed682433": {
+          "kind": "contamination",
+          "status": "SATISFIED_BOUNDED_STANDARD",
+          "matches": [],
+          "decision_ref": "90b983a8c228f4ed9acee2d64e2958bb1cc4dbe15e707699063c6674ae9181a4",
+          "candidate_id": "dcf34f65a4e57036af5726fb9690fd2b2bd3cd918da88e8a438c4d8a5b6a183e",
+          "candidate_sha256": "909786acb721071eb76c41f76b80e0752812b1c1613f4194ce56f24131effdf6",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "97848c4ecafcf8d3a945350c49ea22440cdf7eda620416af21da1bdcbcf326f9",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        }
+      },
+      "review_decision": {
+        "state": "PENDING_MUSE_REVIEW",
+        "scope": "本地研究与研究复用",
+        "test": null,
+        "license": null,
+        "reuse": null,
+        "authority": null
+      }
+    },
+    {
+      "symbol": "normalize_from_import_string",
+      "candidate_id": "4d20c80014b9926aa9fac6199f69cb693c04280d07bc1b91bd18795218397f2b",
+      "candidate_sha256": "f4f85ee47065b8c64f3df988e144082702436ed7824b4ccb1b272a37482ca8c4",
+      "source": [
+        {
+          "commit": "e45081c143d000978be92d086e47d770a876b994",
+          "end_line": 167,
+          "line": 153,
+          "path": "isort/_parse_utils.py",
+          "repo": "PyCQA/isort",
+          "sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd"
+        }
+      ],
+      "original_contract": {
+        "contracts": {
+          "ensures": [
+            "规范化 from import 字符串；具体空白与点号规则按源码，不假定等价于 Python 解析器"
+          ],
+          "requires": [
+            "exact builtin argument types",
+            "规范化 from import 字符串；具体空白与点号规则按源码，不假定等价于 Python 解析器"
+          ]
+        },
+        "description": "规范化 from import 字符串；具体空白与点号规则按源码，不假定等价于 Python 解析器",
+        "effects": [],
+        "errors": [
+          "ValueError/TypeError outside restricted domain; complete errors unverified"
+        ],
+        "expandable": false,
+        "id": "mined.isort.normalize_from_import_string",
+        "inputs": [
+          {
+            "builtin": "str"
+          }
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "output": {
+          "builtin": "str"
+        },
+        "provenance": {
+          "license": "MIT; see bundled original license; use obligations pending review",
+          "source": "PyCQA/isort@e45081c143d000978be92d086e47d770a876b994:isort/_parse_utils.py"
+        },
+        "revision": 0,
+        "tags": [
+          "source-mined",
+          "deterministic-restricted-domain"
+        ]
+      },
+      "restricted_domain": "精确 str；按源码文本变换，不等价 Python 解析器",
+      "behavior": {
+        "total": 14,
+        "failed": 0,
+        "immutable_arguments_unchanged": true
+      },
+      "review_focus": "核对空串、重复空白与点号原义。",
+      "license_evidence": {
+        "candidate_id": "4d20c80014b9926aa9fac6199f69cb693c04280d07bc1b91bd18795218397f2b",
+        "symbol": "normalize_from_import_string",
+        "candidate_record_sha256": "f4f85ee47065b8c64f3df988e144082702436ed7824b4ccb1b272a37482ca8c4",
+        "source_refs": [
+          {
+            "commit": "e45081c143d000978be92d086e47d770a876b994",
+            "end_line": 167,
+            "line": 153,
+            "path": "isort/_parse_utils.py",
+            "repo": "PyCQA/isort",
+            "sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/09-_parse_utils.py",
+        "source_symbol": "normalize_from_import_string",
+        "source_line": 153,
+        "source_quote": "def normalize_from_import_string(import_string: str) -> str:",
+        "status": "REVIEW_REQUIRED",
+        "license_label": "MIT",
+        "license_file": "reports/data_factory/a2-candidate-production-20261206/licenses/09-LICENSE",
+        "license_sha256": "063294001c3d523dbacbab9dd54ac229982756ccaf592ca53240b2b0cdd82065",
+        "license_quote": "The above copyright notice and this permission notice shall be included",
+        "intended_use": "本地受限候选研究、验证和复用证据建设；不授予正式训练导出资格",
+        "obligations": [
+          "保留原版权、许可条件及免责声明；按原许可核对再分发形式"
+        ],
+        "missing": [
+          "尚未按缺失的晋升标准定稿完成具体用途审核；本文件不是 allowed 晋升 artifact"
+        ],
+        "license_original_available": true,
+        "distribution_scope": "仅本地研究/验证；保留原许可及版权；不评定训练与再分发用途"
+      },
+      "provider_digest": "52a4a5fdb892ce2c716f9fc5042ad9663311f9757d6a36c677888218b53b674e",
+      "reuse_evidence": {
+        "candidate_id": "4d20c80014b9926aa9fac6199f69cb693c04280d07bc1b91bd18795218397f2b",
+        "symbol": "normalize_from_import_string",
+        "candidate_record_sha256": "f4f85ee47065b8c64f3df988e144082702436ed7824b4ccb1b272a37482ca8c4",
+        "source_refs": [
+          {
+            "commit": "e45081c143d000978be92d086e47d770a876b994",
+            "end_line": 167,
+            "line": 153,
+            "path": "isort/_parse_utils.py",
+            "repo": "PyCQA/isort",
+            "sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/09-_parse_utils.py",
+        "source_symbol": "normalize_from_import_string",
+        "source_line": 153,
+        "source_quote": "def normalize_from_import_string(import_string: str) -> str:",
+        "source_sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd",
+        "git_blob": "fd0f8a3ed50bfd34fa3355620d9ede3bec7b3dc5",
+        "current_state": "Candidate",
+        "status": "research-consumer-PASS",
+        "dependency_removal_detected": true,
+        "missing": [
+          "独立复用定稿的验收条件未能核对；自编有限研究流程不冒充外部部署或独立人工审计"
+        ],
+        "execution_ref": "reuse-execution.json",
+        "formal_installation": false
+      },
+      "mutation": {
+        "symbol": "normalize_from_import_string",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      "execution_row_digest": "5211d1b634ec673d18e9b16f30414d68ade4b0bfc655b9f4ae0f0bf02dbd1cf1",
+      "bounded_objects": {
+        "4671faa1f99619493dc4cea20109335b5efccc7e4209443650a4c16bbbce0de9": {
+          "kind": "bounded-result",
+          "candidate_id": "4d20c80014b9926aa9fac6199f69cb693c04280d07bc1b91bd18795218397f2b",
+          "candidate_sha256": "f4f85ee47065b8c64f3df988e144082702436ed7824b4ccb1b272a37482ca8c4",
+          "source": {
+            "candidate_id": "4d20c80014b9926aa9fac6199f69cb693c04280d07bc1b91bd18795218397f2b",
+            "symbol": "normalize_from_import_string",
+            "candidate_record_sha256": "f4f85ee47065b8c64f3df988e144082702436ed7824b4ccb1b272a37482ca8c4",
+            "source_refs": [
+              {
+                "commit": "e45081c143d000978be92d086e47d770a876b994",
+                "end_line": 167,
+                "line": 153,
+                "path": "isort/_parse_utils.py",
+                "repo": "PyCQA/isort",
+                "sha256": "066c2965bdea9bfb23db8f8a2ae3a13fe5c0d11753e2a2f87e26313c0ee0dccd"
+              }
+            ],
+            "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/09-_parse_utils.py",
+            "source_symbol": "normalize_from_import_string",
+            "source_line": 153,
+            "source_quote": "def normalize_from_import_string(import_string: str) -> str:",
+            "status": "SATISFIED_BOUNDED_STANDARD",
+            "matches": [],
+            "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+            "decision_ref": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露",
+            "decision_quote": "用户接受“有界证据 + 缺口明确披露”作为污染清除的验收标准",
+            "risk_ref": "reports/data_factory/A1_LINEAGE_RISK_TABLE_20261206.md",
+            "gaps": [
+              "BackendForge 56 个原始 revision 无法证实",
+              "CoderEval 53 个原始 revision 无法证实",
+              "模型训练截止日及最终题目时间窗依据待定"
+            ],
+            "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+            "mechanical_status": "未改写为旧 promote() 接口的 clean；需定稿明确编码映射"
+          },
+          "file_sha256": "dafe84c2151be41fbcbb8e59e133ce4ed9847df0bc9e32a5cdd810c820c2bfab"
+        },
+        "d0a4f755df298e33c98f34331ec37f09d4c273a3972f827d4b6318ad779db592": {
+          "candidate_id": "4d20c80014b9926aa9fac6199f69cb693c04280d07bc1b91bd18795218397f2b",
+          "candidate_sha256": "f4f85ee47065b8c64f3df988e144082702436ed7824b4ccb1b272a37482ca8c4",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "4671faa1f99619493dc4cea20109335b5efccc7e4209443650a4c16bbbce0de9",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        },
+        "694071821b344d16a2fa15aa20b51111d5db524a9b0fd56798e9b69c08e41d34": {
+          "kind": "contamination",
+          "status": "SATISFIED_BOUNDED_STANDARD",
+          "matches": [],
+          "decision_ref": "d0a4f755df298e33c98f34331ec37f09d4c273a3972f827d4b6318ad779db592",
+          "candidate_id": "4d20c80014b9926aa9fac6199f69cb693c04280d07bc1b91bd18795218397f2b",
+          "candidate_sha256": "f4f85ee47065b8c64f3df988e144082702436ed7824b4ccb1b272a37482ca8c4",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "4671faa1f99619493dc4cea20109335b5efccc7e4209443650a4c16bbbce0de9",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        }
+      },
+      "review_decision": {
+        "state": "PENDING_MUSE_REVIEW",
+        "scope": "本地研究与研究复用",
+        "test": null,
+        "license": null,
+        "reuse": null,
+        "authority": null
+      }
+    },
+    {
+      "symbol": "bound",
+      "candidate_id": "b42e1bb6d0a447856a081645ff911e76c7fa27216d658576c6fea3a2f528d44f",
+      "candidate_sha256": "05fb1d7652523aad282c0adaac0973af99d3f37c6de595d237e5c8f78e13d557",
+      "source": [
+        {
+          "commit": "ee658619cf3731725469ac463dfeba1397ae8a94",
+          "end_line": 426,
+          "line": 410,
+          "path": "gymnasium/envs/classic_control/acrobot.py",
+          "repo": "Farama-Foundation/Gymnasium",
+          "sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45"
+        }
+      ],
+      "original_contract": {
+        "contracts": {
+          "ensures": [
+            "精确整数域夹取；仅使用显式上下界分支"
+          ],
+          "requires": [
+            "exact builtin argument types",
+            "精确整数域夹取；仅使用显式上下界分支"
+          ]
+        },
+        "description": "精确整数域夹取；仅使用显式上下界分支",
+        "effects": [],
+        "errors": [
+          "ValueError/TypeError outside restricted domain; complete errors unverified"
+        ],
+        "expandable": false,
+        "id": "mined.Gymnasium.bound",
+        "inputs": [
+          {
+            "builtin": "int"
+          },
+          {
+            "builtin": "int"
+          },
+          {
+            "builtin": "int"
+          }
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "output": {
+          "builtin": "int"
+        },
+        "provenance": {
+          "license": "MIT; see bundled original license; use obligations pending review",
+          "source": "Farama-Foundation/Gymnasium@ee658619cf3731725469ac463dfeba1397ae8a94:gymnasium/envs/classic_control/acrobot.py"
+        },
+        "revision": 0,
+        "tags": [
+          "source-mined",
+          "deterministic-restricted-domain"
+        ]
+      },
+      "restricted_domain": "三个精确 int，显式 m<=M；M 不得为 None",
+      "behavior": {
+        "total": 1356,
+        "failed": 0,
+        "immutable_arguments_unchanged": true
+      },
+      "review_focus": "明确 m>M 是否属于原契约；缩域须新版本。",
+      "license_evidence": {
+        "candidate_id": "b42e1bb6d0a447856a081645ff911e76c7fa27216d658576c6fea3a2f528d44f",
+        "symbol": "bound",
+        "candidate_record_sha256": "05fb1d7652523aad282c0adaac0973af99d3f37c6de595d237e5c8f78e13d557",
+        "source_refs": [
+          {
+            "commit": "ee658619cf3731725469ac463dfeba1397ae8a94",
+            "end_line": 426,
+            "line": 410,
+            "path": "gymnasium/envs/classic_control/acrobot.py",
+            "repo": "Farama-Foundation/Gymnasium",
+            "sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/04-acrobot.py",
+        "source_symbol": "bound",
+        "source_line": 410,
+        "source_quote": "def bound(x, m, M=None):",
+        "status": "REVIEW_REQUIRED",
+        "license_label": "MIT",
+        "license_file": "reports/data_factory/a2-candidate-production-20261206/licenses/04-LICENSE",
+        "license_sha256": "7dacaa9772e856aee6943b32ef663d3634d91d72ec7bbc74d136943673f91e18",
+        "license_quote": "The above copyright notice and this permission notice shall be included",
+        "intended_use": "本地受限候选研究、验证和复用证据建设；不授予正式训练导出资格",
+        "obligations": [
+          "保留原版权、许可条件及免责声明；按原许可核对再分发形式"
+        ],
+        "missing": [
+          "尚未按缺失的晋升标准定稿完成具体用途审核；本文件不是 allowed 晋升 artifact"
+        ],
+        "license_original_available": true,
+        "distribution_scope": "仅本地研究/验证；保留原许可及版权；不评定训练与再分发用途"
+      },
+      "provider_digest": "e3844bb524efa23c29c1e0d9cf77b07a4f3ba8378b0994c70ba657b94113b5a9",
+      "reuse_evidence": {
+        "candidate_id": "b42e1bb6d0a447856a081645ff911e76c7fa27216d658576c6fea3a2f528d44f",
+        "symbol": "bound",
+        "candidate_record_sha256": "05fb1d7652523aad282c0adaac0973af99d3f37c6de595d237e5c8f78e13d557",
+        "source_refs": [
+          {
+            "commit": "ee658619cf3731725469ac463dfeba1397ae8a94",
+            "end_line": 426,
+            "line": 410,
+            "path": "gymnasium/envs/classic_control/acrobot.py",
+            "repo": "Farama-Foundation/Gymnasium",
+            "sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/04-acrobot.py",
+        "source_symbol": "bound",
+        "source_line": 410,
+        "source_quote": "def bound(x, m, M=None):",
+        "source_sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45",
+        "git_blob": "93fa0f9dd3cf4e22a46a118cacd9189031ec74d2",
+        "current_state": "Candidate",
+        "status": "research-consumer-PASS",
+        "dependency_removal_detected": true,
+        "missing": [
+          "独立复用定稿的验收条件未能核对；自编有限研究流程不冒充外部部署或独立人工审计"
+        ],
+        "execution_ref": "reuse-execution.json",
+        "formal_installation": false
+      },
+      "mutation": {
+        "symbol": "bound",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      "execution_row_digest": "404e38dedbdb3a4ec4af64486de92533bf900c512f3e50ca2262e39e4156e33e",
+      "bounded_objects": {
+        "911a0646dd33b1ce85a87304d5600f7d5b7e3b8ce254c2bf1d46e14fa2ce1419": {
+          "kind": "bounded-result",
+          "candidate_id": "b42e1bb6d0a447856a081645ff911e76c7fa27216d658576c6fea3a2f528d44f",
+          "candidate_sha256": "05fb1d7652523aad282c0adaac0973af99d3f37c6de595d237e5c8f78e13d557",
+          "source": {
+            "candidate_id": "b42e1bb6d0a447856a081645ff911e76c7fa27216d658576c6fea3a2f528d44f",
+            "symbol": "bound",
+            "candidate_record_sha256": "05fb1d7652523aad282c0adaac0973af99d3f37c6de595d237e5c8f78e13d557",
+            "source_refs": [
+              {
+                "commit": "ee658619cf3731725469ac463dfeba1397ae8a94",
+                "end_line": 426,
+                "line": 410,
+                "path": "gymnasium/envs/classic_control/acrobot.py",
+                "repo": "Farama-Foundation/Gymnasium",
+                "sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45"
+              }
+            ],
+            "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/04-acrobot.py",
+            "source_symbol": "bound",
+            "source_line": 410,
+            "source_quote": "def bound(x, m, M=None):",
+            "status": "SATISFIED_BOUNDED_STANDARD",
+            "matches": [],
+            "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+            "decision_ref": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露",
+            "decision_quote": "用户接受“有界证据 + 缺口明确披露”作为污染清除的验收标准",
+            "risk_ref": "reports/data_factory/A1_LINEAGE_RISK_TABLE_20261206.md",
+            "gaps": [
+              "BackendForge 56 个原始 revision 无法证实",
+              "CoderEval 53 个原始 revision 无法证实",
+              "模型训练截止日及最终题目时间窗依据待定"
+            ],
+            "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+            "mechanical_status": "未改写为旧 promote() 接口的 clean；需定稿明确编码映射"
+          },
+          "file_sha256": "dafe84c2151be41fbcbb8e59e133ce4ed9847df0bc9e32a5cdd810c820c2bfab"
+        },
+        "353aa75329c58eb91e4e99909930c5ad21ba662e0d699453b91fa5dc1da3a665": {
+          "candidate_id": "b42e1bb6d0a447856a081645ff911e76c7fa27216d658576c6fea3a2f528d44f",
+          "candidate_sha256": "05fb1d7652523aad282c0adaac0973af99d3f37c6de595d237e5c8f78e13d557",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "911a0646dd33b1ce85a87304d5600f7d5b7e3b8ce254c2bf1d46e14fa2ce1419",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        },
+        "3c38b3b283e8dc5e57929aea25a359aed06406132068fbfd8b9f803dbd768ae8": {
+          "kind": "contamination",
+          "status": "SATISFIED_BOUNDED_STANDARD",
+          "matches": [],
+          "decision_ref": "353aa75329c58eb91e4e99909930c5ad21ba662e0d699453b91fa5dc1da3a665",
+          "candidate_id": "b42e1bb6d0a447856a081645ff911e76c7fa27216d658576c6fea3a2f528d44f",
+          "candidate_sha256": "05fb1d7652523aad282c0adaac0973af99d3f37c6de595d237e5c8f78e13d557",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "911a0646dd33b1ce85a87304d5600f7d5b7e3b8ce254c2bf1d46e14fa2ce1419",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        }
+      },
+      "review_decision": {
+        "state": "PENDING_MUSE_REVIEW",
+        "scope": "本地研究与研究复用",
+        "test": null,
+        "license": null,
+        "reuse": null,
+        "authority": null
+      }
+    },
+    {
+      "symbol": "wrap",
+      "candidate_id": "a096380951765d459e51aa7c732c273c0d63f07653ab8feee25669e50f825d56",
+      "candidate_sha256": "68c78ba0618b84f1eedce85b18d7487ceaaabb03ec5347fa777e75e41fb9b116",
+      "source": [
+        {
+          "commit": "ee658619cf3731725469ac463dfeba1397ae8a94",
+          "end_line": 407,
+          "line": 389,
+          "path": "gymnasium/envs/classic_control/acrobot.py",
+          "repo": "Farama-Foundation/Gymnasium",
+          "sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45"
+        }
+      ],
+      "original_contract": {
+        "contracts": {
+          "ensures": [
+            "精确整数域周期回绕，保留两端点；m<M 且输入距边界至多 10 个周期"
+          ],
+          "requires": [
+            "exact builtin argument types",
+            "精确整数域周期回绕，保留两端点；m<M 且输入距边界至多 10 个周期"
+          ]
+        },
+        "description": "精确整数域周期回绕，保留两端点；m<M 且输入距边界至多 10 个周期",
+        "effects": [],
+        "errors": [
+          "ValueError/TypeError outside restricted domain; complete errors unverified"
+        ],
+        "expandable": false,
+        "id": "mined.Gymnasium.wrap",
+        "inputs": [
+          {
+            "builtin": "int"
+          },
+          {
+            "builtin": "int"
+          },
+          {
+            "builtin": "int"
+          }
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "output": {
+          "builtin": "int"
+        },
+        "provenance": {
+          "license": "MIT; see bundled original license; use obligations pending review",
+          "source": "Farama-Foundation/Gymnasium@ee658619cf3731725469ac463dfeba1397ae8a94:gymnasium/envs/classic_control/acrobot.py"
+        },
+        "revision": 0,
+        "tags": [
+          "source-mined",
+          "deterministic-restricted-domain"
+        ]
+      },
+      "restricted_domain": "三个精确 int，m<M；x 距边界至多十个周期",
+      "behavior": {
+        "total": 2244,
+        "failed": 0,
+        "immutable_arguments_unchanged": true
+      },
+      "review_focus": "核对 m<M、十周期的可执行入域谓词。",
+      "license_evidence": {
+        "candidate_id": "a096380951765d459e51aa7c732c273c0d63f07653ab8feee25669e50f825d56",
+        "symbol": "wrap",
+        "candidate_record_sha256": "68c78ba0618b84f1eedce85b18d7487ceaaabb03ec5347fa777e75e41fb9b116",
+        "source_refs": [
+          {
+            "commit": "ee658619cf3731725469ac463dfeba1397ae8a94",
+            "end_line": 407,
+            "line": 389,
+            "path": "gymnasium/envs/classic_control/acrobot.py",
+            "repo": "Farama-Foundation/Gymnasium",
+            "sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/04-acrobot.py",
+        "source_symbol": "wrap",
+        "source_line": 389,
+        "source_quote": "def wrap(x, m, M):",
+        "status": "REVIEW_REQUIRED",
+        "license_label": "MIT",
+        "license_file": "reports/data_factory/a2-candidate-production-20261206/licenses/04-LICENSE",
+        "license_sha256": "7dacaa9772e856aee6943b32ef663d3634d91d72ec7bbc74d136943673f91e18",
+        "license_quote": "The above copyright notice and this permission notice shall be included",
+        "intended_use": "本地受限候选研究、验证和复用证据建设；不授予正式训练导出资格",
+        "obligations": [
+          "保留原版权、许可条件及免责声明；按原许可核对再分发形式"
+        ],
+        "missing": [
+          "尚未按缺失的晋升标准定稿完成具体用途审核；本文件不是 allowed 晋升 artifact"
+        ],
+        "license_original_available": true,
+        "distribution_scope": "仅本地研究/验证；保留原许可及版权；不评定训练与再分发用途"
+      },
+      "provider_digest": "b38a953ebaf8f49d0c49cbdc7362c9c54685009e98192a2eed83bb1ad5141c09",
+      "reuse_evidence": {
+        "candidate_id": "a096380951765d459e51aa7c732c273c0d63f07653ab8feee25669e50f825d56",
+        "symbol": "wrap",
+        "candidate_record_sha256": "68c78ba0618b84f1eedce85b18d7487ceaaabb03ec5347fa777e75e41fb9b116",
+        "source_refs": [
+          {
+            "commit": "ee658619cf3731725469ac463dfeba1397ae8a94",
+            "end_line": 407,
+            "line": 389,
+            "path": "gymnasium/envs/classic_control/acrobot.py",
+            "repo": "Farama-Foundation/Gymnasium",
+            "sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/04-acrobot.py",
+        "source_symbol": "wrap",
+        "source_line": 389,
+        "source_quote": "def wrap(x, m, M):",
+        "source_sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45",
+        "git_blob": "93fa0f9dd3cf4e22a46a118cacd9189031ec74d2",
+        "current_state": "Candidate",
+        "status": "research-consumer-PASS",
+        "dependency_removal_detected": true,
+        "missing": [
+          "独立复用定稿的验收条件未能核对；自编有限研究流程不冒充外部部署或独立人工审计"
+        ],
+        "execution_ref": "reuse-execution.json",
+        "formal_installation": false
+      },
+      "mutation": {
+        "symbol": "wrap",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      "execution_row_digest": "bc7fdb502351921c98860b2dead7b8f1e7388e1c025da8ecd172829bf54329a7",
+      "bounded_objects": {
+        "8a279ff62ffbd6577776d41acdf829ecfbc639db6daabb2d10f1aeed063152b0": {
+          "kind": "bounded-result",
+          "candidate_id": "a096380951765d459e51aa7c732c273c0d63f07653ab8feee25669e50f825d56",
+          "candidate_sha256": "68c78ba0618b84f1eedce85b18d7487ceaaabb03ec5347fa777e75e41fb9b116",
+          "source": {
+            "candidate_id": "a096380951765d459e51aa7c732c273c0d63f07653ab8feee25669e50f825d56",
+            "symbol": "wrap",
+            "candidate_record_sha256": "68c78ba0618b84f1eedce85b18d7487ceaaabb03ec5347fa777e75e41fb9b116",
+            "source_refs": [
+              {
+                "commit": "ee658619cf3731725469ac463dfeba1397ae8a94",
+                "end_line": 407,
+                "line": 389,
+                "path": "gymnasium/envs/classic_control/acrobot.py",
+                "repo": "Farama-Foundation/Gymnasium",
+                "sha256": "dd6349abee43a152fe083f82c643309e870c63ce5011868f03767fca822c4a45"
+              }
+            ],
+            "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/04-acrobot.py",
+            "source_symbol": "wrap",
+            "source_line": 389,
+            "source_quote": "def wrap(x, m, M):",
+            "status": "SATISFIED_BOUNDED_STANDARD",
+            "matches": [],
+            "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+            "decision_ref": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露",
+            "decision_quote": "用户接受“有界证据 + 缺口明确披露”作为污染清除的验收标准",
+            "risk_ref": "reports/data_factory/A1_LINEAGE_RISK_TABLE_20261206.md",
+            "gaps": [
+              "BackendForge 56 个原始 revision 无法证实",
+              "CoderEval 53 个原始 revision 无法证实",
+              "模型训练截止日及最终题目时间窗依据待定"
+            ],
+            "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+            "mechanical_status": "未改写为旧 promote() 接口的 clean；需定稿明确编码映射"
+          },
+          "file_sha256": "dafe84c2151be41fbcbb8e59e133ce4ed9847df0bc9e32a5cdd810c820c2bfab"
+        },
+        "22c7c992c9cc3d3694d9bdf7f4cd9abd054d953cd168cea14a011e4b8324cacc": {
+          "candidate_id": "a096380951765d459e51aa7c732c273c0d63f07653ab8feee25669e50f825d56",
+          "candidate_sha256": "68c78ba0618b84f1eedce85b18d7487ceaaabb03ec5347fa777e75e41fb9b116",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "8a279ff62ffbd6577776d41acdf829ecfbc639db6daabb2d10f1aeed063152b0",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        },
+        "2bc3a96cf83493965aae6e2bd693d44cfe3efca0f48169c94797d1c3b816d236": {
+          "kind": "contamination",
+          "status": "SATISFIED_BOUNDED_STANDARD",
+          "matches": [],
+          "decision_ref": "22c7c992c9cc3d3694d9bdf7f4cd9abd054d953cd168cea14a011e4b8324cacc",
+          "candidate_id": "a096380951765d459e51aa7c732c273c0d63f07653ab8feee25669e50f825d56",
+          "candidate_sha256": "68c78ba0618b84f1eedce85b18d7487ceaaabb03ec5347fa777e75e41fb9b116",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "8a279ff62ffbd6577776d41acdf829ecfbc639db6daabb2d10f1aeed063152b0",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        }
+      },
+      "review_decision": {
+        "state": "PENDING_MUSE_REVIEW",
+        "scope": "本地研究与研究复用",
+        "test": null,
+        "license": null,
+        "reuse": null,
+        "authority": null
+      }
+    },
+    {
+      "symbol": "absolute_url",
+      "candidate_id": "0a033b465f36d9a7079c20b1e54d5d68dc8d7de791fa282e9b633aca40ed9e37",
+      "candidate_sha256": "f8728fd8608aeebaf9486a220620a94ffdcead682b041f8b4e9d1deaced0dedd",
+      "source": [
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 1,
+          "line": 1,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        },
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 9,
+          "line": 4,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        }
+      ],
+      "original_contract": {
+        "contracts": {
+          "ensures": [
+            "有 scheme 的 URL 原样返回，否则按 urllib.parse.urljoin 解析"
+          ],
+          "requires": [
+            "exact builtin argument types",
+            "有 scheme 的 URL 原样返回，否则按 urllib.parse.urljoin 解析"
+          ]
+        },
+        "description": "有 scheme 的 URL 原样返回，否则按 urllib.parse.urljoin 解析",
+        "effects": [],
+        "errors": [
+          "ValueError/TypeError outside restricted domain; complete errors unverified"
+        ],
+        "expandable": false,
+        "id": "mined.streamlink.absolute_url",
+        "inputs": [
+          {
+            "builtin": "str"
+          },
+          {
+            "builtin": "str"
+          }
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "output": {
+          "builtin": "str"
+        },
+        "provenance": {
+          "license": "BSD-2-Clause; see bundled original license; use obligations pending review",
+          "source": "streamlink/streamlink@c1226bdda3ba84767cad70b86126424bedb85721:src/streamlink/utils/url.py"
+        },
+        "revision": 0,
+        "tags": [
+          "source-mined",
+          "deterministic-restricted-domain"
+        ]
+      },
+      "restricted_domain": "两个精确 str；urlparse 可解析的受限 URL",
+      "behavior": {
+        "total": 12,
+        "failed": 0,
+        "immutable_arguments_unchanged": true
+      },
+      "review_focus": "区分解析异常与合法相对路径。",
+      "license_evidence": {
+        "candidate_id": "0a033b465f36d9a7079c20b1e54d5d68dc8d7de791fa282e9b633aca40ed9e37",
+        "symbol": "absolute_url",
+        "candidate_record_sha256": "f8728fd8608aeebaf9486a220620a94ffdcead682b041f8b4e9d1deaced0dedd",
+        "source_refs": [
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 1,
+            "line": 1,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          },
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 9,
+            "line": 4,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+        "source_symbol": "absolute_url",
+        "source_line": 4,
+        "source_quote": "def absolute_url(baseurl, url):",
+        "status": "REVIEW_REQUIRED",
+        "license_label": "BSD-2-Clause",
+        "license_file": "reports/data_factory/a2-candidate-production-20261206/licenses/05-LICENSE",
+        "license_sha256": "61f889e15470e2203207fd674ef28b460a5c7ee437ed8d65c791ea522792c052",
+        "license_quote": "Redistribution and use in source and binary forms",
+        "intended_use": "本地受限候选研究、验证和复用证据建设；不授予正式训练导出资格",
+        "obligations": [
+          "保留原版权、许可条件及免责声明；按原许可核对再分发形式"
+        ],
+        "missing": [
+          "尚未按缺失的晋升标准定稿完成具体用途审核；本文件不是 allowed 晋升 artifact"
+        ],
+        "license_original_available": true,
+        "distribution_scope": "仅本地研究/验证；保留原许可及版权；不评定训练与再分发用途"
+      },
+      "provider_digest": "431d05799c82e038e1707a9d5acc504f72ede73d4218d03ab53c04b162533f83",
+      "reuse_evidence": {
+        "candidate_id": "0a033b465f36d9a7079c20b1e54d5d68dc8d7de791fa282e9b633aca40ed9e37",
+        "symbol": "absolute_url",
+        "candidate_record_sha256": "f8728fd8608aeebaf9486a220620a94ffdcead682b041f8b4e9d1deaced0dedd",
+        "source_refs": [
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 1,
+            "line": 1,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          },
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 9,
+            "line": 4,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+        "source_symbol": "absolute_url",
+        "source_line": 4,
+        "source_quote": "def absolute_url(baseurl, url):",
+        "source_sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+        "git_blob": "5ae99047ce5a928398117c8b10738649b98d076a",
+        "current_state": "Candidate",
+        "status": "research-consumer-PASS",
+        "dependency_removal_detected": true,
+        "missing": [
+          "独立复用定稿的验收条件未能核对；自编有限研究流程不冒充外部部署或独立人工审计"
+        ],
+        "execution_ref": "reuse-execution.json",
+        "formal_installation": false
+      },
+      "mutation": {
+        "symbol": "absolute_url",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      "execution_row_digest": "7528f7d96f98dd7f46053a5d69bea07b414b8705017e3f26f582025791c1a30f",
+      "bounded_objects": {
+        "524936a07e88655e950817cb6852b799b711b1df6154ca974616daed9482d28e": {
+          "kind": "bounded-result",
+          "candidate_id": "0a033b465f36d9a7079c20b1e54d5d68dc8d7de791fa282e9b633aca40ed9e37",
+          "candidate_sha256": "f8728fd8608aeebaf9486a220620a94ffdcead682b041f8b4e9d1deaced0dedd",
+          "source": {
+            "candidate_id": "0a033b465f36d9a7079c20b1e54d5d68dc8d7de791fa282e9b633aca40ed9e37",
+            "symbol": "absolute_url",
+            "candidate_record_sha256": "f8728fd8608aeebaf9486a220620a94ffdcead682b041f8b4e9d1deaced0dedd",
+            "source_refs": [
+              {
+                "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+                "end_line": 1,
+                "line": 1,
+                "path": "src/streamlink/utils/url.py",
+                "repo": "streamlink/streamlink",
+                "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+              },
+              {
+                "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+                "end_line": 9,
+                "line": 4,
+                "path": "src/streamlink/utils/url.py",
+                "repo": "streamlink/streamlink",
+                "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+              }
+            ],
+            "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+            "source_symbol": "absolute_url",
+            "source_line": 4,
+            "source_quote": "def absolute_url(baseurl, url):",
+            "status": "SATISFIED_BOUNDED_STANDARD",
+            "matches": [],
+            "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+            "decision_ref": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露",
+            "decision_quote": "用户接受“有界证据 + 缺口明确披露”作为污染清除的验收标准",
+            "risk_ref": "reports/data_factory/A1_LINEAGE_RISK_TABLE_20261206.md",
+            "gaps": [
+              "BackendForge 56 个原始 revision 无法证实",
+              "CoderEval 53 个原始 revision 无法证实",
+              "模型训练截止日及最终题目时间窗依据待定"
+            ],
+            "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+            "mechanical_status": "未改写为旧 promote() 接口的 clean；需定稿明确编码映射"
+          },
+          "file_sha256": "dafe84c2151be41fbcbb8e59e133ce4ed9847df0bc9e32a5cdd810c820c2bfab"
+        },
+        "3edfd534f72003f47ea451376f1defba518d8d65020e64aaffd7c34d76db42e7": {
+          "candidate_id": "0a033b465f36d9a7079c20b1e54d5d68dc8d7de791fa282e9b633aca40ed9e37",
+          "candidate_sha256": "f8728fd8608aeebaf9486a220620a94ffdcead682b041f8b4e9d1deaced0dedd",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "524936a07e88655e950817cb6852b799b711b1df6154ca974616daed9482d28e",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        },
+        "920657e2fdf30554a961a7ada54f25453a51e94da312b81f8b2a089c2e82ef31": {
+          "kind": "contamination",
+          "status": "SATISFIED_BOUNDED_STANDARD",
+          "matches": [],
+          "decision_ref": "3edfd534f72003f47ea451376f1defba518d8d65020e64aaffd7c34d76db42e7",
+          "candidate_id": "0a033b465f36d9a7079c20b1e54d5d68dc8d7de791fa282e9b633aca40ed9e37",
+          "candidate_sha256": "f8728fd8608aeebaf9486a220620a94ffdcead682b041f8b4e9d1deaced0dedd",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "524936a07e88655e950817cb6852b799b711b1df6154ca974616daed9482d28e",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        }
+      },
+      "review_decision": {
+        "state": "PENDING_MUSE_REVIEW",
+        "scope": "本地研究与研究复用",
+        "test": null,
+        "license": null,
+        "reuse": null,
+        "authority": null
+      }
+    },
+    {
+      "symbol": "prepend_www",
+      "candidate_id": "a5e1ee5513b8adfb6a746311693dc2f35f3e3d8c7d8b4bc4c0ae0417c33554e8",
+      "candidate_sha256": "577e5ce5607a207f79112d13a6002bc3c766030a8ab1bebf360b3896f6511167",
+      "source": [
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 1,
+          "line": 1,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        },
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 18,
+          "line": 12,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        }
+      ],
+      "original_contract": {
+        "contracts": {
+          "ensures": [
+            "按 urlparse 的 netloc 增加 www. 前缀，已有 www. 不重复；不保证 URL 安全性"
+          ],
+          "requires": [
+            "exact builtin argument types",
+            "按 urlparse 的 netloc 增加 www. 前缀，已有 www. 不重复；不保证 URL 安全性"
+          ]
+        },
+        "description": "按 urlparse 的 netloc 增加 www. 前缀，已有 www. 不重复；不保证 URL 安全性",
+        "effects": [],
+        "errors": [
+          "ValueError/TypeError outside restricted domain; complete errors unverified"
+        ],
+        "expandable": false,
+        "id": "mined.streamlink.prepend_www",
+        "inputs": [
+          {
+            "builtin": "str"
+          }
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "output": {
+          "builtin": "str"
+        },
+        "provenance": {
+          "license": "BSD-2-Clause; see bundled original license; use obligations pending review",
+          "source": "streamlink/streamlink@c1226bdda3ba84767cad70b86126424bedb85721:src/streamlink/utils/url.py"
+        },
+        "revision": 0,
+        "tags": [
+          "source-mined",
+          "deterministic-restricted-domain"
+        ]
+      },
+      "restricted_domain": "精确 str；受限可解析 URL",
+      "behavior": {
+        "total": 8,
+        "failed": 0,
+        "immutable_arguments_unchanged": true
+      },
+      "review_focus": "界定 userinfo、空 netloc 及相对地址。",
+      "license_evidence": {
+        "candidate_id": "a5e1ee5513b8adfb6a746311693dc2f35f3e3d8c7d8b4bc4c0ae0417c33554e8",
+        "symbol": "prepend_www",
+        "candidate_record_sha256": "577e5ce5607a207f79112d13a6002bc3c766030a8ab1bebf360b3896f6511167",
+        "source_refs": [
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 1,
+            "line": 1,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          },
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 18,
+            "line": 12,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+        "source_symbol": "prepend_www",
+        "source_line": 12,
+        "source_quote": "def prepend_www(url):",
+        "status": "REVIEW_REQUIRED",
+        "license_label": "BSD-2-Clause",
+        "license_file": "reports/data_factory/a2-candidate-production-20261206/licenses/05-LICENSE",
+        "license_sha256": "61f889e15470e2203207fd674ef28b460a5c7ee437ed8d65c791ea522792c052",
+        "license_quote": "Redistribution and use in source and binary forms",
+        "intended_use": "本地受限候选研究、验证和复用证据建设；不授予正式训练导出资格",
+        "obligations": [
+          "保留原版权、许可条件及免责声明；按原许可核对再分发形式"
+        ],
+        "missing": [
+          "尚未按缺失的晋升标准定稿完成具体用途审核；本文件不是 allowed 晋升 artifact"
+        ],
+        "license_original_available": true,
+        "distribution_scope": "仅本地研究/验证；保留原许可及版权；不评定训练与再分发用途"
+      },
+      "provider_digest": "6fd69902379050992d3c53866952d3779fdd0704dcf09243538ef3f79e08add1",
+      "reuse_evidence": {
+        "candidate_id": "a5e1ee5513b8adfb6a746311693dc2f35f3e3d8c7d8b4bc4c0ae0417c33554e8",
+        "symbol": "prepend_www",
+        "candidate_record_sha256": "577e5ce5607a207f79112d13a6002bc3c766030a8ab1bebf360b3896f6511167",
+        "source_refs": [
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 1,
+            "line": 1,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          },
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 18,
+            "line": 12,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+        "source_symbol": "prepend_www",
+        "source_line": 12,
+        "source_quote": "def prepend_www(url):",
+        "source_sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+        "git_blob": "5ae99047ce5a928398117c8b10738649b98d076a",
+        "current_state": "Candidate",
+        "status": "research-consumer-PASS",
+        "dependency_removal_detected": true,
+        "missing": [
+          "独立复用定稿的验收条件未能核对；自编有限研究流程不冒充外部部署或独立人工审计"
+        ],
+        "execution_ref": "reuse-execution.json",
+        "formal_installation": false
+      },
+      "mutation": {
+        "symbol": "prepend_www",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      "execution_row_digest": "0e26d8105f60b5ed86b50b3edf3c2d3f8876186c813a631b14681a87e3ec1fd7",
+      "bounded_objects": {
+        "30a073ea518c8b43ac71df26ba2cf7b3ea09eb9736fb14982974903e73daea75": {
+          "kind": "bounded-result",
+          "candidate_id": "a5e1ee5513b8adfb6a746311693dc2f35f3e3d8c7d8b4bc4c0ae0417c33554e8",
+          "candidate_sha256": "577e5ce5607a207f79112d13a6002bc3c766030a8ab1bebf360b3896f6511167",
+          "source": {
+            "candidate_id": "a5e1ee5513b8adfb6a746311693dc2f35f3e3d8c7d8b4bc4c0ae0417c33554e8",
+            "symbol": "prepend_www",
+            "candidate_record_sha256": "577e5ce5607a207f79112d13a6002bc3c766030a8ab1bebf360b3896f6511167",
+            "source_refs": [
+              {
+                "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+                "end_line": 1,
+                "line": 1,
+                "path": "src/streamlink/utils/url.py",
+                "repo": "streamlink/streamlink",
+                "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+              },
+              {
+                "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+                "end_line": 18,
+                "line": 12,
+                "path": "src/streamlink/utils/url.py",
+                "repo": "streamlink/streamlink",
+                "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+              }
+            ],
+            "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+            "source_symbol": "prepend_www",
+            "source_line": 12,
+            "source_quote": "def prepend_www(url):",
+            "status": "SATISFIED_BOUNDED_STANDARD",
+            "matches": [],
+            "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+            "decision_ref": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露",
+            "decision_quote": "用户接受“有界证据 + 缺口明确披露”作为污染清除的验收标准",
+            "risk_ref": "reports/data_factory/A1_LINEAGE_RISK_TABLE_20261206.md",
+            "gaps": [
+              "BackendForge 56 个原始 revision 无法证实",
+              "CoderEval 53 个原始 revision 无法证实",
+              "模型训练截止日及最终题目时间窗依据待定"
+            ],
+            "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+            "mechanical_status": "未改写为旧 promote() 接口的 clean；需定稿明确编码映射"
+          },
+          "file_sha256": "dafe84c2151be41fbcbb8e59e133ce4ed9847df0bc9e32a5cdd810c820c2bfab"
+        },
+        "50a76c92b2865b2d0d37ae570217e9a9709902471dd7b8019aa0a7a425eae411": {
+          "candidate_id": "a5e1ee5513b8adfb6a746311693dc2f35f3e3d8c7d8b4bc4c0ae0417c33554e8",
+          "candidate_sha256": "577e5ce5607a207f79112d13a6002bc3c766030a8ab1bebf360b3896f6511167",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "30a073ea518c8b43ac71df26ba2cf7b3ea09eb9736fb14982974903e73daea75",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        },
+        "091f582a5326f36a2166ae0adaf80ec063622e9235f58520e31ff248201a7bdf": {
+          "kind": "contamination",
+          "status": "SATISFIED_BOUNDED_STANDARD",
+          "matches": [],
+          "decision_ref": "50a76c92b2865b2d0d37ae570217e9a9709902471dd7b8019aa0a7a425eae411",
+          "candidate_id": "a5e1ee5513b8adfb6a746311693dc2f35f3e3d8c7d8b4bc4c0ae0417c33554e8",
+          "candidate_sha256": "577e5ce5607a207f79112d13a6002bc3c766030a8ab1bebf360b3896f6511167",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "30a073ea518c8b43ac71df26ba2cf7b3ea09eb9736fb14982974903e73daea75",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        }
+      },
+      "review_decision": {
+        "state": "PENDING_MUSE_REVIEW",
+        "scope": "本地研究与研究复用",
+        "test": null,
+        "license": null,
+        "reuse": null,
+        "authority": null
+      }
+    },
+    {
+      "symbol": "is_insecure_scheme",
+      "candidate_id": "f6226d1be1f73e2cd1aff690705c57227e1a7e1c9f1eda72bb4a9ae8d5335a1a",
+      "candidate_sha256": "364c042eb32d007f93b2240c45ef11fb035e746830e826dc3fe82da5ae9b1583",
+      "source": [
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 25,
+          "line": 21,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        }
+      ],
+      "original_contract": {
+        "contracts": {
+          "ensures": [
+            "仅检测目标 file 跨 scheme 以及 https 到 http 的两个条件"
+          ],
+          "requires": [
+            "exact builtin argument types",
+            "仅检测目标 file 跨 scheme 以及 https 到 http 的两个条件"
+          ]
+        },
+        "description": "仅检测目标 file 跨 scheme 以及 https 到 http 的两个条件",
+        "effects": [],
+        "errors": [
+          "ValueError/TypeError outside restricted domain; complete errors unverified"
+        ],
+        "expandable": false,
+        "id": "mined.streamlink.is_insecure_scheme",
+        "inputs": [
+          {
+            "builtin": "str"
+          },
+          {
+            "builtin": "str"
+          }
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "output": {
+          "builtin": "bool"
+        },
+        "provenance": {
+          "license": "BSD-2-Clause; see bundled original license; use obligations pending review",
+          "source": "streamlink/streamlink@c1226bdda3ba84767cad70b86126424bedb85721:src/streamlink/utils/url.py"
+        },
+        "revision": 0,
+        "tags": [
+          "source-mined",
+          "deterministic-restricted-domain"
+        ]
+      },
+      "restricted_domain": "两个精确 str；任意文本按原式精确大小写比较",
+      "behavior": {
+        "total": 53,
+        "failed": 0,
+        "immutable_arguments_unchanged": true
+      },
+      "review_focus": "优先核对两项精确字符串条件及大小写；无需解析器。",
+      "license_evidence": {
+        "candidate_id": "f6226d1be1f73e2cd1aff690705c57227e1a7e1c9f1eda72bb4a9ae8d5335a1a",
+        "symbol": "is_insecure_scheme",
+        "candidate_record_sha256": "364c042eb32d007f93b2240c45ef11fb035e746830e826dc3fe82da5ae9b1583",
+        "source_refs": [
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 25,
+            "line": 21,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+        "source_symbol": "is_insecure_scheme",
+        "source_line": 21,
+        "source_quote": "def is_insecure_scheme(current_scheme: str, target_scheme: str) -> bool:",
+        "status": "REVIEW_REQUIRED",
+        "license_label": "BSD-2-Clause",
+        "license_file": "reports/data_factory/a2-candidate-production-20261206/licenses/05-LICENSE",
+        "license_sha256": "61f889e15470e2203207fd674ef28b460a5c7ee437ed8d65c791ea522792c052",
+        "license_quote": "Redistribution and use in source and binary forms",
+        "intended_use": "本地受限候选研究、验证和复用证据建设；不授予正式训练导出资格",
+        "obligations": [
+          "保留原版权、许可条件及免责声明；按原许可核对再分发形式"
+        ],
+        "missing": [
+          "尚未按缺失的晋升标准定稿完成具体用途审核；本文件不是 allowed 晋升 artifact"
+        ],
+        "license_original_available": true,
+        "distribution_scope": "仅本地研究/验证；保留原许可及版权；不评定训练与再分发用途"
+      },
+      "provider_digest": "4fb5db2f562fed601820d3f63eb79660d0a899261a80f3a3c41484c22c8e459a",
+      "reuse_evidence": {
+        "candidate_id": "f6226d1be1f73e2cd1aff690705c57227e1a7e1c9f1eda72bb4a9ae8d5335a1a",
+        "symbol": "is_insecure_scheme",
+        "candidate_record_sha256": "364c042eb32d007f93b2240c45ef11fb035e746830e826dc3fe82da5ae9b1583",
+        "source_refs": [
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 25,
+            "line": 21,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+        "source_symbol": "is_insecure_scheme",
+        "source_line": 21,
+        "source_quote": "def is_insecure_scheme(current_scheme: str, target_scheme: str) -> bool:",
+        "source_sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+        "git_blob": "5ae99047ce5a928398117c8b10738649b98d076a",
+        "current_state": "Candidate",
+        "status": "research-consumer-PASS",
+        "dependency_removal_detected": true,
+        "missing": [
+          "独立复用定稿的验收条件未能核对；自编有限研究流程不冒充外部部署或独立人工审计"
+        ],
+        "execution_ref": "reuse-execution.json",
+        "formal_installation": false
+      },
+      "mutation": {
+        "symbol": "is_insecure_scheme",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      "execution_row_digest": "457f6aa3d3f1ce013426e767a991d17131e6d6c808f8c315ddfdac6b1ec55537",
+      "bounded_objects": {
+        "ab89be5f85e62a75696cb5cfc6c8056864e0f2ea059a5ed6ea147ee4c3337320": {
+          "kind": "bounded-result",
+          "candidate_id": "f6226d1be1f73e2cd1aff690705c57227e1a7e1c9f1eda72bb4a9ae8d5335a1a",
+          "candidate_sha256": "364c042eb32d007f93b2240c45ef11fb035e746830e826dc3fe82da5ae9b1583",
+          "source": {
+            "candidate_id": "f6226d1be1f73e2cd1aff690705c57227e1a7e1c9f1eda72bb4a9ae8d5335a1a",
+            "symbol": "is_insecure_scheme",
+            "candidate_record_sha256": "364c042eb32d007f93b2240c45ef11fb035e746830e826dc3fe82da5ae9b1583",
+            "source_refs": [
+              {
+                "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+                "end_line": 25,
+                "line": 21,
+                "path": "src/streamlink/utils/url.py",
+                "repo": "streamlink/streamlink",
+                "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+              }
+            ],
+            "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+            "source_symbol": "is_insecure_scheme",
+            "source_line": 21,
+            "source_quote": "def is_insecure_scheme(current_scheme: str, target_scheme: str) -> bool:",
+            "status": "SATISFIED_BOUNDED_STANDARD",
+            "matches": [],
+            "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+            "decision_ref": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露",
+            "decision_quote": "用户接受“有界证据 + 缺口明确披露”作为污染清除的验收标准",
+            "risk_ref": "reports/data_factory/A1_LINEAGE_RISK_TABLE_20261206.md",
+            "gaps": [
+              "BackendForge 56 个原始 revision 无法证实",
+              "CoderEval 53 个原始 revision 无法证实",
+              "模型训练截止日及最终题目时间窗依据待定"
+            ],
+            "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+            "mechanical_status": "未改写为旧 promote() 接口的 clean；需定稿明确编码映射"
+          },
+          "file_sha256": "dafe84c2151be41fbcbb8e59e133ce4ed9847df0bc9e32a5cdd810c820c2bfab"
+        },
+        "9cea0734755031bf800029d556329ca9245e8fd319163a8a9b2e080941c29ff9": {
+          "candidate_id": "f6226d1be1f73e2cd1aff690705c57227e1a7e1c9f1eda72bb4a9ae8d5335a1a",
+          "candidate_sha256": "364c042eb32d007f93b2240c45ef11fb035e746830e826dc3fe82da5ae9b1583",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "ab89be5f85e62a75696cb5cfc6c8056864e0f2ea059a5ed6ea147ee4c3337320",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        },
+        "40ce8cd02a0e8c20448f59c90e8853d1d468ee4d67ab8043f01f50f12fb0e4bd": {
+          "kind": "contamination",
+          "status": "SATISFIED_BOUNDED_STANDARD",
+          "matches": [],
+          "decision_ref": "9cea0734755031bf800029d556329ca9245e8fd319163a8a9b2e080941c29ff9",
+          "candidate_id": "f6226d1be1f73e2cd1aff690705c57227e1a7e1c9f1eda72bb4a9ae8d5335a1a",
+          "candidate_sha256": "364c042eb32d007f93b2240c45ef11fb035e746830e826dc3fe82da5ae9b1583",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "ab89be5f85e62a75696cb5cfc6c8056864e0f2ea059a5ed6ea147ee4c3337320",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        }
+      },
+      "review_decision": {
+        "state": "PENDING_MUSE_REVIEW",
+        "scope": "本地研究与研究复用",
+        "test": null,
+        "license": null,
+        "reuse": null,
+        "authority": null
+      }
+    },
+    {
+      "symbol": "update_scheme",
+      "candidate_id": "ee6f6306c3764c1f40847a570e3700714ca7c085a201cfc8133254ac4859b1d9",
+      "candidate_sha256": "a044e23de41991686cf257db71666db0d45aa99d30164cdb6ca99e6b4a8220d4",
+      "source": [
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 1,
+          "line": 1,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        },
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 64,
+          "line": 28,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        }
+      ],
+      "original_contract": {
+        "contracts": {
+          "ensures": [
+            "从 current 取 scheme 并按 force 与目标形式替换；不是 URL 安全校验"
+          ],
+          "requires": [
+            "exact builtin argument types",
+            "从 current 取 scheme 并按 force 与目标形式替换；不是 URL 安全校验"
+          ]
+        },
+        "description": "从 current 取 scheme 并按 force 与目标形式替换；不是 URL 安全校验",
+        "effects": [],
+        "errors": [
+          "ValueError/TypeError outside restricted domain; complete errors unverified"
+        ],
+        "expandable": false,
+        "id": "mined.streamlink.update_scheme",
+        "inputs": [
+          {
+            "builtin": "str"
+          },
+          {
+            "builtin": "str"
+          },
+          {
+            "builtin": "bool"
+          }
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "output": {
+          "builtin": "str"
+        },
+        "provenance": {
+          "license": "BSD-2-Clause; see bundled original license; use obligations pending review",
+          "source": "streamlink/streamlink@c1226bdda3ba84767cad70b86126424bedb85721:src/streamlink/utils/url.py"
+        },
+        "revision": 0,
+        "tags": [
+          "source-mined",
+          "deterministic-restricted-domain"
+        ]
+      },
+      "restricted_domain": "精确 str,str,bool；受限可解析 URL",
+      "behavior": {
+        "total": 26,
+        "failed": 0,
+        "immutable_arguments_unchanged": true
+      },
+      "review_focus": "核对 force、端口、路径组合。",
+      "license_evidence": {
+        "candidate_id": "ee6f6306c3764c1f40847a570e3700714ca7c085a201cfc8133254ac4859b1d9",
+        "symbol": "update_scheme",
+        "candidate_record_sha256": "a044e23de41991686cf257db71666db0d45aa99d30164cdb6ca99e6b4a8220d4",
+        "source_refs": [
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 1,
+            "line": 1,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          },
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 64,
+            "line": 28,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+        "source_symbol": "update_scheme",
+        "source_line": 28,
+        "source_quote": "def update_scheme(current: str, target: str, force: bool = True) -> str:",
+        "status": "REVIEW_REQUIRED",
+        "license_label": "BSD-2-Clause",
+        "license_file": "reports/data_factory/a2-candidate-production-20261206/licenses/05-LICENSE",
+        "license_sha256": "61f889e15470e2203207fd674ef28b460a5c7ee437ed8d65c791ea522792c052",
+        "license_quote": "Redistribution and use in source and binary forms",
+        "intended_use": "本地受限候选研究、验证和复用证据建设；不授予正式训练导出资格",
+        "obligations": [
+          "保留原版权、许可条件及免责声明；按原许可核对再分发形式"
+        ],
+        "missing": [
+          "尚未按缺失的晋升标准定稿完成具体用途审核；本文件不是 allowed 晋升 artifact"
+        ],
+        "license_original_available": true,
+        "distribution_scope": "仅本地研究/验证；保留原许可及版权；不评定训练与再分发用途"
+      },
+      "provider_digest": "0e0f30252cce4a432b13e7b06b41586c18b24dddea8cace3e74937c03772d7a7",
+      "reuse_evidence": {
+        "candidate_id": "ee6f6306c3764c1f40847a570e3700714ca7c085a201cfc8133254ac4859b1d9",
+        "symbol": "update_scheme",
+        "candidate_record_sha256": "a044e23de41991686cf257db71666db0d45aa99d30164cdb6ca99e6b4a8220d4",
+        "source_refs": [
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 1,
+            "line": 1,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          },
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 64,
+            "line": 28,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+        "source_symbol": "update_scheme",
+        "source_line": 28,
+        "source_quote": "def update_scheme(current: str, target: str, force: bool = True) -> str:",
+        "source_sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+        "git_blob": "5ae99047ce5a928398117c8b10738649b98d076a",
+        "current_state": "Candidate",
+        "status": "research-consumer-PASS",
+        "dependency_removal_detected": true,
+        "missing": [
+          "独立复用定稿的验收条件未能核对；自编有限研究流程不冒充外部部署或独立人工审计"
+        ],
+        "execution_ref": "reuse-execution.json",
+        "formal_installation": false
+      },
+      "mutation": {
+        "symbol": "update_scheme",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      "execution_row_digest": "6b0ae71c278b1880638f1b5f0d5f573d311601f974d79ee45b882d89d02173cd",
+      "bounded_objects": {
+        "7c14de8261c913ce3768d6575faa7d9ef405fad2227eb1d105c6846f7472a3a1": {
+          "kind": "bounded-result",
+          "candidate_id": "ee6f6306c3764c1f40847a570e3700714ca7c085a201cfc8133254ac4859b1d9",
+          "candidate_sha256": "a044e23de41991686cf257db71666db0d45aa99d30164cdb6ca99e6b4a8220d4",
+          "source": {
+            "candidate_id": "ee6f6306c3764c1f40847a570e3700714ca7c085a201cfc8133254ac4859b1d9",
+            "symbol": "update_scheme",
+            "candidate_record_sha256": "a044e23de41991686cf257db71666db0d45aa99d30164cdb6ca99e6b4a8220d4",
+            "source_refs": [
+              {
+                "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+                "end_line": 1,
+                "line": 1,
+                "path": "src/streamlink/utils/url.py",
+                "repo": "streamlink/streamlink",
+                "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+              },
+              {
+                "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+                "end_line": 64,
+                "line": 28,
+                "path": "src/streamlink/utils/url.py",
+                "repo": "streamlink/streamlink",
+                "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+              }
+            ],
+            "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+            "source_symbol": "update_scheme",
+            "source_line": 28,
+            "source_quote": "def update_scheme(current: str, target: str, force: bool = True) -> str:",
+            "status": "SATISFIED_BOUNDED_STANDARD",
+            "matches": [],
+            "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+            "decision_ref": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露",
+            "decision_quote": "用户接受“有界证据 + 缺口明确披露”作为污染清除的验收标准",
+            "risk_ref": "reports/data_factory/A1_LINEAGE_RISK_TABLE_20261206.md",
+            "gaps": [
+              "BackendForge 56 个原始 revision 无法证实",
+              "CoderEval 53 个原始 revision 无法证实",
+              "模型训练截止日及最终题目时间窗依据待定"
+            ],
+            "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+            "mechanical_status": "未改写为旧 promote() 接口的 clean；需定稿明确编码映射"
+          },
+          "file_sha256": "dafe84c2151be41fbcbb8e59e133ce4ed9847df0bc9e32a5cdd810c820c2bfab"
+        },
+        "4efa70ca44bf8df2a3ea14205a33564fad0a4c9ed49cb168968fb2c2641fb76c": {
+          "candidate_id": "ee6f6306c3764c1f40847a570e3700714ca7c085a201cfc8133254ac4859b1d9",
+          "candidate_sha256": "a044e23de41991686cf257db71666db0d45aa99d30164cdb6ca99e6b4a8220d4",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "7c14de8261c913ce3768d6575faa7d9ef405fad2227eb1d105c6846f7472a3a1",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        },
+        "fd72e7e1113349a0cc7cfe927c86d049792feb618db3ec37a520bfeda024f428": {
+          "kind": "contamination",
+          "status": "SATISFIED_BOUNDED_STANDARD",
+          "matches": [],
+          "decision_ref": "4efa70ca44bf8df2a3ea14205a33564fad0a4c9ed49cb168968fb2c2641fb76c",
+          "candidate_id": "ee6f6306c3764c1f40847a570e3700714ca7c085a201cfc8133254ac4859b1d9",
+          "candidate_sha256": "a044e23de41991686cf257db71666db0d45aa99d30164cdb6ca99e6b4a8220d4",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "7c14de8261c913ce3768d6575faa7d9ef405fad2227eb1d105c6846f7472a3a1",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        }
+      },
+      "review_decision": {
+        "state": "PENDING_MUSE_REVIEW",
+        "scope": "本地研究与研究复用",
+        "test": null,
+        "license": null,
+        "reuse": null,
+        "authority": null
+      }
+    },
+    {
+      "symbol": "url_equal",
+      "candidate_id": "05c0f7cc336d158f7534da35032e87dc73622d68c1d0fb655d83e7c27d6ab296",
+      "candidate_sha256": "901876987bcd955ed366428cb51047293816c2a54da180b691db169fb641a7cd",
+      "source": [
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 1,
+          "line": 1,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        },
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 101,
+          "line": 67,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        }
+      ],
+      "original_contract": {
+        "contracts": {
+          "ensures": [
+            "按 URL 六个解析分量比较，显式布尔开关允许忽略对应分量"
+          ],
+          "requires": [
+            "exact builtin argument types",
+            "按 URL 六个解析分量比较，显式布尔开关允许忽略对应分量"
+          ]
+        },
+        "description": "按 URL 六个解析分量比较，显式布尔开关允许忽略对应分量",
+        "effects": [],
+        "errors": [
+          "ValueError/TypeError outside restricted domain; complete errors unverified"
+        ],
+        "expandable": false,
+        "id": "mined.streamlink.url_equal",
+        "inputs": [
+          {
+            "builtin": "str"
+          },
+          {
+            "builtin": "str"
+          },
+          {
+            "builtin": "bool"
+          },
+          {
+            "builtin": "bool"
+          },
+          {
+            "builtin": "bool"
+          },
+          {
+            "builtin": "bool"
+          },
+          {
+            "builtin": "bool"
+          },
+          {
+            "builtin": "bool"
+          }
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "output": {
+          "builtin": "bool"
+        },
+        "provenance": {
+          "license": "BSD-2-Clause; see bundled original license; use obligations pending review",
+          "source": "streamlink/streamlink@c1226bdda3ba84767cad70b86126424bedb85721:src/streamlink/utils/url.py"
+        },
+        "revision": 0,
+        "tags": [
+          "source-mined",
+          "deterministic-restricted-domain"
+        ]
+      },
+      "restricted_domain": "两个精确 str，六个精确 bool；受限可解析 URL",
+      "behavior": {
+        "total": 386,
+        "failed": 0,
+        "immutable_arguments_unchanged": true
+      },
+      "review_focus": "核实六分量语义和错误域。",
+      "license_evidence": {
+        "candidate_id": "05c0f7cc336d158f7534da35032e87dc73622d68c1d0fb655d83e7c27d6ab296",
+        "symbol": "url_equal",
+        "candidate_record_sha256": "901876987bcd955ed366428cb51047293816c2a54da180b691db169fb641a7cd",
+        "source_refs": [
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 1,
+            "line": 1,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          },
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 101,
+            "line": 67,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+        "source_symbol": "url_equal",
+        "source_line": 67,
+        "source_quote": "def url_equal(",
+        "status": "REVIEW_REQUIRED",
+        "license_label": "BSD-2-Clause",
+        "license_file": "reports/data_factory/a2-candidate-production-20261206/licenses/05-LICENSE",
+        "license_sha256": "61f889e15470e2203207fd674ef28b460a5c7ee437ed8d65c791ea522792c052",
+        "license_quote": "Redistribution and use in source and binary forms",
+        "intended_use": "本地受限候选研究、验证和复用证据建设；不授予正式训练导出资格",
+        "obligations": [
+          "保留原版权、许可条件及免责声明；按原许可核对再分发形式"
+        ],
+        "missing": [
+          "尚未按缺失的晋升标准定稿完成具体用途审核；本文件不是 allowed 晋升 artifact"
+        ],
+        "license_original_available": true,
+        "distribution_scope": "仅本地研究/验证；保留原许可及版权；不评定训练与再分发用途"
+      },
+      "provider_digest": "249783a8cab6682d0ffe38eb3f28b5c07671dddfc5bc48f959197d45c9f0cc65",
+      "reuse_evidence": {
+        "candidate_id": "05c0f7cc336d158f7534da35032e87dc73622d68c1d0fb655d83e7c27d6ab296",
+        "symbol": "url_equal",
+        "candidate_record_sha256": "901876987bcd955ed366428cb51047293816c2a54da180b691db169fb641a7cd",
+        "source_refs": [
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 1,
+            "line": 1,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          },
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 101,
+            "line": 67,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+        "source_symbol": "url_equal",
+        "source_line": 67,
+        "source_quote": "def url_equal(",
+        "source_sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+        "git_blob": "5ae99047ce5a928398117c8b10738649b98d076a",
+        "current_state": "Candidate",
+        "status": "research-consumer-PASS",
+        "dependency_removal_detected": true,
+        "missing": [
+          "独立复用定稿的验收条件未能核对；自编有限研究流程不冒充外部部署或独立人工审计"
+        ],
+        "execution_ref": "reuse-execution.json",
+        "formal_installation": false
+      },
+      "mutation": {
+        "symbol": "url_equal",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      "execution_row_digest": "31903318c4fd1f9ba9262da1dc54ceae290f11b39557e8b074201b598e4dcb0a",
+      "bounded_objects": {
+        "866aab29a6fbcac94137803414748325347d7cad913769c3c4123d0e1a848bdd": {
+          "kind": "bounded-result",
+          "candidate_id": "05c0f7cc336d158f7534da35032e87dc73622d68c1d0fb655d83e7c27d6ab296",
+          "candidate_sha256": "901876987bcd955ed366428cb51047293816c2a54da180b691db169fb641a7cd",
+          "source": {
+            "candidate_id": "05c0f7cc336d158f7534da35032e87dc73622d68c1d0fb655d83e7c27d6ab296",
+            "symbol": "url_equal",
+            "candidate_record_sha256": "901876987bcd955ed366428cb51047293816c2a54da180b691db169fb641a7cd",
+            "source_refs": [
+              {
+                "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+                "end_line": 1,
+                "line": 1,
+                "path": "src/streamlink/utils/url.py",
+                "repo": "streamlink/streamlink",
+                "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+              },
+              {
+                "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+                "end_line": 101,
+                "line": 67,
+                "path": "src/streamlink/utils/url.py",
+                "repo": "streamlink/streamlink",
+                "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+              }
+            ],
+            "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+            "source_symbol": "url_equal",
+            "source_line": 67,
+            "source_quote": "def url_equal(",
+            "status": "SATISFIED_BOUNDED_STANDARD",
+            "matches": [],
+            "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+            "decision_ref": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露",
+            "decision_quote": "用户接受“有界证据 + 缺口明确披露”作为污染清除的验收标准",
+            "risk_ref": "reports/data_factory/A1_LINEAGE_RISK_TABLE_20261206.md",
+            "gaps": [
+              "BackendForge 56 个原始 revision 无法证实",
+              "CoderEval 53 个原始 revision 无法证实",
+              "模型训练截止日及最终题目时间窗依据待定"
+            ],
+            "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+            "mechanical_status": "未改写为旧 promote() 接口的 clean；需定稿明确编码映射"
+          },
+          "file_sha256": "dafe84c2151be41fbcbb8e59e133ce4ed9847df0bc9e32a5cdd810c820c2bfab"
+        },
+        "ca0818a5b3c00e7f8dcd1191b95ca7c3afdbc636a80849f054acb64e579f7aa8": {
+          "candidate_id": "05c0f7cc336d158f7534da35032e87dc73622d68c1d0fb655d83e7c27d6ab296",
+          "candidate_sha256": "901876987bcd955ed366428cb51047293816c2a54da180b691db169fb641a7cd",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "866aab29a6fbcac94137803414748325347d7cad913769c3c4123d0e1a848bdd",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        },
+        "375f17b5e77988d54dad2e529d077ce616a8ea4ba67e98ed66054fec5b5c5153": {
+          "kind": "contamination",
+          "status": "SATISFIED_BOUNDED_STANDARD",
+          "matches": [],
+          "decision_ref": "ca0818a5b3c00e7f8dcd1191b95ca7c3afdbc636a80849f054acb64e579f7aa8",
+          "candidate_id": "05c0f7cc336d158f7534da35032e87dc73622d68c1d0fb655d83e7c27d6ab296",
+          "candidate_sha256": "901876987bcd955ed366428cb51047293816c2a54da180b691db169fb641a7cd",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "866aab29a6fbcac94137803414748325347d7cad913769c3c4123d0e1a848bdd",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        }
+      },
+      "review_decision": {
+        "state": "PENDING_MUSE_REVIEW",
+        "scope": "本地研究与研究复用",
+        "test": null,
+        "license": null,
+        "reuse": null,
+        "authority": null
+      }
+    },
+    {
+      "symbol": "url_concat",
+      "candidate_id": "ee875899bdae2e6546275dd72f96486d6e9076cdeb598b63eab8f9c65bce7e4f",
+      "candidate_sha256": "215a278fe2a63914c568ea9338ef84ea08ca326b2f0ef44a4db72ed21285c141",
+      "source": [
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 1,
+          "line": 1,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        },
+        {
+          "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+          "end_line": 115,
+          "line": 104,
+          "path": "src/streamlink/utils/url.py",
+          "repo": "streamlink/streamlink",
+          "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+        }
+      ],
+      "original_contract": {
+        "contracts": {
+          "ensures": [
+            "受限调用 base 与一个 part；使用默认 allow_fragments=True，按 urljoin 拼接"
+          ],
+          "requires": [
+            "exact builtin argument types",
+            "受限调用 base 与一个 part；使用默认 allow_fragments=True，按 urljoin 拼接"
+          ]
+        },
+        "description": "受限调用 base 与一个 part；使用默认 allow_fragments=True，按 urljoin 拼接",
+        "effects": [],
+        "errors": [
+          "ValueError/TypeError outside restricted domain; complete errors unverified"
+        ],
+        "expandable": false,
+        "id": "mined.streamlink.url_concat",
+        "inputs": [
+          {
+            "builtin": "str"
+          },
+          {
+            "builtin": "str"
+          }
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "output": {
+          "builtin": "str"
+        },
+        "provenance": {
+          "license": "BSD-2-Clause; see bundled original license; use obligations pending review",
+          "source": "streamlink/streamlink@c1226bdda3ba84767cad70b86126424bedb85721:src/streamlink/utils/url.py"
+        },
+        "revision": 0,
+        "tags": [
+          "source-mined",
+          "deterministic-restricted-domain"
+        ]
+      },
+      "restricted_domain": "两个精确 str，恰好 base 与一个 part；无 kwargs",
+      "behavior": {
+        "total": 20,
+        "failed": 0,
+        "immutable_arguments_unchanged": true
+      },
+      "review_focus": "核实一个 part、无 kwargs 的原始受限契约。",
+      "license_evidence": {
+        "candidate_id": "ee875899bdae2e6546275dd72f96486d6e9076cdeb598b63eab8f9c65bce7e4f",
+        "symbol": "url_concat",
+        "candidate_record_sha256": "215a278fe2a63914c568ea9338ef84ea08ca326b2f0ef44a4db72ed21285c141",
+        "source_refs": [
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 1,
+            "line": 1,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          },
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 115,
+            "line": 104,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+        "source_symbol": "url_concat",
+        "source_line": 104,
+        "source_quote": "def url_concat(base, *parts, **kwargs):",
+        "status": "REVIEW_REQUIRED",
+        "license_label": "BSD-2-Clause",
+        "license_file": "reports/data_factory/a2-candidate-production-20261206/licenses/05-LICENSE",
+        "license_sha256": "61f889e15470e2203207fd674ef28b460a5c7ee437ed8d65c791ea522792c052",
+        "license_quote": "Redistribution and use in source and binary forms",
+        "intended_use": "本地受限候选研究、验证和复用证据建设；不授予正式训练导出资格",
+        "obligations": [
+          "保留原版权、许可条件及免责声明；按原许可核对再分发形式"
+        ],
+        "missing": [
+          "尚未按缺失的晋升标准定稿完成具体用途审核；本文件不是 allowed 晋升 artifact"
+        ],
+        "license_original_available": true,
+        "distribution_scope": "仅本地研究/验证；保留原许可及版权；不评定训练与再分发用途"
+      },
+      "provider_digest": "ae81a174a619e038edc2b9086771cdae52d6e67b6d66993d7daa3ae9f4983367",
+      "reuse_evidence": {
+        "candidate_id": "ee875899bdae2e6546275dd72f96486d6e9076cdeb598b63eab8f9c65bce7e4f",
+        "symbol": "url_concat",
+        "candidate_record_sha256": "215a278fe2a63914c568ea9338ef84ea08ca326b2f0ef44a4db72ed21285c141",
+        "source_refs": [
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 1,
+            "line": 1,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          },
+          {
+            "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+            "end_line": 115,
+            "line": 104,
+            "path": "src/streamlink/utils/url.py",
+            "repo": "streamlink/streamlink",
+            "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+        "source_symbol": "url_concat",
+        "source_line": 104,
+        "source_quote": "def url_concat(base, *parts, **kwargs):",
+        "source_sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1",
+        "git_blob": "5ae99047ce5a928398117c8b10738649b98d076a",
+        "current_state": "Candidate",
+        "status": "research-consumer-PASS",
+        "dependency_removal_detected": true,
+        "missing": [
+          "独立复用定稿的验收条件未能核对；自编有限研究流程不冒充外部部署或独立人工审计"
+        ],
+        "execution_ref": "reuse-execution.json",
+        "formal_installation": false
+      },
+      "mutation": {
+        "symbol": "url_concat",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      "execution_row_digest": "9cb8afb7cb99e0e4bc4d6b46da45fbc9bc3c8729e810743e87c4c79a951d5e7e",
+      "bounded_objects": {
+        "0f4c838618b2a5c3930f76a3fc78a08f0fcf38106c4e0d50647f2ee0196bd4f7": {
+          "kind": "bounded-result",
+          "candidate_id": "ee875899bdae2e6546275dd72f96486d6e9076cdeb598b63eab8f9c65bce7e4f",
+          "candidate_sha256": "215a278fe2a63914c568ea9338ef84ea08ca326b2f0ef44a4db72ed21285c141",
+          "source": {
+            "candidate_id": "ee875899bdae2e6546275dd72f96486d6e9076cdeb598b63eab8f9c65bce7e4f",
+            "symbol": "url_concat",
+            "candidate_record_sha256": "215a278fe2a63914c568ea9338ef84ea08ca326b2f0ef44a4db72ed21285c141",
+            "source_refs": [
+              {
+                "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+                "end_line": 1,
+                "line": 1,
+                "path": "src/streamlink/utils/url.py",
+                "repo": "streamlink/streamlink",
+                "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+              },
+              {
+                "commit": "c1226bdda3ba84767cad70b86126424bedb85721",
+                "end_line": 115,
+                "line": 104,
+                "path": "src/streamlink/utils/url.py",
+                "repo": "streamlink/streamlink",
+                "sha256": "5d29b10c27fe1473181c31715ca983504df0f1d1b4a9eb93348597c15a6f85b1"
+              }
+            ],
+            "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/05-url.py",
+            "source_symbol": "url_concat",
+            "source_line": 104,
+            "source_quote": "def url_concat(base, *parts, **kwargs):",
+            "status": "SATISFIED_BOUNDED_STANDARD",
+            "matches": [],
+            "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+            "decision_ref": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露",
+            "decision_quote": "用户接受“有界证据 + 缺口明确披露”作为污染清除的验收标准",
+            "risk_ref": "reports/data_factory/A1_LINEAGE_RISK_TABLE_20261206.md",
+            "gaps": [
+              "BackendForge 56 个原始 revision 无法证实",
+              "CoderEval 53 个原始 revision 无法证实",
+              "模型训练截止日及最终题目时间窗依据待定"
+            ],
+            "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+            "mechanical_status": "未改写为旧 promote() 接口的 clean；需定稿明确编码映射"
+          },
+          "file_sha256": "dafe84c2151be41fbcbb8e59e133ce4ed9847df0bc9e32a5cdd810c820c2bfab"
+        },
+        "abab232e3101a064af232ccc489240af4a81bc06375c3ca5c6687aec3379b0c5": {
+          "candidate_id": "ee875899bdae2e6546275dd72f96486d6e9076cdeb598b63eab8f9c65bce7e4f",
+          "candidate_sha256": "215a278fe2a63914c568ea9338ef84ea08ca326b2f0ef44a4db72ed21285c141",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "0f4c838618b2a5c3930f76a3fc78a08f0fcf38106c4e0d50647f2ee0196bd4f7",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        },
+        "1622a0fe0b86dc86a363e6f6a23ca94bed19e9a396b474f8a56299d768c4c2c6": {
+          "kind": "contamination",
+          "status": "SATISFIED_BOUNDED_STANDARD",
+          "matches": [],
+          "decision_ref": "abab232e3101a064af232ccc489240af4a81bc06375c3ca5c6687aec3379b0c5",
+          "candidate_id": "ee875899bdae2e6546275dd72f96486d6e9076cdeb598b63eab8f9c65bce7e4f",
+          "candidate_sha256": "215a278fe2a63914c568ea9338ef84ea08ca326b2f0ef44a4db72ed21285c141",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "0f4c838618b2a5c3930f76a3fc78a08f0fcf38106c4e0d50647f2ee0196bd4f7",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        }
+      },
+      "review_decision": {
+        "state": "PENDING_MUSE_REVIEW",
+        "scope": "本地研究与研究复用",
+        "test": null,
+        "license": null,
+        "reuse": null,
+        "authority": null
+      }
+    },
+    {
+      "symbol": "diff_day",
+      "candidate_id": "4d786bcbad900b63a306fddddf6beb92fc4b5267c789d8be9ffe9b4db4913e37",
+      "candidate_sha256": "5610d444e5c0c75777024384c048971b463ae64a999d6fa5c463a71cd01ebdb1",
+      "source": [
+        {
+          "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+          "end_line": 3,
+          "line": 3,
+          "path": "tushare/util/dateu.py",
+          "repo": "waditu/tushare",
+          "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b"
+        },
+        {
+          "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+          "end_line": 69,
+          "line": 65,
+          "path": "tushare/util/dateu.py",
+          "repo": "waditu/tushare",
+          "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b"
+        }
+      ],
+      "original_contract": {
+        "contracts": {
+          "ensures": [
+            "按 %Y-%m-%d 解析并返回 end-start 的天数；有效日期字符串"
+          ],
+          "requires": [
+            "exact builtin argument types",
+            "按 %Y-%m-%d 解析并返回 end-start 的天数；有效日期字符串"
+          ]
+        },
+        "description": "按 %Y-%m-%d 解析并返回 end-start 的天数；有效日期字符串",
+        "effects": [],
+        "errors": [
+          "ValueError/TypeError outside restricted domain; complete errors unverified"
+        ],
+        "expandable": false,
+        "id": "mined.tushare.diff_day",
+        "inputs": [
+          {
+            "builtin": "str"
+          },
+          {
+            "builtin": "str"
+          }
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "output": {
+          "builtin": "int"
+        },
+        "provenance": {
+          "license": "BSD-3-Clause; see bundled original license; use obligations pending review",
+          "source": "waditu/tushare@093856995af0811d3ebbe8c179b8febf4ae706f0:tushare/util/dateu.py"
+        },
+        "revision": 0,
+        "tags": [
+          "source-mined",
+          "deterministic-restricted-domain"
+        ]
+      },
+      "restricted_domain": "两个精确 str，有效 %Y-%m-%d 日期；本轮测试固定有限日期集",
+      "behavior": {
+        "total": 1605,
+        "failed": 0,
+        "immutable_arguments_unchanged": true
+      },
+      "review_focus": "区分有效日期域与解析失败。",
+      "license_evidence": {
+        "candidate_id": "4d786bcbad900b63a306fddddf6beb92fc4b5267c789d8be9ffe9b4db4913e37",
+        "symbol": "diff_day",
+        "candidate_record_sha256": "5610d444e5c0c75777024384c048971b463ae64a999d6fa5c463a71cd01ebdb1",
+        "source_refs": [
+          {
+            "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+            "end_line": 3,
+            "line": 3,
+            "path": "tushare/util/dateu.py",
+            "repo": "waditu/tushare",
+            "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b"
+          },
+          {
+            "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+            "end_line": 69,
+            "line": 65,
+            "path": "tushare/util/dateu.py",
+            "repo": "waditu/tushare",
+            "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/03-dateu.py",
+        "source_symbol": "diff_day",
+        "source_line": 65,
+        "source_quote": "def diff_day(start=None, end=None):",
+        "status": "REVIEW_REQUIRED",
+        "license_label": "BSD-3-Clause",
+        "license_file": "reports/data_factory/a2-candidate-production-20261206/licenses/03-LICENSE",
+        "license_sha256": "0214c84b1dbd16a2d1474ee750ef90d974a58e4462602c02d2e97fbee7b2c0d1",
+        "license_quote": "Redistribution and use in source and binary forms",
+        "intended_use": "本地受限候选研究、验证和复用证据建设；不授予正式训练导出资格",
+        "obligations": [
+          "源码再分发保留原版权、许可条件及免责声明",
+          "二进制再分发义务按原许可核对",
+          "BSD-3-Clause 禁止未经许可使用项目或贡献者名义背书"
+        ],
+        "missing": [
+          "尚未按缺失的晋升标准定稿完成具体用途审核；本文件不是 allowed 晋升 artifact"
+        ],
+        "license_original_available": true,
+        "distribution_scope": "仅本地研究/验证；保留原许可及版权；不评定训练与再分发用途"
+      },
+      "provider_digest": "e8dab2a3100294b4e2a21792684d9414e8215eb4bc54ee5ab427738ca9620f0e",
+      "reuse_evidence": {
+        "candidate_id": "4d786bcbad900b63a306fddddf6beb92fc4b5267c789d8be9ffe9b4db4913e37",
+        "symbol": "diff_day",
+        "candidate_record_sha256": "5610d444e5c0c75777024384c048971b463ae64a999d6fa5c463a71cd01ebdb1",
+        "source_refs": [
+          {
+            "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+            "end_line": 3,
+            "line": 3,
+            "path": "tushare/util/dateu.py",
+            "repo": "waditu/tushare",
+            "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b"
+          },
+          {
+            "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+            "end_line": 69,
+            "line": 65,
+            "path": "tushare/util/dateu.py",
+            "repo": "waditu/tushare",
+            "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/03-dateu.py",
+        "source_symbol": "diff_day",
+        "source_line": 65,
+        "source_quote": "def diff_day(start=None, end=None):",
+        "source_sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b",
+        "git_blob": "7beb5cfa55858debcbba553543e227c5d7d731e1",
+        "current_state": "Candidate",
+        "status": "research-consumer-PASS",
+        "dependency_removal_detected": true,
+        "missing": [
+          "独立复用定稿的验收条件未能核对；自编有限研究流程不冒充外部部署或独立人工审计"
+        ],
+        "execution_ref": "reuse-execution.json",
+        "formal_installation": false
+      },
+      "mutation": {
+        "symbol": "diff_day",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      "execution_row_digest": "1fc4fca909a8b3eec3837acaed8bcc969be2b7e97352c7596e4003beaab4061d",
+      "bounded_objects": {
+        "2cdea433a5cf3fea0478b3e2e5188fa7a5bb5f9027530eefac93c7c08026896d": {
+          "kind": "bounded-result",
+          "candidate_id": "4d786bcbad900b63a306fddddf6beb92fc4b5267c789d8be9ffe9b4db4913e37",
+          "candidate_sha256": "5610d444e5c0c75777024384c048971b463ae64a999d6fa5c463a71cd01ebdb1",
+          "source": {
+            "candidate_id": "4d786bcbad900b63a306fddddf6beb92fc4b5267c789d8be9ffe9b4db4913e37",
+            "symbol": "diff_day",
+            "candidate_record_sha256": "5610d444e5c0c75777024384c048971b463ae64a999d6fa5c463a71cd01ebdb1",
+            "source_refs": [
+              {
+                "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+                "end_line": 3,
+                "line": 3,
+                "path": "tushare/util/dateu.py",
+                "repo": "waditu/tushare",
+                "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b"
+              },
+              {
+                "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+                "end_line": 69,
+                "line": 65,
+                "path": "tushare/util/dateu.py",
+                "repo": "waditu/tushare",
+                "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b"
+              }
+            ],
+            "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/03-dateu.py",
+            "source_symbol": "diff_day",
+            "source_line": 65,
+            "source_quote": "def diff_day(start=None, end=None):",
+            "status": "SATISFIED_BOUNDED_STANDARD",
+            "matches": [],
+            "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+            "decision_ref": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露",
+            "decision_quote": "用户接受“有界证据 + 缺口明确披露”作为污染清除的验收标准",
+            "risk_ref": "reports/data_factory/A1_LINEAGE_RISK_TABLE_20261206.md",
+            "gaps": [
+              "BackendForge 56 个原始 revision 无法证实",
+              "CoderEval 53 个原始 revision 无法证实",
+              "模型训练截止日及最终题目时间窗依据待定"
+            ],
+            "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+            "mechanical_status": "未改写为旧 promote() 接口的 clean；需定稿明确编码映射"
+          },
+          "file_sha256": "dafe84c2151be41fbcbb8e59e133ce4ed9847df0bc9e32a5cdd810c820c2bfab"
+        },
+        "2444b9c50c01177f51d80ad33564bce7729067350e98330fed1bd7d6278fdb34": {
+          "candidate_id": "4d786bcbad900b63a306fddddf6beb92fc4b5267c789d8be9ffe9b4db4913e37",
+          "candidate_sha256": "5610d444e5c0c75777024384c048971b463ae64a999d6fa5c463a71cd01ebdb1",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "2cdea433a5cf3fea0478b3e2e5188fa7a5bb5f9027530eefac93c7c08026896d",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        },
+        "984bb12f9748d9050210b74fbc40b425d562cb9ad57abd5c41fc80de2c168e68": {
+          "kind": "contamination",
+          "status": "SATISFIED_BOUNDED_STANDARD",
+          "matches": [],
+          "decision_ref": "2444b9c50c01177f51d80ad33564bce7729067350e98330fed1bd7d6278fdb34",
+          "candidate_id": "4d786bcbad900b63a306fddddf6beb92fc4b5267c789d8be9ffe9b4db4913e37",
+          "candidate_sha256": "5610d444e5c0c75777024384c048971b463ae64a999d6fa5c463a71cd01ebdb1",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "2cdea433a5cf3fea0478b3e2e5188fa7a5bb5f9027530eefac93c7c08026896d",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        }
+      },
+      "review_decision": {
+        "state": "PENDING_MUSE_REVIEW",
+        "scope": "本地研究与研究复用",
+        "test": null,
+        "license": null,
+        "reuse": null,
+        "authority": null
+      }
+    },
+    {
+      "symbol": "get_q_date",
+      "candidate_id": "d9b227b8f9fb6801c1e144adbc4735bfed66a0361df225591a091d3b9a326f66",
+      "candidate_sha256": "dfb19ff83eec1351bc18dfd64879bd62119ef0fb1210b4c058de2830a447d7b3",
+      "source": [
+        {
+          "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+          "end_line": 126,
+          "line": 124,
+          "path": "tushare/util/dateu.py",
+          "repo": "waditu/tushare",
+          "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b"
+        }
+      ],
+      "original_contract": {
+        "contracts": {
+          "ensures": [
+            "年份与季度 1..4 格式化为季末日期；不自动验证年份有效性"
+          ],
+          "requires": [
+            "exact builtin argument types",
+            "年份与季度 1..4 格式化为季末日期；不自动验证年份有效性"
+          ]
+        },
+        "description": "年份与季度 1..4 格式化为季末日期；不自动验证年份有效性",
+        "effects": [],
+        "errors": [
+          "ValueError/TypeError outside restricted domain; complete errors unverified"
+        ],
+        "expandable": false,
+        "id": "mined.tushare.get_q_date",
+        "inputs": [
+          {
+            "builtin": "int"
+          },
+          {
+            "builtin": "int"
+          }
+        ],
+        "obligations": [
+          "来源污染与许可用途审核尚未闭环，仅 Candidate 暂存；禁止正式训练导出/安装/绑定",
+          "独立行为测试为有限案例，不证明全输入域；Provider 与完整复用证据待补"
+        ],
+        "output": {
+          "builtin": "str"
+        },
+        "provenance": {
+          "license": "BSD-3-Clause; see bundled original license; use obligations pending review",
+          "source": "waditu/tushare@093856995af0811d3ebbe8c179b8febf4ae706f0:tushare/util/dateu.py"
+        },
+        "revision": 0,
+        "tags": [
+          "source-mined",
+          "deterministic-restricted-domain"
+        ]
+      },
+      "restricted_domain": "两个精确 int，quarter 1..4；year 原函数不验证有效日历域",
+      "behavior": {
+        "total": 39,
+        "failed": 0,
+        "immutable_arguments_unchanged": true
+      },
+      "review_focus": "明确极大整数的转换异常及年份承诺。",
+      "license_evidence": {
+        "candidate_id": "d9b227b8f9fb6801c1e144adbc4735bfed66a0361df225591a091d3b9a326f66",
+        "symbol": "get_q_date",
+        "candidate_record_sha256": "dfb19ff83eec1351bc18dfd64879bd62119ef0fb1210b4c058de2830a447d7b3",
+        "source_refs": [
+          {
+            "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+            "end_line": 126,
+            "line": 124,
+            "path": "tushare/util/dateu.py",
+            "repo": "waditu/tushare",
+            "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/03-dateu.py",
+        "source_symbol": "get_q_date",
+        "source_line": 124,
+        "source_quote": "def get_q_date(year=None, quarter=None):",
+        "status": "REVIEW_REQUIRED",
+        "license_label": "BSD-3-Clause",
+        "license_file": "reports/data_factory/a2-candidate-production-20261206/licenses/03-LICENSE",
+        "license_sha256": "0214c84b1dbd16a2d1474ee750ef90d974a58e4462602c02d2e97fbee7b2c0d1",
+        "license_quote": "Redistribution and use in source and binary forms",
+        "intended_use": "本地受限候选研究、验证和复用证据建设；不授予正式训练导出资格",
+        "obligations": [
+          "源码再分发保留原版权、许可条件及免责声明",
+          "二进制再分发义务按原许可核对",
+          "BSD-3-Clause 禁止未经许可使用项目或贡献者名义背书"
+        ],
+        "missing": [
+          "尚未按缺失的晋升标准定稿完成具体用途审核；本文件不是 allowed 晋升 artifact"
+        ],
+        "license_original_available": true,
+        "distribution_scope": "仅本地研究/验证；保留原许可及版权；不评定训练与再分发用途"
+      },
+      "provider_digest": "5e6592e71539a98fb1a17d09e8c9d9068bb3804879373156adba018aeffd4a7c",
+      "reuse_evidence": {
+        "candidate_id": "d9b227b8f9fb6801c1e144adbc4735bfed66a0361df225591a091d3b9a326f66",
+        "symbol": "get_q_date",
+        "candidate_record_sha256": "dfb19ff83eec1351bc18dfd64879bd62119ef0fb1210b4c058de2830a447d7b3",
+        "source_refs": [
+          {
+            "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+            "end_line": 126,
+            "line": 124,
+            "path": "tushare/util/dateu.py",
+            "repo": "waditu/tushare",
+            "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b"
+          }
+        ],
+        "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/03-dateu.py",
+        "source_symbol": "get_q_date",
+        "source_line": 124,
+        "source_quote": "def get_q_date(year=None, quarter=None):",
+        "source_sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b",
+        "git_blob": "7beb5cfa55858debcbba553543e227c5d7d731e1",
+        "current_state": "Candidate",
+        "status": "research-consumer-PASS",
+        "dependency_removal_detected": true,
+        "missing": [
+          "独立复用定稿的验收条件未能核对；自编有限研究流程不冒充外部部署或独立人工审计"
+        ],
+        "execution_ref": "reuse-execution.json",
+        "formal_installation": false
+      },
+      "mutation": {
+        "symbol": "get_q_date",
+        "mutation": "replace candidate with constant None",
+        "detected": true
+      },
+      "execution_row_digest": "c73551b1a512ed7534e18965ce46ceab01b4401596ffc3fdf8e5d75fda6730ea",
+      "bounded_objects": {
+        "718b8cd987e8636d2921e88cd1087aa9615b65e41dac33179a50d9ef5287dc62": {
+          "kind": "bounded-result",
+          "candidate_id": "d9b227b8f9fb6801c1e144adbc4735bfed66a0361df225591a091d3b9a326f66",
+          "candidate_sha256": "dfb19ff83eec1351bc18dfd64879bd62119ef0fb1210b4c058de2830a447d7b3",
+          "source": {
+            "candidate_id": "d9b227b8f9fb6801c1e144adbc4735bfed66a0361df225591a091d3b9a326f66",
+            "symbol": "get_q_date",
+            "candidate_record_sha256": "dfb19ff83eec1351bc18dfd64879bd62119ef0fb1210b4c058de2830a447d7b3",
+            "source_refs": [
+              {
+                "commit": "093856995af0811d3ebbe8c179b8febf4ae706f0",
+                "end_line": 126,
+                "line": 124,
+                "path": "tushare/util/dateu.py",
+                "repo": "waditu/tushare",
+                "sha256": "612bcfbce94c634aaf4f6203c0534e1f14cb06b3d0f542c63bb9637eef6d2b7b"
+              }
+            ],
+            "source_file": "reports/data_factory/a2-candidate-production-20261206/sources/03-dateu.py",
+            "source_symbol": "get_q_date",
+            "source_line": 124,
+            "source_quote": "def get_q_date(year=None, quarter=None):",
+            "status": "SATISFIED_BOUNDED_STANDARD",
+            "matches": [],
+            "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+            "decision_ref": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露",
+            "decision_quote": "用户接受“有界证据 + 缺口明确披露”作为污染清除的验收标准",
+            "risk_ref": "reports/data_factory/A1_LINEAGE_RISK_TABLE_20261206.md",
+            "gaps": [
+              "BackendForge 56 个原始 revision 无法证实",
+              "CoderEval 53 个原始 revision 无法证实",
+              "模型训练截止日及最终题目时间窗依据待定"
+            ],
+            "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+            "mechanical_status": "未改写为旧 promote() 接口的 clean；需定稿明确编码映射"
+          },
+          "file_sha256": "dafe84c2151be41fbcbb8e59e133ce4ed9847df0bc9e32a5cdd810c820c2bfab"
+        },
+        "2369eecac85f25d679d9c1e667a31fafa2d7a1e6b0a57c40fa8922aa8f71368e": {
+          "candidate_id": "d9b227b8f9fb6801c1e144adbc4735bfed66a0361df225591a091d3b9a326f66",
+          "candidate_sha256": "dfb19ff83eec1351bc18dfd64879bd62119ef0fb1210b4c058de2830a447d7b3",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "718b8cd987e8636d2921e88cd1087aa9615b65e41dac33179a50d9ef5287dc62",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        },
+        "fc784d071b78ce78e4031634293a669398410bebd43fbdfaf1d79872e22d1897": {
+          "kind": "contamination",
+          "status": "SATISFIED_BOUNDED_STANDARD",
+          "matches": [],
+          "decision_ref": "2369eecac85f25d679d9c1e667a31fafa2d7a1e6b0a57c40fa8922aa8f71368e",
+          "candidate_id": "d9b227b8f9fb6801c1e144adbc4735bfed66a0361df225591a091d3b9a326f66",
+          "candidate_sha256": "dfb19ff83eec1351bc18dfd64879bd62119ef0fb1210b4c058de2830a447d7b3",
+          "exclusion_table_sha256": "d0b63f6e11fb544382be7d33a33b59eca0e04cafa937ae0d5d5d435457ca9b47",
+          "scope": "接受现行有界证据标准；不声称全历史污染不存在，不改许可门禁",
+          "method": "固定来源身份与当前排除表比对，保留 A1 已披露缺口",
+          "gaps": [
+            "BackendForge 56 个原始 revision 无法证实",
+            "CoderEval 53 个原始 revision 无法证实",
+            "模型训练截止日及最终题目时间窗依据待定"
+          ],
+          "result_ref": "718b8cd987e8636d2921e88cd1087aa9615b65e41dac33179a50d9ef5287dc62",
+          "policy": "docs/decisions.md: 2026-12-08 有界证据 + 缺口明确披露"
+        }
+      },
+      "review_decision": {
+        "state": "PENDING_MUSE_REVIEW",
+        "scope": "本地研究与研究复用",
+        "test": null,
+        "license": null,
+        "reuse": null,
+        "authority": null
+      }
+    }
+  ]
+}
