@@ -175,16 +175,8 @@ Store projects 11 / review 94 / primitives 12（全 Candidate，Verified/Reusabl
   C1 的 10 题批量等三道门通了再建，不先做 6 个（本次批量不拆阶段）。路线 B 下三道门的完成范围
   收敛至首批任务实际需要的版本化受审能力集合，不再要求 12 候选全部晋升或 chain/M7/flatten
   完整闭环（D1）；工单 08 一次建十题，前置为首批能力集合三门验收通过。三道门：
-  门 1 候选晋升证据——A2 的 12 个候选按独立 Primitive 候选晋升阶梯（`data_factory/primitive_ingest.py` 机制 + `docs/primitive-decisions.md` 晋升阶梯 + 候选证据）向 Verified → Reusable 推进：
-  许可用途、污染清除、完整契约/异常/效果验证、独立复用证据、Provider 证据；其中污染清除
-  撞 A1 同一堵墙，用户已于 2026-12-08 判“有界证据 + 缺口披露”算过（现行标准）；
-  该项按此标准计为已满足。
-  门 2 G4 准入与 chain 验收——用户拍板哪些 Primitive 正式准入（B5 项），M7 正例验收解除 BLOCKED。
-  门 3 正式安装机制——B2、B3 批准范围实现已完成（2026-12-08，1d33cb5），
-  [验收与边界](reports/data_factory/GATE3_B34_INSTALLED_PROTOCOL_20261208.md)；
-  门 1 随后；门 2 在晋升证据齐全后判；
-  三道门通了再建 C1 的 10 题。注意：B3 项“A/C 路线不等待 B3 或 chain 安装”仍为通则，
-  但本次 C1 批量用户明确选择等三道门，以本决定为准。
+  门 1 按首批能力清单逐项核证据与用途，未纳入的候选独立审核；门 2 核核心种子现有资格或新增 Primitive 逐卷准入；
+  门 3 按相同版本核实际消费者、执行与失效。chain/M7/flatten 在 B5 单列。历史全局依赖见 docs/decisions.md 的 12-08 记录。
 - [x] **C2 教师正式执行入口审计**（2026-12-06，beb41a1）——核查 `reasoning_teacher.py`（单步 Policy +
   Mock replay + D2 试点）与 Workspace Runtime、SearchRunner、TeacherHarness 的关系；
   正式多步试生产应使用当前经过验证的多步 Runtime 路径；原单步 Policy、
@@ -228,8 +220,8 @@ Store projects 11 / review 94 / primitives 12（全 Candidate，Verified/Reusabl
 
 优先顺序（工单编号见路线报告“实施工单与最短里程碑”表）：
 
-1. **01 门1审核包**——12 候选逐项受审材料与决定单（Muse 组织审核，D2）
-2. **02 核心种子真实执行资格盘点**——10 个核心种子的可执行/授权域/允许用途矩阵
+1. **01 门1审核包**——[12 份决定单及证据](reports/data_factory/GATE1_REVIEW_PACKET_20261213.md)已制备（2026-12-13，f630401）；Muse 组织受信审核，尚无晋升事件。
+2. [x] **02 核心种子真实执行资格盘点**（2026-12-13，f2eee9c）——[真实执行矩阵](reports/data_factory/CORE_SEED_EXECUTION_20261213.md)。
 3. **04 W5 最小聚合**——通用最小聚合与独立 Oracle 回执入口（D5）
 4. **07 C2a 离线入口**——manifest 注入点、批次预算/恢复、公私契约分离（不等 C1）
 5. **首批能力集合三门验收**——按版本化能力集合核门 1/2/3（D1）
