@@ -1,0 +1,115 @@
+{
+  "version": "first-batch-capability-set-v1",
+  "baseline": "ece456c",
+  "seeds": [
+    "int.clamp_nonnegative",
+    "int.absolute",
+    "int.increment",
+    "str.strip",
+    "str.upper",
+    "str.length",
+    "int.to_text",
+    "list.int_count",
+    "list.int_sum",
+    "int.checked_divide"
+  ],
+  "capabilities": [
+    {
+      "id": "core-seeds",
+      "evidence": [
+        "reports/data_factory/CORE_SEED_EXECUTION_20261213.json",
+        "reports/data_factory/CORE_SEED_EXECUTION_20261213.md"
+      ],
+      "status": "local qualification probe 10/10 PASS（隔离本地 worker 上 bind/prepare/verify 全过，合计 20 次有限用例检查）；未签发正式准入或安装",
+      "limits": "allowed_use=local qualification probe（见 CORE_SEED_EXECUTION_20261213.json results[].allowed_use）；资格仅覆盖矩阵所列 10 个纯种子及其有限用例，不授予逐卷 admitted、安装或训练用途"
+    },
+    {
+      "id": "w5-oracle-receipt",
+      "evidence": [
+        "behavior_proto/oracle_receipt.py",
+        "behavior_proto/validator.py",
+        "reports/data_factory/W5_PURE_BUSINESS_RECEIPT_20261213.md",
+        "tests/test_business_receipt.py"
+      ],
+      "status": "已提交：独立 Oracle 回执入口 behavior_proto.oracle_receipt.assess 与 behavior_proto.validator.validate 的 EVIDENCE.INDEPENDENT（W5 报告全量双模各 567 项 OK、冻结 0 违规）",
+      "limits": "仅支持单个 BIR 函数的正式源业务回执；作用域内有限业务比较不提供 E3；fixture/演示/孤立安装域不提供正式回执；组合计划仍按既有 Workspace VERIFY/CLOSE"
+    },
+    {
+      "id": "c2a-offline-batch",
+      "evidence": [
+        "data_factory/teacher_batch.py",
+        "tests/test_teacher_batch.py",
+        "reports/data_factory/C2A_TEACHER_BATCH_ACCEPTANCE_20261213.md"
+      ],
+      "status": "已提交：data_factory.teacher_batch.run_batch 的 c1-batch-v1 manifest 批次入口（定向测试 8/8 通过，全量双模各 575 项 OK）",
+      "limits": "私有评估 Store 与输出 Store 分离；离线 fixture 或已批准 manifest 的免费 live 两条路；幂等恢复不盲目重发；全程 training_eligible=False，付费/训练/正式导出保持关闭"
+    }
+  ],
+  "gates": {
+    "gate1_candidate_promotion": {
+      "needs": "首批任务不消费 12 个候选中任何晋升状态；本门验收需要：决定包可审（12 份）＋模拟全链通过记录＋真实签发时用户在前端逐项确认独立复用（与 08 并行，非 08 硬前置）",
+      "evidence": [
+        "reports/data_factory/GATE1_REVIEW_PACKET_20261213.md",
+        "reports/data_factory/GATE1_SIMULATION_REUSABLE_20261213.md"
+      ],
+      "gap": "真实晋升事件 0：真实 Store data/index.sqlite 只读核验 primitive_promotions=0、12 个候选全部仍为 Candidate（GATE1_SIMULATION_REUSABLE_20261213.md「隔离与真实 Store 核验」节）；每项独立复用判定待用户前端逐项确认，模拟结果不能替代",
+      "verdict": "PENDING_USER"
+    },
+    "gate2_seed_qualification_or_admission": {
+      "needs": "首批 10 题所用 10 个核心种子的本地真实执行资格（bind/prepare/verify，local qualification probe）；新增 Primitive 的逐卷正式准入（dossier admitted 字段）是独立用户决策边界，不在首批集合范围内",
+      "evidence": [
+        "reports/data_factory/CORE_SEED_EXECUTION_20261213.json",
+        "reports/data_factory/CORE_SEED_EXECUTION_20261213.md"
+      ],
+      "gap": null,
+      "verdict": "PASS"
+    },
+    "gate3_installation_consumers": {
+      "needs": "首批实际消费者入口：04 W5 独立 Oracle 回执（behavior_proto.oracle_receipt.assess＋Validator EVIDENCE.INDEPENDENT）与 07 C2a 离线批次入口（data_factory.teacher_batch.run_batch），以路线 B 门 2/门 3（B2/B3）机制为底；不要求正式安装，但须如实保留未正式安装事实且失效/撤销证据位置可指",
+      "evidence": [
+        "reports/data_factory/W5_PURE_BUSINESS_RECEIPT_20261213.md",
+        "reports/data_factory/C2A_TEACHER_BATCH_ACCEPTANCE_20261213.md",
+        "tests/test_business_receipt.py",
+        "tests/test_teacher_batch.py"
+      ],
+      "gap": "formal_installation=false：没有 Primitive 被正式安装；失效/撤销证据位置：tests/test_business_receipt.py（撤销、篡改、错误计数、fixture、源码/Provider 变化均拒绝旧回执），W5 报告「调用与信任」节（撤销时移除批准键、Oracle 或实现替换时重新计算 scope）；C2a 侧见 C2A_TEACHER_BATCH_ACCEPTANCE_20261213.md「BLOCKED 不重试语义」节",
+      "verdict": "PENDING_USER"
+    }
+  },
+  "excluded_dependencies": [
+    {
+      "id": "chain",
+      "required_for_first_batch": false,
+      "rationale": "chain 仍 admitted=false（TODO.md 状态 2026-12-12；reports/data_factory/P42_CAPABILITY_AUDIT_20261205.md）；首批 10 题只用 10 个已资格化核心种子的组合/query/recovery/纯 BIR，输入输出均为 int/str/list 类型化值（CORE_SEED_EXECUTION_20261213.json results[].inputs/output），不调用 chain.from_iterable，不依赖迭代器消费/推进的状态语义",
+      "evidence": [
+        "TODO.md",
+        "reports/data_factory/P42_CAPABILITY_AUDIT_20261205.md",
+        "reports/data_factory/CORE_SEED_EXECUTION_20261213.json"
+      ]
+    },
+    {
+      "id": "m7",
+      "required_for_first_batch": false,
+      "rationale": "M7 有状态正式闭环仍 BLOCKED（TODO.md 状态 2026-12-12；reports/data_factory/P42_FORMAL_STATEFUL_INSTALLATION_PROPOSAL_20261205.md）；首批无有状态任务，W5 报告明确「此处没有真实状态安装，不能宣布 chain、M7 或 flatten 验收通过」",
+      "evidence": [
+        "reports/data_factory/W5_PURE_BUSINESS_RECEIPT_20261213.md",
+        "reports/data_factory/P42_FORMAL_STATEFUL_INSTALLATION_PROPOSAL_20261205.md",
+        "TODO.md"
+      ]
+    },
+    {
+      "id": "flatten",
+      "required_for_first_batch": false,
+      "rationale": "flatten 闭环 G4 准入章只由用户盖（reports/data_factory/FLATTEN_MINIMAL_CLOSED_LOOP_PLAN_20261203.md），三试点 coverage 仍 0/7、0/56、0/16（TODO.md 状态 2026-12-12）；首批组合题用的是已资格化种子的多步组合实际执行机制（CORE_SEED_EXECUTION_20261213.json results[10]：三步 2 例 PASS、去掉第一步后业务比较 FAIL），不是 flatten 语义",
+      "evidence": [
+        "reports/data_factory/CORE_SEED_EXECUTION_20261213.json",
+        "reports/data_factory/FLATTEN_MINIMAL_CLOSED_LOOP_PLAN_20261203.md",
+        "TODO.md"
+      ]
+    }
+  ],
+  "real_promotion_events": 0,
+  "formal_admission": false,
+  "formal_installation": false,
+  "training_eligible": false
+}
