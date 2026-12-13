@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "baseline": "e0d38b4",
+  "results": [
+    {
+      "operations": [
+        "int.clamp_nonnegative"
+      ],
+      "inputs": [
+        {
+          "builtin": "int"
+        }
+      ],
+      "output": {
+        "builtin": "int"
+      },
+      "allowed_use": "local qualification probe",
+      "contract_digest": "d2df960772f8cf0b8b86459a417900caffddbc9208ab069452de08119f1f3076",
+      "case_count": 2,
+      "case_digest": "02e5907a4346db53f43e99dbbf6bb33355da59f8240e2d01dcd62b216a144c1c",
+      "certification": [
+        "PASS"
+      ],
+      "worker": "PASS",
+      "executed": true,
+      "implementation_sha256": "46249fdc1ca4e44494488d595a041d1b732b142f2fb22c7f8b265d078c56f9f3",
+      "receipt": "cceffb2930272852c1b8338c0c938b921b4ec431072ace593126c44b235e907a",
+      "stale": "UNKNOWN",
+      "unlisted_binding": "UNKNOWN",
+      "omitted_step": null
+    },
+    {
+      "operations": [
+        "int.absolute"
+      ],
+      "inputs": [
+        {
+          "builtin": "int"
+        }
+      ],
+      "output": {
+        "builtin": "int"
+      },
+      "allowed_use": "local qualification probe",
+      "contract_digest": "f8561ea8e77cc46a69180d3174bbeb4f207ada62e435cf42039ec8f06dc0b809",
+      "case_count": 2,
+      "case_digest": "25b1b40216b43ecdc1376d324c1b0fe88a75af623883074ff49b194b7a5fa6db",
+      "certification": [
+        "PASS"
+      ],
+      "worker": "PASS",
+      "executed": true,
+      "implementation_sha256": "d5a2092c9d1011d99482e6be65eaf49f00ee988d00194ee509b55db7726addd5",
+      "receipt": "7f8c16a6d07648910f49fa62ef27a21a1d17f925867250f3bb8f8b913cca4f45",
+      "stale": "UNKNOWN",
+      "unlisted_binding": "UNKNOWN",
+      "omitted_step": null
+    },
+    {
+      "operations": [
+        "int.increment"
+      ],
+      "inputs": [
+        {
+          "builtin": "int"
+        }
+      ],
+      "output": {
+        "builtin": "int"
+      },
+      "allowed_use": "local qualification probe",
+      "contract_digest": "a55a193ad6b3446c2bd050e33bdf0dcd88d5c4b4893656bcdb00a4cf6d720b91",
+      "case_count": 2,
+      "case_digest": "440d8ec0756429bbcb811993336b4362cc8a23bf71ea3c1aeb1bf469ee72c56c",
+      "certification": [
+        "PASS"
+      ],
+      "worker": "PASS",
+      "executed": true,
+      "implementation_sha256": "024e93b956a340b6ac42b080ec7ad266393615e8ec412ffd1b1ef185c282e1e2",
+      "receipt": "b6d1e0790e8e527a761e8664c346fcb47f668c27f17b3aaf0763ef3b7b586770",
+      "stale": "UNKNOWN",
+      "unlisted_binding": "UNKNOWN",
+      "omitted_step": null
+    },
+    {
+      "operations": [
+        "str.strip"
+      ],
+      "inputs": [
+        {
+          "builtin": "str"
+        }
+      ],
+      "output": {
+        "builtin": "str"
+      },
+      "allowed_use": "local qualification probe",
+      "contract_digest": "571b69b359a8a60b3e12d1e059ec18899ec1da9b4a83b4af19474460a10d00a5",
+      "case_count": 2,
+      "case_digest": "25dd9a91cec1c81acffecff5ae5d3d29daf17c5a89632429cbe62df5303ec0c9",
+      "certification": [
+        "PASS"
+      ],
+      "worker": "PASS",
+      "executed": true,
+      "implementation_sha256": "03845287ef99ef8da881d54c990860c2e2008eebfd87be6b67649975ded177c0",
+      "receipt": "3657b3c380fadaf9acf6026043422637d15f96fca213907c36e21ec8a99051bd",
+      "stale": "UNKNOWN",
+      "unlisted_binding": "UNKNOWN",
+      "omitted_step": null
+    },
+    {
+      "operations": [
+        "str.upper"
+      ],
+      "inputs": [
+        {
+          "builtin": "str"
+        }
+      ],
+      "output": {
+        "builtin": "str"
+      },
+      "allowed_use": "local qualification probe",
+      "contract_digest": "132676b61cc6f016d1933108e89620055b254ed4e4d6aa192b8803d65ab0d598",
+      "case_count": 2,
+      "case_digest": "75f9a8e3764f1df15f45b4a25280c022b109cb7e693b47df0c898e0774093e2b",
+      "certification": [
+        "PASS"
+      ],
+      "worker": "PASS",
+      "executed": true,
+      "implementation_sha256": "21bbdbb89d4e5394752689b242065864f96a9182264dbafe840050aa315d585c",
+      "receipt": "1c277d5361fd75f7006f4819a89421b951252a3cb4c88684f4b68a91fc3b7ffc",
+      "stale": "UNKNOWN",
+      "unlisted_binding": "UNKNOWN",
+      "omitted_step": null
+    },
+    {
+      "operations": [
+        "str.length"
+      ],
+      "inputs": [
+        {
+          "builtin": "str"
+        }
+      ],
+      "output": {
+        "builtin": "int"
+      },
+      "allowed_use": "local qualification probe",
+      "contract_digest": "2d8a78792c609570187f74d9127ad9d708494b3a9aff8845781b36358908fe63",
+      "case_count": 2,
+      "case_digest": "89448e72c0c96794d3adc02b248d1e3bed4ef58694bf97ee80ac45aaaf70c5a4",
+      "certification": [
+        "PASS"
+      ],
+      "worker": "PASS",
+      "executed": true,
+      "implementation_sha256": "585c818634f0fc6fb213f91771aac80e16f2aad87a78c1682d56745a85234c68",
+      "receipt": "5d81b71c0677c26d436589a6cc4b7ddee84058500087fcce7c83ec1b3b349dbb",
+      "stale": "UNKNOWN",
+      "unlisted_binding": "UNKNOWN",
+      "omitted_step": null
+    },
+    {
+      "operations": [
+        "int.to_text"
+      ],
+      "inputs": [
+        {
+          "builtin": "int"
+        }
+      ],
+      "output": {
+        "builtin": "str"
+      },
+      "allowed_use": "local qualification probe",
+      "contract_digest": "237c79e714b87bcc50ef327b60d74d15d52f079761b65bd7da44548271d60c1a",
+      "case_count": 2,
+      "case_digest": "b59b25529feade4537064a9d4a60daf8b96fc8af1d5d6fc0614bf9cd910b931f",
+      "certification": [
+        "PASS"
+      ],
+      "worker": "PASS",
+      "executed": true,
+      "implementation_sha256": "ed7bfdf830cfacea8b683aecff3fecd2523e505fbb2f68df6438060b934ab534",
+      "receipt": "7db099e7160b107c394c092eef4208eac94a4f0d9f308a70049186756b442d88",
+      "stale": "UNKNOWN",
+      "unlisted_binding": "UNKNOWN",
+      "omitted_step": null
+    },
+    {
+      "operations": [
+        "list.int_count"
+      ],
+      "inputs": [
+        {
+          "list": {
+            "builtin": "int"
+          }
+        }
+      ],
+      "output": {
+        "builtin": "int"
+      },
+      "allowed_use": "local qualification probe",
+      "contract_digest": "c2236d017b718dfb94e3b2b09758cb3964d72ceabdf1ffc362b429c335a307fa",
+      "case_count": 2,
+      "case_digest": "bee24d403d714404615bf1e22e9ce52a2ad66671bc787094de05e0d022e90f27",
+      "certification": [
+        "PASS"
+      ],
+      "worker": "PASS",
+      "executed": true,
+      "implementation_sha256": "a5a2d5aa41cadbe54da9a647faea78c82a00736af201bc3939c703aa007e05dc",
+      "receipt": "29b613787931314f28aa8783fc566fc3645e598c35c30130c0bc6aebb082ec03",
+      "stale": "UNKNOWN",
+      "unlisted_binding": "UNKNOWN",
+      "omitted_step": null
+    },
+    {
+      "operations": [
+        "list.int_sum"
+      ],
+      "inputs": [
+        {
+          "list": {
+            "builtin": "int"
+          }
+        }
+      ],
+      "output": {
+        "builtin": "int"
+      },
+      "allowed_use": "local qualification probe",
+      "contract_digest": "7b509f0f75c4974e8bf001483798fce8fe49f764818bf062ba238add9e86c6fd",
+      "case_count": 2,
+      "case_digest": "59d5edc63669f3d72b7b0e9c21eebe332a56632f9d88b7bac8c9d20212e7848f",
+      "certification": [
+        "PASS"
+      ],
+      "worker": "PASS",
+      "executed": true,
+      "implementation_sha256": "608739a7a878a716ba6794fe639f84374760edb9083b1e46bad95eec6264633a",
+      "receipt": "33c245682768348ab88ba00f7a84b81b9a49d3dcc8965fb5384dabe44465a864",
+      "stale": "UNKNOWN",
+      "unlisted_binding": "UNKNOWN",
+      "omitted_step": null
+    },
+    {
+      "operations": [
+        "int.checked_divide"
+      ],
+      "inputs": [
+        {
+          "builtin": "int"
+        },
+        {
+          "builtin": "int"
+        }
+      ],
+      "output": {
+        "builtin": "int"
+      },
+      "allowed_use": "local qualification probe",
+      "contract_digest": "9cd13b3d4076da33b5c919431f8b97f458297b9e6f11511f5ae69ae7a16395b5",
+      "case_count": 2,
+      "case_digest": "1e2bb096257f1bb706a31836943f19f860f56408aaf7b56dcbe13f23853be6a0",
+      "certification": [
+        "PASS"
+      ],
+      "worker": "PASS",
+      "executed": true,
+      "implementation_sha256": "2935eb9a7eb9f741adc87d17330cfc6c8b984d87f42b63eefe360b108f6867b6",
+      "receipt": "de55775a42d3e0f6003a9407a3243fa59cf4531eb2e7bb62233592362e50cff0",
+      "stale": "UNKNOWN",
+      "unlisted_binding": "UNKNOWN",
+      "omitted_step": null
+    },
+    {
+      "operations": [
+        "str.strip",
+        "str.length",
+        "int.increment"
+      ],
+      "inputs": [
+        {
+          "builtin": "str"
+        }
+      ],
+      "output": {
+        "builtin": "int"
+      },
+      "allowed_use": "local qualification probe",
+      "contract_digest": "ff24562d8f98c7f7159bda0e6bf7228cd7c5c5e6a3c5632743722dc96abc6c50",
+      "case_count": 2,
+      "case_digest": "5d3f4d37b3b08678c92e78b66fd702ee5b1ff13232209234c8bc9f88c9103111",
+      "certification": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "worker": "PASS",
+      "executed": true,
+      "implementation_sha256": "9d6b581a571287300795ea73eb344d29458923b88163d11cf05681700f9ff800",
+      "receipt": "194c81bd1b5f3943086a7c3395a3fdda8cbf2146265f2f7c1164b7157178af99",
+      "stale": "UNKNOWN",
+      "unlisted_binding": "UNKNOWN",
+      "omitted_step": "FAIL"
+    }
+  ]
+}
