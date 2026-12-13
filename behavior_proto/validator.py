@@ -15,6 +15,7 @@ from .resolve import Value, alias, join, resolve_symbols
 from .shape import IdentityError
 from .definition_environment import analyze as analyze_definition_environment
 from .input_domain import exact_domain_type
+from .oracle_receipt import assess as assess_receipt, receipt_subject
 from . import stateful_certification  # Preload code; report snapshots remain explicit.
 from . import kernel_control  # Preload before independent fixture I/O audits.
 from .protocol_installation import InstalledProtocolContext  # Preload before fixture audits.
@@ -67,7 +68,7 @@ def digest(value):
 
 # Fingerprint the code loaded by this interpreter, before any fixture I/O audit
 # is installed. Validation never re-opens files or executes input/provider code.
-_IMPLEMENTATION_FILES=('validator.py','profile.py','resolve.py','shape.py','lowering.py',
+_IMPLEMENTATION_FILES=('validator.py','oracle_receipt.py','profile.py','resolve.py','shape.py','lowering.py',
                        'definition_environment.py','binding_state.py','identity_membership.py','primitive_semantics.py','stateful_certification.py','kernel_control.py','installation.py','protocol_state.py','iteration_profile.py','protocol_analysis.py','protocol_installation.py','input_domain.py','inventory.py','primitive.py','providers.py','elaborate.py')
 SEMANTIC_IMPLEMENTATION=digest({name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
                                 for name in _IMPLEMENTATION_FILES})
@@ -361,7 +362,19 @@ class FunctionCheck:
                 semantic = proof['contract']
                 for item in semantic['errors']:
                     self.note_error(item, state)
-                self.effects.update(proof.get('effects', []))
+                self.effects.update(proof.get('effects', semantic['effects']))
+                if proof.get('formal') and 'context_digest' in proof:
+                    terminals = proof.get('obligations', [])
+                    closed = bool(terminals) and all(
+                        end['kind'] in ('normal', 'return', 'exception')
+                        and end['states']['status'] == 'PASS'
+                        and all(fact.get('disposition') == 'no external object escape'
+                                for world in end['obligations'] for fact in world)
+                        for end in terminals)
+                    report('P4.OBLIGATIONS', 'PASS' if closed else 'UNKNOWN',
+                           'source-bound terminal effects and outstanding ownership obligations')
+                    if not closed:
+                        self.effects.add('unknown_shared_effect')
                 self.bindings[site] = {'primitive': ref, 'provider': provider['id'],
                     'semantic_expansion': proof, 'execution_route': 'installed-reviewed-seed'}
                 return Value(semantic['output'])
@@ -753,7 +766,8 @@ class FunctionCheck:
                 "aliases": self.aliases, "primitive_bindings": self.bindings}
 
 
-def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_kernel=False, input_domain=None, domain_approvals=(), source_context=None, definition_environment=None, environment_approvals=(), stateful_dossiers=None, installation_registry=None, installation_calls=None, protocol_context=None):
+def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_kernel=False, input_domain=None, domain_approvals=(), source_context=None, definition_environment=None, environment_approvals=(), stateful_dossiers=None, installation_registry=None, installation_calls=None, protocol_context=None,
+             oracle_receipt=None, oracle_approvals=(), oracle_scope=None):
     checks, effective, obligations, normalized = [], {}, {}, None
     env = environment()
     stateful_dossiers = {ref:deepcopy(snapshot) for ref,snapshot in stateful_dossiers.items()
@@ -916,8 +930,22 @@ def validate(bundle, *, assume_annotations=False, allowed_writes=(), semantic_ke
             props = {key: dict(normalized.provenance["functions"][fid][key], value=value)
                      for key, value in fn["properties"].items()}
             effective[fid] = {"properties": props, **analysis}
-        emit("EVIDENCE.INDEPENDENT", "UNKNOWN", "external integration and acceptance evidence is not ingested",
-             stage="final")
+        status, reason = 'UNKNOWN', 'external integration and acceptance evidence is not ingested'
+        fixture_evidence = (assume_annotations or domain_evidence.get('source', {}).get('kind') == 'fixture' or
+                            bool(stateful_dossiers) or
+                            getattr(installation_registry, 'isolated', False))
+        if oracle_receipt is not None and isinstance(source_context, str) and not fixture_evidence:
+            receipt = deepcopy(oracle_receipt)
+            subject = receipt_subject(bundle, source_context, versions, SEMANTIC_IMPLEMENTATION)
+            status, reason = assess_receipt(receipt, oracle_approvals, subject=subject,
+                                            functions=view['functions'], scope=oracle_scope)
+            versions['independent-receipt'] = digest(receipt)
+            versions['independent-scope'] = digest(oracle_scope)
+            versions['independent-authority'] = digest(sorted(oracle_approvals)) if isinstance(
+                oracle_approvals, (set, frozenset, list, tuple)) and all(isinstance(x, str) for x in oracle_approvals) else digest([])
+        emit("EVIDENCE.INDEPENDENT", status, reason, stage="final")
+        if oracle_receipt is not None and status in ('PASS', 'FAIL'):
+            checks[-1]['strength'] = 'independent-business-execution'
     if semantic_kernel and installation_registry is not None and versions.get('installation-current') != installation_registry.state_digest():
         emit('P4.AUTHORIZATION', 'UNKNOWN', 'registry changed during validation; fresh proof required')
     levels = {level: {"count": len(rows), "status": gate_status(rows) if rows else "UNCHECKED"}

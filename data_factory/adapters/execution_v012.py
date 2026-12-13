@@ -121,7 +121,7 @@ class PureExecution:
             return {'builtin': names[type(item)]}
         return infer(literal)
 
-    def prepare(self, node, plan, nodes, *, facts=None):
+    def prepare(self, node, plan, nodes, *, facts=None, semantic_kernel=False):
         """Validate a staged implementation, without running its business cases."""
         contract = self.contracts.get(node)
         if not self._current() or not contract or contract.get('exact_domain') is not True:
@@ -153,7 +153,7 @@ class PureExecution:
                 if contract.get('bir_bcs_sha256') != digest(bundle.get('bcs')):
                     return outcome('UNKNOWN', 'candidate BCS differs from operator-owned interface/context',
                                    stage='implementation.interface', category='CONFIGURATION_BLOCKED')
-                adapter = ValidatorAdapter(self.store, exact_fixture_domain=self.exact_fixture_domain)
+                adapter = ValidatorAdapter(self.store, exact_fixture_domain=self.exact_fixture_domain, semantic_kernel=semantic_kernel)
                 checked = adapter.check(bundle)
                 gate = checked['gates']['enter_behavior']
                 if gate != 'PASS':
@@ -167,7 +167,7 @@ class PureExecution:
                 if declared != digest(spec):
                     return outcome('UNKNOWN', 'BIR interface lacks operator approval',
                                    stage='implementation.interface', category='CONFIGURATION_BLOCKED')
-                source = lower(bundle, assume_annotations=self.exact_fixture_domain)
+                source = lower(bundle, assume_annotations=self.exact_fixture_domain, semantic_kernel=semantic_kernel)
                 payload = dict(kind='bir', source=source, function=plan['function'])
                 return outcome('PASS', 'supported BIR validated and lowered; not executed',
                                payload=payload, bundle_ref=bundle_ref, validation=checked, dependency=self.fingerprint(node))
@@ -211,6 +211,59 @@ class PureExecution:
                        payload=copy.deepcopy(plan), used_bindings=used,
                        fact_dependencies=fact_dependencies,
                        dependency=self.fingerprint(node))
+
+    def business_scope(self, node, obligations):
+        """Current operator-side evidence scope, recomputed at consumption."""
+        return {
+            'task_contract': digest(self.contracts[node]),
+            'obligations': digest(sorted(obligations)),
+            'domain': digest(self.contracts[node]['inputs']),
+            'provider': digest(self._code_versions()),
+            'oracle': digest(self.cases[node]),
+        }
+
+    def business_receipt(self, node, bundle, source, function, obligations, *, semantic_kernel=False):
+        """Run a pinned single-function BIR against the operator's private suite.
+
+        Returns an unsigned receipt for independent review. No approval is
+        manufactured here. Neither expected values nor observations are public.
+        """
+        if self.exact_fixture_domain:
+            return outcome('UNKNOWN', 'fixture-domain execution cannot issue business receipts')
+        functions = bundle['bcs']['functions']
+        if len(functions) != 1 or next(iter(functions.values()))['name'] != function:
+            return outcome('UNKNOWN', 'receipt requires one complete business function')
+        contract = self.contracts.get(node, {})
+        if (not isinstance(source, str) or contract.get('business_source_sha256') != hashlib.sha256(source.encode()).hexdigest()
+                or contract.get('business_bundle_sha256') != digest(bundle)):
+            return outcome('UNKNOWN', 'source and canonical bundle lack a current operator binding')
+        suite = self.cases.get(node, {})
+        cases = suite.get('cases', [])
+        if not obligations or not cases or len({digest(c['args']) for c in cases}) != len(cases):
+            return outcome('UNKNOWN', 'missing obligations or ambiguous independent cases')
+        prepared = self.prepare(node, dict(kind='bir', bundle=bundle, function=function), {}, semantic_kernel=semantic_kernel)
+        if prepared['status'] != 'PASS':
+            return prepared
+        result = self.verify(node, prepared, obligations)
+        if not result.get('executed') or result['status'] not in ('PASS', 'FAIL'):
+            return result
+        observed = self.store.read(result['oracle_ref'])
+        if observed['status'] != result['status'] or len(observed['cases']) != len(cases):
+            return outcome('UNKNOWN', 'worker receipt or independent case count changed')
+        from behavior_proto.oracle_receipt import receipt_subject
+        validation = validator_core.validate(bundle, source_context=source, semantic_kernel=semantic_kernel)
+        receipt = {
+            'version': 'independent-business-execution-v1',
+            'subject': receipt_subject(bundle, source, validation['versions'], validator_core.SEMANTIC_IMPLEMENTATION),
+            'functions': sorted(functions),
+            **self.business_scope(node, obligations),
+            'execution': result['oracle_ref'],
+            'expected_cases': len(cases),
+            'results': [dict(case=digest(case), status=row['status'])
+                        for case, row in zip(cases, observed['cases'], strict=True)],
+        }
+        return outcome(result['status'], 'worker executed; receipt requires independent review',
+                       receipt=receipt, receipt_ref=self.store.artifact(receipt))
 
     def verify(self, node, implementation, obligations, facts=None):
         if not self.allow_execution:

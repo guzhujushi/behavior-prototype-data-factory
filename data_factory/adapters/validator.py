@@ -9,7 +9,7 @@ from ..common.schema import digest
 
 
 class ValidatorAdapter:
-    def __init__(self, store, *, exact_fixture_domain=False, allowed_writes=(), semantic_kernel=False, input_domain=None, domain_approvals=(), source_context=None, definition_environment=None, environment_approvals=(), stateful_dossiers=None, installation_registry=None, installation_calls=None, protocol_context=None):
+    def __init__(self, store, *, exact_fixture_domain=False, allowed_writes=(), semantic_kernel=False, input_domain=None, domain_approvals=(), source_context=None, definition_environment=None, environment_approvals=(), stateful_dossiers=None, installation_registry=None, installation_calls=None, protocol_context=None, oracle_receipt=None, oracle_approvals=(), oracle_scope=None):
         self.store = store
         self.exact_fixture_domain = exact_fixture_domain
         self.allowed_writes = tuple(allowed_writes)
@@ -23,6 +23,9 @@ class ValidatorAdapter:
         self.installation_registry = installation_registry
         self.installation_calls = installation_calls
         self.protocol_context = protocol_context
+        self.oracle_receipt = copy.deepcopy(oracle_receipt)
+        self.oracle_approvals = oracle_approvals
+        self.oracle_scope = copy.deepcopy(oracle_scope)
 
     def check(self, bundle):
         start = time.perf_counter()
@@ -30,7 +33,8 @@ class ValidatorAdapter:
                           semantic_kernel=self.semantic_kernel, input_domain=self.input_domain,
                           domain_approvals=self.domain_approvals, source_context=self.source_context, definition_environment=self.definition_environment, environment_approvals=self.environment_approvals,
                           stateful_dossiers=self.stateful_dossiers, installation_registry=self.installation_registry,
-                          installation_calls=self.installation_calls, protocol_context=self.protocol_context)
+                          installation_calls=self.installation_calls, protocol_context=self.protocol_context,
+                          oracle_receipt=self.oracle_receipt, oracle_approvals=self.oracle_approvals, oracle_scope=self.oracle_scope)
         return {"report_ref": self.store.artifact(report), "gates": report["gates"],
                 "versions": report["versions"], "diagnostics": copy.deepcopy(report["diagnostics"]),
                 "seconds": time.perf_counter() - start, "domain": report['input_domain'] if self.input_domain is not None else
