@@ -2,7 +2,7 @@
   "network_enabled": false,
   "paid_provider_enabled": false,
   "max_paid_budget": 0,
-  "max_total_calls": 20,
+  "max_total_calls": 100,
   "max_retries": 2,
   "timeout_seconds": 360,
   "versions": {
